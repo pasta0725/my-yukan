@@ -54,14 +54,23 @@ def from_feed(text):
     return out
 
 
-def from_page(u, html):
-    """a page: use its own feed if it names one, else list its article-looking links"""
+def recent(items, cut):
+    return [item for item in items if not item["date"] or item["date"] >= cut]
+
+
+def from_page(u, html, cut):
+    """ページの配信一覧を試し、候補が少なければページ内のリンクも見る。"""
     s = BeautifulSoup(html, "html.parser")
+    best_feed, best_source, best_count = [], "", 0
     for l in s.find_all("link", rel="alternate"):
         if "rss" in (l.get("type") or "") or "atom" in (l.get("type") or ""):
             try:
-                items = from_feed(get(urljoin(u, l["href"])).text)
-                if len(items) >= 3: return items, "feed:" + urljoin(u, l["href"])
+                feed_url = urljoin(u, l["href"])
+                items = from_feed(get(feed_url).text)
+                count = len(recent(items, cut))
+                if count and len(items) >= 3: return items, "feed:" + feed_url
+                if count > best_count:
+                    best_feed, best_source, best_count = items, "feed:" + feed_url, count
             except Exception: pass
     host, seen, out = urlparse(u).netloc, set(), []
     for a in s.find_all("a", href=True):
@@ -71,12 +80,14 @@ def from_page(u, html):
         if p.netloc != host or h in seen or len(t) < 12 or len(p.path) < 8 or h.rstrip("/") == u.rstrip("/"): continue
         if not re.search(r"\d{4,}|/20\d\d|/news/|/article|/press|/blog/|/topics/", p.path): continue
         seen.add(h); out.append({"title": t[:120], "url": h, "date": None})   # a date in a title is often a release date, not the publish date
+    if best_count > len(out):
+        return best_feed, best_source
     return out[:40], "page"
 
 
-def listing(site):
+def listing(site, cut):
     errs = []
-    best_items, best_source = [], ""
+    best_items, best_source, best_count = [], "", 0
     for u in site["urls"]:
         try:
             r = get(u)
@@ -89,12 +100,13 @@ def listing(site):
                 items = [{"title": x.get("title", ""), "url": urljoin(u, x.get("url") or x.get("link") or ""), "date": when(x.get("date") or x.get("published") or "")} for x in j if isinstance(x, dict)]
                 how = "json"
             else:
-                items, how = from_page(u, body)
+                items, how = from_page(u, body, cut)
             source = f"{how} {u}"
-            if len(items) >= 3:
+            count = len(recent(items, cut))
+            if count and len(items) >= 3:
                 return items, source, errs
-            if len(items) > len(best_items):
-                best_items, best_source = items, source
+            if count > best_count or (count == best_count == 0 and len(items) > len(best_items)):
+                best_items, best_source, best_count = items, source, count
             if not items:
                 errs.append(f"{u}: no items")
         except Exception as e:
@@ -128,16 +140,17 @@ def page(u):
 
 
 t0 = time.time()
-jobs = [(w, i, s) for w, c in CFG.items() for i, s in enumerate(c["sites"])]
-with cf.ThreadPoolExecutor(12) as ex: lists = dict(zip([(w, i) for w, i, _ in jobs], ex.map(lambda j: listing(j[2]), jobs)))
+cuts = {w: NOW - dt.timedelta(hours=c["period_h"]) for w, c in CFG.items()}
+jobs = {(w, i): s for w, c in CFG.items() for i, s in enumerate(c["sites"])}
+with cf.ThreadPoolExecutor(12) as ex:
+    lists = dict(zip(jobs, ex.map(lambda j: listing(jobs[j], cuts[j[0]]), jobs)))
 
 report, picked = [f"# ニュース一覧の取得 {ED}（{dt.datetime.now(JST):%m-%d %H:%M}）", ""], {}
 for w, c in CFG.items():
-    cut = NOW - dt.timedelta(hours=c["period_h"])
     rows = []
     for i, s in enumerate(c["sites"]):
         items, how, errs = lists[(w, i)]
-        fresh = [x for x in items if not x["date"] or x["date"] >= cut]
+        fresh = recent(items, cuts[w])
         fresh.sort(key=lambda x: x["date"] or NOW, reverse=True)
         fresh = fresh[:PER_SITE]
         rows += [dict(x, site=s["name"]) for x in fresh]
@@ -150,7 +163,7 @@ with cf.ThreadPoolExecutor(16) as ex: pages = dict(zip(urls, ex.map(page, urls))
 for w, rows in picked.items():
     d = os.path.join(OUT, w); os.makedirs(d, exist_ok=True)
     idx = [f"# {w} の候補（{ED}、GitHub で取得済み。ページを開かずにこのフォルダのファイルを読む）", "id | 公開 | サイト | 見出し | URL"]
-    cut_day = (NOW - dt.timedelta(hours=CFG[w]["period_h"])).astimezone(JST).date()
+    cut_day = cuts[w].astimezone(JST).date()
     n, expired = 0, 0
     for r in rows:
         p = pages[r["url"]]

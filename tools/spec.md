@@ -23,6 +23,7 @@ Before writing, group your candidates by event and write at most one story for e
 - ec = EC・決済: online shopping, flea markets/handmade markets, sellers' rules and fees, cashless payments, points, related taxes and laws. Write for individual sellers and ordinary shoppers.
 - future = 宇宙・未来技術: space, rockets and satellites, self-driving, robots, quantum computers, new energy tech. Say when (if ever) it reaches ordinary people in Japan.
 - other = その他: notable news from five areas: 通信・回線 (carriers, plans, prices, outages), セキュリティ (leaks, attacks, scams, vulnerabilities), 企業・業界の動き (acquisitions, results, leadership changes, layoffs, new businesses), 半導体・ハードウェア産業 (NVIDIA, TSMC, Rapidus, Intel, data centers, factories, export rules), 法律・規制・政策 (laws, court rulings, regulator actions, government guidelines and plans).
+  法律・規制・政策は、技術やネットサービスに直接関わる話を選ぶ。
   "Notable" (lowered on 2026-11-08 at the user's request — they want more of these) = at least one of: covered by 2 or more news sites; about a company or service many people in Japan know or use (e.g. NTT docomo, KDDI/au, SoftBank, Rakuten Mobile, LINEヤフー, Google, Apple, Microsoft, Amazon, Sony, Nintendo, NVIDIA, TSMC); affects people in Japan (any leak or outage at a well-known company or service, any carrier price/plan change, a new rule or guideline); a deal of about 10 billion yen or more; quarterly results of a major tech company with a clear headline (record high/low, big rise/fall, new outlook); a CEO/top change or layoffs at a well-known company; a new chip factory, big investment or export rule.
   Skip only: thin press releases, small companies' routine personnel or partnership news, rumors without a reliable source. Aim for 4 stories per worker.
 - One story goes to exactly one category. Pick the category of its main point.
@@ -50,6 +51,7 @@ The user is personally interested in: Apple, Google (Gemini, Android, Pixel, Chr
 
 ## Method
 - Pick stories from your news folder (index.md), newest first. Read each story's .txt and verify facts there. Never guess. Check the real publish date (PUBLISHED, and the date in the page text).
+- 出どころは tools/style.md の「7. 出どころと不確かさ」に従う。公式発表や信頼できる報道を優先し、個人ブログやまとめ記事だけで伝えられている話は選ばない。
 - Period: ai, mobile, gadget, service, game = published within the last 72 hours. ec, future, other = within the last 7 days.
 - Skip thin PR pieces. If you use sponsored (PR) content, say so in the body.
 
