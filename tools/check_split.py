@@ -1,14 +1,14 @@
 """Check that split_tts.py cut each line in the right place, by transcribing every piece (2026-11-13, Issue #16).
 A cut in the wrong place moves a few words into the next line; split_tts.py's CHECK (speed / short pause) can miss it.
 usage: python3 tools/check_split.py <lines.json> <dir with s1.wav s2.wav ...>
-needs: pip install faster-whisper   (model "small", about 1 minute for a Short on a CPU)
+needs: pip install faster-whisper   (model "large-v3-turbo", about 1 minute for 13 lines on a CPU; 2026-11-28 test: far fewer mishearings than "small", a Colab L4 not worth it)
 Prints each line's script and what was heard; LOOK lines are the ones to listen to. Exit 3 if any LOOK."""
 import difflib, json, re, sys, wave
 import numpy as np
 from faster_whisper import WhisperModel
 
 lines = [l for g in json.load(open(sys.argv[1], encoding="utf-8"))["lines"] for l in g.split("\n") if l.strip()]
-m = WhisperModel("small", device="cpu", compute_type="int8")
+m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
 norm = lambda s: re.sub(r"[\s、。，．,.!?！？「」『』（）()・…ー〜~]", "", s)
 
 
