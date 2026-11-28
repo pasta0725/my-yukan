@@ -12,7 +12,7 @@
 - コミットの作者は pasta0725 <pasta0725@users.noreply.github.com>。push の前は git fetch origin && git rebase origin/main。強制 push・ブランチ削除はしない。gh は REST（gh api・gh workflow run）を使う。
 - 音声・画像・動画は main に入れず work ブランチへ（tools/work_branch.py）。
 - 確かめてから行う：GitHub 側のファイルを消す作業の手動実行（drive-store.yml など）、公開済みのサムネの差し替え、ユーザーのものの完全な削除、Claude の無料リセットボタン（押すのはユーザー）。
-- 話す動画は Colab から（longcat-colab.yml。wait=0 で Modal だけにするのは、同じ制作で Colab が実際に止まったときだけ）。
+- 話す動画は当面 Modal だけ（2026-11-28 ぱすたの決定。Colab の A100 が11/22から借りられないため。longcat_wait の既定は0）。毎週月曜の colab-check が A100 を借りられたら Issue が立つので、ぱすたに確かめて Colab からに戻す（Issue #54）。
 - 外の仕組みが遅い・止まるときは、打ち切りや切り替えで済ませず、原因をこちら側も疑って分析し、tools/shorts_rules.md と Issue に記録する。
 - 単純な作業は Sonnet の助手に任せる（必要なだけ並列）。
 - 新しく決まったことは、その文書の同じ話題の行を書き換える（足し続けない）。作業の終わりにスキルも更新案を出す。

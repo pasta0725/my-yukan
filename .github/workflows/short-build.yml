@@ -19,7 +19,7 @@ on:
       refs: {description: "fact check references, space separated <edition>/<article id> (empty = shorts/<name>/refs.txt)", default: ""}
       spec: {description: "spec.json (empty = shorts/<name>/spec.json; work:<path> also works)", default: ""}
       longcat: {description: "auto = make the talking clip when missing / skip", default: "auto"}
-      longcat_wait: {description: "minutes to retry Colab before Modal", default: "20"}
+      longcat_wait: {description: "minutes to retry Colab before Modal (0 = Modal only; default since 2026-11-28, Colab A100 unavailable)", default: "0"}
       longcat_fallback: {description: "Modal when Colab gives no clip (yes/no)", default: "yes"}
       facts: {description: "run the fact check (yes/no)", default: "yes"}
       fact_model: {description: "Codex model for the fact check", default: "gpt-6.2-sol"}
