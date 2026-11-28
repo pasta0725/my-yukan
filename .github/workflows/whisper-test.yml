@@ -20,7 +20,7 @@ jobs:
           sed -e 's/m = WhisperModel("small", device="cpu", compute_type="int8")/import os,time; m = WhisperModel(os.environ["M"], device="cpu", compute_type="int8"); T0=time.time()/' \
               -e 's/^print("ok" if not bad/print("seconds", round(time.time()-T0,1)); print("ok" if not bad/' tools/check_split.py > /tmp/cs.py
           for M in small large-v3-turbo large-v3; do
-            s=$(date +%s); M=$M python3 /tmp/cs.py narration/rina_pokemon_ww/lines.json narration/rina_pokemon_ww/split > /tmp/o.txt 2>&1
+            s=$(date +%s); M=$M python3 /tmp/cs.py narration/rina_pokemon_ww/lines.json narration/rina_pokemon_ww/split > /tmp/o.txt 2>&1 || true
             echo "=== CPU $M (with model download: $(( $(date +%s)-s )) s)"; grep -vE 'Warning|HF_TOKEN' /tmp/o.txt
           done
   l4:
