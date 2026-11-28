@@ -1,0 +1,57 @@
+name: whisper-test
+# 2026-11-28 one-off test (ぱすた): is a bigger speech model on a Colab L4 worth it for tools/check_split.py?
+# Compares small / large-v3-turbo / large-v3 on the GitHub CPU and on the L4, on the line pieces of rina_pokemon_ww. Removed after the test.
+on:
+  push:
+    branches: [claude/project-thread-wdih8m]
+    paths: [.github/workflows/whisper-test.yml]
+jobs:
+  cpu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q numpy faster-whisper
+      - run: python3 tools/work_branch.py get narration/rina_pokemon_ww
+      - name: compare
+        run: |
+          sed -e 's/m = WhisperModel("small", device="cpu", compute_type="int8")/import os,time; m = WhisperModel(os.environ["M"], device="cpu", compute_type="int8"); T0=time.time()/' \
+              -e 's/^print("ok" if not bad/print("seconds", round(time.time()-T0,1)); print("ok" if not bad/' tools/check_split.py > /tmp/cs.py
+          for M in small large-v3-turbo large-v3; do
+            s=$(date +%s); M=$M python3 /tmp/cs.py narration/rina_pokemon_ww/lines.json narration/rina_pokemon_ww/split > /tmp/o.txt 2>&1
+            echo "=== CPU $M (with model download: $(( $(date +%s)-s )) s)"; grep -vE 'Warning|HF_TOKEN' /tmp/o.txt
+          done
+  l4:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q google-colab-cli
+      - run: python3 tools/work_branch.py get narration/rina_pokemon_ww
+      - name: compare on L4
+        env: { COLAB_ADC: "${{ secrets.COLAB_ADC }}", COLAB_CLI_ASSIGN_RETRIES: "0" }
+        run: |
+          printf '%s' "$COLAB_ADC" > "$RUNNER_TEMP/adc.json"; export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/adc.json" PYTHONWARNINGS=ignore
+          C="colab --auth=adc"; trap '$C stop -s wt >/dev/null 2>&1 || true; $C usage || true' EXIT
+          t0=$(date +%s); got=""
+          for n in $(seq 1 15); do if $C new -s wt --gpu L4 >/tmp/new.log 2>&1; then got=1; break; fi; echo "try $n: refused"; sleep 30; done
+          [ -n "$got" ] || { echo "no L4 in 15 tries"; exit 0; }
+          echo "got L4 after $(( $(date +%s)-t0 )) s"
+          D=narration/rina_pokemon_ww
+          echo 'import os; os.makedirs("/content/d/split", exist_ok=True); print("ready")' | timeout 180 $C exec -s wt --timeout 0
+          $C upload -s wt $D/lines.json /content/d/lines.json
+          for f in $D/split/*.wav; do $C upload -s wt "$f" /content/d/split/$(basename $f) >/dev/null; done
+          sed -e 's/m = WhisperModel("small", device="cpu", compute_type="int8")/import os,time; m = WhisperModel(os.environ["M"], device="cuda", compute_type="float16"); T0=time.time()/' \
+              -e 's/^print("ok" if not bad/print("seconds", round(time.time()-T0,1)); print("ok" if not bad/' tools/check_split.py > /tmp/cs.py
+          $C upload -s wt /tmp/cs.py /content/cs.py
+          printf '%s\n' 'import subprocess, time, os' \
+            't=time.time(); subprocess.run("pip install -q faster-whisper", shell=True); print("install s", round(time.time()-t,1), flush=True)' \
+            'for M in ["small", "large-v3-turbo", "large-v3"]:' \
+            '    t=time.time(); r=subprocess.run(f"cd /content && M={M} python3 cs.py d/lines.json d/split", shell=True, capture_output=True, text=True)' \
+            '    print(f"=== L4 {M} (with model download: {time.time()-t:.0f} s)"); print("\n".join(l for l in (r.stdout+r.stderr).splitlines() if "Warning" not in l and "HF_TOKEN" not in l), flush=True)' > /tmp/run.py
+          timeout 1500 $C exec -s wt --timeout 0 -f /tmp/run.py || echo "exec ended with error"
+          echo "whole L4 job part: $(( $(date +%s)-t0 )) s"
