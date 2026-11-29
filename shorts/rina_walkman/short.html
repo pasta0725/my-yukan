@@ -199,7 +199,7 @@ const S={
      const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1400);g.scale(sc,sc);g.translate(-CX,-1400);bigTelop(last,1400);g.restore();});},
  // the first Walkman vs the new one: x20 counted up when she says it
  tease(u,d,L){bg(u);mini(u);const t2=Math.min(Math.max(0.6,telHas(L,'20')),d-0.6);
-   cassette(170,560,300,200,enter(u,0));text('初代',320,850,52,C.text,'center',900,280);
+   cassette(170,530,300,200,enter(u,0));text('初代',320,900,52,C.text,'center',900,280);
    withEnter(enter(u,0.2),()=>{ipic('front',600,420,320,420,28,1.0,0.5,0.5);});text('新型',760,900,52,C.text,'center',900,280);
    if(u>t2){const n=Math.max(1,cnt(u,t2,0.5,20));tagI('約'+n+'倍',CX,1060,(u-t2)/0.3,C.acc,C.onAcc,80);}},
  // "1分でまとめます" (reused pose clip): the official lifestyle photo behind her, darker
@@ -236,7 +236,7 @@ const S={
  // but: wired headphones on the 4.4 mm port with a balanced connection
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'4.4')),d-0.8),t2=Math.min(Math.max(t1+0.5,telHas(L,'有線')),d-0.4);
    stamp('ただし',CX,420,u/0.25,C.warn,64);
-   withEnter(enter(u,0.3),()=>{ipic('img5',150,530,780,520,28,1.0,0.6,0.45);});creditAt(CRS,920,1030);
+   withEnter(enter(u,0.3),()=>{ipic('img5',150,530,780,520,28,1.0,0.5,0.45);});if(u>0.3)creditAt(CRS,920,1030);
    if(u>t1)tagI('4.4mm バランス接続',CX,1130,(u-t1)/0.3,C.card2,'#FFFFFF',52);
    if(u>t2)tagI('有線ヘッドホン',CX,1250,(u-t2)/0.3,C.acc,C.onAcc,52);},
  // a reported user voice (Nikkei): afraid to carry it
