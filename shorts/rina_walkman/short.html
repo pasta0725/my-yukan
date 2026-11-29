@@ -211,8 +211,7 @@ const S={
  // the other two: about 350,000 and 220,000 yen (estimates)
  price(u,d,L){bg(u);mini(u);withEnter(enter(u,0),()=>{ipic('img1',150,400,780,420,28,1.0,0.5,0.5);});creditAt(CRS,920,800);
    const t1=Math.min(Math.max(0.5,telHas(L,'35')),d-0.9),t2=Math.min(Math.max(t1+0.4,telHas(L,'22')),d-0.5);
-   if(u>t1)priceCard('真ん中','約35万円',150,880,375,C.acc,enter(u,t1));
-   if(u>t2)priceCard('右','約22万円',555,880,375,C.acc,enter(u,t2));},
+   if(u>t1)withEnter(enter(u,t1),()=>{card(150,880,780,250,32,C.card);text('ほかの2機種',CX,950,46,C.sub,'center',800,700);text('約35万円',u>t2?340:CX,1050,80,C.acc,'center',900,360);if(u>t2){text('・',CX,1050,60,C.sub,'center',900);text('約22万円',740,1050,80,C.acc,'center',900,360);}});},
  // 1979: the first one, a cassette player for 33,000 yen
  first(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.3,telHas(L,'3万')),d-0.6);
    withEnter(enter(u,0),()=>{const sc=0.9+0.1*back(u/0.4);g.save();g.translate(CX,450);g.scale(sc,sc);text('1979年',0,0,90,C.acc,'center',900);g.restore();});
