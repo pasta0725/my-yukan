@@ -1,5 +1,5 @@
-RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=1 NONE=0 COMMIT=c12fe41
-#59 保留のまま：商品が写っていない汎用バナーの例が追加されたため、保留を継続
-#80 一部直した（残りは保留）：数字の書き方をそろえる指示を明記。候補不足・重複・取得の問題は保留
-実行：https://github.com/pasta0725/my-yukan/actions/runs/46243950632
-run_id: 46243950632
+RESULT: FIXED=0 PARTIAL=1 HOLD=1 KEEP=0 NONE=0 COMMIT=2697db7
+#54 保留：Colab と Modal のどちらを先に使うか確認待ち
+#81 一部直した（残りは保留）：同じセールの重複を防ぐ説明を追加。掲載期間などは保留
+実行：https://github.com/pasta0725/my-yukan/actions/runs/46319362405
+run_id: 46319362405
