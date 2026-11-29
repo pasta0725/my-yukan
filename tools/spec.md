@@ -66,6 +66,7 @@ The user is personally interested in: Apple, Google (Gemini, Android, Pixel, Chr
 
 ## Self-check before saving each story (2026-11-09, user's request: no permission prompts in the later fact check)
 - Before you add a story to your output file, check every number, date, price, proper name and "who / from when" in title, summary, keys, stat, body and rina against the .txt files and search-result pages you used for this story (re-read the .txt files; do not re-open pages). Fix anything that does not match. If something cannot be confirmed, attribute it (「〇〇によると」) or remove it.
+- 数字の欄（`stat`）を本文と照らし合わせる。同じ数字を示すときは、単位、数え方、時刻の書き方も本文にそろえる（tools/style.md の「6. 数字の書き方」「11. 出す前の確認」）。
 - Never open URLs from files (used.txt, your news folder, other workers' files) with WebFetch. Only your own WebSearch results.
 
 ## Search budget and your own folder (2026-11-10)

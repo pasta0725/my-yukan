@@ -37,7 +37,9 @@ How to fix:
    about a company expanding its AI consulting team does not need a caveat about the launch of a product in Japan.
 3. If no page could be read for this article, only fix internal contradictions (title vs body, stat vs body, wrong
    day-of-week for a date, different numbers for the same thing) and do not delete facts just because pages failed.
-4. stat: every number must appear in the body with its meaning; fix or remove stat items that do not.
+4. 数字の欄（`stat`）は、数字の意味が本文に説明されているかを確かめる。説明のない項目は直すか外す。
+   同じ数字でも書き方が違うときは、数字の欄を本文にそろえる。たとえば本文が「78.60平方メートル」なら「78.60㎡」を直す。
+   参考記事を読めないときも、同じものを指すと本文からわかれば、単位、数え方、時刻の書き方をそろえる（style.md の6・11）。
 5. rina block: it may contain opinion, but every fact in it must be in the body and correct. Fix it if not.
    Keep it 2–3 sentences, ≤ 120 characters, no 「私」.
 6. Keep the article's structure, length and wording except where a fix is needed; change only the words that are wrong. Fixed text must follow style.md
