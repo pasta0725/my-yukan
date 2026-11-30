@@ -22,6 +22,27 @@ JST = dt.timezone(dt.timedelta(hours=9))
 os.makedirs(OUT, exist_ok=True)
 
 
+def published_urls():
+    try:
+        with open("data/index.json", encoding="utf-8") as f:
+            editions = json.load(f).get("editions", [])
+    except (OSError, ValueError):
+        return set()
+    used = set()
+    for edition in editions:
+        if edition == ED:
+            continue
+        try:
+            with open(f"data/{edition}.json", encoding="utf-8") as f:
+                used.update(a["source_url"] for a in json.load(f)["articles"])
+        except (OSError, ValueError, KeyError):
+            continue
+    return used
+
+
+USED = published_urls()
+
+
 def get(u, timeout=25):
     r = requests.get(u, headers=UA, timeout=timeout)
     r.raise_for_status()
@@ -54,11 +75,26 @@ def from_feed(text):
     return out
 
 
-def recent(items, cut):
-    return [item for item in items if not item["date"] or item["date"] >= cut]
+def eligible(items, cut):
+    fresh = []
+    for item in items:
+        url = item["url"]
+        if url.startswith("http://"):
+            url = "https://" + url[7:]
+        if url not in USED and (not item["date"] or item["date"] >= cut):
+            fresh.append(item)
+    return fresh
 
 
-def from_page(u, html, cut):
+def apply_known_dates(items, dates):
+    for item in items:
+        if item["date"]:
+            dates[item["url"]] = item["date"]
+        else:
+            item["date"] = dates.get(item["url"])
+
+
+def from_page(u, html, cut, dates):
     """ページの配信一覧を試し、候補が少なければページ内のリンクも見る。"""
     s = BeautifulSoup(html, "html.parser")
     best_feed, best_source, best_count = [], "", 0
@@ -67,8 +103,9 @@ def from_page(u, html, cut):
             try:
                 feed_url = urljoin(u, l["href"])
                 items = from_feed(get(feed_url).text)
-                count = len(recent(items, cut))
-                if count and len(items) >= 3: return items, "feed:" + feed_url
+                apply_known_dates(items, dates)
+                count = len(eligible(items, cut))
+                if count >= 3: return items, "feed:" + feed_url
                 if count > best_count:
                     best_feed, best_source, best_count = items, "feed:" + feed_url, count
             except Exception: pass
@@ -79,14 +116,16 @@ def from_page(u, html, cut):
         p = urlparse(h)
         if p.netloc != host or h in seen or len(t) < 12 or len(p.path) < 8 or h.rstrip("/") == u.rstrip("/"): continue
         if not re.search(r"\d{4,}|/20\d\d|/news/|/article|/press|/blog/|/topics/", p.path): continue
-        seen.add(h); out.append({"title": t[:120], "url": h, "date": None})   # a date in a title is often a release date, not the publish date
-    if best_count > len(out):
+        seen.add(h); out.append({"title": t[:120], "url": h, "date": dates.get(h)})
+    out = out[:40]
+    if best_count > len(eligible(out, cut)):
         return best_feed, best_source
-    return out[:40], "page"
+    return out, "page"
 
 
 def listing(site, cut):
     errs = []
+    dates = {}
     best_items, best_source, best_count = [], "", 0
     for u in site["urls"]:
         try:
@@ -100,10 +139,11 @@ def listing(site, cut):
                 items = [{"title": x.get("title", ""), "url": urljoin(u, x.get("url") or x.get("link") or ""), "date": when(x.get("date") or x.get("published") or "")} for x in j if isinstance(x, dict)]
                 how = "json"
             else:
-                items, how = from_page(u, body, cut)
+                items, how = from_page(u, body, cut, dates)
+            apply_known_dates(items, dates)
             source = f"{how} {u}"
-            count = len(recent(items, cut))
-            if count and len(items) >= 3:
+            count = len(eligible(items, cut))
+            if count >= 3:
                 return items, source, errs
             if count > best_count or (count == best_count == 0 and len(items) > len(best_items)):
                 best_items, best_source, best_count = items, source, count
@@ -150,7 +190,7 @@ for w, c in CFG.items():
     rows = []
     for i, s in enumerate(c["sites"]):
         items, how, errs = lists[(w, i)]
-        fresh = recent(items, cuts[w])
+        fresh = eligible(items, cuts[w])
         fresh.sort(key=lambda x: x["date"] or NOW, reverse=True)
         fresh = fresh[:PER_SITE]
         rows += [dict(x, site=s["name"]) for x in fresh]

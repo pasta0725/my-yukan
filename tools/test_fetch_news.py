@@ -1,4 +1,4 @@
-"""少ない候補と空の本文を、実際の朝刊の3記事を使って通信なしで確かめる。"""
+"""少ない候補、空の本文、期間外と掲載済みの記事を、実際の号を使って通信なしで確かめる。"""
 import contextlib
 import io
 import json
@@ -12,23 +12,35 @@ from unittest.mock import MagicMock, Mock, patch
 
 
 class FetchNewsTests(unittest.TestCase):
-    def test_short_list_and_empty_article(self):
+    def test_candidate_selection_and_article_text(self):
         script = Path(__file__).with_name("fetch_news.py").resolve()
         edition = "2026-11-26-am"
-        data = script.parent.parent / "data" / (edition + ".json")
-        articles = json.loads(data.read_text(encoding="utf-8"))["articles"][:3]
+        data = script.parent.parent / "data"
+        previous_edition = "2026-11-25-pm"
+        previous_data = (data / (previous_edition + ".json")).read_text(encoding="utf-8")
+        previous = json.loads(previous_data)["articles"][:2]
+        current_data = (data / (edition + ".json")).read_text(encoding="utf-8")
+        articles = json.loads(current_data)["articles"][:6]
         entries = [{"title": a["title"], "url": a["source_url"]} for a in articles]
         site = "https://example.invalid/"
+        old_home = "https://www.publickey1.jp/"
         lists = {site + str(n): entries[:n] for n in (1, 2, 3)}
-        lists[site + "old"] = [dict(entry, date="2000-01-01") for entry in entries]
+        lists[site + "old"] = [dict(entry, date="2000-01-01") for entry in entries[:3]]
         lists[site + "recent"] = [entries[1]]
+        lists[site + "mostly-old"] = [entries[3], *lists[site + "old"]]
+        lists[site + "newer"] = entries[3:]
+        lists[site + "old-link"] = lists[site + "old"][:1]
+        lists[site + "published"] = [
+            {"title": a["title"], "url": a["source_url"].replace("https://", "http://", 1)}
+            for a in previous
+        ] + [entries[1]]
         article_text = {a["source_url"]: a["summary"] for a in articles[1:]}
         article_text[articles[0]["source_url"]] = ""
         feed_paths = ("old-feed", "short-feed")
         feeds = {
             "old-feed": [dict(entry, link=entry["url"], published_parsed=(2000, 1, 1, 0, 0, 0))
-                         for entry in entries],
-            "short-feed": [{"title": entries[1]["title"], "link": entries[1]["url"]}],
+                         for entry in entries[:2]] + [dict(entries[2], link=entries[2]["url"])],
+            "short-feed": [dict(entry, link=entry["url"]) for entry in entries[2:4]],
         }
 
         def respond(url, **kwargs):
@@ -37,6 +49,8 @@ class FetchNewsTests(unittest.TestCase):
                             encoding="utf-8", **{"json.return_value": lists[url]})
             if url == site + "missing":
                 return Mock(**{"raise_for_status.side_effect": OSError("404")})
+            if url == old_home:
+                return Mock(text="old-home", headers={"content-type": "text/html"}, encoding="utf-8")
             path = url.removeprefix(site)
             if path in ("home", *feed_paths):
                 return Mock(text=path, headers={"content-type": "text/html"}, encoding="utf-8")
@@ -46,6 +60,10 @@ class FetchNewsTests(unittest.TestCase):
             if text == "home":
                 links = [{"type": "application/rss+xml", "href": path} for path in feed_paths]
                 return Mock(**{"find_all.side_effect": lambda tag, **kwargs: links if tag == "link" else []})
+            if text == "old-home":
+                link = MagicMock(**{"__getitem__.return_value": entries[0]["url"],
+                                    "get_text.return_value": entries[0]["title"]})
+                return Mock(**{"find_all.side_effect": lambda tag, **kwargs: [link] if tag == "a" else []})
             return MagicMock(**{"find.return_value": None, "find_all.return_value": [],
                                 "body.find_all.return_value": [], "body.get_text.return_value": text})
 
@@ -56,12 +74,19 @@ class FetchNewsTests(unittest.TestCase):
         modules = {"requests": SimpleNamespace(get=respond), "feedparser": SimpleNamespace(parse=parse_feed),
                    "bs4": SimpleNamespace(BeautifulSoup=soup)}
         workers = {"ai_A": ("1", "missing"), "ai_B": ("1", "2", "missing"), "ai_C": ("1", "3"),
-                   "service_A": ("old", "recent"), "service_B": ("home",)}
-        config = {worker: {"period_h": 72, "sites": [{"name": "一覧", "urls": [site + path for path in paths]}]}
+                   "service_A": ("old-link", "recent"), "service_B": ("home",), "game_A": ("mostly-old", "newer"),
+                   "game_B": ("old-link", old_home), "future_A": ("published", "3"), "other_A": ("published",)}
+        config = {worker: {"period_h": 72, "sites": [{"name": "一覧", "urls": [
+            path if path.startswith("https://") else site + path for path in paths
+        ]}]}
                   for worker, paths in workers.items()}
         with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
             Path("tools").mkdir()
             Path("tools/news_sites.json").write_text(json.dumps(config), encoding="utf-8")
+            Path("data").mkdir()
+            Path("data/index.json").write_text(json.dumps({"editions": [edition, previous_edition]}), encoding="utf-8")
+            Path(f"data/{edition}.json").write_text(current_data, encoding="utf-8")
+            Path(f"data/{previous_edition}.json").write_text(previous_data, encoding="utf-8")
             with patch.dict(sys.modules, modules), patch.object(sys, "argv", [str(script), edition, "out"]):
                 with contextlib.redirect_stdout(io.StringIO()):
                     runpy.run_path(str(script), run_name="__main__")
@@ -75,13 +100,16 @@ class FetchNewsTests(unittest.TestCase):
                     for row, entry in zip(rows, entries):
                         self.assertIn(entry["url"], row)
                     self.assertTrue(all("（本文なし）" not in row for row in rows[1:]))
-            for worker in ("service_A", "service_B"):
+            expected = {"service_A": entries[1:2], "service_B": entries[2:4], "game_A": entries[3:],
+                        "game_B": [], "future_A": entries[:3], "other_A": entries[1:2]}
+            for worker, candidates in expected.items():
                 with self.subTest(worker=worker):
                     rows = (Path("out") / worker / "index.md").read_text(encoding="utf-8").splitlines()[2:]
-                    self.assertEqual(len(rows), 1)
-                    self.assertTrue(rows[0].endswith(entries[1]["url"]))
+                    self.assertEqual(len(rows), len(candidates))
+                    for row, entry in zip(rows, candidates):
+                        self.assertIn(entry["url"], row)
             report = Path("out/report.md").read_text(encoding="utf-8")
-            self.assertIn("記事ページ 2/3 本の本文を取得", report)
+            self.assertIn("記事ページ 5/6 本の本文を取得", report)
             self.assertIn("404", report)
 
 

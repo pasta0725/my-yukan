@@ -12,6 +12,7 @@ Before writing, group your candidates by event and write at most one story for e
 ## How to reach pages (IMPORTANT: the user never wants a permission prompt — rewritten 2026-11-12)
 - Your news folder {NEWS}/<your worker name>/ was fetched on GitHub before you started: index.md lists the fresh stories of your assigned sites (id | published | site | title | URL), and <id>.txt holds each page's URL, title, publish date, og:image, image URLs with alt text, and the page text. Pick your stories from index.md and write from the .txt files. Read them with Read — do NOT WebFetch them.
 - WebFetch ONLY a URL that appeared in YOUR OWN WebSearch results in this conversation (for the personal-interest topics). Never WebFetch a URL you read in a file (index.md, .txt, used.txt), a link inside a page, an RSS feed, a top page or newsroom, or a URL you typed or remember: each of those makes the session ask the user for permission (2026-11-11/12 Issue #7).
+  ファイルや記事に書かれたURLを curl などで直接開かない。画像の確認も同じ。
 - If WebFetch returns PROVENANCE_REQUIRED or any permission error, do not retry and do not try another URL for it; write from what you have. Codex adds other outlets and the official page later.
 - A story marked （本文なし） in index.md could not be fetched: skip it, or use it only if your own WebSearch returns the same article.
 
@@ -76,8 +77,8 @@ The user is personally interested in: Apple, Google (Gemini, Android, Pixel, Chr
 
 ## Images (user's rule: ALL official images, at most 2 news-site photos per story)
 - Official images (kind "press"): find the company/organization's own announcement for the same news (press release, newsroom, product page, official blog, official notice). Collect all relevant images there (product shots, screens, diagrams, charts), up to 12.
-  - (2026-11-07, for the public site 「星餓りなのテックニュース」) Take official images FROM THE OFFICIAL PAGE ITSELF (an official page in your news folder, e.g. PR TIMES, a company blog), never by opening pages yourself. "page" must be that official page, not a news article. An official image that you only saw inside a news site's article (hosted on or found on the news site, e.g. ITmedia, Impress, 価格.com, ネットショップ担当者フォーラム, ASCII) does NOT count as press — label it "ogp" (and it counts toward the 2 news-site photos), or better, open the official page and take the same image from there.
-  - (2026-11-10, replaces the 2026-11-07 "at least 3 searches" rule) Do NOT spend WebSearch queries on finding the official page — in the unattended morning/evening task official sites mostly refuse to open, and those searches used up the shared search limit (2026-11-10 朝刊: limit hit at 4:25, 25 of 54 stories had only 1 source). Official images are collected afterwards on GitHub by the 「公式画像の補充」 job (6:12 / 16:31). Take official images only when an official page happens to be among the pages you already opened (a same-event search result, or a link inside a news article) and it opens without error.
+  - 公式画像は、ニュースフォルダにある公式ページか、自分の検索結果から上の手順どおりに読めた公式ページから取る。`page` にはその公式ページのURLを書く。ニュースサイトの記事で見つけた画像は、企業が提供したものも `ogp` として2枚の上限に含める。
+  - 画像を集めるための公式ページ検索はしない。残りは「公式画像の補充」（6:12 / 16:31）に任せる。
 - News-site photos (kind "ogp"): from the news article itself, at most 2 in total.
 - Image URLs: use the OG_IMAGE and IMAGES lines of the story's .txt (or what WebFetch returned for a search-result page). Use ONLY those URLs. Never guess or construct URLs.
 - 画像の説明は、画像そのものか、その画像に付いた説明文で中身を確かめられたときだけ書く。
