@@ -1,0 +1,379 @@
+===== https://www.libreoffice.org/security/
+(status 200)
+Language:
+English (US)
+Language:
+Your download should start in the background.
+x
+Security Advisories
+Addressed in LibreOffice 26.8.3
+CVE-2026-126796 Embedded database registered under a name the document chooses
+Announced
+: Nov 30, 2026
+Fixed in
+: LibreOffice 26.8.3
+Description
+:
+A LibreOffice Writer document can contain its own database.
+When the document was opened, that database was registered in the user’s settings under a name the document chose, replacing any database the user had registered under that name. Checks that trust registered databases then trusted it.
+In fixed versions the embedded database is not registered.
+All users are recommended to upgrade to LibreOffice >= 26.8.3 to avoid this problem.
+Credits
+:
+Thanks to VK@Canva for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-126796
+Addressed in LibreOffice 26.8.2
+CVE-2026-104815 Local text file read into a document through a Calc data source
+Announced
+: Nov 30, 2026
+Fixed in
+: LibreOffice 26.8.2
+Description
+:
+LibreOffice Calc can take the data of a pivot table or a database range from a database that the document names by address.
+A crafted document could name a local folder of text files this way, so that the content of a local file reached the document and its exports, such as PDF.
+In fixed versions such a data source is used only after the user allows link updates.
+All users are recommended to upgrade to LibreOffice >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Thomas Rinsma and Edoardo Geraci from Codean Labs for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-104815
+CVE-2026-5202 Linked content loaded before the user allows link updates
+Announced
+: Nov 30, 2026
+Fixed in
+: LibreOffice 26.8.2
+Description
+:
+LibreOffice documents can link to external content, such as images, objects, sounds and database data, and ask the user before updating those links.
+Some of this content was loaded while the document was opening, before the user was asked, so a crafted document could make requests to web addresses and file paths of its choosing.
+In fixed versions linked content is loaded only after the user allows link updates.
+All users are recommended to upgrade to LibreOffice >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Maik Schäfer for reporting this issue.
+Thanks also to Anonymous working with TrendAI Zero Day Initiative for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-5202
+CVE-2026-63271 Local file copied into documents through sounds and SVG images
+Announced
+: Nov 30, 2026
+Fixed in
+: LibreOffice 26.8.2
+Description
+:
+LibreOffice presentations can link to sounds, and SVG images and XHTML documents can link to images and objects.
+A crafted document could link to a local file in one of these ways and have that file’s content put into the document, for example when the document was exported to ppt or pptx or an SVG image was imported. The content then went back to whoever sent the document.
+In fixed versions these links follow the same rules as other links to external content.
+All users are recommended to upgrade to LibreOffice >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Darren Xuan of Tanto Security for reporting this issue.
+Thanks also to Kai Martin (KG3N Dynamics) for reporting this issue.
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logics validating and reporting.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-63271
+Addressed in LibreOffice 26.2.7/26.8.2
+CVE-2026-100101 Command injection through the file name when emailing a document
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+On Linux and other Unix-like systems, LibreOffice can send the current document as an email attachment with File > Send > Email Document, which starts the mail client through a script bundled with LibreOffice.
+The script let the shell interpret the name of the document’s file, so a file with a crafted name could run commands when it was sent by email.
+In fixed versions the script passes the file name and the other details to the mail client as plain arguments.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logics validating and reporting.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-100101
+CVE-2026-101351 Uninitialized memory used as image data in PICT import
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice can import PICT images, which may be embedded in documents.
+Parts of a crafted image could be left unwritten, so leftover memory became part of the imported image and could be saved with the document.
+In fixed versions the pixels of a new image start out cleared, so any part the image data does not fill is blank.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to truff working with TrendAI Zero Day Initiative for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-101351
+CVE-2026-101352 Macros run from a document's own shortcuts, menus and toolbars
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+A document can carry its own user interface customizations, such as keyboard shortcuts, menus and toolbars, which take effect while the document is open.
+A command bound in these customizations could run a macro or a script even when the macro security settings did not allow the macros of the document, so a user who pressed a shortcut or chose a menu item in a crafted document could run code without any warning.
+In fixed versions the customizations of a document are treated like its other macro content, and the macro and script commands in them are only kept when the macros of the document are allowed.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logics validating and reporting.
+Thanks also to truff working with TrendAI Zero Day Initiative for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-101352
+CVE-2026-101353 Arbitrary file creation through embedded HSQLDB databases
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice Base documents can contain an embedded HSQLDB database, and other documents can use such a database as a data source.
+The definition of the database in a crafted document could make the database engine create or write files at locations outside the document, chosen by the document.
+In fixed versions the files of an embedded database are kept in a private location, and an embedded database cannot create table files anywhere else.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to truff working with TrendAI Zero Day Initiative for reporting this issue.
+Thanks also to Thomas Rinsma and Edoardo Geraci from Codean Labs for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-101353
+CVE-2026-101892 Code execution through form control import in ODF documents
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice documents in ODF format can contain form controls, such as buttons and text fields, and each control names the component that implements it.
+The component a control named was created even when it was not a form control, and the settings stored with the control were applied to it, so a crafted document could change the configuration of LibreOffice in a way that led to code being run.
+In fixed versions a control whose component is not a form control is ignored.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Phil Brass and Tristan Jones of Atredis Partners for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-101892
+CVE-2026-101929 Type confusion when loading protected Basic libraries
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice documents can contain Basic macro libraries. A library protected by a password is stored in the document in a compiled form, which may be read when the document is loaded.
+When a value in the compiled form used an older record format, it could be read as a different type from the one the existing value held, which corrupted memory.
+In fixed versions the existing value is cleared before a value in the older format is read.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logics validating and reporting.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-101929
+CVE-2026-101930 Macros bound to HTML document events ran without a security check
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice Writer can open HTML documents, and an HTML document can bind macros to events of the document as a whole, such as the document being opened or closed.
+Macros bound to these events were not taken into account by the macro security check, so they could run when the document was opened, whatever the macro security level.
+In fixed versions these macros follow the macro security settings like any other macro in the document.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logics validating and reporting.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-101930
+CVE-2026-101933 Out-of-bounds write when loading protected Basic libraries
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice documents can contain Basic macro libraries. A library protected by a password is stored in the document in a compiled form, which may be read when the document is loaded.
+An out-of-bounds write existed when the compiled form was read, because the positions of its strings were not checked against the size of the data they refer to, and a type found by name was not checked to be of the right kind.
+In fixed versions these positions are checked, a library that fails the check is not loaded, and a type of the wrong kind is ignored.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logics validating and reporting.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-101933
+CVE-2026-104007 Code execution through the JDBC driver path of a database document
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice can connect to databases through JDBC drivers written in Java. A spreadsheet can use a database as the source of a pivot table, and the database document that describes the connection names the driver to use.
+The location the driver was loaded from was taken from the database document itself, so a crafted document could make LibreOffice load and run Java code that the document supplied when it was opened. This is a different route to the problem fixed for CVE-2026-63277.
+In fixed versions the driver location is taken only from the driver configuration of the user, and a pivot table whose source is a database document named by a URL connects only once the user allows links to be updated.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Thomas Rinsma and Edoardo Geraci from Codean Labs for reporting this issue.
+Thanks also to sudi from Hacktron AI Research Team for reporting this issue.
+Thanks also to Rhythm Bansal (@rskbansal), a security researcher from India, for reporting this issue.
+Thanks also to Nguyễn Trần Thanh Lâm of Nanyang Technological University for reporting this issue.
+Thanks also to Minseong Kim of NSHC Red Alert Labs for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-104007
+CVE-2026-104692 Code execution through Java method calls in HSQLDB databases
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice bundles the HSQLDB database engine, which can be used through the generic JDBC database driver as well as through the support for embedded databases. HSQLDB lets SQL statements call Java methods, limited to the classes that are permitted.
+When HSQLDB was used through the generic JDBC driver this limit did not apply, so SQL in a crafted document could call any Java method and run code.
+In fixed versions SQL can call only the built-in functions of HSQLDB, whichever way the database is reached.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Thomas Rinsma and Edoardo Geraci from Codean Labs for reporting this issue.
+Thanks also to Minseong Kim of NSHC Red Alert Labs for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-104692
+CVE-2026-104920 Remote Java code loaded through Calc data links
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice Calc can link a cell range to an external data source, and the link is saved in the document. A Java database driver for such a link is loaded from a class path.
+Opening a crafted document could still load a Java database driver from a location outside the local machine and run its code, by a route that the fix for CVE-2026-63277 did not cover.
+In fixed versions an entry in a Java class path has to be a file URL that names a file on the local machine.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Rick de Jager of the V12 security team for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-104920
+CVE-2026-104933 Local file disclosure through media embedded in a document
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice can embed audio and video in documents. Where it plays media with GStreamer, as on Linux, the media is opened when the document is loaded, and a preview image of a video is shown in the document and in its exports, such as PDF.
+A crafted media file could make GStreamer read a local file and draw its text into the preview image, so that the content of the file ended up in an exported document. This is a different route to the problem fixed for CVE-2026-63269.
+In fixed versions GStreamer opens only media in a short list of common, self-contained container formats.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Thomas Rinsma and Edoardo Geraci from Codean Labs for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-104933
+CVE-2026-108169 Code execution through web query files given on the command line
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice can open a web query file (.iqy), which names a web page to import into a spreadsheet, when the file is given on its command line, for example when a file manager or another program opens the file with LibreOffice.
+The address in such a file was used without the checks that apply to an address given on the command line directly, so a crafted file could make LibreOffice do something other than open a web page, up to running code.
+In fixed versions only an http or https address is taken from a web query file.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to parameter.ai for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-108169
+CVE-2026-18563 Out-of-bounds write in CFF font conversion during PDF export
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice supports fonts embedded in documents. When a document is exported to PDF, the fonts it uses are embedded in the PDF, and a font in CFF (Compact Font Format) is converted to another font format on the way.
+An out-of-bounds write existed when the charstring program of a crafted font was interpreted, because some indexes and ranges taken from the font were not checked against the size of the data they refer to.
+In fixed versions these indexes and ranges are checked, and a font that fails the checks is not converted.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Kai Martin (KG3N Dynamics) for reporting this issue.
+Thanks also to Noam Hamnich from EXPONE for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity and Khaled Hosny for providing the fix.
+References
+:
+CVE-2026-18563
+CVE-2026-84443 Base document events run macros without the macro security check
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice Base documents can bind macros to document events, such as opening or closing the document. The macro security setting decides whether macros that come with a document may run.
+Macros bound to the events of a Base document were run without the macro security setting being applied, so opening or converting a crafted database document could run a macro and, through it, any command.
+In fixed versions macros bound to the events of a Base document follow the macro security setting, as macros in other documents do.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logics validating and reporting.
+Thanks also to Thomas Rinsma and Edoardo Geraci from Codean Labs for reporting this issue.
+Thanks to Caolán McNamara of Collabora Productivity for providing the fix.
+References
+:
+CVE-2026-84443
+CVE-2026-97892 Out-of-bounds write in PDF signature verification
+Announced
+: Nov 16, 2026
+Fixed in
+: LibreOffice 26.2.7/26.8.2
+Description
+:
+LibreOffice checks the digital signatures of a PDF document when the document is opened, and shows whether each signature is valid.
+An out-of-bounds write existed when a signature was checked, because the parts of the file that a crafted signature claims to cover were not checked against the size of the file.
+In fixed versions a signature that claims to cover anything outside the file is reported as not valid.
+All users are recommended to upgrade to LibreOffice >= 26.2.7 or >= 26.8.2 to avoid this problem.
+Credits
+:
+Thanks to Claude and Ada Logics – found by Anthropic using agents to study the security of open-source projects, with Ada Logic

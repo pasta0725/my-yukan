@@ -1,0 +1,28 @@
+===== https://www.digitaltoday.co.kr/en/view/132631/password-change-may-not-stop-hackers-login-bypass-paths-threaten-account-security
+(status 200)
+Many global web services were found to have paths that allow hackers to retain access to accounts even after a password change. [Photo: Shutterstock]
+Research found that hackers may be able to retain access to accounts on major online services such as Apple, Google and Microsoft even after users change their passwords. A key issue identified was that passkeys pre-registered by hackers or external account linking features can remain valid after a password change.
+On Nov. 30, Japanese media outlet ITmedia reported that a joint research team from Cornell Tech and New York University in the United States and the University of Toronto in Canada presented a paper on the issue at the international security conference ACM CCS 2026.
+The researchers analysed the login structures of 20 major web services, including Apple, Google, Microsoft and Adobe. They identified 97 login paths and classified them into 11 types, including passwords, passkeys, single sign-on (SSO) and account recovery.
+They then simulated an Ongoing Access Attack on 75 paths excluding password-based ones. The scenario assumed a hacker breaks into an account, registers an alternative login method and the victim later changes the password.
+The test found 25 cases across 14 of the 20 services in which attackers could not be blocked. In particular, all 9 services that support passkeys allowed continued access using passkeys registered by attackers.
+The causes were analysed as three factors: a lack of tools to revoke access methods, missing security alerts and inaccurate recovery guidance.
+On Google, no user setting was found that could block an access path using a previous password. Video platform Vimeo also lacked sufficient functions to review or revoke linked external login accounts.
+Apple, Adobe and Roblox did not send notification emails even when new passkeys were registered. WordPress and Spotify also did not notify users by email that an external account had been linked.
+GitHub provided guidance in warnings about external account linking that was unrelated to actually unlinking the account. Microsoft showed cases in which it incorrectly displayed that an account was already protected, preventing users from running security recovery procedures.
+The researchers notified the 14 services where issues were confirmed. Of the 11 services that responded, operators generally viewed the issue as a user experience matter or a problem that occurs after an account compromise rather than a security vulnerability.
+The tests were conducted from June to August 2025, so it has not been confirmed whether the same issues remain across all services. The researchers stressed the need for a security management framework that lets users check not only password changes but also registered passkeys, linked external accounts and recovery methods.
+About the Author
+Jae-won Choi
+ittt_0801@d-today.co.kr
+Keyword
+#Apple
+#Google
+#Microsoft
+#ACM CCS 2026
+#passkeys
+Copyright © DigitalToday. All rights reserved. Unauthorized reproduction and redistribution are prohibited.
+
+===== https://nixdell.com/papers/2026-ongoing-access-attacks.pdf
+(status 200)
+(PDF: not extracted)
