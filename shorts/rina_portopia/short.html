@@ -25,7 +25,7 @@ const CH={};function charImg(f){return new Promise(r=>{if(CH[f])return r(CH[f]);
 let CUR=null;
 function origT(t){const W=P.warp;if(!W||!W.length)return t;if(t>=P.voice_end)return P.orig_voice_end+(t-P.voice_end);
   if(t<=W[0][0])return W[0][1]-(W[0][0]-t);for(let i=1;i<W.length;i++){if(t<=W[i][0]){const[a,b]=W[i-1],[c,d]=W[i];return c>a?b+(t-a)*(d-b)/(c-a):d;}}return W[W.length-1][1];}
-window.ready=(async()=>{await Promise.all([...['kv','select','talk','bunka','kashiwagi'].map(k=>load(k,'img/'+k+'.jpg')),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
+window.ready=(async()=>{await Promise.all([...['kv','select','talk','bunka','kashiwagi','tsukamoto'].map(k=>load(k,'img/'+k+'.jpg')),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
 const telAt=(txt)=>P.tel.find(x=>x.text===txt);
 const telHas=(L,txt)=>{const t=P.tel.find(x=>x.start>=L.start-0.01&&x.text.includes(txt));return t?t.start-L.start:0;};  // start of the caption chunk containing txt, relative to the line
 // ---------- helpers ----------
@@ -185,6 +185,11 @@ function phone(x,y,w,h,label){rrect(x,y,w,h,w*0.16,C.card2);rrect(x+w*0.07,y+h*0
 function arrowV(x,y0,y1,col,k,wid=46){if(k<=0)return;const y=y0+(y1-y0)*ease(k),dir=Math.sign(y1-y0);g.save();g.strokeStyle=col;g.fillStyle=col;g.lineWidth=wid;g.lineCap='round';g.beginPath();g.moveTo(x,y0);g.lineTo(x,y-dir*wid);g.stroke();
   g.beginPath();g.moveTo(x-wid*1.5,y-dir*wid*1.4);g.lineTo(x+wid*1.5,y-dir*wid*1.4);g.lineTo(x,y+dir*wid*0.4);g.closePath();g.fill();g.restore();}
 function row(a,b,y,col,k){withEnter(k,()=>{card(150,y,780,190,32);text(a,330,y+95,54,C.text,'center',900,300);text(b,700,y+95,62,col,'center',900,400);});}
+function bigTelopS(s,y,base){s=s.replace(/[、。]$/,'');const lines=wrapJa(s,base,940,2);const size=fitSize(lines,base,940);logWrap('telop',s,{lines,size});
+  const lh=size*1.18,y0=y-(lines.length-1)*lh/2;const m=marks(s,false);let off=0;
+  lines.forEach((L,li)=>{g.font=`900 ${size}px ${FONT}`;const w=g.measureText(L).width;let x=CX-w/2;const yy=y0+li*lh;const xs=[];for(let i=0;i<L.length;i++){xs.push(x);x+=g.measureText(L[i]).width;}
+    g.save();g.textAlign='left';g.textBaseline='middle';g.lineJoin='miter';g.miterLimit=2.5;g.lineWidth=size*0.14;g.strokeStyle=C.capEdge;for(let i=0;i<L.length;i++)g.strokeText(L[i],xs[i],yy);g.restore();
+    g.textAlign='left';g.textBaseline='middle';for(let i=0;i<L.length;i++){g.fillStyle=m[off+i];g.fillText(L[i],xs[i],yy);}off+=L.length;});}
 // ---------- helpers for the Portopia short (2026-11-30 auto) ----------
 const CRS='画像：ジー・モード';
 // draw a source rectangle of an image into a box (cover), with a slow zoom z
@@ -199,26 +204,26 @@ function cal(s,top,x,y,w,h,k){withEnter(k,()=>{const sc=0.9+0.1*back(k);g.save()
 const S={
  // 0 s: the official key visual (title logo + Kashiwagi) full screen + the huge telop of the first sentence
  open(u,d,L){abs(()=>{fullPic('kv',1.0+0.05*u/Math.max(1,d),0.3,0.5);{const gr=g.createLinearGradient(0,750,0,1250);gr.addColorStop(0,'rgba(8,20,60,0)');gr.addColorStop(0.5,'rgba(8,20,60,0.6)');gr.addColorStop(1,'rgba(8,20,60,0.85)');g.fillStyle=gr;g.fillRect(0,750,W,1170);}
-     {const i=IMG.kv;if(i){g.save();g.shadowColor='rgba(0,0,0,0.35)';g.shadowBlur=24;g.beginPath();g.roundRect(40,1300,1000,386,24);g.fillStyle='#FFFFFF';g.fill();g.restore();g.save();g.beginPath();g.roundRect(40,1300,1000,386,24);g.clip();g.drawImage(i,30,450,545,210,40,1300,1000,386);g.restore();}}creditAt(CRS,1000,340);
+     {const i=IMG.kv;if(i){g.save();g.shadowColor='rgba(0,0,0,0.35)';g.shadowBlur=24;g.beginPath();g.roundRect(40,790,1000,386,24);g.fillStyle='#FFFFFF';g.fill();g.restore();g.save();g.beginPath();g.roundRect(40,790,1000,386,24);g.clip();g.drawImage(i,30,450,545,210,40,790,1000,386);g.restore();}}creditAt(CRS,1000,340);
      const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
-     const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1030);g.scale(sc,sc);g.translate(-CX,-1030);bigTelop(last,1030);g.restore();});},
+     const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1430);g.scale(sc,sc);g.translate(-CX,-1430);bigTelopS(last,1430,120);g.restore();});},
  // the old cartridge and the remake side by side, "same console" when she says it
  tease(u,d,L){bg(u);mini(u);const t2=Math.min(Math.max(0.6,telHas(L,'同じ本体')),d-0.6);
    cart(170,560,300,330,enter(u,0));text('ファミコン版',320,950,48,C.text,'center',900,300);
-   withEnter(enter(u,0.25),()=>{cropPic('talk',560,520,360,420,380,0,620,718);});text('作り直した新作',740,1000,44,C.text,'center',900,340);
+   withEnter(enter(u,0.25),()=>{cropPic('tsukamoto',560,520,360,420,300,0,600,700);});text('作り直した新作',740,1000,44,C.text,'center',900,340);
    if(u>t2)tagI('同じ本体で見比べ',CX,1130,(u-t2)/0.3,C.acc,C.onAcc,60);},
  // "1分でまとめます" (reused pose clip): the case-file screen behind her, darker
  hook(u,d,L){abs(()=>{fullPic('select',1.0+0.06*u/Math.max(1,d),0.35,0.5,0.45);creditAt(CRS,1000,340);bigRina(HOOK_R);});},
  // November 30: G-MODE showed a fully voiced new video
  when(u,d,L){bg(u);mini(u);const t2=Math.min(Math.max(1.2,telHas(L,'フルボイス')),d-0.8);
    cal('11月30日','発表',340,400,400,320,enter(u,0));
-   if(u>t2){withEnter(enter(u,t2),()=>{ipic('bunka',150,780,780,436,28,1.0,0.5,0.5);});tagI('フルボイスの新映像',CX,1190,(u-t2)/0.3,C.brand,'#FFFFFF',52);}},
+   if(u>t2){withEnter(enter(u,t2),()=>{cropPic('bunka',150,780,780,262,0,0,1279,430);});tagI('フルボイスの新映像',CX,1130,(u-t2)/0.3,C.brand,'#FFFFFF',52);}},
  // the title logo, big
  title(u,d,L){bg(u);mini(u);withEnter(enter(u,0),()=>{cropPic('kv',150,450,780,620,0,290,604,480,28,1.0+0.05*u/Math.max(1,d));});creditAt(CRS,920,1050);},
  // March 4, 2027 / Switch, Switch 2, Steam
  date(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'Switch')),d-0.8);
    cal('3月4日','2027年',290,400,500,380,enter(u,0));
-   if(u>t1){tagI('Switch',CX,900,(u-t1)/0.3,C.brand,'#FFFFFF',54);tagI('Switch 2',CX,1020,(u-t1-0.15)/0.3,C.brand,'#FFFFFF',54);tagI('Steam',CX,1140,(u-t1-0.3)/0.3,C.card2,'#FFFFFF',54);}},
+   if(u>t1)withEnter(enter(u,t1),()=>{card(170,860,740,150,30,C.card);text('Switch・Switch 2・Steam',CX,935,50,C.brand,'center',900,680);});},
  // Yuji Horii: story and general director
  horii(u,d,L){bg(u);mini(u);withEnter(enter(u,0),()=>{ipic('talk',150,400,780,436,28,1.02+0.05*u/Math.max(1,d),0.5,0.5);});creditAt(CRS,920,820);
    withEnter(enter(u,0.3),()=>{card(150,880,780,260,32,C.card);text('原作・制作総監督',CX,950,44,C.sub,'center',800,700);text('堀井雄二さん',CX,1050,84,C.brand,'center',900,700);});},
@@ -237,13 +242,12 @@ const S={
  price(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.6,telHas(L,'4800')),d-1.0),t2=Math.min(Math.max(t1+0.5,telHas(L,'7678')),d-0.5);
    withEnter(enter(u,0),()=>{card(150,420,780,300,32,C.card);text('ダウンロード版',CX,500,48,C.sub,'center',800,700);if(u>t1)text('4800円',CX,620,100,C.acc,'center',900,700);});
    withEnter(enter(u,Math.min(t1+0.2,t2)),()=>{card(150,770,780,300,32,C.card);text('パッケージ版',CX,850,48,C.sub,'center',800,700);if(u>t2)text('7678円から',CX,970,100,C.acc,'center',900,700);});
-   text('税込み',CX,1130,36,C.sub,'center',800);},
+   },
  // but: the Famicom version only in the packaged editions
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'パッケージ版')),d-0.5);
    stamp('ただし',CX,420,u/0.25,C.warn,64);
    cart(390,520,300,330,enter(u,0));withEnter(enter(u,0),()=>text('ファミコン版',CX,900,50,C.text,'center',900,400));
-   if(u>t1){withEnter(enter(u,t1),()=>{card(150,980,370,170,28,C.card);text('パッケージ版',335,1065,44,C.text,'center',900,330);card(560,980,370,170,28,C.card);text('ダウンロード版',745,1065,42,C.sub,'center',900,330);});
-     check(335,1210,40,(u-t1-0.1)/0.3);cross(745,1210,36,(u-t1-0.3)/0.3);}},
+   if(u>t1)tagI('パッケージ版だけ',CX,1040,(u-t1)/0.3,C.acc,C.onAcc,64);},
  // rina's view: an old classic, now with today's voices and drawings
  view(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.6,telHas(L,'今の声')),d-0.6);
    withEnter(enter(u,0),()=>{ipic('bunka',150,420,780,436,28,1.02+0.06*u/Math.max(1,d),0.5,0.5);});creditAt(CRS,920,840);
