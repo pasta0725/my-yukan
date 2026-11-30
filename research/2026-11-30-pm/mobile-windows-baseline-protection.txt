@@ -1,0 +1,386 @@
+===== https://www.techspot.com/news/114602-windows-11-soon-grade-pc-security-apps-like.html
+(status 200)
+Serving tech enthusiasts for over 25 years.
+ TechSpot means tech analysis and advice 
+you can trust
+.
+The big picture:
+ Plenty of online PC games already refuse to launch unless Secure Boot is enabled. Microsoft now wants to turn checks like that into one standard question that any Windows 11 app can ask your PC. If the answer comes back no, the developer decides what happens next. Some apps may just show a warning; others could refuse to run altogether. 
+Microsoft calls the feature Windows baseline protection. Insiders can already try it, though a broader release isn't planned until 2027. None of the protections it checks are actually new. The feature simply rolls eight existing ones into a single pass-or-fail result. Those include TPM 2.0, Secure Boot, virtualization-based security, and memory integrity, along with a few rules that stop unsigned or known-flawed drivers from loading.
+Ironically, Microsoft's own advice could trip up some gamers. Back in 2022, it 
+suggested
+ turning off memory integrity to claw back a few frames. Windows began switching the feature on 
+automatically
+ in October, but PCs where someone disabled it by hand are left alone, so those machines fail the check.
+Secure Boot causes the same problem for anyone who switched it off to dual-boot Linux. Those PCs already can't play Battlefield 6, since its 
+anti-cheat
+ demands Secure Boot too.
+Most of this can be fixed from a new Baseline protection page under Settings > Security. A single button there turns on whatever Windows can handle by itself, then restarts the PC. Secure Boot still means a trip into the UEFI menu, but Windows will at least walk users through it with a QR code.
+On the developer side, apps can ask for a plain yes or no or for a list of exactly what's missing. For higher-stakes cases, Windows can also hand over a hardware-backed token that the developer verifies on its own servers. As 
+Windows Latest
+ points out, that's much harder to spoof than a check running on the PC itself.
+// Related Stories
+ The latest Microsoft Office 2024 Professional Plus suite is $39 in this limited-time deal 
+ Microsoft wants to replace most third-party device drivers with built-in Windows ones 
+Adobe, Battle.net, 1Password and exam software maker Schoolyear are already testing the feature. Microsoft's own 
+blog post
+ lists launcher app Raycast as an early partner, too. Schoolyear has the clearest use for it so far. The company says it checks a student's PC against the standard before an exam starts. That said, none of these companies has announced plans to actually lock out PCs that fail.
+Even so, the check makes that kind of lockout much easier to set up. Until now, any app that wanted to vet a PC's security had to build its own check, like Battlefield's anti-cheat does. Now Windows hands over the answer ready-made, so far more developers could start asking for it.
+The bar those apps check against will keep moving, too. Microsoft plans to raise it with each new version of the baseline, so a PC that clears it now could fall short later.
+ 22 comments
+396 likes and shares
+Share this article:
+See more TechSpot in Google
+Add us as a preferred source and our reporting shows up first when you search.
+Add TechSpot
+Featured on TechSpot
+AI is now finding bugs in the code that runs banks, airlines, and hospitals
+Hackers expose 41,000 Homeland Security employees and covert operations
+
+===== https://news.mynavi.jp/techplus/article/20261120-5360285/
+(status 200)
+Microsoftは11月17日（米国時間）、公式ブログ「
+A verifiable security state with Windows baseline protection
+」において、Windows 11向けの新たなセキュリティ機能「Windows Baseline Protection」の詳細を公開した。
+同機能は、Windows 11に搭載されている複数のセキュリティ機能をまとめて確認し、PCが一定の保護基準を満たしているかを判定する仕組みだ。アプリ開発者は判定結果を利用して、セキュリティ基準を満たさないPCに警告を表示したり、アプリの機能や起動を制限したりできる。
+閉じる
+Windows 11の新機能「Baseline Protection」とは？ アプリの起動制限も可能に
+現在のWindows 11には、Secure Bootや仮想化ベースのセキュリティ（VBS）、メモリ整合性など、複数のセキュリティ機能が搭載されている。しかし、それぞれの機能は個別に管理されており、PCが必要な保護基準を満たしているかを一括して確認することは容易ではなかった。
+金融アプリやゲームの不正行為防止機能、オンライン試験の監督システムなどでは、独自の方法でPCのセキュリティ状態を確認する場合がある。Baseline Protectionは、こうした確認処理をWindows共通の仕組みに集約する。
+Baseline Protectionでは、PCがすべての基準を満たしているかを判定し、その結果をアプリやサービスに提供する。開発者は合否の判定結果に加え、不足している保護機能の一覧や、ハードウェアに裏付けられた認証トークンを取得できる。認証トークンはサーバ側で検証でき、PCのセキュリティ状態をより信頼性の高い方法で確認する用途に利用できる。
+判定結果をどのように扱うかは、アプリ開発者が決定する。基準を満たさないPCに対し、警告を表示するだけでなく、一部機能の利用制限、機能の縮小、アプリの起動拒否などを選択できる。
+ただし、Baseline Protection自体がすべてのアプリの起動を制限するわけではない。起動を拒否するかどうかは各アプリの方針によって異なる。
+Microsoftは、Adobe、Battle.net、Raycast、1Password、Schoolyearなどの企業と初期段階から協力していることを明らかにした。
+オンライン試験向けサービスを提供するSchoolyearは、試験開始前に受験者のPCがセキュリティ基準を満たしているかを確認する用途で活用する方針を示している。
+Battle.netは、ゲーム利用者の負担を抑えながらセキュリティ水準を高められる点を評価している。Adobeも、偽造ソフトウェアや悪意あるソフトウェアの検出に向けた取り組みを補完する仕組みとして期待を寄せている。
+ただし、これらの企業が、基準を満たさないPCでアプリの起動を拒否することを決定したわけではない。
+今回の取り組みは、Microsoftが2月に示したWindowsのセキュリティ強化方針の一環に位置付けられる。同社はWindowsの開放性を維持しながら、初期状態から安全性を高め、利用者がセキュリティ状態を把握しやすくする方針を掲げている。
+セキュリティ基準の8項目、Secure Bootやメモリ整合性を確認
+Baseline Protectionの初期バージョンでは、次の8項目が確認対象となる。
+セキュリティプロセッサ（TPM 2.0）
+：専用のハードウェアを利用して機密データを保護する
+Secure Boot
+：PCの起動時に悪意あるソフトウェアが読み込まれることを防ぐ
+仮想化ベースのセキュリティ（VBS）
+：ハードウェア仮想化を利用し、重要なプロセスを分離して保護する
+メモリ整合性
+：Windowsの保護された領域で悪意あるコードが実行されることを防ぐ
+署名済みドライバーのみの使用
+：信頼できないドライバーの読み込みを防ぐ
+Windows認定ドライバー
+：Windowsのハードウェア署名要件を満たすドライバーのみを許可する
+カーネルデバッガー保護
+：Windowsのセキュリティ保護を回避するツールの利用を防ぐ
+脆弱なドライバーの保護
+：既知の脆弱性を持つドライバーによってセキュリティが低下することを防ぐ
+これらはWindows 11にすでに搭載されている保護機能であり、Baseline Protectionによって新たに追加されるものではない。今回の新機能では、8項目をまとめて評価し、すべての条件を満たした場合に基準への適合を示す。
+Microsoftは、セキュリティ上の脅威の変化に応じて基準を更新する方針を示している。このため、現在の基準を満たしているPCでも、将来のバージョンでは追加の対策が必要になる可能性がある。
+ゲーム利用者が注意したいのが、メモリ整合性の設定だ。Microsoftは2022年、一部の環境でゲームのパフォーマンスを改善する方法として、メモリ整合性を無効にする手順を案内していた。
+しかし、Baseline Protectionではメモリ整合性も確認対象となる。このため、同機能を無効にしているPCは新たなセキュリティ基準を満たさず、対応アプリの機能が制限されたり、起動が拒否されたりする可能性がある。ただし、実際の対応はアプリ開発者の判断によって異なる。
+Windows 11でセキュリティ状態を確認する方法
+MicrosoftはBaseline Protectionの導入に合わせて、Windows 11の設定アプリに新たな「セキュリティ」ページを設ける。
+ユーザーは「セキュリティ」→「Baseline protection」から、PCがセキュリティ基準を満たしているかを確認できる。
+すべての基準を満たしている場合は、緑色の盾のアイコンと「All protected」が表示される。一方、不足している保護機能がある場合は、黄色の盾のアイコンと「Attention needed」が表示され、必要な対策を確認できる。
+Windows 11の「Baseline Protection」設定画面。セキュリティ基準を満たしていない項目が表示される（出典：Microsoft）
+    すべてのセキュリティ基準を満たした状態。「All protected」と緑色の盾が表示される（出典：Microsoft）
+不足している保護機能がある場合は、「Turn on protections」ボタンから有効化できる。設定変更に伴ってPCの再起動が必要になる場合もある。
+Secure BootやTPMなど、UEFIの設定変更が必要な項目については、Windowsが有効化の手順を案内する。
+企業が管理するPCでは、利用者自身がセキュリティ設定を変更できない場合がある。その場合、IT管理者が必要な対策を実施することになる。
+Microsoftは、Microsoft 365管理センターのBaseline Security ModeやMicrosoft Intune、サードパーティーの管理ツールを通じて、管理対象PCの適合状況を確認できるようにする。
+IT管理者は、基準を満たしていないPCや不足している保護機能を把握できるほか、基準への適合をアクセス条件に設定することも可能になる。
+Baseline Protectionは現在、Windows Insider Programを通じてプレビュー版が提供されている。一般提供は2027年を予定しており、MicrosoftはフィードバックHubなどを通じて利用者からの意見を募集している。
+なお、Microsoftは11月17日に公開した「
+Windows security at Ignite 2026: Start secure, protect what matters, prepare for AI
+」でも、Baseline ProtectionをWindowsのセキュリティ強化策の一つとして紹介している。
+ 後藤大地 
+ごとうだいち
+2002年にオングスを設立。IT分野を中心に、国内外の最新動向を扱うニュース記事の執筆や、専門知識を生かした書籍の執筆に取り組んでいる。技術トレンドを的確に捉え、専門的な内容を分かりやすく伝えることを得意とする。
+ 執筆活動と並行して、企業システムの設計・開発・保守にも長年携わってきた。特にサイバーセキュリティやソフトウェア開発に関する深い知見と実務経験を持ち、技術とビジネスの両面からIT分野を捉えている。海外での取材経験も豊富で、現地企業や技術者への取材を通じ、グローバルな視点から情報を発信している。
+この著者の記事一覧はこちら
+
+===== https://www.windowscentral.com/microsoft/windows-11/windows-11-is-getting-a-major-security-overhaul-with-baseline-protection-and-redesigned-settings
+(status 200)
+Click for next article
+(Image credit: Mauro Huculak)
+Copy link
+Facebook
+X
+Reddit
+Pinterest
+Flipboard
+Bluesky
+Threads
+Email
+Share this article
+0
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Windows 11
+ already includes plenty of security protections, but determining whether they're actually enabled hasn't always been straightforward.
+Microsoft is trying to fix that with Windows baseline protection
+, a new feature that checks your PC against a standardized security configuration, identifies missing protections, and can help enable them.
+Microsoft is also reorganizing Windows 11's security settings to make important controls easier to find. Here's how the new security experience works and what it could mean for your PC.
+Windows 11 can finally check its essential protections in one place
+Windows 11 already includes different security technologies, including 
+Secure Boot
+, virtualization-based security (VBS), 
+Memory Integrity
+, and stricter driver requirements. The problem is that these protections have traditionally been managed separately across different surfaces.
+Windows baseline protection brings these requirements together into a single security standard, allowing Windows 11 to determine whether a device meets all the criteria.
+Microsoft has published the first version of these requirements, including:
+Security processor.
+Secure Boot.
+Virtualization-based security.
+Memory integrity.
+Signed drivers only.
+Windows-certified drivers.
+Kernel debugger protection.
+Vulnerable driver protection.
+It's important to note that these are not new features. These are components that have been available for years. The company is only bringing them together under one assessment that can be checked by users, admins, and apps.
+Windows 11 can tell you what protection is missing and help turn it on
+The new baseline protection experience is available through 
+Settings 
+> 
+Security 
+> 
+Security baseline, 
+starting with the release of 
+build 26340.10013
+ in the Experimental channel for version 26H2 in the 
+Windows Insider Program
+.
+(Image credit: Mauro Huculak)
+On this page, the operating system can show whether a device meets the Microsoft-maintained security baseline. If it doesn't, the page will show the missing requirements that need attention.
+On home and unmanaged devices, users can also enable missing protections with a single action. Then the operating system applies the necessary changes and restarts the computer. Some requirements may need firmware changes (such as enabling Secure Boot or configuring the security processor in the UEFI settings). In these cases, Windows can guide users through those steps.
+There is an important distinction between failing the baseline and having a compromised computer. A failed result means that one or more required protections aren't active. It doesn't automatically mean malware has infected the computer or that someone has compromised the system.
+What does the security baseline mean for unsupported Windows 11 PCs?
+The baseline evaluates a computer's security capabilities, not whether its hardware officially supports Windows 11. For example, an unsupported processor isn't one of the current criteria, so a computer with an older processor could still meet the baseline if it supports all the required protections.
+However, older devices may lack the hardware, firmware, or driver support needed to meet certain requirements, such as Secure Boot or security processor protection. In that case, the operating system will report a failed baseline, but this won't prevent the operating system from running. Microsoft hasn't announced plans to use the assessment to block Windows 11 on 
+unsupported hardware
+.
+However, the assessment could still have other consequences. For instance, developers and service providers can use the baseline report to determine whether a device meets their security requirements before allowing access to certain apps, features, or services.
+Apps can check whether your PC meets the security baseline too
+Microsoft is providing developers with a consistent way to check whether a device meets the baseline, replacing the need to evaluate individual capabilities such as Secure Boot, VBS, and driver signing separately.
+Now, for apps that require stronger security, developers can also validate a hardware-backed attestation token on their servers. This lets them confirm the device's security baseline before granting access to certain services or features.
+If the assessment reports one or more missing protections, the developer can display warnings, limit functionality, record the security status, or prevent access entirely.
+Similarly, organizations can use the same baseline to review and manage device security using the 
+Microsoft 365
+ admin center, Microsoft Intune, and supported third-party management tools. If a device is missing one or more protections, the report can help administrators enforce the required security features.
+Windows 11 is getting a dedicated Security page in Settings
+As part of these security improvements, Microsoft is also reorganizing the Settings app with a new dedicated "Security" section.
+(Image credit: Mauro Huculak)
+The new destination brings together important security experiences and related links, giving users a more direct starting point for managing device protection.
+(Image credit: Mauro Huculak)
+The section, in addition to housing the new security baseline, also includes access to device protection, device encryption, virus and threat protection, and other related settings.
+(Image credit: Mauro Huculak)
+According to the company, the goal is to make Settings the primary location for security controls instead of spreading related options across different surfaces.
+(Image credit: Mauro Huculak)
+I think this should have been done since the operating system became available, but it's better late than never. Windows has accumulated security features over the years, and finding the right setting can require navigating multiple tools. Grouping the main security experiences together should make the Settings app easier to understand, particularly for people who don't regularly manage the security features.
+Microsoft is moving more security controls directly into Settings
+Furthermore, the Settings app redesign also changes where users can find other security controls.
+For example, the
+ "Defender Firewall" 
+settings are moving alongside the 
+"Network and internet" 
+settings. This makes sense because firewall rules and network configuration are closely related. However, the controls are limited, and you'll have to access other tools, such as Windows Security, to turn the firewall on or off.
+(Image credit: Mauro Huculak)
+This is important to note because the new Security page could make the entire redesign sound like a new security feature set. In reality, Microsoft is only combining a new baseline assessment with a broader reorganization of existing security experiences.
+(Image credit: Mauro Huculak)
+Finally, in the 
+"Apps"
+ section, you'll now find the
+ "App & browser protection" 
+ page, which was previously also available through Windows Security. This gives users a more direct path to the controls that help protect them when installing and using apps.
+My take:
+ Microsoft should have consolidated these controls years ago. Windows has accumulated strong security features over time, but finding and understanding them can require navigating multiple interfaces.
+When will the new Windows security experience be available?
+Microsoft is gradually rolling out Windows baseline protection and the redesigned Security section with preview build 26340.10013.
+However, not everyone installing the build will see the changes immediately because Microsoft is rolling it out gradually.
+The first phase of baseline protection is currently available in preview. Microsoft plans to make it generally available in 2027, but it hasn't provided a specific release date.
+Windows Central's Take
+Microsoft should have done this years ago.
+Windows 11 already includes strong security protections, but users shouldn't need to hunt through different interfaces to determine whether those protections are actually enabled.
+The new security baseline addresses that problem in a sensible way. It doesn't invent another security feature for users to understand. Instead, it checks the protections Windows already has, identifies what's missing, and gives users a clearer path toward fixing the problem.
+I'm also interested in what this could mean for unsupported hardware and third-party apps. 
+Failing Microsoft's hardware requirements doesn't automatically mean a PC fails the security baseline
+, while developers and organizations can use the same assessment to determine whether required protections are available.
+That's potentially useful, but Microsoft needs to make sure the baseline remains a security tool rather than becoming an unnecessary barrier for otherwise capable PCs.
+Would you trust Windows to automatically fix missing security protections on your PC, or would you rather make those changes yourself? Let us know in the comments.
+More resources
+Explore more in-depth how-to guides, troubleshooting advice, and essential tips to get the most out of Windows 11 and 10. Start browsing here:
+Windows 11 on Windows Central — All you need to know
+Windows 10 on Windows Central — All you need to know
+Join us on 
+Reddit at r/WindowsCentral 
+to share your insights and discuss our latest news, reviews, and more.
+TOPICS
+Mauro Huculak
+Windows How-To Expert
+Mauro Huculak has been a Windows How-To Expert contributor for WindowsCentral.com for nearly a decade and has over 23 years of combined experience in IT and technical writing. He holds various professional certifications from Microsoft, Cisco, VMware, and CompTIA and has been recognized as a Microsoft MVP for many years.
+View More
+You must confirm your public display name before commenting
+Please logout and then login again, you will then be prompted to enter your display name.
+Logout
+LATEST ARTICLES
+1
+This entire Snapdragon X laptop is just $379 this Black Friday weekend
+2
+Upgrade your Windows 11 PC for just $50 with this Windows Hello-enabled webcam this Black Friday weekend
+3
+After GTA 6, why not revisit Rockstar's other epics with these Black Friday discounts
+4
+New 'Yooka-Laylee' won't ship on Xbox due to "tech challenges and costs"
+5
+8 gaming upgrades worth buying for WoW: Forever
+
+===== https://pc.watch.impress.co.jp/docs/news/2159994.html
+(status 200)
+ニュース
+Windows「ベースライン保護」発表。8つの保護を1つの検証可能な状態に
+劉 尭
+2026年11月27日 15:41
+ 　自分のPCのセキュリティ機能がちゃんと全部有効になっているか、すぐに答えられるだろうか。Microsoftは11月17日(現地時間)、Windowsの基盤セキュリティ保護8項目をひとまとめにし、1つの検証可能なセキュリティ状態として扱う「Windowsベースライン保護」を発表した。現在Windows Insider Programを通じてプレビュー版を提供しており、一般提供は2027年を予定している。 
+ 　この機能は、これまで個別の設定の集まりだったWindowsのセキュリティを、デバイスの信頼性を示す1つのシグナルとして扱えるようにするもの。デバイスはすべての要件を満たした場合にのみtrueを、1つでも欠けていればfalseを報告する。個々の保護機能はすでにWindowsに搭載されているが、それらをまとめて評価し、1つの証明可能な結果として扱う点が新しい。 
+ 　個人ユーザーは「設定」アプリの「セキュリティ」ページ内で状態を確認でき、要件を満たしていない場合は(セキュアブートやTPM有効化などファームウェアに関連するもの以外は)ボタン1つで不足している保護を有効化できる。IT管理者はMicrosoft IntuneやMicrosoft 365管理センターなどから組織内デバイスの準拠状況を把握し、ベースライン保護をアクセスの条件にすることも可能。開発者は、TPMやセキュアブートなどをアプリごとに調べていた独自のチェックを、1つの確認に置き換えられる。 
+要件未達だと警告が出る
+管理者も管理しやすくなる
+ 　最初のバージョンで求められる要件は、セキュリティプロセッサ、セキュアブート、仮想化ベースのセキュリティ(VBS)、メモリ整合性、署名済みドライバのみの読み込み、Windows認定ドライバ、カーネルデバッガ保護、脆弱なドライバの保護の8項目。基準はバージョン管理されており、脅威の変化に応じて今後項目が追加される。Microsoftは今回の基準を「上限ではなく下限」と位置付けている。 
+最初のバージョンで求められる8項目
+Windows 11 Home
+Windows 11 Pro
+
+===== https://techcommunity.microsoft.com/blog/windows-itpro-blog/a-verifiable-security-state-with-windows-baseline-protection/4572654
+(status 200)
+Windows IT Pro Blog 
+9 MIN READ
+A verifiable security state with Windows baseline protection
+BrandonBray
+Microsoft
+Nov 17, 2026
+Staying ahead of security threats and configuring your IT security can be complex. Verifying the security state of your devices shouldn't be.
+As Windows evolves to be more secure and AI-ready, we want to make it easier for end users and IT admins to understand their PCs' security state, and to know what actions to take when requirements aren't met.
+In February, we 
+described where Windows is heading
+: a platform that is even more secure by default while remaining an open ecosystem for developers and partners. What we shared was about principles: system-enforced transparency, user-centric consent, and a security baseline that keeps Windows devices better protected with an easily verified state.
+Today we have something concrete to share. We have completed the first phase of work to make Windows security protections more streamlined and verifiable out of the box. This new functionality will help end users, IT admins, and application developers better understand and address a Windows devices' security status. 
+Windows baseline protection is now available in preview
+ through the Windows Insider Program, with general availability planned for 2027.
+Baseline protection brings foundational safeguards together into a clear, verifiable security state. On personal or unmanaged devices, baseline protection makes it easy for users to view and update certain security capabilities through the Windows Settings app. For IT admins, device baseline protection is managed through the Microsoft 365 admin center baseline security mode. Windows baseline protection also makes it easier for developers to check against a device's security posture, to ensure that their apps are running on devices that meet the app's security requirements.
+Together with our broader 
+Windows security announcements
+ at Microsoft Ignite 2026, Windows baseline protection is a meaningful step toward greater transparency and control for everyone who depends on Windows security every day.
+Simplifying security safeguards with Windows baseline protection
+Windows already includes a range of built-in security technologies, such as hardware root of trust, secure boot, virtualization-based security (VBS), memory integrity, and stricter driver requirements. These protections are available on Windows 11 devices, but historically have sometimes been hard for users or IT admins to view, track, or enforce. They are independent settings, often configured differently on every device, making it challenging to easily tell whether a given PC has them on or not.
+Windows baseline protection replaces that patchwork with one thing: a versioned, attestable device security state. A device reports true only if it meets every baseline protection requirement; otherwise, it reports false. That single true/false answer is computed by the platform, rooted in hardware, and available to the person using the PC, to their IT administrator, and to the apps and services they rely on.
+It turns Windows security from a collection of individual settings into a device trust signal.
+What are the baseline protection criteria?
+The first version of Windows baseline protection requires:
+ Security processor
+Helps protect sensitive data by using dedicated hardware.
+ Secure boot
+Helps prevent malicious software from loading when your device starts.
+ Virtualization-based security
+Helps protect critical processes from attacks by using hardware virtualization to create an isolated environment.
+ Memory integrity
+Helps prevent malicious code from running in protected parts of Windows.
+ Signed drivers only
+Helps prevent untrusted drivers from loading by allowing only signed drivers
+ Windows-certified drivers
+Only allows drivers that meet Windows hardware signing requirements.
+ Kernel debugger protection
+Helps prevent tools from bypassing Windows security protections.
+ Vulnerable driver protection
+Helps prevent known vulnerable drivers from weakening Windows security protections.
+Every item on this list is available in Windows today. What's new is that Windows now evaluates them together, as one attested result. Windows baseline protection is designed to evolve with new versions as the security bar increases
+.
+ This is the floor, not the ceiling. As the threat landscape changes, the criteria will grow. And, because it's versioned, everyone who depends on it knows exactly which bar a device has cleared. We'll explain how future criteria are added and versioned in a forthcoming blog.
+How it works
+Windows checks the baseline protection state at boot, using measurements from the security processor. Every requirement is enforced from boot onward, and turning any of them off requires a reboot. A device has an active baseline protection state only when all requirements are enforced, so users and apps can check the state once, without repeated queries.
+That result is available three ways:
+A simple state query.
+ Is baseline protection active on this device? Yes or no.
+A detailed report.
+ If the answer is no, which criteria are missing – so the answer is actionable rather than just discouraging.
+A hardware-backed attestation token.
+ For scenarios that need cryptographic proof rather than a local answer, the state can be attested and validated from a secure relying party.
+What this means for you
+If you use Windows
+As a user, you'll find baseline protection in Settings under Security, and it answers one question plainly: Is my PC meeting the security bar and, if not, what do I do about it?
+When your device meets the baseline protection requirements, the Baseline protection Settings page tells you so. When it doesn't meet the requirements, you see exactly which protections are missing. Moreover, for personal or unmanaged devices, Windows gives you a single easy button to update the missing protections and restarts your device.
+If a firmware change is required—for example, enabling Secure Boot or the TPM in your device's UEFI—Windows guides you through it.
+Once the missing protections are enabled, Settings will show that your device meets all requirements.
+Apps can also point you straight to this Settings page, so if an app sees your device doesn't meet the bar, you're one click from fixing it.
+For managed devices, users may not be able to update or install the fixes themselves; rather, the IT administrators can use these signals to identify and remediate devices that don't meet the requirement.
+If you manage Windows
+IT administrators will have better visibility and enforcement capabilities to make sure the devices they manage meet the Windows baseline protection requirements, using the Microsoft 365 admin center's Baseline Security Mode, Microsoft Intune, or third-party management tools. These new capabilities give you better insights into the security posture of your fleet instead of a spreadsheet of individual settings.
+Report.
+ See tenant-wide compliance in Intune. Drill into any device and see exactly which criteria it's failing.
+Enforce.
+ Use a compliance policy to make baseline protection requirements a condition of access, and push the underlying controls to devices that need them.
+Track.
+ Watch for devices that don't meet baseline protection requirements and catch it when a configuration change quietly weakens a machine.
+If you build for Windows
+Historically, app developers wanting to check on the system integrity of a Windows device needed to run their own security checks: a bank's app tests for a TPM, a game's anti-cheat looks at driver signing, an exam proctoring service verifies secure boot. What they are looking for varies, as do the responses they receive.
+We are making this simpler for developers by consolidating the most foundational security checks into the one baseline protection check. There are two things we're asking of developers, and the first one makes your life easier immediately.
+First, use the signal instead of building your own. If your app checks for a TPM, tests secure boot, verifies VBS, or maintains its own device-posture logic, you can replace all of it with one question: "Are the baseline protection requirements met on this device?" For higher-trust scenarios, take the attestation token provided by the platform and verify it server-side. This reduces the need to maintain feature-by-feature checks and provides a consistent signal for assessing baseline protection.
+What your app does with the answer is entirely your decision. Allow, warn, gate a specific feature, reduce functionality, log it, or block. The platform reports the state; you own the policy.
+We're already working with software vendors across education, gaming, and productivity who are building on this.
+"A consistent security signal gives apps and organizations a shared foundation to build on. Windows baseline protection, alongside Adobe's own work to detect and stop counterfeit and malicious software, helps us identify risk faster and build trust with our customers. We're glad to be an early partner in testing this approach and strengthening security industry-wide." — 
+Michael Draper, Vice President, Global Consumer Trust, Adobe
+"The Battle.net team values the consistency of the clear security framework in Windows baseline protection. It is facilitating our ability to increase our security posture against the backdrop of a complex game distribution ecosystem, all while minimizing player friction. We are excited to maintain a secure yet player-friendly platform with a clear roadmap and excellent support." — 
+John Yaney, VP, Engineering, Battle.net, Blizzard Entertainment
+"As Raycast brings AI agents to Windows, people need to trust what apps can do on their PC. Windows baseline protection gives developers and IT one consistent foundation, so every app doesn't have to reinvent security on its own. What we're most excited about is where this is leading in the future: better control of security privileges in apps and enabling users and organizations to understand the security of their devices." — 
+Thomas Paul Mann, CEO & Co-founder, Raycast
+"Protecting sensitive information starts with knowing whether the device handling it has essential security protections enabled. Windows baseline protection gives apps a consistent way to check those protections and helps people understand what needs fixing. That aligns with our vision at 1Password of a safer, simpler digital future for everyone: making it easier for people to understand and improve their security, so they can focus on what they need to do." — 
+Mike Blacker, CISO, 1Password
+"Schools need to trust the device a student brings to an exam. With Windows baseline protection, the OS defines and enforces a security standard, and the API lets Schoolyear verify compliance before the exam starts. This allows us to rely on the platform for device integrity and keep our own software focused on the exam." — 
+Gergely Homonnai, Lead Security Engineer, Schoolyear
+Second, make sure your app works on a device that meets the requirements. Test your app on a PC with Windows baseline protection, including all security features and policies turned on. If your app depends on any security features being off, it's depending on a weakened platform state.
+Your call to action:
+ Use Windows baseline protection and make sure your app is compatible with it.
+ Test your app on a device that meets the baseline protection requirements today.
+A new security experience within Windows Settings
+Windows baseline protection is part of a larger reimagining of the Windows security experience. With the latest release, you will notice some changes to how you view security settings on their device.
+This new experience includes a new dedicated Security page in Windows Settings, bringing together security settings and quick links to other settings. These changes help bring a more end-to-end experience around the settings that protect you and your device.
+We're also introducing firewall controls directly in the settings view, alongside your network and internet settings.
+These changes are part of our ongoing work to make security easier to find, understand, and manage in the places you already use.
+What's next
+This is a preview. Baseline protection requirements create a security standard that will increase over time. As security needs advance and the threshold evolves, the same single signal keeps working, and everyone who depends on it knows their device continues to meet the bar.
+We'll keep the updates coming as the work progresses, and we'll keep adjusting based on what we learn. General availability is planned for 2027, and what you tell us between now and then shapes it. Send us feedback via 
+Feedback Hub
+ or the "Give feedback" link on the baseline protection page of the Settings app.
+Together, we can strengthen the Windows ecosystem and build the next 40 years of innovation – grounded in trust, transparency and user consent.
+Learn more
+To learn more about Windows baseline protection and Windows security at Microsoft Ignite, check out these resources.
+If you are joining us at Microsoft Ignite (in person or virtually), tune in live or on demand to 
+Secure by default: Simplify device security at scale
+.
+Read our other Windows security announcements at Microsoft Ignite in the 
+Windows Experience Blog
+.
+See how we are thinking about security across Windows in the new 
+Windows Security Guide
+.
+Windows baseline protection is part of our investments in securing the Windows foundation. To learn more, check out 
+Windows endpoint security platform reaching general availability
+.
+Published 
+Nov 17, 2026
+Version 1.0
+security
+windows 11
+Like
+Like
+Comment
+Comment
+BrandonBray
+Microsoft
+Joined 
+February 20, 2024
+Send Message
+View Profile
+Windows IT Pro Blog 
+Follow this blog board to get notified when there's new activity

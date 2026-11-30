@@ -1,0 +1,153 @@
+===== https://newsdig.tbs.co.jp/articles/withbloomberg/3113155?display=1
+(status 200)
+4分前
+日経平均株価　一時1300円以上値上がり　節目の6万円台回復する場面も
+
+===== https://pc.watch.impress.co.jp/docs/news/2159567.html
+(status 200)
+ニュース
+SSDでGPUメモリをペタバイト級に拡張、キオクシアとNVIDIAがAI向けの実証
+稲津 定晃
+2026年11月26日 16:33
+実証で使用しているSSD「KIOXIA XD8」シリーズ
+ 　キオクシアは11月26日、NVIDIAと共同で、SSDを活用してGPUメモリの実効容量をペタバイト規模まで拡張するAI向けの実証を開始したと発表した。NVIDIAのStorage-Nextイニシアチブに対応する取り組みで、約2兆個のベクトルからなるデータベースを処理する可能性を検証する。 
+ 　今回の実証は、AIで扱うデータセットの拡大に伴う、GPUの高帯域幅メモリ(HBM)の容量不足に対処する取り組み。HBMだけで大規模なデータセットを処理する場合、ワークロードを小さく分割し、メモリと低速なストレージの間で頻繁にデータをやり取りする必要が生じることがある。 
+ 　実証では、キオクシアのNVMe SSDとNVIDIAのソフトウェアライブラリ「SCADA」を組み合わせ、HBMの容量制約を補い、AI生成時に大規模なデータセットをより効率的に参照する仕組みの実現可能性を検証する。SCADAは、SSDを使ってGPUの実効メモリ容量を拡張するよう設計されており、小さなブロック単位のきめ細かなデータアクセスに対応する。 
+ 　検証システムには、18個のサーバーノードを持つNVIDIAのラックスケールシステム「GB200 NVL72」を使用。「KIOXIA XD8」シリーズから容量7.68TBのE1.S NVMe SSDを各ノードに8台ずつ、計144台搭載し、ノードあたり約60TB、システム全体で約1.1PBの拡張容量を確保する。SSDに512byte単位でランダムアクセスでき、約2兆個のベクトルデータを処理できるかを検証する。大規模なベクトルデータベースに加え、グラフニューラルネットワーク(GNN)向けのデータセットにも対応する。 
+ 　両社は今後もSCADAおよびStorage-Nextアーキテクチャの技術的な可能性や性能の評価を続ける。またキオクシアでは、XD8シリーズに加え、Super High IOPS SSD「KIOXIA GPシリーズ」を含む高性能SSD技術の開発にも取り組むとしている。 
+「キオクシア」関連アイテム
+Amazonで購入
+
+===== https://news.mynavi.jp/techplus/article/20261126-5414224/
+(status 200)
+この
+半導体ニュース
+のまとめ
+・キオクシアがNVIDIAと協業し、144台のSSDで約1.1PBのメモリ拡張と2兆ベクトルの処理を実証へ
+・1800万IOPS超のGP2シリーズと平均読み出し3μsの第3世代XL-FLASHを開発
+・2028年にはPCIe 7.0対応の次世代GPシリーズで最大1億IOPSを目指す
+キオクシアは11月26日、同日開催された「KIOXIA Forum 2026」に先立つ形でメディア向け新製品・新技術説明会を開催。同説明会では、同社SSD応用技術技師長の福田浩一氏が、AIシステムにおけるSSDの役割の変化と、それを支える新たなフラッシュメモリ技術、SSD製品の開発ロードマップについて説明した。
+説明を行ったキオクシア SSD応用技術技師長の福田浩一氏
+今回発表された主な内容は、NVIDIAとの協業によるHBMの実効容量拡張に向けた実証、Super High IOPS SSD「KIOXIA GP2シリーズ」、そして第3世代XL-FLASHの3件である。
+福田氏は、これらが個別の技術開発ではなく、フラッシュメモリとSSDの役割をAIシステム全体へ広げていく一連の取り組みであることを強調した。
+11月25日ならびに26日にかけてキオクシアが発表した3つの新製品・技術に関するプレスリリースの概要。NVIDIAとの協業、KIOXIA GP2シリーズ、第3世代XL-FLASHでAIシステムの性能向上を目指すことを示したものとなる
+NVIDIAと協業、144台のSSDで約1.1PBのメモリ拡張を実証
+生成AIの普及に伴い、GPUによる演算性能の向上だけでなく、処理に必要な膨大なデータをいかに効率的に供給するかが課題となっている。
+従来のAIシステムでは、GPUの近傍に配置されたHBM(広帯域メモリ)が高速なデータ供給を担ってきた。しかし、HBMは容量の拡張に制約があり、コストも高いことから、AIが扱うデータ量の増大に対応する新たな記憶階層が求められているというのがNANDフラッシュメモリを手掛けるキオクシアの見立てである。
+キオクシアでは、従来のHBM、DRAM、SSD、HDDという記憶階層に対し、GPU近傍で動作する超高速SSD、データベース(DB)の大容量化や生成・検索の高速化を担う高速・大容量SSD、ストレージ用途の超大容量SSDという役割の異なるSSDを組み合わせることで、AIシステムが利用できるデータ容量を拡大する考えを示している。
+キオクシアが提案するAI時代の新たな記憶階層。HBMやDRAMに加え、用途に応じた複数のSSD階層を構成する
+この新たな階層構造の実現に向けて同社はNVIDIAと、NVIDIAの「Storage-Next」イニシアチブに対応する取り組みとして、NVIDIAのソフトウェア技術「SCADA(Scaled Accelerated Data Access)」とキオクシアのSSDを組み合わせてGPUからSSDへの直接アクセスを可能にすることでHBMの実効容量拡張を目指す協業を推進していくことを明らかにした。
+SCADAは、NVMe SSDをGPUの拡張メモリとして活用するためのソフトウェアライブラリで、512バイト単位の細粒度アクセスにも対応する。今回の両社の概念実証(PoC)では、NVIDIAのラックスケールシステム「GB200 NVL72」に、7.68TBの「KIOXIA XD8シリーズ」E1.S NVMe SSDを144台搭載。18個のサーバノードにそれぞれ8台のSSDを接続し、システム全体で約1.1PB、1ノード当たり約60TBのフラッシュベースの拡張メモリ容量を構成する。
+この環境を用いて、約2兆個のベクトルで構成されるデータベースをGPUで処理する実現可能性を検証するとしており、対象として、ECサイトの商品推薦や金融機関の不正検出などに用いられるグラフニューラルネットワーク(GNN)をはじめとする大規模AI処理を挙げている。
+GNNはHBMだけでは扱うことが難しかった規模のデータであり、それをSSDの活用によって処理できるようにすることで、AIの推論効率向上を目指すことを目的としている。
+福田氏は、SSDの活用によってAIの応答待ち時間の短縮や、利用者が集中した際の安定性向上、大規模データの一括処理、最新データの迅速な活用といった効果が期待できると説明するが、現時点では実証段階であるため、既存システムと比較した具体的な性能向上率や実用化時期については明らかにしていない。
+閉じる
+1800万IOPS超のGP2シリーズ、2027年末までにサンプル提供へ
+こうしたGPUのメモリ拡張を担うSSDとして開発が進められているのが、Super High IOPS SSD「KIOXIA GPシリーズ」である。
+同シリーズは、GPUの近傍で小さなデータを高頻度に読み出す用途に特化したSSDで、低レイテンシと高いランダムリード性能を特徴とする。
+同社は2026年8月に、第2世代XL-FLASHとPCIe 6.0を採用し、512バイト単位のランダムリードで最大1000万IOPSを実現する「KIOXIA GP1シリーズ」を発表しており、すでに一部のパートナー向けにPoC用サンプルの提供を開始している。
+今回発表されたGP2シリーズは、その後継となる製品で、第3世代XL-FLASHとPCIe 6.0を採用することで、512バイト単位のランダムリード性能を前世代比約2倍となる1800万IOPS超(約2000万IOPS)に引き上げた。
+また、最大28GB/sのシーケンシャルリード性能を見込んでおり、PCIe 6.0 x4の帯域幅を最大限に活用できるという。
+インタフェースはPCIe 6.0およびNVMe 2.3に準拠。最大50DWPDの書き換え耐久性を備えるほか、E1.S 9.5mmやE3.Sなどのフォームファクタを検討しており、直接液冷(DLC)にも対応する。
+同社によると、一般的なTLCベースのSSDと比較して約2.5倍のIOPS性能を実現し、細粒度アクセスにおけるI/O当たりの消費電力低減にも貢献するという。GP2シリーズの機能評価用サンプルは、2027年末までに限定顧客向けに提供を開始する予定だ。
+さらに2028年には、第3世代XL-FLASHを採用しつつ、PCIe 7.0に対応させ、コントローラの改良などを図った次世代GPシリーズにて、512バイト単位のランダムリード性能を最大1億IOPSまで引き上げることを目指す。
+KIOXIA GPシリーズの開発ロードマップ。2026年のGP1シリーズで最大1000万IOPS、2027年のGP2シリーズで1800万IOPS超(約2000万IOPS)、2028年にはPCIe 7.0対応で最大1億IOPSを目指す
+特に、PCIe 7.0の次世代製品では性能だけでなく消費電力との両立が重要となることから、XL-FLASH自体の基本アーキテクチャを維持しながら、コントローラを中心とした技術革新によって最大1億IOPSを目指す考えだ。
+平均3μsの第3世代XL-FLASH、ビット密度を約70％向上
+GP2シリーズの性能を支えるのが、今回発表された第3世代XL-FLASHである。
+第3世代XL-FLASHは、128GビットのSLC NAND型フラッシュメモリで、キオクシアの3次元フラッシュメモリ「BiCS FLASH」で培ったCBA(CMOS directly Bonded to Array)技術を採用することで、第2世代XL-FLASHと比較してビット密度を約70％向上させた。
+平均読み出しレイテンシは3μsで、第8世代BiCS FLASHのTLC製品と比較して10分の1以下を実現。書き換え耐久性は15万～25万回で、一般的なTLC NANDと比較して約100倍の耐久性を確保したという。また、512バイト単位の読み出し時における電力効率は、第2世代XL-FLASHと比較して約135％向上した。
+インタフェース速度は4.8Gbpsで、読み出し性能は第8世代BiCS FLASH比で230％、書き込み性能は125％向上。書き込み時の電力効率も70％改善したとしている。
+第3世代XL-FLASHの性能概要。平均読み出しレイテンシ3μs、15万～25万回の書き換え耐久性を実現し、性能と電力効率を改善した
+第3世代XL-FLASHの機能評価用サンプルは、2027年3月に限定顧客向けに出荷を開始する予定で、GPシリーズのほか、CXLインタフェースを利用してCPUのDRAM容量を拡張するメモリモジュールなどへの応用も進める。
+ただし、DRAMのアクセス時間が数十nsであるのに対し、XL-FLASHは3μsであるため、DRAMやHBMを完全に置き換えるものではないことも強調している。
+福田氏は、DRAMやHBMの容量拡張にはコストや実装上の制約があることから、XL-FLASHを活用したSSDやメモリモジュールによって記憶階層を拡張し、用途に応じた選択肢を増やすことが重要になると説明している。
+SSDをデータ保存からAIシステムの性能向上を担う存在へ
+キオクシアが今回示したのは、フラッシュメモリの性能向上をSSDの機能へとつなぎ、さらにAIシステム全体の性能向上に結び付けるという技術開発の方向性である。
+同社では、大容量・低消費電力を特徴とするBiCS FLASHと、低レイテンシ・小粒度アクセスを特徴とするXL-FLASHを使い分け、用途に応じたSSD製品を展開している。
+実際、AIシステムではGPU近傍のHBM容量不足に加え、RAG(検索拡張生成)向けデータベースの生成・検索速度や、大規模データを格納するストレージの容量不足など、複数の課題が顕在化している。
+キオクシアでは、GPシリーズによるHBMの拡張に加え、CMシリーズによるKVキャッシュの拡張、LCシリーズによる大容量データ格納など、異なる特性を持つSSDを組み合わせることで、こうした課題への対応を図る。
+I006.jpg,SSDを活用したAIシステムの構成例。推論GPUサーバのHBM拡張、RAGサーバのデータベース高速化、データレイクの大容量化を用途別のSSDで支える,A@SSDを活用したAIシステムの構成例
+KIOXIA Forum 2026では各種技術や製品を披露するブースも出展されており、BiCS FLASHの32枚積層パッケージや第3世代XL-FLASHウェハ、GPシリーズをはじめとするAI向けSSDなどが紹介されていた。
+ブースで展示されていた第10世代BiCS FLASHのウェハ
+第3世代XL-FLASHのウェハとチップも展示されていた
+第3世代XL-FLASHを採用したエンタープライズSSD「GP2シリーズ」も展示されていた
+キオクシアは今後、NVIDIAをはじめとするパートナー企業との実証を通じて、SSDをAIシステムのメモリ拡張に活用する技術の実用化を進めていく方針である。
+ 小林行雄 
+こばやしゆきお
+1990年代後半、大学で電子工学を学ぶ傍ら、秋葉原でPCパーツの販売に従事した後、2000年代前半に半導体・FPD業界専門誌の編集記者に転身。主に半導体デバイスに関するアーキテクチャ、製造プロセス、製造装置、材料分野を中心に担当。2008年1月に、毎日コミュニケーションズ(現マイナビ)の運営するオンラインメディア「マイコミジャーナル」に移籍。以降、半導体業界を中心に、半導体の適用範囲の拡大とともに、スーパーコンピュータ、自動車、ロボット、産業機器、宇宙、AIとフォロー範囲を拡大してきた。2021年のビジネス情報メディア「TECH+」立ち上げに併せて編集長に就任して以降も、技術の進化を肌で体感するべく前線にて、技術の変化をウォッチしている。
+この著者の記事一覧はこちら
+
+===== https://www.trendforce.com/news/2026/11/27/news-kioxia-nvidia-begin-1-1-pb-ssd-based-gpu-memory-expansion-tests-to-address-hbm-capacity-limits/
+(status 200)
+[News] Kioxia, NVIDIA Begin 1.1 PB SSD-Based GPU Memory Expansion Tests to Address HBM Capacity Limits
+2026-11-27
+Semiconductors
+                    editor                
+Japanese memory chipmaker 
+Kioxia
+ is advancing its collaboration with NVIDIA to expand effective GPU memory capacity using solid-state drives (SSDs). According to 
+Nikkei
+, the two companies have begun rack-scale proof-of-concept (PoC) testing, marking a new step in Kioxia’s efforts to tap an AI memory market dominated by South Korean suppliers.
+AI servers typically pair graphics processing units (GPUs) with high-bandwidth memory (HBM), which is primarily supplied by South Korean chipmakers such as SK hynix. While slower data access speeds have traditionally limited the use of SSDs for GPU memory functions, the collaboration aims to overcome these limitations, allowing SSDs to take over some HBM functions without eliminating the need for HBM, Nikkei reports.
+The PoC combines Kioxia’s NVMe SSDs with NVIDIA’s Scaled Accelerated Data Access (SCADA) software, enabling GPUs to access larger datasets more efficiently. The software supports fine-grained data access, allowing GPUs to request data in 512-byte increments and retrieve only the necessary portions, according to 
+EDN Japan
+.
+To evaluate the technology at scale, the two companies have equipped an NVIDIA GB200 NVL72 rack with 144 Kioxia XD8 Series SSDs, providing approximately 1.1 PB of storage capacity. The goal is to verify whether the system can process a database containing approximately 2 trillion vectors, with potential applications extending to large datasets used in graph neural networks (GNNs), EDN Japan adds.
+Despite the substantial increase in storage capacity, actual performance remains a key consideration. As 
+XenoSpectrum
+ notes, search latency may vary depending on whether the required data is stored locally or must be retrieved from another server node. Kioxia has yet to disclose how much SSD capacity each GPU can access or key performance metrics such as search latency and throughput.
+For now, the collaboration remains at the technical validation stage, with no commercialization timeline or mass production plans disclosed, 
+Investor.com
+ reports.
+Kioxia Targets GP2 Sampling in 2027, Eyes 100 Million IOPS in 2028
+In a separate announcement on November 26, 
+Kioxia
+ unveiled its GP2 Series SSD, designed for direct GPU access. Featuring third-generation XL-FLASH memory, the new SSD delivers more than 18 million random read input/output operations per second (IOPS), nearly double the performance of its predecessor, GP1, introduced in August. Kioxia plans to provide GP2 evaluation samples to select customers by the end of 2027.
+Meanwhile, the company has already begun supplying GP1 samples to select partners for PoC testing, according to 
+TECH+
+. Looking ahead, Kioxia aims to achieve up to 100 million random read IOPS in 2028 with a next-generation GP Series SSD featuring PCIe 7.0, third-generation XL-FLASH and an improved controller.
+According to 
+TrendForce
+, Kioxia ranked fourth globally in enterprise SSD revenue in 2Q26, with an 11.3% market share, behind Samsung, SK hynix Group, and Micron. Its revenue more than doubled QoQ to US$4.64 billion, driven by growing shipments to major North American cloud providers and a larger share of procurement by server OEMs.
+Read more
+[News] Kioxia Reportedly to Sample CXL Modules Soon, Reaffirms Strong NVIDIA CMX Ties
+[News] Kioxia Reportedly Weighs $10B U.S. Listing in 2027; Toshiba Cuts Stake to 12.84%
+(Photo credit: Kioxia)
+Please note that this article cites information from 
+Kioxia
+, 
+Nikkei
+, 
+EDN Japan
+, 
+XenoSpectrum
+, 
+Investor.com
+, and 
+TECH+
+.
+                                Kioxia
+                                Nvidia
+Next Article 
+[News] Netherlands Opposes MATCH Act’s Tighter Curbs on ASML’s China Sales, Eyes EU Countermeasures
+
+===== https://www.kioxia.com/ja-jp/business/news/2026/20261126-1.html
+(status 200)
+キオクシアとNVIDIAのコラボレーションで、SSDを活用したHBMの実効容量拡張に向けたAI向け実証を開始
+キオクシアのSSDとNVIDIA SCADAソフトウェアを使い、ペタバイトを超えるメモリ容量の拡張と2兆ベクトルのデータベース処理の実現可能性を検証
+				2026年11月26日
+キオクシア株式会社
+キオクシア株式会社は、NVIDIA Corporationとのコラボレーションにより、NVIDIAのStorage-Nextイニシアチブに対応する取り組みとして、キオクシアのSSDの性能を活用するNVIDIA SCADA（Scaled Accelerated Data Access）ソフトウェアを使用し、GPUメモリのペタバイト規模までの実効容量の拡張の実現に向けたAI向けの実証を開始しました。本コラボレーションでは、7.68 TBのKIOXIA XD8シリーズE1.S NVMe™ SSDを144台搭載したNVIDIA GB200 NVL72ラックスケールシステムにおいて2兆個のベクトルで構成されるデータベースを処理する可能性を検証します。
+AIで使うデータセットの急速な拡大に伴って、そのデータを処理する、高帯域幅メモリ（HBM: High Bandwidth Memory）に代表されるGPUメモリの容量が課題となっています。増大するデータセットをHBMだけで処理しようとすると、その容量に合わせてワークロードを小さな単位に分割し、メモリと低速なストレージシステムとの間でデータを頻繁にやり取りする必要が生じる場合があります。
+今回の概念実証（PoC: Proof of Concept）では、NVIDIA SCADAソフトウェアと、キオクシアの高性能なNVMe™ SSDを組み合わせることで、HBM単独では制約されてしまうメモリ容量の拡張を図り、AI生成時により効率的に大規模なデータセットを参照可能とする仕組みの実現可能性を検証します。NVIDIA SCADAソフトウェアは、NVMe™ SSDを用いてGPUの実効メモリ容量を拡張するように設計されたソフトウェアライブラリーで、小さなブロックサイズによるきめ細かなデータアクセスにも対応します。
+18個のサーバーノードを持つNVIDIA GB200 NVL72ラックスケールシステムに7.68 TBのKIOXIA XD8シリーズE1.S NVMe™ SSDを144台搭載し、今回のPoCの総メモリ容量は約1.1 PBとなります。各ノードに8台のSSDを接続し、1ノードあたり約60 TBのフラッシュベースの拡張メモリ容量を実現します。このシステムでは、512バイト単位でのSSDへのランダムアクセスが可能であり、システム全体で約2兆個のベクトルデータを512バイト単位で処理できることを検証します
+(注1)
+。この手法は、大規模ベクトルデータベースだけでなく、グラフニューラルネットワーク（GNN: Graph Neural Network）で使用される大規模データセットの処理にも対応します。
+キオクシアは、AIやハイパフォーマンスコンピューティングの進化するニーズに対応し、今回のKIOXIA XD8シリーズやSuper High IOPS SSD「KIOXIA GPシリーズ」を含む高性能SSD技術の開発に引き続き取り組んでいます。また、NVIDIAと共に、NVIDIA SCADAおよびStorage-Nextアーキテクチャーの技術の可能性や性能の評価を継続して行い、SSDを活用した、大規模なAI向けデータセットをより効率的に処理するための方法を探っていきます。
+キオクシアとNVIDIAによる概念実証テストの2026年11月26日時点の結果。
+記憶容量：1 MB (1メガバイト) ＝1,000,000 (10の6乗) バイト、1 GB (1ギガバイト) ＝1,000,000,000 (10の9乗) バイト、1 TB (1テラバイト) ＝1,000,000,000,000 (10の12乗) バイト、1PB（1ペタバイト）＝1,000,000,000,000,000（10の15乗）バイトによる算出値です。しかし、1 GB=1,073,741,824 (2の30乗) バイト、1 TB=1,099,511,627,776 (2の40乗) バイトによる算出値をドライブ容量として用いるコンピューターオペレーティングシステムでは、記載よりも少ない容量がドライブ容量として表示されます。ドライブ容量は、ファイルサイズ、フォーマット、セッティング、ソフトウェア、オペレーティングシステムおよびその他の要因で変わります。
+NVMeは、米国およびその他の国におけるNVM Express, Inc.の登録商標または商標です。
+その他記載されている社名・商品名・サービス名などは、それぞれ各社が商標として使用している場合があります。
+本資料に掲載されている情報（製品の仕様、サービスの内容およびお問い合わせ先など）は、発表日現在の情報です。予告なしに変更されることがありますので、あらかじめご了承ください。
+	このページをシェアする
