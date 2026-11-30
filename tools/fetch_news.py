@@ -115,7 +115,9 @@ def from_page(u, html, cut, dates):
         t = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
         p = urlparse(h)
         if p.netloc != host or h in seen or len(t) < 12 or len(p.path) < 8 or h.rstrip("/") == u.rstrip("/"): continue
-        if not re.search(r"\d{4,}|/20\d\d|/news/|/article|/press|/blog/|/topics/", p.path): continue
+        # Google Japan Blog の製品記事には、URL に年や /news/ がないものもある。
+        google_article = p.hostname == "blog.google" and re.fullmatch(r"/intl/ja-jp/products/[^/]+/[^/]+/?", p.path)
+        if not google_article and not re.search(r"\d{4,}|/20\d\d|/news/|/article|/press|/blog/|/topics/", p.path): continue
         seen.add(h); out.append({"title": t[:120], "url": h, "date": dates.get(h)})
     out = out[:40]
     if best_count > len(eligible(out, cut)):

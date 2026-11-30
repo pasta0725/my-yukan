@@ -24,6 +24,11 @@ class FetchNewsTests(unittest.TestCase):
         entries = [{"title": a["title"], "url": a["source_url"]} for a in articles]
         site = "https://example.invalid/"
         old_home = "https://www.publickey1.jp/"
+        google_home = "https://blog.google/intl/ja-jp/"
+        google_edition = json.loads((data / "2026-11-10-pm.json").read_text(encoding="utf-8"))
+        google_article = next(a for a in google_edition["articles"] if a["id"] == "service-google-ai-mode-restaurant")
+        google_url = next(ref["url"] for ref in google_article["refs"] if ref["url"].startswith(google_home))
+        google_entry = {"title": google_article["title"], "url": google_url}
         lists = {site + str(n): entries[:n] for n in (1, 2, 3)}
         lists[site + "old"] = [dict(entry, date="2000-01-01") for entry in entries[:3]]
         lists[site + "recent"] = [entries[1]]
@@ -36,6 +41,7 @@ class FetchNewsTests(unittest.TestCase):
         ] + [entries[1]]
         article_text = {a["source_url"]: a["summary"] for a in articles[1:]}
         article_text[articles[0]["source_url"]] = ""
+        article_text[google_entry["url"]] = google_article["summary"]
         feed_paths = ("old-feed", "short-feed")
         feeds = {
             "old-feed": [dict(entry, link=entry["url"], published_parsed=(2000, 1, 1, 0, 0, 0))
@@ -51,6 +57,8 @@ class FetchNewsTests(unittest.TestCase):
                 return Mock(**{"raise_for_status.side_effect": OSError("404")})
             if url == old_home:
                 return Mock(text="old-home", headers={"content-type": "text/html"}, encoding="utf-8")
+            if url == google_home:
+                return Mock(text="google-home", headers={"content-type": "text/html"}, encoding="utf-8")
             path = url.removeprefix(site)
             if path in ("home", *feed_paths):
                 return Mock(text=path, headers={"content-type": "text/html"}, encoding="utf-8")
@@ -64,6 +72,12 @@ class FetchNewsTests(unittest.TestCase):
                 link = MagicMock(**{"__getitem__.return_value": entries[0]["url"],
                                     "get_text.return_value": entries[0]["title"]})
                 return Mock(**{"find_all.side_effect": lambda tag, **kwargs: [link] if tag == "a" else []})
+            if text == "google-home":
+                google_links = [("products/explore-get-answers/", "Google検索に関するお知らせの一覧"),
+                                (google_entry["url"], google_entry["title"])]
+                links = [MagicMock(**{"__getitem__.return_value": url, "get_text.return_value": title})
+                         for url, title in google_links]
+                return Mock(**{"find_all.side_effect": lambda tag, **kwargs: links if tag == "a" else []})
             return MagicMock(**{"find.return_value": None, "find_all.return_value": [],
                                 "body.find_all.return_value": [], "body.get_text.return_value": text})
 
@@ -80,6 +94,7 @@ class FetchNewsTests(unittest.TestCase):
             path if path.startswith("https://") else site + path for path in paths
         ]}]}
                   for worker, paths in workers.items()}
+        config["service_B"]["sites"].append({"name": "Google Japan Blog", "urls": [google_home]})
         with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
             Path("tools").mkdir()
             Path("tools/news_sites.json").write_text(json.dumps(config), encoding="utf-8")
@@ -100,7 +115,7 @@ class FetchNewsTests(unittest.TestCase):
                     for row, entry in zip(rows, entries):
                         self.assertIn(entry["url"], row)
                     self.assertTrue(all("（本文なし）" not in row for row in rows[1:]))
-            expected = {"service_A": entries[1:2], "service_B": entries[2:4], "game_A": entries[3:],
+            expected = {"service_A": entries[1:2], "service_B": entries[2:4] + [google_entry], "game_A": entries[3:],
                         "game_B": [], "future_A": entries[:3], "other_A": entries[1:2]}
             for worker, candidates in expected.items():
                 with self.subTest(worker=worker):
@@ -109,7 +124,7 @@ class FetchNewsTests(unittest.TestCase):
                     for row, entry in zip(rows, candidates):
                         self.assertIn(entry["url"], row)
             report = Path("out/report.md").read_text(encoding="utf-8")
-            self.assertIn("記事ページ 5/6 本の本文を取得", report)
+            self.assertIn("記事ページ 6/7 本の本文を取得", report)
             self.assertIn("404", report)
 
 
