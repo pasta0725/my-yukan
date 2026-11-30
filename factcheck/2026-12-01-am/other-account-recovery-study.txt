@@ -1,0 +1,149 @@
+===== https://www.itmedia.co.jp/news/article/2611/30/2000003482/
+(status 200)
+Share
+印刷する
+Innovative Tech
+パスワードを変えても侵入者が居座れる……AppleやAdobeなどの14サービス、“攻撃の締め出し”に課題か　米大ら調査
+公開
+2026年11月30日 12時00分
+著者
+山下（Seamless）
+[ITmedia]
+印刷する
+連載新着通知を受け取る
+Googleで優先するソースとして追加
+Innovative Tech：
+2019年にスタートした本連載「Innovative Tech」は、世界中の幅広い分野から最先端の研究論文を独自視点で厳選、解説する。執筆は研究論文メディア「
+Seamless
+」（シームレス）を主宰し、日課として数多くの論文に目を通す山下氏が担当。イラストや漫画は、同メディア所属のアーティスト・
+おね
+氏が手掛けている。X：
+＠shiropen2
+　米コーネル工科大学などに所属する研究者らが国際会議「ACM CCS ’26」で発表した論文「
+Evaluating Ongoing Access Attacks on the Web
+」は、被害者がパスワードを変更しても、一度侵入した攻撃者を締めだせない「継続的アクセス攻撃」（Ongoing Access Attacks）を調査した研究報告だ。
+　一般的なアカウント乗っ取りが被害者をログインできなくするのに対し、一部の攻撃者は、被害者に普段通りサービスを使わせたまま監視し続けることを目的とする場合がある。
+　こうしたケースにおいて、攻撃者は高度なハッキング技術を使うのではなく、初期侵入（例えば背後から画面をのぞいてパスワードを知るなど）を利用して公式の設定画面を操作し、被害者が後からパスワードを変更しても再侵入できる“裏口”をあらかじめ確保しておくといった手口を使う。
+継続的アクセス攻撃は、最初の侵入、別のログイン経路の設定、被害者による対処、アクセスの維持という4段階で進む
+　研究チームは米Google、米Apple、米Microsoftなどが提供する主要な20のWebサービスを調査し、同様の侵入が可能な経路を洗い出したところ、計97件、分類すると11タイプのログイン経路が存在することが判明した。
+　例えばパスワードの他に、予備の連絡先への確認コード送信、他社アカウントを用いたシングルサインオン（SSO）、パスキー、変更前の古いパスワードの入力など、多様な経路があった。本来は利便性向上やアカウント復旧のための機能だが、これらが結果として攻撃者に1つ塞がれても別の入り口から侵入できるという抜け道を与えていた。
+調査で確認されたログイン関連画面の例
+　さらに研究チームはこのうち75通りのログイン経路について、攻撃者が裏口を設定した後に、被害者が通知メールの案内に従って対処およびパスワード変更を行う内容のシミュレーションも実施した。
+　その結果、20サービス中14サービスに、被害者の対策後も攻撃者がアクセスを維持できる経路（計25件）があった。パスキー（9件すべて）やSSO連携（10件）といった新しめの機能ほど、一度攻撃者に設定されると排除しにくいという傾向が見られた。
+20サービスでの攻撃結果
+　被害者が攻撃者を締め出せない原因は、無効化手段の欠如、通知の欠如、不適切な修復案内の3点に集約される。例えば、Googleのサービスでは変更前の古いパスワードによる侵入を防ぐ設定画面が存在せず、Vimeoでは一度連携されたSSOを後から確認・解除するUIがなかった。
+　また、米Appleや米Adobeのサービス、Robloxではパスキー追加時、WordPressやSpotifyではSSO連携時に通知メールが送られていなかった。通知が届く場合でも、GitHubではSSO連携の警告メールが、連携解除とは無関係なセッションやパスキーの確認を促し、Microsoftのサービスでは通知からたどれる保護ウィザードを開こうとしても、すでに保護済みと誤って表示されて起動できないことが多いなど、案内通りに操作しても裏口を塞げない事例が存在した。
+　研究チームはこの調査結果を脆弱な経路が見つかった14サービスの運営元に通報したが、回答のあった11サービスは総じて、これをセキュリティ上の脆弱性とは見なさなかった。米Yahooは、パスキーの解除方法を知っておくのはユーザーの責任だと回答し、Appleもアカウント侵害の結果であって、システムの欠陥ではないとして対応範囲外と位置づけた。
+Bhattacharya, A., Bellini, R., Ristenpart, T., & Dell, N. (2026). Evaluating Ongoing Access Attacks on the Web. In Proceedings of the 2026 ACM SIGSAC Conference on Computer and Communications Security (CCS ’26) (pp. 1?15). ACM. https://doi.org/10.1145/3830454.3846598
+Copyright © ITmedia, Inc. All Rights Reserved.
+印刷する
+SNSでシェア
+                    コメントをすべて読むには、コメントの利用規約に同意し「アイティメディアID」および「ITmedia NEWS アンカーデスクマガジン」の登録、もしくは 
+ログイン
+が必要です
+Special
+PR
+Innovative Tech
+2019年にスタートした本連載「Innovative Tech」は、世界中の幅広い分野から最先端の研究論文を独自視点で厳選、解説している。執筆は研究論文メディア「Seamless」（シームレス）を主宰し、日課として数多くの論文に目を通す山下氏が担当。イラストや漫画は、同メディア所属のアーティスト・おね氏が手掛けている。 
+連載新着通知を受け取る
+この連載の記事をもっと見る
+この記事の著者
+山下（Seamless）
+2014年から幅広い分野の研究論文をピックアップして解説しているメディア「Seamless」（シームレス）を主宰している。
+関連記事
+パスワードより安全なはずが……パスキー対応103サイトを検証→全てに脆弱性　独大学の調査結果
+1Password、一部顧客の氏名やメールアドレスが流出　保管庫内のデータに「影響なし」
+「パスキー」って一体何だ？　パスワード不要の世界がやってくる
+パスワードを“ちょっと変える”はどれくらい危ない？　「abc123」→「123abc」など　中国チームが発表
+Special
+PR
+こんなメディアも見られています
+        ITmedia NEWSに関連する情報をお探しであれば、こちらのメディアもお役に立てるかもしれません。
+企業ITのトレンドを詳説
+ITmedia エンタープライズ
+エネルギーの専門メディア
+スマートジャパン
+建設×テクノロジーの最前線
+BUILT
+ビジネスと働き方のヒント
+ITmedia ビジネスオンライン
+メールマガジンを配信中
+メールマガジンを配信中
+国内外の業界動向、AIやクラウドなどの最新技術、キャリア情報など今知りたい情報をまとめてお届けします。
+いますぐご登録
+            メールマガジン最新号
+AIでドーピングしたコンサルの実力は　使わない人材との能力差、BCG約500人で検証　Nature系列誌
+ドンキのAI社員「近藤あい」が正式デビュー　販促POPや動画で活躍へ　運営元「すでに裏に20人ぐらいいる」
+Special
+PR
+本日の新着記事
+老舗ゲーム「チョコットランド」不正アクセスで終了前倒し　メンテ明けないまま20年の歴史に幕
+「RSA暗号がAIに破られた」うわさ拡散　平将明・元デジタル相、政府に「対応の準備を」
+米国営業「数千ドル使ってほぼ成果なし」だった製麺会社　突破口はまさかの“全米ラーメン店デジタルマップ”
+マイナアプリに脆弱性　不正リンクからフィッシングサイトに誘導される恐れ　最新版に更新を
+「ダークパターン」年間被害は推計3兆円規模　ネット上の意に反した誘導に気をつけて
+アクセスランキング
+1
+最大69日かかるWindows Helloの4桁PIN総当たり攻撃、40時間以内に短縮　ドイツの研究チームが実演、57分で解除
+2
+「RSA暗号がAIに破られた」うわさ拡散　平将明・元デジタル相、政府に「対応の準備を」
+3
+「ZOZOTOWN」開発環境に不正アクセス、本番からコピーした過去データ漏えい　最大約594万人分の注文情報など
+4
+さくらインターネット、AIを月額固定料金で提供する「シンプルAI」発表　システムへの組み込み用途を想定
+5
+老舗ゲーム「チョコットランド」不正アクセスで終了前倒し　メンテ明けないまま20年の歴史に幕
+6
+マイナアプリに脆弱性　不正リンクからフィッシングサイトに誘導される恐れ　最新版に更新を
+7
+老舗レンタルサーバ「ロリポップ！」に不正アクセス　平文保存のパスワード約12万件など流出
+8
+“新イギリス国旗”、2ちゃんねるデザインが人気
+9
+パスワードを変えても侵入者が居座れる……AppleやAdobeなどの14サービス、“攻撃の締め出し”に課題か　米大ら調査
+10
+YouTuberイベントに不審者乱入　HIKAKINに接触　UUUMが謝罪
+ もっと見る 
+    ITmedia NEWS SNS
+ITmedia News
+ Tweets by itmedia_news 
+        @itmedia_newsをフォロー
+    インフォメーション
+        注目情報をチェック
+メールマガジン
+Specialインデックス
+        お問い合わせ
+ご意見・ご感想
+リリース送付先
+広告に関するお問い合わせ
+        ITmediaNEWSをフォロー
+Facebook
+X（旧Twitter）
+RSS
+あなたにおすすめの記事
+PR
+
+===== https://www.digitaltoday.co.kr/en/view/132631/password-change-may-not-stop-hackers-login-bypass-paths-threaten-account-security
+(status 200)
+Many global web services were found to have paths that allow hackers to retain access to accounts even after a password change. [Photo: Shutterstock]
+Research found that hackers may be able to retain access to accounts on major online services such as Apple, Google and Microsoft even after users change their passwords. A key issue identified was that passkeys pre-registered by hackers or external account linking features can remain valid after a password change.
+On Nov. 30, Japanese media outlet ITmedia reported that a joint research team from Cornell Tech and New York University in the United States and the University of Toronto in Canada presented a paper on the issue at the international security conference ACM CCS 2026.
+The researchers analysed the login structures of 20 major web services, including Apple, Google, Microsoft and Adobe. They identified 97 login paths and classified them into 11 types, including passwords, passkeys, single sign-on (SSO) and account recovery.
+They then simulated an Ongoing Access Attack on 75 paths excluding password-based ones. The scenario assumed a hacker breaks into an account, registers an alternative login method and the victim later changes the password.
+The test found 25 cases across 14 of the 20 services in which attackers could not be blocked. In particular, all 9 services that support passkeys allowed continued access using passkeys registered by attackers.
+The causes were analysed as three factors: a lack of tools to revoke access methods, missing security alerts and inaccurate recovery guidance.
+On Google, no user setting was found that could block an access path using a previous password. Video platform Vimeo also lacked sufficient functions to review or revoke linked external login accounts.
+Apple, Adobe and Roblox did not send notification emails even when new passkeys were registered. WordPress and Spotify also did not notify users by email that an external account had been linked.
+GitHub provided guidance in warnings about external account linking that was unrelated to actually unlinking the account. Microsoft showed cases in which it incorrectly displayed that an account was already protected, preventing users from running security recovery procedures.
+The researchers notified the 14 services where issues were confirmed. Of the 11 services that responded, operators generally viewed the issue as a user experience matter or a problem that occurs after an account compromise rather than a security vulnerability.
+The tests were conducted from June to August 2025, so it has not been confirmed whether the same issues remain across all services. The researchers stressed the need for a security management framework that lets users check not only password changes but also registered passkeys, linked external accounts and recovery methods.
+About the Author
+Jae-won Choi
+ittt_0801@d-today.co.kr
+Keyword
+#Apple
+#Google
+#Microsoft
+#ACM CCS 2026
+#passkeys
+Copyright © DigitalToday. All rights reserved. Unauthorized reproduction and redistribution are prohibited.
