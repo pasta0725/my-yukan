@@ -1,4 +1,5 @@
-RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=0 NONE=0 COMMIT=b887769
-#82 一部直した（残りは保留）：候補の絞り込みと画像の手順を修正。記事不足、サイトの取得失敗、担当の重複は保留
-実行：https://github.com/pasta0725/my-yukan/actions/runs/46384237029
-run_id: 46384237029
+RESULT: FIXED=0 PARTIAL=1 HOLD=1 KEEP=0 NONE=0 COMMIT=c7e9dcd
+#83 保留：Colabの接続切れで待ち続ける問題は、作業手順ファイルの変更が必要
+#84 一部直した（残りは保留）：Google Japan Blogの候補漏れを修正。ほかの取得先と記事の補い方は保留
+実行：https://github.com/pasta0725/my-yukan/actions/runs/46529906371
+run_id: 46529906371
