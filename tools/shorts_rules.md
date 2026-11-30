@@ -73,6 +73,7 @@
 - 11-19（rina_switchbot_hub4）：A100 80GB は1回目で借りられ、メモリ確認の exec も通ったが、次の exec（/content/in を作るだけ）で colab-cli が「Connection was lost」を出したまま終わらず、timeout 180 で止まった（終了コード124）。Colab の段が失敗し、自動で Modal が締めを作った（via.txt＝modal longcat、約15分）。こちら側の問題：借りた直後の exec・upload にやり直しがなく、1回の接続切れで Colab をあきらめる作り。また Colab の段の失敗で、Modal で作れても longcat の段が赤（failure）になる。→ longcat-colab.yml に、最初の操作と素材の送信をそれぞれ最大3回試す処理が入った。最初の操作が3回とも失敗した場合は Colab を切り上げ、Modal に進む。
 - 11-19 の Codex：07:19 の事実確認と 08:1x の画面確認が「利用上限」で FAILED（解除は「Nov 19th 8:42 AM」＝ジョブの時計は UTC なので日本時間 17:42。08:46 に試したサムネもまだ上限だった）。朝刊づくり（04:14〜04:47 の codex-write・codex-research・factcheck-pages）で枠を使っていたと思われる。朝刊の直後に手作りのショートを始めるときは、codex.log の上限の行で残りを確かめ、確認は解除のあとに回す。
 - 11-22（rina_suica_usagi）：Colab の借り直しが1回約3分（Service Unavailable が返るまで）かかり、20分で6回しか試せずに Modal へ。try 3 で A100 を借りられたが直後の操作が「Connection was lost」で、同じランタイムでやり直さず次の try に進んだ（Issue #54）。
+- 11-30（rina_portopia）：3回目で A100 80GB を借りられたが、本番の実行（timeout 2100 の exec）が開始直後に「Connection was lost」を出したまま戻らず、35分の上限まで待った（Colab 側に run.log も無く、run.py は始まっていない）。こちら側の問題：本番の exec には接続切れのやり直しが無い（Issue #83）。
 - 別件で見つかったこと：自動ショートが Colab を試さず Modal だけ（wait=0）で作った日があった（11-15・11-16。11-18 は Colab が実際に止まったあとの作り直しなので決まりどおり）。
 
 ## 画面と字幕
