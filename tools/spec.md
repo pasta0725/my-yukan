@@ -7,6 +7,7 @@ Do NOT use any article (or the same event) listed in {WORKDIR}/used.txt (each li
 Since 2026-11-10 there are two editions a day: 朝刊 (ready 7:00) and 夕刊 (ready 17:30). This run makes the {EDITION}. Prefer news that came out after the previous edition; a story already covered there (same event, even from another site) must not be repeated — only a real new development (official launch after a rumor, price/date announced, etc.) may be a new story.
 Before writing, group your candidates by event and write at most one story for each event.
 同じ店の同じセール（先行セールも含む）は、紹介する商品や掲載カテゴリが違っても同じ出来事として扱う。過去の号でそのセールを扱っていれば、商品別の記事も書かない。新しい動きがあった場合は上の決まりに従う。
+ゲームでも、同じ発表で対応機種が複数あるときは1本にまとめる。
 
 
 ## How to reach pages (IMPORTANT: the user never wants a permission prompt — rewritten 2026-11-12)
@@ -37,6 +38,7 @@ Before writing, group your candidates by event and write at most one story for e
   - Rules or bans about AI made by a non-AI company (an airline, a bank, a school banning AI agents or AI use) are ai, not service or other. If the main source is English, ai_D takes it; otherwise ai_A (2026-11-12, Issue #14: ai_D, service_A and other_A all wrote the same airline story).
   - A new phone, tablet or PC model (e.g. a new iPad mini) is mobile_A's if it is on ITmedia Mobile/ケータイ Watch/Apple Newsroom, otherwise mobile_B's. mobile_B never writes a model that mobile_A's sites also cover; hands-on reviews of the same model are part of that one story.
   - A change to a service or app feature or availability (a support forum closing, a feature ending) is service. Security fixes for server software (e.g. a GitLab security update) belong to other_A.
+  - 携帯会社の料金や通信容量など、回線契約の変更や通信障害は「その他」の other_A が担当する。
   - 情報漏えい・不正アクセスと、それに伴う見舞金などの被害者への対応は、サービスやアプリに関するものも other_A が担当する。
   - ec_A covers EC trade media and public agencies. ec_B covers online shops' and payment services' own announcements. When both workers find the same store or payment service announcement, ec_B takes it.
   - The same AI feature or API from one company is ONE story even if ITmedia, Impress and the official blog all cover it: ai_A takes it if ITmedia has it, else ai_B, and ai_C only when no news site covers it yet.
@@ -113,7 +115,7 @@ Always: easy Japanese for a non-engineer, YOUR OWN WORDS only (never copy senten
          {"type":"img", ...}   ← more pictures: one right after the section each one illustrates (see Images → Placement)
          {"type":"gallery","title":"そのほかの画像","items":[...]},   ← only leftovers that fit no section, if any
          {"type":"point","items":["あなたへの影響・やること1","2","3"]},
-         {"type":"rina","text":"りなの見方：2〜3文・120字以内（tools/style.md 9-2）"}],
+         {"type":"rina","text":"2〜3文・120字以内。見出しは付けない（tools/style.md 9-2）"}],
  "source_name":"サイト名","source_url":"https://article","published":"YYYY-MM-DD",
  "refs":[{"name":"サイト名","url":"https://..."}],   ← every article you read for this story (max 5, source_url first), URLs exactly as fetched
  "shop":[{"name":"商品名（公式の表記）","query":"Amazon・楽天で探す語"}]}   ← optional, 0–3 items (see "Shop links")

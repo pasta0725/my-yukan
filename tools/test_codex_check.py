@@ -1,4 +1,4 @@
-"""実際の7記事で、書き足し・点検の一覧に抜けがないか通信なしで確かめる。"""
+"""実際の記事を使い、文章の点検と結果の一覧を通信なしで確かめる。"""
 import copy
 import json
 from pathlib import Path
@@ -15,6 +15,29 @@ class ReportTests(unittest.TestCase):
     def run_check(self, *args):
         subprocess.run([sys.executable, "-B", check.__file__, *map(str, args)],
                        check=True, capture_output=True, text=True)
+
+    def test_writer_drops_backstage_text_and_empty_opinion(self):
+        edition = Path(__file__).resolve().parents[1] / "data/2026-12-02-am.json"
+        articles = json.loads(edition.read_text(encoding="utf-8"))["articles"]
+        article = next(a for a in articles if a["id"] == "game-layton-kaguya-announcement")
+        backstage = copy.deepcopy(article)
+        backstage["id"] += "-backstage"
+        paragraph = next(b for b in backstage["body"] if b["type"] == "p")
+        paragraph["text"] = "マイ夕刊は当初、別の題名で表記していました。"
+        empty_opinion = copy.deepcopy(article)
+        empty_opinion["id"] += "-empty-opinion"
+        empty_opinion["body"][-1]["text"] = "気になります。"
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            news = root / "game_B"
+            news.mkdir()
+            urls = [r["url"] for r in article["refs"]] + check.pics(article)
+            (news / "index.md").write_text("\n".join(urls), encoding="utf-8")
+            src, out = root / "src.json", root / "out.json"
+            src.write_text(json.dumps([article, backstage, empty_opinion]), encoding="utf-8")
+            self.run_check("writer", src, news, root / "used.txt", edition.stem, out)
+            self.assertEqual(json.loads(out.read_text(encoding="utf-8")), [article])
 
     def test_report_keeps_skipped_articles(self):
         edition = Path(__file__).resolve().parents[1] / "data/2026-11-14-pm.json"
