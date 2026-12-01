@@ -1,0 +1,147 @@
+===== https://forest.watch.impress.co.jp/docs/news/2160664.html
+(status 200)
+ニュース
+ワイヤレス機器のバッテリー残量をタスクバーに表示「BatteryHub」、Rust版がv2.0に
+ CPU・GPU・RAMのウィジェットを追加、v2.2ではメモリ使用量も削減 
+樽井 秀人
+2026年12月1日 10:02
+タスクバーに機器ごとの残量を表示。マウスを重ねると、過去12時間の推移と今後12時間の予測が表示される
+ 　ワイヤレス機器のバッテリー残量をWindowsのタスクバーに表示する「BatteryHub」が11月28日（日本時間）、v2.0に到達した。その後も積極的なバージョンアップが行われており、執筆時現在の最新版は
+v2.2
+となっている。 
+ 　本ツールは、krisgfx9氏がC++言語で開発した「BatteryHub」をRust言語で書き直したもの（リコード）。フォーク（派生）プロジェクトではないが、アイデアやタスクバー表示の見た目、各デバイスとの通信プロトコルはオリジナル版に由来するという。 
+ 　ちなみに、
+僚誌PC Watchでも紹介
+されたオリジナル版は、krisgfx9氏の「GitHub」アカウント停止により、現在「GitHub」からは入手できない（異議申し立て中）。 
+ 　作者が同じPCで比較したところ、「タスク マネージャー」の［メモリ］列に表示された値の中央値は、C++版v1.1.1の2.84MBに対し、Rust版v2.2では0.44MBだった。1分あたりのCPU時間も、C++版の1.37秒に対し、Rust版は0.44秒に過ぎなかったという。 
+ 　入手性とパフォーマンスを考えれば、Rust版を選んだ方がよいだろう。 
+ 　開発プロジェクトは「GitHub」でホストされており、ライセンスは「GPL-3.0」以降。対応OSはWindows 10/11で、インストールに管理者権限は不要。日本語を含む多言語に対応する。ただし、インストーラーにはコード署名がないため、実行時に「SmartScreen」の警告が表示されることがある。 
+インストーラー（画像はv2.1.1）
+使い方
+ 　導入方法はシンプルで、アプリをインストールするだけだ。システムに接続されている対応デバイスが列挙され、タスクトレイの左隣にバッテリー残量がアイコンとともに表示される（このアイコンセットは、本アプリで“ウィジェット”と呼ばれている）。 
+ 　対応デバイスは、Bluetoothや対応するUSBレシーバーで接続したマウス、キーボード、ヘッドセット、ゲームコントローラーなど。残量が警告レベル（既定は15％）以下になったときに数値を赤くしたり、充電中にアニメーションを表示することもできる。 
+ 　さらに、ウィジェットへマウスカーソルを合わせると、残量や残り時間の目安、過去12時間の推移と今後12時間の予測をグラフで表示するカードが現れる。右クリックメニューから“ダッシュボード”を開けば、24時間/3日/7日間の推移や充放電の記録、バッテリー持続時間や放電速度といったより詳細な統計情報も確認可能だ。 
+「ダッシュボード」では、残り時間やバッテリー持続時間、放電速度などの統計を確認できる
+ 　v2.0での主な変更点は、以下の通り。 
+CPU・GPU・RAMの使用率をタスクバーに表示するウィジェットを追加（既定はOFF）。マウスを重ねると直近5分間の推移を確認できる
+機器ごとに、Windows通知を出すバッテリー残量を設定可能に。XInputコントローラーでは振動による通知も選べる
+切断された機器を、最後の残量のままタスクバーに残しておくオプションを追加
+マルチモニター環境で、モニターごとに異なるウィジェットを表示可能に
+残量の変化などにアニメーションを導入
+対応デバイスを追加。追加機種の多くは、開発元では実機未検証
+右クリックメニューの［ウィジェット］－［CPU・GPU・RAMを表示］でウィジェットを有効化
+CPU・GPU・RAMのウィジェットにマウスを重ねると、直近5分間の推移が表示される
+注意事項
+ 　なお、作者によると、本ツールを有償で販売する者が現れているという。本ツールは無料で、Rust版の公式の入手先は
+「GitHub」のプロジェクトサイト
+だけだ。開発元は、Rust版を有償で入手した場合は、販売者に返金を求め、購入先のプラットフォームにも通報するよう呼び掛けている。 
+インストール後には、無料であることを伝えるメッセージが表示される
+Amazonで購入
+「Windows」関連商品
+Amazonで購入
+ソフトウェア情報
+「BatteryHub」
+【著作権者】
+ferloom
+【対応OS】
+Windows 10/11
+【ソフト種別】
+フリーソフト
+【バージョン】
+2.2（26/12/01）
+
+===== https://github.com/ferloom/Wireless-Device-Battery-Monitor/releases/tag/v2.0
+(status 200)
+BatteryHub v2.0
+Compare
+        Choose a tag to compare
+Sorry, something went wrong.
+        Filter
+Loading
+Sorry, something went wrong.
+        Uh oh!
+There was an error while loading. 
+Please reload this page
+.
+No results found
+View all tags
+ferloom
+    released this
+        28 Nov 14:55
+                v2.0
+80216f3
+BatteryHub v2.0
+Added
+CPU, GPU and RAM
+ on the taskbar (off by default, 
+Widget
+ → 
+Show CPU, GPU and RAM
+): a widget of its own with its own place, the ring style included, and a card with the last five minutes and the memory used, available and in total. Started from 
+siniakgleb069-ux
+'s pull request 
+#814
+.
+Battery alerts per device:
+ your own notification level and XInput vibration with a test button, by 
+Dewaxe
+ (
+#849
+).
+Keep a device on the taskbar when it disconnects
+ (device menu, off by default).
+Each monitor its own widget
+ with 
+Mirror other widgets
+ off: style, background, connection icons, CPU / GPU / RAM and shown devices too.
+Animations:
+ changing levels slide and rings grow or shrink, the ring style and the compact layout pop in when switched, CPU / GPU / RAM appear and leave smoothly.
+Icons
+ for the right-click menu items that had none.
+The widget inside the notification area
+ (opt-in registry setting, see the README), by 
+whytomato
+ (
+#841
+).
+Devices, most of them not tried on hardware yet:
+ ATK N9 V2 headsets, Akko 8K receivers, Keychron Ultra-Link 8K and M5, HECATE G5 Max, 8BitDo Ultimate 2 Wireless, GameSir 
+3537:1098
+, MOJHON gamepads, Baseus Eli 10i Fit, ARDOR GAMING Fury V2, ROCCAT Kone Pro Air, Redragon M916 / K1NG, MCHOSE A5 Ultra, VGN Dragonfly Turbo, EWEADN S7 / S9, MACHENIKE L9 X1, RK M3, Rapoo VT9 Air and VT7, LAMZU Maya, Zaopin 1K receiver, more CompX mice and SONiX keyboards, and QCY H3 Pro in USB mode. The full list is in the README.
+The window that requests support for a device is translated.
+Fixed
+With no room on the taskbar the widget first switches to rings; notification-area icons only when even those don't fit.
+The widget no longer stays invisible on a second monitor until the mouse goes over it.
+Third-party tray icons no longer cause false "no room" decisions (
+#822
+).
+StartAllBack segments: the outer device is no longer cut off (
+#850
+, please confirm).
+Compact layout: levels are aligned on one line (
+#845
+, 
+#821
+).
+The hover card follows the taskbar's colour (
+#806
+).
+A connection that is off now can be joined with another one (
+#818
+).
+Logitech devices show as asleep again instead of disappearing (
+#586
+), and a level worked out from the voltage no longer reads too high while charging (
+#823
+).
+Moto Buds are read over their classic Bluetooth service.
+AJAZZ AJ139 V2: the level no longer jumps between readings.
+ASUS mice that are just waking up are asked again before no level is shown.
+MCHOSE X9 shows charging and full; a switched-off MCHOSE V9 Pro is no longer shown with a level.
+Assets
+4
+Loading
+        Uh oh!
+There was an error while loading. 
+Please reload this page
+.
