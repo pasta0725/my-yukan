@@ -1,0 +1,157 @@
+URL: https://www.publickey1.jp/blog/26/awsproject_c2ailean.html
+TITLE: ［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+SITE: Publickey
+PUBLISHED: 2026-12-01 15:09 (page: )
+OG_IMAGE: https://www.publickey1.jp/2026/projectc2ann01.png
+IMAGES:
+- https://www.publickey1.jp/2026/projectc2ann01.png | fig
+- https://www.publickey1.jp/2026/projectc2ann02.png | fig
+- https://www.publickey1.jp/2026/projectc2ann03.png | fig
+- https://www.publickey1.jp/2026/projectc2ann04.png | fig
+- https://www.publickey1.jp/2026/google_preferred_source202608.png | Googleで優先する情報源としてこのWebサイトを追加する
+- https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png | このエントリーをはてなブックマークに追加
+- https://www.publickey1.jp/2024/fbshare_btn.png | fbシェア
+- https://www.publickey1.jp/2024/xpost_btn.png | Xポスト
+- https://www.publickey1.jp/2024/feedly_btn.png | Feedly
+- https://www.publickey1.jp/images/profile.jpg | photo of jniino
+
+TEXT:
+×
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+2026年12月1日
+Amazon Web Servicesは、米ラスベガスで11月30日から開催中の年次イベント「AWS re:Invent 2026」で、AIエージェントと数学的な論理の検証を用いて、非常に稀にしか発生しないようなバグであっても発見し修正する「
+Project C2
+」（Project Code Confidence）を
+発表しました
+。
+最先端のAIエージェントは、これまで人間では見逃してしまっていたようなコードのバグを発見する高い能力を備えるようになりました。
+しかし、特に分散環境でのトランザクション処理やマルチコアプロセッサにおけるマルチスレッドコードなどの複雑な処理においては検証すべき実行順序のケースが爆発的に増加するため、人間はもちろん、最先端のAIエージェントであっても十分なチェックは現実的に困難です。
+AWSが発表したProject C2はこうした課題に対処するために、AIエージェントと数学的な論理の検証を組み合わせた新たな手法（同社はこれを「Neurosymbolic AI」と呼んでいます）によるソリューションです。
+Project C2はAIにLeanを生成させてコードを検証する
+デベロッパーキーノートに登壇したAWSのVP and Distinguished EngineerであるMarc Brooker氏は、Project C2の仕組みを次のように説明しました。
+An AI agent works out what the code should do from the code itself, from the promises that its documentation makes and what customers expect of this kind of product.
+AIエージェントは、コード自体とドキュメントが掲げる仕様（約束事項）、そしてお客様がこの種の製品に期待する内容から、そのコードが本来どのように動作すべきかを割り出します。
+The a then writes a program in alean a mathematical a programming language for mathematical proof that formally describes what the code should do.
+次に、数学的証明のためのプログラミング言語であるLeanで、コードがなすべき挙動を形式的に定義したプログラムを記述します。
+Then it tries to prove that the code and the lean program do the same thing using a technique called bounded model checking a kind of bread first search.
+そして、一種の幅優先探索（breadth-first search）手法である境界付きモデル検査（bounded model checking）を用いて、Leanのプログラムと実際のコードが同じ挙動をするか、その証明を試みるのです。
+論理的に正しい処理が記述されたLeanのコードと実際のコードの挙動が同じであれば、コードの処理も正しいことが証明されるわけです。
+ただし、Leanコードと実際のコードの挙動に違いがある場合、コードにバグがあるケースだけでなく、仕様の方にバグが見つかることもあります。
+いずれのケースでも見つかったバグを修正をして、また両者の挙動を比較するということを繰り返します。
+そして残ったバグが潜在的にコードに存在するバグとなるわけです。
+AIエージェントがテストを書いてバグの存在を確定させる
+次の段階でAIエージェントがテストコードを書くと、Brooker氏は次のように説明します。
+So next, the agent writes real tests against real code to show that each bug exists. With these tests in hand, it writes fixes for the bugs and checks that each fix solves the problem.
+次の段階として、AIエージェントは実際のコードに対してテストコードを作成し、それぞれのバグが確かに存在することを実証します。そのテストを手がかりにバグの修正案が作成され、修正によって問題が確実に解決されたことを確認するのです。
+AWSは過去1カ月でこのProject C2によってAmazon Aurora、Amazon DynamoDB、Amazon EC2のバグを発見し修正したとのことです。
+さらに、広く使われている22のオープンソースデータベースやストレージシステムにも適用したところ、競合状態やスレッドセーフの問題、分散システムの整合性などを含む再現可能な約800件のバグを発見したことも紹介されました。
+「Project C2を使うことで、速度と品質のどちらかではなく、両方を得ることができる。その上、バグを見つけるだけでなく、バグがないことも証明できるのだ」（Brooker氏）
+Project C2は現時点では特定の顧客向けに提供されており、今後順次アクセスできる顧客の拡大を計画しているとのことです。
+AWS re:Invent 2026関連記事
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+あわせて読みたい
+AWS
+クラウド
+ソフトウェアテスト・品質
+機械学習・AI
+開発ツール
+≪前の記事
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+タグクラウド
+クラウド
+AWS
+/
+Azure
+/
+Google Cloud
+クラウドネイティブ
+/
+サーバレス
+クラウドのシェア
+/
+クラウドの障害
+コンテナ型仮想化
+プログラミング言語
+JavaScript
+/
+Java
+/
+.NET
+WebAssembly
+/
+Web標準
+開発ツール
+/
+テスト・品質
+アジャイル開発
+/
+スクラム
+/
+DevOps
+データベース
+/
+機械学習・AI
+RDB
+/
+NoSQL
+ネットワーク
+/
+セキュリティ
+HTTP
+/
+QUIC
+OS
+/
+Windows
+/
+Linux
+/
+仮想化
+サーバ
+/
+ストレージ
+/
+ハードウェア
+ITエンジニアの給与・年収
+/
+働き方
+殿堂入り
+/
+おもしろ
+/
+編集後記
+全てのタグを見る
+Blogger in Chief
+Junichi Niino（jniino）
+IT系の雑誌編集者、オンラインメディア発行人を経て独立。2009年にPublickeyを開始しました。
+（
+詳しいプロフィール
+）
+Publickeyの新着情報をチェックしませんか？
+Twitterで ：
+@Publickey
+Facebookで ：
+Publickeyのページ
+RSSリーダーで ：
+Feed
+最新記事10本
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+MCP仕様、今後のアップデートは3月と9月の半年ごとに定期的に行うと発表
+ゼロから新たにレンダリングエンジンやJavaScriptエンジンを開発するWebブラウザ「Ladybird」がアルファ版に到達。MacやLinuxで利用可能に
+さくらインターネットが大規模イベント開催。田中社長「日本から世界へ挑戦するためのデジタル基盤を支える」
+さくらのクラウド、新ネットワーク基盤、新データベースサービスなど投入。東京リージョン第三ゾーン新設も発表
+さくらインターネット、AIを月額固定料金で提供する「シンプルAI」発表、システムへの組み込み用途を想定
+さくらインターネット、AWSやAzureなど他クラウドをバックアップ可能な新ストレージ「Object Storage Suite」（OS2）発表
+MCPに新機能「Skills over MCP」登場。ツールとの接続だけでなく使い方のスキルもMCP経由で提供
+「Google Workspace MCPサーバ」と「Google Workspace CLI」が正式版としてリリース
+Feed / RSS
+X/Twitter
+Facebook
+About us
+Publickeyについて／運営者について
+お問い合わせ
+広告について
+プライバシーポリシー
+読者が安心して記事を読めるようにするための取り組みについて

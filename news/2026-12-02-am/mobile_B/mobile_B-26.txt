@@ -1,0 +1,73 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2160915.html
+TITLE: AIコーディングツール「Cursor」が「Grok Build」に、エージェント画面を刷新／ターミナル版はサードパーティーのモデルに対応、「Claude Code」の設定も取り込める
+SITE: 窓の杜
+PUBLISHED: 2026-12-01 18:01 (page: 2026-12-01T18:01:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2160/915/image1.png
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2160/915/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2160/915/image2_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2160/915/image3_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2160/915/image4_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B0HPCSQ17T.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+AIコーディングツール「Cursor」が「Grok Build」に、エージェント画面を刷新
+ターミナル版はサードパーティーのモデルに対応、「Claude Code」の設定も取り込める
+樽井 秀人
+2026年12月1日 18:01
+「Cursor」は「Grok Build」に。ロゴマークはそのまま引き継がれる
+米SpaceXSI（SpaceX Super Intelligence）は11月30日（現地時間）、AIコーディングツール「Cursor」の名称を「Grok Build」へ変更すると発表した。同社と「Cursor」のAIコーディング製品を、「Grok Build」という1つの名前にまとめる。
+SpaceXは今年8月、「Cursor」の
+買収
+を完了。「Cursor」とSpaceXSIのAI「Grok」は、すでに開発チームが統合されている。そこで今回、ブランドも「Grok」の名のもとに統合し、以下のように整理されることになった。
+Grok
+：汎用のチャットアシスタント
+Grok Build
+：開発者や企業のチーム向けのコーディングアプリ
+Grok Bot
+：一般的な知的作業を担うAIチームメイト
+Grok API
+：音声や画像などの開発者向け製品
+Grok Origin
+：エージェントファーストのコードリポジトリー
+「Cursor」はデスクトップアプリの「Grok Build」となり、ターミナル向けの「Grok Build TUI」がその姉妹製品という位置づけになる。IDE、エージェントのセッション、サードパーティーのモデルは、これまでどおり利用できる。
+エージェント画面を全面的に書き直し
+ターミナル版「Grok Build TUI」（左）とデスクトップアプリの「Grok Build」（右）
+今回のリリースでは、エージェントとのコーディングに使うメイン画面［Agents Window］が全面的に書き直された。同社によると、読み込みが速くなり、メモリ使用量も減った。画面の応答性は約3倍に向上し、従来は数秒かかることもあった長いチャットの切り替えも、ほぼ瞬時に行えるという。
+エージェントの切り替えが従来の10倍、描画が3倍に高速化
+また、レンダラーがユーザーの操作にすばやく応答できるように、重い処理が別のワーカースレッドへ移設された。［Agents Window］は数十～数百のエージェントを並列で管理することを前提にゼロから設計され、IDEの「Visual Studio Code」の内部実装に依存しなくなっている。Web版の「Grok Build」も同じ基盤で動作するという。
+新しい［Agents Window］は同日よりオープンベータとして提供されており、今後数週間でより広く展開される予定。
+そのほかにも、ここ数週間で以下の機能が追加されている。
+Projects
+：マルチプレイヤーに対応。複数のメンバーが共通のコンテキストを共有しながら、エージェントと一緒に作業できる
+Apps
+：作ったものをホスト型のアプリとしてデプロイし、URLで共有できる
+Agents SDK
+：「Grok Build」と同じハーネスで、独自のエージェントやアプリを構築できる
+コンピューター操作
+：ローカルPCまたはクラウド上のVMで、エージェントがデスクトップアプリを操作してUIを確認できる
+SSH経由のエージェント
+：ノートPCを閉じても動作を続ける
+ターミナル版には「Cursor」のエージェント基盤
+ターミナル版の「Grok Build TUI」は、従来の画面を引き継ぎつつ、内部に改良された「Cursor」のエージェント実行基盤を採用した。おもな新機能は以下のとおり。
+サードパーティーのモデル
+：AnthropicやGoogleの最新モデル、オープンモデルをターミナルから利用できる
+Code modeとワークフロー
+：大きなタスクを自動で分割して数百のエージェントで並列に実行し、作業を検証したうえで結果を1つのレポートにまとめる
+動的メモリ
+：エージェントがセッションから学習し、その知識を次のセッションへ引き継ぐ
+エージェント間のメッセージ
+：サブエージェント同士が直接やり取りして連携する。ユーザーはどの階層のエージェントにも指示を出せる
+リモートコントロール
+：ノートPCで始めたセッションを、「Grok Build」のモバイルアプリから操作できる。コマンドやファイルの編集、テストは手元のマシンで実行される
+「Grok Build TUI」のモデル選択画面。発表動画では「Grok」に加え、「Claude」や「Gemini」も候補に並ぶ
+他のコーディングCLIとの相互運用にも配慮されている。［/import-claude］コマンドを実行すれば、「Claude Code」の設定（権限、環境変数、MCPサーバー、フック）を一度に取り込める。［/resume-claude］［/resume-codex］コマンドで、「Claude Code」や「Codex」の過去のセッションを「Grok Build」で再開することも可能。
+なお、「Slack」や「GitHub」、「Linear」、「Jira」などで『@Cursor』とメンションしている場合は、12月7日から『@Build』に切り替える必要がある。コマンドラインやAPIから［agent］を呼び出す既存の自動化は、設定を変更せずに引き続き使えるという。
+Today, Cursor becomes Grok Build.
+We also rewrote it from scratch. It’s 3-10x faster and uses less memory. https://t.co/RhEnATsj6i
+— Grok Build (@build)
+November 30, 2026
+Amazonで購入
+「Grok」関連商品
+Amazonで購入
