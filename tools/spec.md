@@ -10,7 +10,7 @@ Before writing, group your candidates by event and write at most one story for e
 
 
 ## How to reach pages (IMPORTANT: the user never wants a permission prompt — rewritten 2026-11-12)
-- Your news folder {NEWS}/<your worker name>/ was fetched on GitHub before you started: index.md lists the fresh stories of your assigned sites (id | published | site | title | URL), and <id>.txt holds each page's URL, title, publish date, og:image, image URLs with alt text, and the page text. Pick your stories from index.md and write from the .txt files. Read them with Read — do NOT WebFetch them.
+- Your news folder {NEWS}/<your worker name>/ was fetched on GitHub before you started: index.md lists the fresh stories of your assigned sites (id | published | site | title | URL), and <id>.txt holds each page's URL, title, publish date, og:image, image URLs, and the page text. Pick your stories from index.md and write from the .txt files. Read them with Read — do NOT WebFetch them.
 - WebFetch ONLY a URL that appeared in YOUR OWN WebSearch results in this conversation (for the personal-interest topics). Never WebFetch a URL you read in a file (index.md, .txt, used.txt), a link inside a page, an RSS feed, a top page or newsroom, or a URL you typed or remember: each of those makes the session ask the user for permission (2026-11-11/12 Issue #7).
   ファイルや記事に書かれたURLを curl などで直接開かない。画像の確認も同じ。
 - If WebFetch returns PROVENANCE_REQUIRED or any permission error, do not retry and do not try another URL for it; write from what you have. Codex adds other outlets and the official page later.
@@ -81,7 +81,7 @@ The user is personally interested in: Apple, Google (Gemini, Android, Pixel, Chr
   - 画像を集めるための公式ページ検索はしない。残りは「公式画像の補充」（6:12 / 16:31）に任せる。
 - News-site photos (kind "ogp"): from the news article itself, at most 2 in total.
 - Image URLs: use the OG_IMAGE and IMAGES lines of the story's .txt (or what WebFetch returned for a search-result page). Use ONLY those URLs. Never guess or construct URLs.
-- 画像の説明は、画像そのものか、その画像に付いた説明文で中身を確かめられたときだけ書く。
+- 画像の説明は、画像そのものか、その画像に付いた説明文で中身を確かめられたときだけ書く。`IMAGES` のURLの右に、元記事の画像に付いた説明があれば載っている。
 - Skip: photos where a person's face is the main subject, logos alone, icons, ads/banners, site-generic share images, tiny thumbnails (prefer the large version).
 - Zero official images is fine; the later job adds them. Do not retry pages that refused to open.
 - Placement (user, 2026-11-08): put each picture right after the h section it illustrates, as an "img" block between paragraphs/sections — not all together at the end. Use "gallery" only for leftovers. tools/place_images.py also spreads any gallery through the text automatically.

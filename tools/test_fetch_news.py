@@ -42,6 +42,11 @@ class FetchNewsTests(unittest.TestCase):
         article_text = {a["source_url"]: a["summary"] for a in articles[1:]}
         article_text[articles[0]["source_url"]] = ""
         article_text[google_entry["url"]] = google_article["summary"]
+        pictured = articles[2]
+        picture = next(b for b in pictured["body"] if b["type"] == "img" and b.get("page") == pictured["source_url"])
+        image = Mock(get={"src": picture["src"], "alt": ""}.get)
+        caption = Mock(get_text=Mock(return_value=picture["caption"]))
+        image.find_parent.return_value = Mock(find_all=Mock(return_value=[image]), find=Mock(return_value=caption))
         feed_paths = ("old-feed", "short-feed")
         feeds = {
             "old-feed": [dict(entry, link=entry["url"], published_parsed=(2000, 1, 1, 0, 0, 0))
@@ -78,8 +83,9 @@ class FetchNewsTests(unittest.TestCase):
                 links = [MagicMock(**{"__getitem__.return_value": url, "get_text.return_value": title})
                          for url, title in google_links]
                 return Mock(**{"find_all.side_effect": lambda tag, **kwargs: links if tag == "a" else []})
+            images = [image] if text == pictured["summary"] else []
             return MagicMock(**{"find.return_value": None, "find_all.return_value": [],
-                                "body.find_all.return_value": [], "body.get_text.return_value": text})
+                                "body.find_all.return_value": images, "body.get_text.return_value": text})
 
         def parse_feed(text):
             return SimpleNamespace(entries=[Mock(get=entry.get, **entry) for entry in feeds[text]])
@@ -123,6 +129,8 @@ class FetchNewsTests(unittest.TestCase):
                     self.assertEqual(len(rows), len(candidates))
                     for row, entry in zip(rows, candidates):
                         self.assertIn(entry["url"], row)
+            page_text = (Path("out") / "ai_C" / "ai_C-03.txt").read_text(encoding="utf-8")
+            self.assertIn(f"- {picture['src']} | {picture['caption']}\n", page_text)
             report = Path("out/report.md").read_text(encoding="utf-8")
             self.assertIn("記事ページ 6/7 本の本文を取得", report)
             self.assertIn("404", report)

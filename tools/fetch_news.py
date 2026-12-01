@@ -4,7 +4,7 @@ session ask the user for permission, which the user does not want.
 usage: python3 tools/fetch_news.py <edition id> <out dir> [per_site]
 in:  tools/news_sites.json  {worker: {"period_h": 72, "sites": [{"name", "urls": [feed or page, fallbacks...]}]}}
 out: <out>/<worker>/index.md   one line per story: id | published | site | title | url
-     <out>/<worker>/<id>.txt   URL, TITLE, PUBLISHED, OG_IMAGE, IMAGES (url | alt), then the page text (up to 15000 chars)
+     <out>/<worker>/<id>.txt   URL, TITLE, PUBLISHED, OG_IMAGE, IMAGES (URL | 画像の説明), then the page text (up to 15000 chars)
      <out>/report.md           which site gave how many stories, and the failures (wrong feed url, refused page)"""
 import concurrent.futures as cf, datetime as dt, json, os, re, sys, time
 from email.utils import parsedate_to_datetime
@@ -174,7 +174,15 @@ def page(u):
             if not src or src.startswith("data:"): continue
             src = urljoin(u, src)
             if src in seen or re.search(r"logo|icon|avatar|banner|sprite|blank|pixel|ads?[/_.]|media-amazon|_SL\d+_", src, re.I): continue
-            seen.add(src); imgs.append(f"{src} | {(im.get('alt') or '').strip()[:80]}")
+            description = (im.get("alt") or "").strip()
+            if not description:
+                figure = im.find_parent("figure")
+                if figure is not None and len(figure.find_all("img", limit=2)) == 1:
+                    caption = figure.find("figcaption", recursive=False)
+                    if caption is not None:
+                        description = caption.get_text(" ", strip=True)
+            description = re.sub(r"\s+", " ", description).strip()[:80]
+            seen.add(src); imgs.append(f"{src} | {description}")
         text = re.sub(r"\n{3,}", "\n\n", body.get_text("\n", strip=True))
         return {"ok": bool(text), "pub": pub, "og": og, "imgs": imgs[:15], "text": text[:15000]}
     except Exception as e:
