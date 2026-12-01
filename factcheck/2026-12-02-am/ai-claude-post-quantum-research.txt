@@ -1,0 +1,294 @@
+===== https://xtech.nikkei.com/atcl/nxt/news/24/03492/
+(status 200)
+米Anthropic（アンソロピック）は2026年11月30日（米国時間）、量子コンピューターでも破るのが困難とされる暗号技術「格子暗号」について、新たな理論上の弱点を含む成果を示した論文を4本発表した。耐量子暗号（PQC）の基礎となる一部の数学問題について、従来より速く解ける量子アルゴリズムを、同社の未公開の「Claude」モデルを用いて発見したとする。ただし同社は、現時点では広く利用される暗号システムを現実に脅かすものではないとしている。
+　4本のうち構造化格子への量子アルゴリズムを扱う論文は、PQCの主要な方式である「ML-KEM」と「ML-DSA」の基盤となる数学問題について、量子コンピューターで従来より漸近的に速く解く方法を示した。格子暗号の中でも米国NIST（国立標準技術研究所）標準のML-KEMとML-DSAが基礎とする構造化格子が将来、攻撃の糸口となり得ることを意味する。
+　一方、規則的な構造を持たない非構造化格子については攻撃手法の改善策が見つからず、むしろ耐量子安全性を支持する結果となったという。
+　論文では理論的な弱点を示したものの、既知の最も有効とされる攻撃よりもはるかに多くの計算を必要とし、現実的な解読には程遠い。アンソロピックは「引き続きML-KEMとML-DSAは公開鍵暗号アルゴリズムの中で最も強力なものの一部だ」とみる。同社から研究結果の共有を受けた暗号研究者で構成する独立グループ「Cryptography Incident Review Group（CIRG）」も、現行標準が直ちに危険になったわけではないとして、PQCへの移行を継続するよう提言している。
+この記事の目次へ戻る
+#格子暗号
+#NIST
+#Claude
+
+===== https://www.wired.com/story/anthropic-lattice-post-quantum-encryption-research/
+(status 200)
+Comment
+Loader
+Save Story
+Save this story
+Comment
+Loader
+Save Story
+Save this story
+AI has, in recent months, tossed the world into enough 
+uncharted waters
+ that anyone could be forgiven for thinking that its next victim could be the encryption we all rely on. 
+Solving math problems
+ that humans have failed to crack for years is all fun and games, after all, until those breakthroughs also happen to crack the cryptographic systems that provide the fundamental security and confidentiality underpinning modern civilization.
+Yet as the details of a new advance in code-breaking from AI company 
+Anthropic
+ begin to take shape after a week of rumors, it seems the reality of that research doesn’t warrant the doomsday responses some armchair pundits have shared. Crucially, Anthropic’s findings 
+reportedly
+ matter specifically in a hypothetical world in which a quantum computer capable of carrying out code-breaking already exists—something most cryptographers believe is likely at least years away.
+In other words, the AI firm’s findings, based on what’s publicly known about them so far, signal at worst a looming threat to encryption’s road map for a post-quantum scenario—not to the confidentiality of your Signal messages, bank account, or cryptocurrency wallet today.
+In recent days, speculation about Anthropic’s cryptographic research began to reach a boiling point as a group of cryptographers calling themselves the Cryptography Incident Review Group created a website with a placeholder for a “
+forthcoming statement
+” about the AI firm’s findings. Sources familiar with the research who spoke to WIRED expected it to be published as early as today. (See our update below.)
+But even before that reveal, 
+clues including a now-deleted reference to an MIT conference event
+, and even the title of the Anthropic paper circulating among some cryptography professionals has made clear that Anthropic’s breakthrough focuses on so-called lattice-based cryptography systems. Lattice-based systems have been touted as post-quantum alternatives to encryption systems widely used today, such as elliptic curve cryptography, that are believed to be vulnerable to hypothetical quantum computers.
+That means Anthropic’s findings could, if they’re confirmed and prove to be significant, require a shift to different strategies for negotiating a post-quantum world with our privacy and security intact. The company’s research does 
+not,
+ contrary to some rumors, threaten the encryption that we all rely on today—such as the RSA cryptography protocol that has served as the basis for many modern crypto systems—or offer methods to break the security systems of major cryptocurrencies.
+“For a lay person, there's nothing they need to immediately worry about,” says Martin Albrecht, a professor in cryptography at King's College London who focuses on post-quantum cryptography.
+If Anthropic’s research indeed targets lattice-based cryptography systems, Albrecht says, it might present a threat to post-quantum cryptography systems such as Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM), a lattice-based system for encrypting data, or Module-Lattice-Based Digital Signature Algorithm (ML-DSA), a lattice-based system for cryptographic signatures designed to prove authenticity or identity.
+But even then, the research would only be relevant if combined with a working quantum computer capable of code-breaking applications. “For all we know, those don't exist yet,” Albrecht says. “So this thing would not mean anything immediately, right? There’s nothing a bad actor can use this result for now.”
+“Put it this way,” says Kenn White, founder of the Open Crypto Audit Project, who is familiar with the forthcoming research. “I'm not losing sleep over this one.”
+Anthropic did not comment for this story. Several members of the Cryptography Incident Review Group did not respond to requests for comment.
+The question of 
+when
+ quantum computers will become capable of practical code-breaking applications has haunted cryptographers for years. In a survey of cybersecurity experts carried out by the Global Risk Institute in 2024, respondents put the odds of the creation of a workable quantum computer capable of cryptanalysis—an event some in the security community 
+describe as “Q-Day”
+—prior to 2035 at around one in three.
+Some security experts point out that Q-Day might have even already arrived: Perhaps some government agency has a quantum computer it’s already using to crack encryption in secret. More likely is that some intelligence agencies are collecting and storing encrypted communications with the goal of cracking them in a post-quantum future, what Albrecht calls a “harvest now, decrypt later” approach. “For encrypted data you want to still be secure in 30 years, maybe that time horizon has already passed,” Albrecht says.
+Despite those paranoia-inducing thoughts, however, Albrecht points out that there’s no confirmation that Anthropic’s research demonstrates the capability of a practical attack even in a post-quantum scenario—not to mention in the pre-quantum world we live in today.
+“The question is how the attack stands now, and then whether it can be improved,” Albrecht says. For now, he says, the research is likely to serve as a warning that cryptographic systems thought to be capable of withstanding quantum attacks may not be as strong as previously believed. “It gives us the signal that we don't understand the hardness of these problems as well as we think we do,” Albrecht says.
+As significant as Anthropic’s find may be for that post-quantum transition, tossing out encryption systems to replace them with stronger ones is far from unprecedented. Practical encryption schemes can’t be immutable anyway, precisely because there can be newly discovered mathematical attacks or even backdoors that undermine their integrity. And researchers point out that real-world post-quantum encryption schemes have already been designed to incorporate fallbacks and alternatives on the premise that no single solution is perfect—particularly since code-breaking-capable quantum computing itself has never been seen working in practice.
+“In cryptography, strong becomes weak, and you need to remove the old and bring in the new,” says Davi Ottenheimer, creator of the [PQ]probe tools, which track post-quantum cryptography preparedness. “If you have a lattice attack and it comes true, we have lattice cryptographers saying there’s a plan B, there’s a plan C. There are other options.”
+As an alternative to lattice-based systems, for instance, cryptographers have proposed post-quantum systems such as Hamming Quasi-Cyclic (HQC) and SPHINCS+.
+“Just as a practical matter of managing cryptography, you have to be agile,” Ottenheimer adds. “That doesn’t change with post-quantum.” Or, for that matter, in a world where AI is disturbingly good at math.
+Updated 11/30/2026 at 6:23 pm ET:  Five hours after this story originally published, Anthropic 
+published its paper
+, confirming that the focus of its research is in fact lattice-based encryption, as others in the cryptography community had speculated. “Today, we released a set of theoretical papers on lattice cryptography—a method of protecting data with extremely complex encryption, using math problems thought to be unsolvable even by quantum computers," reads a 
+post to Anthropic's X account
+. "This is part of our ongoing work on evaluating our models and on making cryptographic security harder to attack.”
+Anthropic also added that the results don't at present threaten even the post-quantum cryptography systems they apply to. “The results do not have practical, real-world consequences for today’s security systems,” Anthropic wrote. “We recommend continuing the transition to post-quantum cryptography, using hybrid setups and agile systems that can be switched quickly if flaws are found in any given method.”
+The Cryptography Incident Review Group also 
+published its own statement
+ agreeing with that analysis, along with its own recommendation that developers continue to implement ML-KEM and ML-DSA despite Anthropic's findings. “At present, the reported attack falls far short of compromising the current NIST standards, and delaying the transition would prolong reliance on existing systems that can be broken with far fewer quantum resources than this new attack requires,” the group's statement reads, referring to the National Institute of Standards and Technology, a US federal agency. “Researchers should continue to assess whether these or other techniques could threaten the standards’ intended security.”
+
+===== https://github.com/anthropics/formal-math/blob/main/lattices/README.md
+(status 200)
+Four papers on lattices: a Lean 4 formalization
+This folder holds four papers on lattice problems and lattice-based cryptography, and a Lean 4 formalization of their results.
+The results were discovered by an internal research Claude model. The formalization was written by AI models.
+Research artifact. Not maintained and not accepting contributions.
+The papers
+Paper
+Title
+Start at
+Main statements
+Further statements
+1
+Galactic quasi-polynomial quantum algorithms for integral and module lattices
+P01.lean
+81
+104
+2
+Approximate search SVP reduces to SIS and SIVP and, quantumly, to LWE and GapSVP
+P02.lean
+24
+35
+3
+A converse of the dual attack, and a quantum equivalence of SIVP and LWE at small noise rates
+P03.lean
+19
+35
+4
+Public-key encryption from GapSVP within Õ(n), classically: an adaptive reduction to decision LWE in dimension kn with exponential modulus
+P04.lean
+8
+16
+What is formalized
+The main theorems are stated in 
+PaperDefs/
+, under their printed numbers. They assume no conjecture and no published theorem: the cited results that the proofs use are formalized as well, with their proofs. Algorithms are programs of a quantum word RAM, defined in about 1,000 lines in 
+CryptoDefs/
+, and time is the number of its steps.
+What
+Stated in
+Checked by
+The main theorems: 132 statements
+PaperDefs/
+Comparator
+Intermediate theorems, remarks and detailed forms: 190 statements
+PaperDetails/
+Comparator
+The machine defines the standard P, BPP, PSPACE and BQP; simulations, oracles, resources: 63 theorems
+Challenge/Machine.lean
+Comparator
+The papers' lemmas, and that explicit programs execute the printed algorithms
+proof/QLStatement/
+, 
+proof/QL/
+lake build
+A good place to start is 
+PaperDefs/P01/Cases.lean
+, which states eight results on paper 1 in a few lines each. For example, one quantum program solves search Module-LWE in quasi-polynomial time, for every fixed rank, all large degrees, moduli above a polynomial bound and almost all square matrices:
+def
+ModuleLWETheorem
+ : 
+Prop
+ :=
+  ∃ program : QuantumProgram, ∃ c : ℕ, ∀ rank ≥ (
+1
+ : ℕ),
+    ∀ᶠ n : ℕ 
+in
+ largePowersOfTwo, ∀ noise ≥ 
+1
+, ∀ q ∈ Set.Icc (
+11
+ * rank * noise ^ 
+2
+ * n) (
+2
+ ^ n),
+      ForAllButFraction (
+2
+ ^ (-(n : ℝ) / (
+240
+ * rank))) fun A : Fin rank → Fin rank → Fin n → Fin q =>
+        program.SolvesEveryInstance (moduleLWE A noise) (told := [n, rank, rank])
+          (time := 
+2
+ ^ (c * rank ^ 
+8
+ * n.log2 ^ 
+2
+))
+The results are asymptotic, and the algorithms are not practical for the parameter sets of ML-KEM and ML-DSA.
+Not formalized, or formalized weaker than printed
+Running times count steps of the machine, so some bounds differ from the printed ones by logarithmic factors. That a program executes a printed algorithm means that it records the printed values and makes the printed calls and random choices, in order. Where a paper cites a subroutine without giving it, the programs use one of ours. Two remarks, one heuristic and one with open questions, are not formalized, and Remark 7.17 of paper 4 is conditional on an open question, as in the paper. 
+docs/departures.md
+ lists the differences between the Lean statements and the text.
+How to check it
+With 
+elan
+ installed, in this folder:
+lake exe cache get
+lake build
+lake env lean scripts/PrintAxioms.lean
+The build takes a little over an hour on 12 cores, with 12 GB of memory and 21 GB of disk. Only 
+Challenge/
+ contains 
+sorry
+. The last command prints the axioms behind each compared theorem: 
+propext
+, 
+Classical.choice
+ and 
+Quot.sound
+.
+The fuller check is 
+Comparator
+ (
+bash ../.github/scripts/comparator-check.sh
+, on Linux). It verifies that 
+Solution/
+ proves exactly the statements of 
+Challenge/
+, from these three axioms, and replays the proofs in Lean's kernel and in the independent kernel 
+nanoda
+. Its three configurations take about 60, 40 and 5 minutes and up to 14 GB of memory.
+What a reader has to trust:
+ the statements and the definitions that they use (
+CryptoDefs/
+, 
+PaperDefs/
+, 
+PaperDetails/
+, 
+ConsistencyDefs/
+, Mathlib), 
+Challenge/
+, the configuration files, and the checkers; for the last row of the table above, also the statements in 
+proof/
+. That the statements say what the papers say is for the reader to judge; AI readers have compared them with the text.
+Security.
+ Building downloads the Lean toolchain, Mathlib and Mathlib's compiled files, and compiling Lean code runs its tactics and macros with the rights of your user.
+How the files are laid out
+Path
+What it holds
+papers/
+the four papers
+CryptoDefs/
+the machine, resources and problems
+ConsistencyDefs/
+Turing machines, circuits and classes, against which 
+Challenge/Machine.lean
+ holds the machine
+PaperDefs/
+the main theorems
+PaperDetails/
+the further statements
+Challenge/
+, 
+comparator-*.json
+one theorem for each statement, with 
+sorry
+ in place of its proof; which theorems Comparator compares
+Solution/
+one file for each file of 
+Challenge/
+, which imports the proofs and adds nothing
+proof/Crypto/
+the library on the machine: a language, its compiler, circuits
+proof/CryptoConsistency/
+the proofs of the theorems on the machine; end theorems in 
+Theorems/
+proof/QLStatement/
+the full statements, with the printed algorithms
+proof/QL/
+the proofs: mathematics (
+Tactic/
+ to 
+Lattice/
+), computation (
+Tree/
+ to 
+Quantum/
+), 
+Algo/
+, 
+Crypto/
+, 
+Cited/
+, one folder for each paper; 
+Papers/
+ has nearly all compared theorems, 
+Named/
+ the theorems on named programs
+proof/CryptoMeta/
+, 
+proof/QLMeta/
+tactics and programs on terms that import Lean alone; Lake compiles them to native code (untrusted)
+docs/departures.md
+where the Lean statements differ from the papers
+docs/INDEX.md
+the papers item by item
+scripts/PrintAxioms.lean
+prints the axioms behind the compared theorems
+QL.P04.Corollary_1_4a
+ is Corollary 1.4 (a) of paper 4, and 
+QL.P04.corollary_1_4a
+ says that it holds. 
+docs/INDEX.md
+ leads from a printed number to the Lean declarations. 
+proof/QLStatement/README.md
+ explains the statements on explicit programs, the marks in doc comments and the keys of cited works. In the documents, a path that begins with 
+QL/
+, 
+QLStatement/
+, 
+Crypto/
+ or 
+CryptoConsistency/
+ is a file of 
+proof/
+.
+License
+Apache 2.0; see 
+LICENSE
+ and 
+NOTICE
+.

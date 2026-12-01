@@ -1,0 +1,206 @@
+===== https://www.publickey1.jp/blog/26/awsproject_c2ailean.html
+(status 200)
+×
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+2026年12月1日
+Amazon Web Servicesは、米ラスベガスで11月30日から開催中の年次イベント「AWS re:Invent 2026」で、AIエージェントと数学的な論理の検証を用いて、非常に稀にしか発生しないようなバグであっても発見し修正する「
+Project C2
+」（Project Code Confidence）を
+発表しました
+。
+最先端のAIエージェントは、これまで人間では見逃してしまっていたようなコードのバグを発見する高い能力を備えるようになりました。
+しかし、特に分散環境でのトランザクション処理やマルチコアプロセッサにおけるマルチスレッドコードなどの複雑な処理においては検証すべき実行順序のケースが爆発的に増加するため、人間はもちろん、最先端のAIエージェントであっても十分なチェックは現実的に困難です。
+AWSが発表したProject C2はこうした課題に対処するために、AIエージェントと数学的な論理の検証を組み合わせた新たな手法（同社はこれを「Neurosymbolic AI」と呼んでいます）によるソリューションです。
+Project C2はAIにLeanを生成させてコードを検証する
+デベロッパーキーノートに登壇したAWSのVP and Distinguished EngineerであるMarc Brooker氏は、Project C2の仕組みを次のように説明しました。
+An AI agent works out what the code should do from the code itself, from the promises that its documentation makes and what customers expect of this kind of product. 
+AIエージェントは、コード自体とドキュメントが掲げる仕様（約束事項）、そしてお客様がこの種の製品に期待する内容から、そのコードが本来どのように動作すべきかを割り出します。
+The a then writes a program in alean a mathematical a programming language for mathematical proof that formally describes what the code should do. 
+次に、数学的証明のためのプログラミング言語であるLeanで、コードがなすべき挙動を形式的に定義したプログラムを記述します。
+Then it tries to prove that the code and the lean program do the same thing using a technique called bounded model checking a kind of bread first search. 
+そして、一種の幅優先探索（breadth-first search）手法である境界付きモデル検査（bounded model checking）を用いて、Leanのプログラムと実際のコードが同じ挙動をするか、その証明を試みるのです。
+論理的に正しい処理が記述されたLeanのコードと実際のコードの挙動が同じであれば、コードの処理も正しいことが証明されるわけです。
+ただし、Leanコードと実際のコードの挙動に違いがある場合、コードにバグがあるケースだけでなく、仕様の方にバグが見つかることもあります。
+いずれのケースでも見つかったバグを修正をして、また両者の挙動を比較するということを繰り返します。
+そして残ったバグが潜在的にコードに存在するバグとなるわけです。
+AIエージェントがテストを書いてバグの存在を確定させる
+次の段階でAIエージェントがテストコードを書くと、Brooker氏は次のように説明します。
+So next, the agent writes real tests against real code to show that each bug exists. With these tests in hand, it writes fixes for the bugs and checks that each fix solves the problem. 
+次の段階として、AIエージェントは実際のコードに対してテストコードを作成し、それぞれのバグが確かに存在することを実証します。そのテストを手がかりにバグの修正案が作成され、修正によって問題が確実に解決されたことを確認するのです。
+AWSは過去1カ月でこのProject C2によってAmazon Aurora、Amazon DynamoDB、Amazon EC2のバグを発見し修正したとのことです。
+さらに、広く使われている22のオープンソースデータベースやストレージシステムにも適用したところ、競合状態やスレッドセーフの問題、分散システムの整合性などを含む再現可能な約800件のバグを発見したことも紹介されました。
+「Project C2を使うことで、速度と品質のどちらかではなく、両方を得ることができる。その上、バグを見つけるだけでなく、バグがないことも証明できるのだ」（Brooker氏）
+Project C2は現時点では特定の顧客向けに提供されており、今後順次アクセスできる顧客の拡大を計画しているとのことです。
+AWS re:Invent 2026関連記事
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+あわせて読みたい
+AWS
+クラウド
+ソフトウェアテスト・品質
+機械学習・AI
+開発ツール
+≪前の記事
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+タグクラウド
+クラウド
+AWS
+ / 
+Azure
+ / 
+Google Cloud
+クラウドネイティブ
+ / 
+サーバレス
+クラウドのシェア
+ / 
+クラウドの障害
+コンテナ型仮想化
+プログラミング言語
+JavaScript
+ / 
+Java
+ / 
+.NET
+WebAssembly
+ / 
+Web標準
+開発ツール
+ / 
+テスト・品質
+アジャイル開発
+ / 
+スクラム
+ / 
+DevOps
+データベース
+ / 
+機械学習・AI
+RDB
+ / 
+NoSQL
+ネットワーク
+ / 
+セキュリティ
+HTTP
+ / 
+QUIC
+OS
+ / 
+Windows
+ / 
+Linux
+ / 
+仮想化
+サーバ
+ / 
+ストレージ
+ / 
+ハードウェア
+ITエンジニアの給与・年収
+ / 
+働き方
+殿堂入り
+ / 
+おもしろ
+ / 
+編集後記
+全てのタグを見る
+Blogger in Chief
+Junichi Niino（jniino）
+IT系の雑誌編集者、オンラインメディア発行人を経て独立。2009年にPublickeyを開始しました。
+（
+詳しいプロフィール
+）
+Publickeyの新着情報をチェックしませんか？
+Twitterで ：
+ @Publickey
+Facebookで ：
+ Publickeyのページ
+RSSリーダーで ： 
+Feed
+最新記事10本
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+MCP仕様、今後のアップデートは3月と9月の半年ごとに定期的に行うと発表
+ゼロから新たにレンダリングエンジンやJavaScriptエンジンを開発するWebブラウザ「Ladybird」がアルファ版に到達。MacやLinuxで利用可能に
+さくらインターネットが大規模イベント開催。田中社長「日本から世界へ挑戦するためのデジタル基盤を支える」
+さくらのクラウド、新ネットワーク基盤、新データベースサービスなど投入。東京リージョン第三ゾーン新設も発表
+さくらインターネット、AIを月額固定料金で提供する「シンプルAI」発表、システムへの組み込み用途を想定
+さくらインターネット、AWSやAzureなど他クラウドをバックアップ可能な新ストレージ「Object Storage Suite」（OS2）発表
+MCPに新機能「Skills over MCP」登場。ツールとの接続だけでなく使い方のスキルもMCP経由で提供
+「Google Workspace MCPサーバ」と「Google Workspace CLI」が正式版としてリリース
+Feed / RSS
+X/Twitter
+Facebook
+About us
+Publickeyについて／運営者について
+お問い合わせ
+広告について
+プライバシーポリシー
+読者が安心して記事を読めるようにするための取り組みについて
+
+===== https://www.aboutamazon.com/news/aws/aws-project-c2-finds-bugs-ai-models-miss
+(status 200)
+Key takeaways
+Project Code Confidence (Project C2) combines large language models with automated reasoning to find hard-to-find bugs.
+AWS
+ found over 800 bugs across 22 popular open source projects and shared fixes with maintainers.
+AWS is opening Project C2 to select customers, with plans to expand access over time.
+For us to realize a future with billions of agents, every single system the internet runs on needs to be more resilient. That’s why today we’re sharing details of a new approach to finding bugs we’ve been testing at AWS that combines 
+agentic AI
+ with the precision of 
+automated reasoning
+, a field of computer science that uses mathematical logic to prove, disprove, or analyze system behaviors. Together, these two technologies can help us solve problems a model can’t solve alone.
+We’ve tested this approach on 22 popular pieces of open source software and found over 800 bugs spanning everything from complex race conditions to thread-safety issues. Left unaddressed, these bugs could be as minor as losing a few bits of data or as major as taking an entire system offline. We’re also applying it to some of our most business-critical services, including Amazon Aurora, Amazon DynamoDB, and Amazon Elastic Block Store (Amazon EBS), to improve the resiliency of our systems.
+We think every organization could benefit from this approach to finding bugs. However, we want to do this in a thoughtful manner. That’s why we’re excited to announce Project C2, which opens access to this technique to a limited number of customers, with plans to expand as we get companies onboarded. Project C2 uses automated code reasoning to find bugs that even the most advanced AI models aren’t finding. You don’t need to be an expert in AI or automated reasoning to use Project C2, and it can help you examine anything from a single library to an entire distributed system. Customers interested in getting access to Project C2 can sign up 
+here
+.
+How much damage can these bugs do?
+Back in 2015, we observed a one-in-a-million chance error happened a few times a second on AWS. It wasn’t that we calculated the odds incorrectly. It was that even a one-in-a-million occurrence can happen a thousand times if given a billion chances. That’s because even small chance occurrences become much more common at scale. Fast-forward a little over 10 years, and those one-in-a-million chance errors happen thousands of times a second, and with agents, we can expect a massive increase.
+These subtle bugs are hard to find and fix. While they aren’t the software vulnerability bugs that you hear bad actors using to compromise a system or steal data, they’re still just as important to address.
+Our work has also shown that these bugs tend to be concentrated in the code that handles errors and failures. This makes them even more important. Distributed systems are widely used because they are designed to tolerate errors and failures, such as the failure of individual hardware components, bugs in other software, or even operational mistakes. These code paths are exercised less frequently, but when they are exercised, they are extremely important to delivering the core value of the systems they support.
+Fixing subtle bugs is also becoming more important as more AWS customers 
+automate their daily operations
+ with agentic AI. Reducing bug density and increasing software reliability is key to making it easier to automate operations at scale. 
+What today’s best models miss and why
+Did you know that if you shuffle a deck of cards well, it’s likely you’ll end up with a deck that’s in an order that nobody has seen before, and nobody will see again? That’s because there are 8x10
+67 
+ways to order a deck of cards. That’s an 8 followed by 67 zeroes. 
+Distributed, concurrent, and multithreaded systems operating at massive scale are a lot like that deck of cards, and that makes them a magnet for rare events. Paxos, a distributed systems protocol to get multiple machines to agree on a value, can process a single round of agreement between three machines in over 90,000 unique orders. Once you allow for lost packets, retries, duplicates, and other unusual circumstances, that number grows exponentially. It’s not possible for a human developer, or even a cutting-edge AI model, to consider all those possible orders, but it is something that mathematics is particularly good at solving.
+Our experience suggests that, even with frontier models, agents are not able to diagnose and fix the issues caused by subtle distributed systems bugs. That’s because there are simply too many variables, and too many different orders, to consider. Combining neural models with mathematical tools, like the 
+Lean theorem prover
+, allows us to check millions or billions of cases and reason about them automatically. That works because we’re not simply trying every order but creating a model-written proof of what can happen under every possible order. Just like we can know that a proof of Pythagoras’s theorem is correct without trying every possible triangle, the proofs this approach writes can generalize to all orderings without trying them all. Most existing tools rely on either known patterns, like static analysis and security scanners, or an AI model’s raw judgment, like AI code review, coding agents, and AI security agents. However, with billions or more test cases to cover, it’s not surprising that they miss edge cases. 
+Project C2 takes a different approach to code review entirely. The approach works by reading the code and supporting documentation to build an understanding of what the system 
+should 
+be doing. Then, it attempts to prove that the system as built is working as it should. When it finds mismatches between the implementation and intent, one of two things is true: either its intent is mistaken and it needs to loop around again and improve it, or it has found a real bug. Once we find a bug, the system builds a test that exercises that bug in the real implementation, showing that it exists and isn’t just based on a misunderstanding. It then rates the severity of the bug, followed by developing, testing, and even proving the correctness of a fix.
+With Project C2, we’ve leaned into our more than 10 years of experience 
+applying automated reasoning at scale
+ to significantly simplify this process into a service that any company can use, adding features like retries, guardrails, and parallelization to be more compute efficient, along with optimizations at every layer to further improve performance.
+Real bugs in widely used projects
+With Project C2, we’re finding bugs in both distributed systems and single-system code, especially multithreaded and concurrent code. For example, we scanned a performance profiling library that is popular in the Rust community, and found nine local thread-safety bugs, including a bug that could cause the reporting thread to panic and later data to be lost. We have found similar bugs in popular open source database and storage engines, even within the context of a single machine (and sometimes when experiencing no failures). 
+To better understand what these bugs look like, let’s look at examples of two real projects.
+For our first example, we look at a popular open source in-memory database. To ensure data persists after a reboot, this database logs all of the work that it has done on a particular node. After each write to this log, it asks the operating system to make sure that data is saved to disk. If this process fails, indicating that the operating system was not able to durably write the information down, the database sets an error flag and refuses all further writes. 
+Using Project C2, we found a case where a background process can retry this check when it fails and clear the error flag if it succeeds the second time. Once the flag is cleared, the database node can continue to accept writes. However, due to a subtlety in how this system works on operating systems like Linux, the second attempt doesn’t mean “all data is now on disk”; it means “all new data 
+after
+ the failed first try is now on disk.” Now when the server reboots, critical data may be lost.
+For our second example, we look at a widely deployed open source distributed key-value store, built on the Raft consensus protocol, that sits underneath a lot of cloud infrastructure. Like many services that help multiple computers coordinate, it lets a server reserve a resource, like a task, role, or piece of data, for a set amount of time, using what are called leases. A server creates a lease with a time limit, attaches a claim to a specific resource, and keeps it active by regularly checking it. If the server stops checking in, the lease expires and its claim is deleted. This all works based on a simple promise: if you keep checking in on your lease, your claim won’t disappear before time runs out.
+In this system, one computer, the “leader,” is designated to handle expired leases. The leader finds a batch of expired leases, double-checks that it is still the leader once per batch, and proposes to revoke each one. If the leader loses its status while handling a batch of leases, it keeps working through the batch. The new leader may have handed these leases to new owners with new time limits, but the old leader may still revoke leases from those servers because it is operating with old data. This is a distributed version of a classic 
+time-of-check to time-of-use (TOCTOU) bug
+, which could have been avoided if the old leader checked if it really was still the leader before taking action. This bug can lead to arbitrary bad behaviors in the cluster it manages. For example, a cluster that was expected to have one payment processor could have two, leading to double-charging customers.
+Our point isn’t to pick on these high-quality projects. It’s to highlight the subtlety of these bugs. We have run this on hundreds of codebases and found similar bugs in nearly all of them. With all of the bugs we have reported, we have included detailed reproductions (often including automated tests) and tested patches which fix these issues.
+Where do we go from here?
+We see this approach as one way we’re going to continue raising the bar on reliability across AWS. However, our customers don’t just operate on AWS, and making a stronger, more resilient internet benefits everyone.
+We’re excited to put Project C2 in the hands of customers, and we’re just getting started. Over the coming months, we’ll add more automated reasoning techniques spanning everything from bug finding to regression testing. It has never been a more exciting time for builders as technologies like Project C2 reshape our understanding of what’s possible, and we’re excited to see where the industry goes next.
+For more details, visit:
+Project C2 page
+Get the latest on everything announced at 
+re:Invent
+ with the 
+AWS re:Invent News Brief
+.
+Latest stories from AWS re:Invent
+AWS re:Invent 2026: AI innovations, AWS news and launches
+Launch in under a minute, scale to millions with AWS Amplify
+Kiro launches a shared, self-learning AI workspace to help teams ship software faster
+Amazon Connect Customer adds new AI capabilities to tackle complex support cases
