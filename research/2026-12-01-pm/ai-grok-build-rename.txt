@@ -1,0 +1,510 @@
+===== https://www.techno-edge.net/article/2026/12/01/5859.html
+(status 200)
+SpaceXSIは11月30日（現地時間）、AIコーディングツール「Cursor」の名称を「Grok Build」に変更したと発表しました。SpaceXSIとCursorのコーディング製品を1つのブランドに統合するもので、Cursorはデスクトップアプリ版のGrok Buildに、従来のGrok Buildはターミナル版「Grok Build TUI」になります。同社は、IDE（統合開発環境）、エージェントのセッション、他社製モデルの利用は従来どおり動作すると説明しています。
+Grok Buildは、ソフトウェア開発の作業をAIエージェントに指示し、その結果を人が確認するための開発ツールです。SpaceXは8月にCursorの買収を完了しており、今回の改名で、チャットの「Grok」、コーディングの「Grok Build」、知識労働向けの「Grok Bot」、開発者向けの「Grok API」、コードリポジトリの「Grok Origin」という製品構成に整理しました。
+改名と同時に、同社はエージェントへの指示と管理を担う画面「Agents Window」を全面的に書き直しました。新しい画面は起動が速く、メモリ使用量が少なく、応答性は3倍になったと同社は説明しています。長いエージェントとの会話を切り替える操作は、従来は最大で数秒を要していましたが、新バージョンではほぼ即時に完了するとしています。新しいAgents Windowは同日からオープンベータとして提供し、今後数週間で対象を拡大します。
+特徴は2つです。1つは、負荷の高い処理を別のワーカースレッドへ移し、画面描画を担う部分が利用者の操作へ即座に応答できる構成に改めたこと。もう1つは、Agents WindowをIDEが基盤とするVS Codeの内部構造から切り離し、数十から数百のエージェントを並列で管理する用途に合わせて設計し直したことです。ウェブ版も同じ基盤で動作します。同社は、この書き直し自体をGrok Buildの共同作業機能「Projects」で実施し、当初は数か月を見込んでいた作業を数週間で完了したと説明しています。
+ターミナル版のGrok Build TUIは、従来の画面を維持したまま、内部をCursorのエージェント実行基盤の改良版に置き換えました。Anthropic、Google、オープンモデルの利用に対応し、大きな作業を分割して数百のエージェントで並列に実行し、検証と報告までを自動化する機能や、セッションをまたいで学習内容を引き継ぐメモリ機能、サブエージェント同士が直接やり取りする機能を追加しています。
+他社ツールからの移行手段も用意しました。「/import-claude」コマンドはClaude Codeの設定（権限、環境変数、MCPサーバー、フック）を取り込み、「/resume-claude」「/resume-codex」はClaude CodeやCodexの過去のセッションをGrok Build上で再開します。
+既存の利用企業に影響する変更は1点です。Slack、GitHub、Linear、Jiraなどで「@Cursor」と指定してエージェントを呼び出している場合、12月7日以降は「@Build」への切り替えが必要です。コマンドラインとAPIによる自動化は、変更なしで動作を継続します。
+
+===== https://gamemakers.jp/article/2026_12_01_152436/
+(status 200)
+ニュース
+「Cursor」が「Grok Build」に名称変更。ターミナル版ではClaude CodeやCodexで進めていたセッションを再開可能になった
+2026.12.01
+ニュース
+AI
+この記事をシェア！
+この記事の3行まとめ
+SpaceXSIが「Cursor」の名称を「Grok Build」に変更。11月30日（現地時間）に発表
+エージェントとの作業に使う画面「Agents Window」を作り直し、オープンベータ版として提供
+ターミナル版「Grok Build TUI」は、Claude Codeの設定の取り込みと、Claude Code・Codexのセッションの再開に対応
+SpaceX Super Intelligence
+（SpaceXSI）は2026年11月30日（現地時間、以下同）、プログラミング支援AIツール「
+Cursor
+」を「
+Grok Build
+」に統合すると
+発表
+しました。
+IDE、エージェントのセッション、他社製のAIモデルは、これまでどおり使えます。
+（画像は
+ニュースリリース
+より引用）
+CursorはGrok Buildのデスクトップアプリです。SpaceXSIの「Grok Build TUI」は、デスクトップアプリと対になるターミナル版の製品で、Cursorの
+エージェントハーネス
+と、AnthropicやGoogleなど他社製のモデルが組み込まれました。
+SpaceXは8月にCursorの買収を完了しており、AIモデル「Grok」を開発するSpaceXSIは、製品の名前を「Grok」に揃えています。
+Grokの名前に揃えられた5つの製品（画像は
+ニュースリリース
+より引用）
+SlackやGitHub、Linear、Jiraなどで「@Cursor」と書いて呼び出していた場合は、12月7日から「@Build」に切り替えます。また、コマンドラインやAPIからエージェントを呼び出す自動処理は、書き換えずにそのまま動きます。
+作り直された「Agents Window」
+Grok Buildのデスクトップアプリでは、エージェントとコーディングするための画面「
+Agents Window
+」を全面的に書き直しました。
+読み込みが速くなってメモリの使用量も減り、操作への反応は3倍の速さに。長いチャット同士を切り替えるときも、これまでは最大で数秒かかっていましたが、ほぼ待たずに済みます。
+新しいAgents Windowは、IDEが使うVS Codeの内部構造に頼らず、数十から数百のエージェントを並行して管理する前提で設計されています。オープンベータ版として公開中で、今後数週間でより広く提供される予定です。
+（画像は
+動画
+のスクリーンショット）
+Agents Windowとは別に、直近の数週間で加わった機能。複数人で使えるよう作り直された「Projects」のほか、「Apps」「Agents SDK」「Computer use」（画像は
+ニュースリリース
+より引用）
+ターミナル版「Grok Build TUI」
+Grok Build TUIは、画面をこれまでどおりに保ちつつ、内部でCursorのエージェントハーネスの改良版を使っています。大きな作業を自動で分けて数百のエージェントで並行して進める「workflows」や、ノートPCで始めたセッションをモバイルアプリから操作できる「Remote control」なども加わりました。
+Claude Codeの設定は、「/import-claude」コマンドで一度に取り込めます。「/resume-claude」「/resume-codex」コマンドを使えば、Claude CodeやCodexで進めていたセッションを、Grok Buildで再開できます。
+（画像は
+ニュースリリース
+より引用）
+詳細は
+ニュースリリース
+をご確認ください。
+「Cursor is now Grok Build」ニュースリリース
+関連記事
+ニュース
+「Google Antigravity」の利用規約が改訂。ほかのAIエージェントのハーネスからツールやサブエージェントとして呼び出せると明記
+2026.12.01
+ニュース
+AIポーズ補助や物理演算に特化した3Dアニメーションツール「Cascadeur 2026.3」公開。今週のゲーム開発関連ツールまとめ
+2026.11.28
+ニュース
+Maxonが3Dアセット生成AIツール群をリリース。ZBrushやCinema 4Dと連携もできる「Maxon Plus」提供開始
+2026.11.27
+ニュース
+Anthropicの自律型AIエージェント「Claude Duet」、日本でも提供開始。ユーザーの指示を待たず、メールなど外部アプリと連携し自らタスクを実行
+2026.11.27
+ニュース
+MCP公開から2周年！MCPサーバーでスキルも配布できる「Skills over MCP」が、Claudeでパブリックベータとして登場
+2026.11.25
+ニュース
+AIモデル「Gemini 4 Hydrogen」、「Google Antigravity」無料プランでも利用可能に。「Gemini 4 Argon」「Gemini 3.8 Flash」などはAntigravityでの提供が11/30に終了
+2026.11.24
+注目記事ランキング
+2026.11.24 - 2026.12.01
+全体
+ニュース
+注目記事
+ゲームづくりの知識
+ゲームの舞台裏
+クリエイティブ
+お役立ち情報
+1
+「ニンテンドーアカウント」の基盤をサービス停止なしでリプレイス。認証認可コンポーネントをJavaで再構築した事例、ニンテンドーシステムズが解説
+2
+AIモデル「Gemini 4 Hydrogen」、「Google Antigravity」無料プランでも利用可能に。「Gemini 4 Argon」「Gemini 3.8 Flash」などはAntigravityでの提供が11/30に終了
+3
+Anthropicの自律型AIエージェント「Claude Duet」、日本でも提供開始。ユーザーの指示を待たず、メールなど外部アプリと連携し自らタスクを実行
+4
+オープンソースのレトロRPG向けゲームエンジン「Eldiron」、v0.96.0がリリース。PNG画像で立体的なシーンを作れる「2Dアイソメトリック」などが実装
+5
+香川県高松市の商店街で「ゲームのお祭り」が開催！“うどんゲーム”も試遊できた「SANUKI X GAME 2026」をレポート
+1
+「ニンテンドーアカウント」の基盤をサービス停止なしでリプレイス。認証認可コンポーネントをJavaで再構築した事例、ニンテンドーシステムズが解説
+2
+AIモデル「Gemini 4 Hydrogen」、「Google Antigravity」無料プランでも利用可能に。「Gemini 4 Argon」「Gemini 3.8 Flash」などはAntigravityでの提供が11/30に終了
+3
+Anthropicの自律型AIエージェント「Claude Duet」、日本でも提供開始。ユーザーの指示を待たず、メールなど外部アプリと連携し自らタスクを実行
+4
+オープンソースのレトロRPG向けゲームエンジン「Eldiron」、v0.96.0がリリース。PNG画像で立体的なシーンを作れる「2Dアイソメトリック」などが実装
+5
+無料でも使えるゲームエンジン「NeoAxis Engine」が更新。macOS・iOS・Web向けにもビルド可能になり、Vulkanもサポート
+1
+香川県高松市の商店街で「ゲームのお祭り」が開催！“うどんゲーム”も試遊できた「SANUKI X GAME 2026」をレポート
+2
+『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】
+3
+国内ゲームデベロッパー 一覧
+4
+「第四境界」総監督・元『ドラクエ』ディレクターの藤澤氏が語る、未開拓ジャンルの切り開き方。名前のない概念を自ら定義して世に送り出す【CEDEC+KYUSHU 2026】
+5
+商用利用OKなフリーフォント20選：ドットスタイル・ピクセルスタイル編
+1
+タイツ越しに透ける肌や、角度ごとの光沢の変化も再現。Unity 6.5でのレンダリング手法をサムザップが記事で解説
+2
+元Epic GamesのUXディレクターが教える「脳のメカニズム」から導くゲームデザイン。書籍『ゲーマーズ・ブレイン 2.0』、ボーンデジタルが12/14（月）に発売
+3
+ゲームづくりに役立つ無料&商用利用可能な素材サイトまとめ。3Dモデルやサウンド、フォントなどを一気に揃えよう
+4
+ゼロから分かるBlender講座 Vol.01――キャラクターモデルを自作してゲームエンジンで動かすまでの最短チュートリアル
+5
+HoudiniのVFXを学べる700本以上の講座動画が無償配信中。2027年2月まで視聴・ダウンロード可能
+1
+『学園アイドルマスター』UI演出はUnity拡張の内製ツールで実装。画面越しでもキャラを間近に見せる技法【CEDEC+KYUSHU 2026】
+2
+「第四境界」総監督・元『ドラクエ』ディレクターの藤澤氏が語る、未開拓ジャンルの切り開き方。名前のない概念を自ら定義して世に送り出す【CEDEC+KYUSHU 2026】
+3
+Unity 6.7やUnity 7以降の新機能・改善をまとめて紹介。最新のUnityロードマップが語られた講演をレポート【Unite Tokyo 2026】
+4
+足の指のホクロはモデリングし、モーション担当者は9割を手付け。『ゼンレスゾーンゼロ』の新エージェント「サンブリンガー」、制作過程が動画で語られる
+5
+「Unity 7」でゲーム開発はどう変わる？ GameObjectとECSの統合、URPの新GI、AIワークフローなど展望が語られた基調講演をレポート【Unite Tokyo 2026】
+1
+フォートナイト クリエイティブとUEFNで使える仕掛け一覧
+2
+まるで『マイクラ』？ボクセル地形を生み出す無料アセット「VoxelPlugin Free」で”地形を掘ったり積み重ねたり”して遊んでみよう
+3
+『フォートナイト』で動く本格的なゲームが作れるツール「UEFN」とは？従来のクリエイティブモードから進化したポイントを一挙紹介！
+4
+YouTuber・ドズル氏がゲームの企画書に初挑戦！配信映えするゲームはこう作れ！――空想企画会議 ドズル編【前編】
+5
+【2022年5月版】今から始めるフォートナイトの「クリエイティブ」モード――プレイ開始から基本的な操作方法まで解説
+1
+香川県高松市の商店街で「ゲームのお祭り」が開催！“うどんゲーム”も試遊できた「SANUKI X GAME 2026」をレポート
+2
+『バイオハザード レクイエム』『モンスターハンターストーリーズ3』の開発技術も解説。「CAPCOM オープンカンファレンス RE:2026」、講演動画とスライド資料を追加公開
+3
+国内ゲームデベロッパー 一覧
+4
+商用利用OKなフリーフォント20選：ドットスタイル・ピクセルスタイル編
+5
+ゲームづくりに役立つ無料&商用利用可能な素材サイトまとめ。3Dモデルやサウンド、フォントなどを一気に揃えよう
+VIEW MORE
+連載・特集ピックアップ
+西川善司が語る“ゲームの仕組み”
+西川善司が語る“ゲームの仕組み”の記事をまとめました。
+ゼロから分かるBlender講座
+Blenderを初めて使う人に向けたチュートリアル記事。モデル制作からUE5へのインポートまで幅広く解説。
+アークライト野澤流ボードゲームを作るには【全7回】
+アークライトの野澤 邦仁（のざわ くにひと）氏が、ボードゲームの企画から制作・出展方法まで解説。
+ゲーム制作定番の○○
+ゲーム制作の定番ツールやイベント情報をまとめました。
+CEDECレポート
+CEDECで行われた講演のレポートをまとめました。
+Unreal Festレポート
+UNREAL FESTで行われた講演のレポートやインタビューをまとめました。
+GDCレポート
+GDCで行われた講演などのレポートをまとめました。
+CEDEC+KYUSHUレポート
+CEDEC+KYUSHUで行われた講演のレポートやイベントレポートをまとめました。
+GAME CREATORS CONFERENCEレポート
+GAME CREATORS CONFERENCEで行われた講演のレポートをまとめました。
+Indie Developers Conferenceレポート
+Indie Developers Conferenceで行われた講演のレポートやインタビューをまとめました。
+ゲームメーカーズスクランブル講演動画・資料
+ゲームメーカーズ スクランブルで行われた講演のアーカイブ動画・スライドやレポートなどをまとめました。
+東京ゲームショウレポート
+東京ゲームショウで展示された作品のプレイレポートをまとめました。
+BitSummitレポート
+BitSummitで展示された作品のプレイレポートをまとめました。
+ゲームダンジョンレポート
+ゲームダンジョンで展示された作品のプレイレポートをまとめました。
+「中国ゲーム市場」徹底攻略
+日本と文化が近い中国でゲームを展開するための知見を、LeonaSoftware・グラティークの高橋 玲央奈氏が解説。
+インディーゲームパブリッシャーに聞く！
+インディーゲームパブリッシャーの役割や活動内容などを直接インタビューします。
+イベントカレンダー
+VIEW MORE
+今日の用語
+ヘッドマウントディスプレイ（HMD）
+ヘッドマウントディスプレイ
+Head Mounted Displayの略称。頭部に装着するディスプレイ装置の総称で、ゴーグルやメガネを模した形状が多い。Meta QuestやHTC Vive、PlayStaion VRなどの没入型と、HoloLensやMagic Leapなどのシースルー型に大別される。左右の目に対してわずかに異なる映像を描画することで、視差効果を利用した立体的な表現を可能にする。
+VIEW MORE
+Xで最新情報をチェック！
+サイト内検索
+
+===== https://www.testingcatalog.com/cursor-becomes-grok-build-with-a-rewritten-agents-window/
+(status 200)
+SpaceXSI is retiring the Cursor name. Its AI coding products and Cursor now ship under one brand, Grok Build, after SpaceX completed its acquisition of Cursor in August. The Cursor desktop app becomes the Grok Build desktop app, and the existing Grok Build TUI becomes its companion terminal product. The IDE, agent sessions, and third-party models keep working as before.
+Today, Cursor becomes Grok Build.
+We also rewrote it from scratch. It’s 3-10x faster and uses less memory. 
+pic.twitter.com/RhEnATsj6i
+— Grok Build (@build) 
+November 30, 2026
+The biggest change is a 
+full rewrite of the Agents Window
+, the main interface for coding with agents. It loads faster, uses less memory, and is 3x more responsive, and switching between long agent chats, which used to take a few seconds, now feels instant. Heavy work moved into separate worker threads, and the window no longer sits on the IDE's VS Code internals, since it is built to manage dozens or hundreds of agents in parallel. 
+Grok Build on the web now runs on the same foundation. The team did the rewrite in Grok Build Projects and finished it in weeks, whereas the original plan called for months. The new Agents Window is in open beta today, with a broader rollout over the coming weeks.
+Today, Cursor becomes Grok 
+@Build
+I was a Cursor user long before I joined SpaceXSI, so I know what the name means to those of you who've been here since the early days.
+First, thank you so much for your support.
+Next, our name is changing, but our ethos is not.
+We're… 
+https://t.co/kubWoVWeQC
+— matt palmer (@mattyp) 
+November 30, 2026
+Recent additions include 
+Projects rebuilt for multiplayer
+, where teammates work with agents in a shared space with shared context, and Apps, which deploy a build as a hosted app shared by URL. An Agents SDK lets developers build their own agents and apps on the same foundation as Grok Build; computer use runs locally or on cloud VMs, and agents over SSH keep working with the laptop closed.
+The Grok Build TUI keeps its interface but now runs an improved version of Cursor's agent harness. It adds models from Anthropic, Google and open model makers, code mode and workflows that split large tasks over hundreds of parallel agents and return one report, 
+memory that lets agents learn from past sessions
+ and carry that knowledge forward, and direct agent-to-agent messaging. Remote control lets developers steer a laptop session from the Grok Build mobile app while commands still run locally. A /import-claude command brings over Claude Code settings, including permissions, environment variables, MCP servers, and hooks, while /resume-claude and /resume-codex pick up earlier sessions.
+We’re unifying the two brands under the Grok Build name and keeping the Cursor logo.
+The Cursor desktop app is now Grok Build. In the terminal, the Grok Build TUI runs Cursor’s agent harness.
+The IDE, cloud agents, and third-party models all work as before.
+— Grok Build (@build) 
+November 30, 2026
+Teams that tag @Cursor in Slack, GitHub, Linear, or Jira should switch to @Build starting December 7. Command-line and API automations that call the agent will keep working as written.
+The rename is part of a wider move to put every product under the Grok brand: Grok for chat, Grok Build for coding, Grok Bot for knowledge work, the Grok API, and 
+Grok Origin, an agent-first code repository
+. Looking to 2027, SpaceXSI says it is bringing more than 10 GW of compute online and launching its first Starmind satellite for space-based compute, which it expects to power smarter models and more capable agents in Grok Build.
+Sources and related context
+Grok Build product page
+: Related context: The official product page lays out Grok Build's cloud agents, model picker with Grok, Claude, GPT, Gemini and open-weight options, and its Slack, Teams, Linear and Jira integrations.
+Source
+
+===== https://thetrail.jp/news/cursor-renamed-grok-build/
+(status 200)
+この記事の要点
+Cursor は2026年11月30日、製品名を Grok Build に改めた。SpaceXSI と Cursor のコーディング製品を、この名前にまとめる。
+Cursor は Grok Build のデスクトップアプリになり、端末向けの Grok Build TUI には Cursor のエージェントの仕組みが入った。IDE、エージェントのセッション、他社のモデルは、これまでどおり使える。
+作り直した Agents Window は、同じ日からオープンベータで使える。Slack などで呼び出す名前は、12月7日から @Cursor が @Build に変わる。
+目次
+4
+何が発表されたか
+Cursor
+ は2026年8月、
+SpaceX による買収が完了
+した。
+Grok の発表
+によると、SpaceXSI と Cursor の製品と機械学習のチームは1つになり、ブランドを Grok にそろえる。発表には、5つの製品と役割を並べた図が載っている。
+Grok
+ は一般向けのチャット、Grok Build は開発者と企業のチーム向けのコーディングアプリ、Grok Bot は一般の知的作業を手伝う AI の同僚だ。Grok API は音声や画像などの製品、Grok Origin はエージェントを前提にしたコードの保管場所（リポジトリ）とされる。
+出典：Grok
+今回の版では、エージェントとコードを書く主な画面の Agents Window を一から書き直した。エージェントとは、指示を受けて作業を進める AI のことだ。発表によると、新しい Agents Window は読み込みが速く、使うメモリが少なく、操作への応答性は3倍になった。IDE（コードを書くためのアプリ）の VS Code の内部の仕組みの上には作っていない。ウェブ版の Grok Build も新しい Agents Window と同じ基盤で動く。
+発表はここ数週間に加えた機能として、チームで使う Projects、作ったものを URL で共有できる Apps、Agents SDK、デスクトップのアプリを操作する Computer use などを挙げている。TRAIL の年表では、それぞれ
+Projects をチームで使えるように
+、
+Cursor 内でアプリを作り公開する機能
+、
+Agent SDK の一般提供
+として記録している。
+端末向けの Grok Build TUI は、これまでの Grok Build TUI の画面を残し、その下で Cursor のエージェントの仕組み（agent harness）の改良版を動かす。Anthropic や Google の最新モデルと、オープンなモデルを端末から使える。大きな作業を分けて数百のエージェントで並行して進める code mode と workflows、過去のセッションから学ぶ dynamic memory も加わった。ノートパソコンで始めたセッションを、Grok Build のモバイルアプリから操作する remote control もある。発表には、端末で Grok Build TUI を開いた画像が載っている。
+出典：Grok
+ほかの開発ツールから移る手段も用意された
+。
+/import-claude
+ を実行すると、
+Claude Code
+ の権限、環境変数、MCP サーバー、hooks の設定を1回で移せる。
+/resume-claude
+ か 
+/resume-codex
+ を使うと、Claude Code や 
+Codex
+ の以前のセッションを Grok Build で続けられる。
+誰が、いくらで使えるか
+Slack、GitHub、Linear、Jira などのアプリで @Cursor と書いてエージェントを呼んでいる人は、12月7日から @Build に切り替える。
+コマンドラインや API からエージェントを呼ぶ自動処理は、書き換えなくても動く
+。
+公式の料金ページ（Models & pricing）は、Grok Build を The X Subscription の一部として売ると説明している。Grok、Grok Build、X をまとめた1つの契約だ。TRAIL が2026年11月4日に確かめた料金は、Plus が月$8、Premium が月$30、Super が月$100、Ultra が月$200で、無料の Free もある。料金ページによると、料金は税別だ。有料プランには、Grok と Grok Build で共有する利用枠が週ごとに付く。
+Claude や Gemini などの他社のモデルは、Premium 以上のプランで、API の定価を前払いのクレジットから払って使う
+。旧プランの Pro、Pro+、Start などはこれまでどおり使える。
+まだ分からないこと
+日本語での扱いについて、発表は触れていない。Grok Build TUI を使えるプランと、Cursor CLI のこの先の扱いも書かれていない。新しい Agents Window がいつ一般提供になるかも示されていない。
+次に見るもの
+発表によると、新しい Agents Window はこの先数週間で、より広い範囲に提供される。
+年表で見ると：
+Cursor
+ の節目と更新
+年表を見る
+16日
+1日
+4日
+20日
+2026.10.20 エージェントを作る Agent SDK を一般提供
+2026.10.20
+エージェントを
+作る Agent…
+エージェントを作る Agent…
+2026.11.05 Cursor 内でアプリを作り公開する機能
+2026.11.05
+Cursor 内で
+アプリを作り…
+Cursor 内でアプリを作り…
+2026.11.06 エージェントと声で話す Voice chat
+2026.11.06
+エージェントと
+声で話す Vo…
+エージェントと声で話す Vo…
+2026.11.10 Projects をチームで使えるように（ベータ）
+2026.11.10
+Projects を
+チームで使え…
+Projects をチームで使え…
+2026.11.30 Cursor を「Grok Build」に改称
+2026.11.30
+Cursor
+を「Grok B…
+Cursor を「Grok Build…
+TRAIL の年表（重要度2以上）から作成。
+2026.11.30
+ まで。
+この記事を共有
+X でシェア
+共有
+リンクをコピー
+出典
+Cursor is now Grok Build
+Grok
+Models & pricing
+Grok Build
+
+===== https://grok.com/news/cursor-is-now-grok-build
+(status 200)
+Watch
+0:00
+ / 
+0:00
+Sound
+Today, we’re bringing SpaceXSI’s and Cursor’s AI coding products together under one name: Grok Build.
+Cursor becomes the Grok Build desktop app, with improved performance and new features to help teams collaborate. The Grok Build TUI becomes its companion terminal product, now with Cursor’s agent harness and third-party models built in. The core app experience is unchanged: the IDE, your agent sessions, and third-party models all work as they did before.
+In August, SpaceX completed its acquisition of Cursor, bringing the SpaceXSI and Cursor teams under one roof. We’ve brought our product and ML teams together, and as one team, we’re unifying our brand under Grok:
+Grok:
+ general chat assistant
+Grok Build:
+ coding app, built for developers and enterprise teams
+Grok Bot:
+ AI teammates for general knowledge work
+Grok API:
+ products for voice, image, and more
+Grok Origin:
+ agent-first code repository
+Grok
+General chat assistant
+Grok Build
+Coding app, built for developers and enterprise teams
+Grok Bot
+AI teammates for general knowledge work
+Grok API
+Products for voice, image, and more
+Grok Origin
+Agent-first code repository
+Repositories
+billing
+Unify invoice totals
+One tax helper
+Drop legacy rounding
+web
+Usage dashboard
+Unify invoice totals
+Fold the three invoice totals into one helper.
+Ran
+pnpm test · 48 passed
+2
+Files
+ Changed
+Review
+totals.ts
++
+24
+−61
+invoice.ts
++
+3
+−18
+Unify invoice totals
+Fold the three invoice totals into one helper.
+Ran
+pnpm test · 48 passed
+2
+Files
+ Changed
+Review
+totals.ts
++
+24
+−61
+invoice.ts
++
+3
+−18
+The new Grok Build
+For this release, we completely rewrote the Agents Window, the primary interface for coding with agents in Grok Build. The new Agents Window loads faster, uses less memory, and is 3x more responsive.
+Switching between long agent chats, which used to take up to a few seconds, now feels instant.
+To achieve this, we rearchitected the app, moving heavy work into separate worker threads, freeing up the renderer to respond to user actions as quickly as possible. The Agents Window is also no longer built on top of the IDE’s VS Code internals. It’s designed from the ground up for managing dozens or hundreds of agents in parallel.
+Grok Build on the web now runs on the same foundation as the new Agents Window, so cloud agents and Projects work just as well in your browser as on desktop.
+We did the rewrite itself using Grok Build Projects. A small team of engineers, PMs, and designers worked in one team project, with shared context and multi-agent coordination across team members. The rewrite was completed in weeks instead of the months initially planned.
+We’ve also added many new features to Grok Build in recent weeks, including:
+Projects, rebuilt for multiplayer.
+ Multiple team members now work with agents in a shared space, with shared context, to ship complex features or migrations.
+Apps.
+ Deploy what you build as a hosted app, and share it with a URL.
+Agents SDK.
+ Build your own agents and apps on the same harness that powers Grok Build.
+Computer use, local and in the cloud.
+ Grok Build agents can drive desktop apps and check UI work, on your machine or on cloud VMs.
+Agents over SSH
+ now keep working, even with your laptop closed.
+Projects
+Rebuilt for multiplayer: your team and its agents in one shared space.
+Billing refactor
+Project created
+lots of duplicate logic in this repo, can we unify?
+Worked for 2s
+Apps
+Deploy what you build as a hosted app, and share it with a URL.
+Apps
+Not now
+Publish
+DT-96
+K
+S
+H
+Agents SDK
+Build your own agents on the same harness that powers Grok Build.
+Triage agent
+Running
+Labels and routes new issues
+Running
+Code review agent
+Running
+Reviews every pull request
+Running
+Computer use
+Agents drive desktop apps and check UI work, locally or in the cloud.
+Enable computer use
+Access app interfaces
+Allow
+Use screenshots as context
+Allow
+Grok Build’s new Agents Window is available in open beta today and will be rolled out more broadly in the coming weeks.
+Grok Build TUI
+launch — grok
+Grok Build
+~/launch · main
+❯ 
+ Plan, search, build anything
+/
+commands
+@
+files
+!
+shell
+The terminal is where many developers building with agents prefer to work. The new Grok Build TUI keeps the original Grok Build TUI interface that developers love, and runs a new, improved version of Cursor’s agent harness underneath. Users coming from the Cursor CLI get a range of new capabilities, including agent-to-agent coordination, workflows, and memory.
+What’s new in this release
+Third-party model support.
+ Use the latest models from Anthropic, Google, and open models right in the terminal.
+Code mode and workflows.
+ Automatically break down large tasks, run them across hundreds of agents in parallel, verify the work, and summarize the results in one report.
+Dynamic memory.
+ Agents learn from your sessions and carry that knowledge forward, so each session starts where the last one left off.
+Agent-to-agent messaging.
+ Subagents in a session can talk to each other directly, coordinating and unblocking one another, and you can step in and steer any of them at any level.
+Remote control.
+ Start a session on your laptop and keep steering it from the Grok Build mobile app. Commands, file edits, and tests still run on your machine.
+Grok Build TUI is interoperable with other coding CLIs. Run 
+/import-claude
+ to bring over your Claude Code settings in one step, including permissions, environment variables, MCP servers, and hooks. Run 
+/resume-claude
+ or 
+/resume-codex
+ to pick up your previous Claude Code or Codex sessions in Grok Build.
+Starting December 7, use @Build in place of @Cursor
+If you currently tag 
+@Cursor
+ in Slack, GitHub, Linear, Jira, or other apps, switch to 
+@Build
+ starting December 7. Command-line and API automations calling 
+agent
+ will keep working as written.
+Looking ahead
+The new Grok Build is the most complete and powerful set of coding tools we’ve ever built, bringing the best agent, desktop app, terminal interface, and models together in one place. Looking ahead to 2027, we plan to bring online an additional 10 GW of compute capacity and launch our first Starmind satellite, making space-based compute a reality. That means much smarter models and much more capable agents for everyone who builds with Grok Build.
+Try the new Grok Build on the desktop or in the terminal. Join our 
+workshop
+ on December 3rd to learn more. We welcome your feedback.
+Try the new Grok Build
+Get Grok Build
+Read changelog
