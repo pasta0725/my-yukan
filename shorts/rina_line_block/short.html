@@ -229,16 +229,13 @@ const S={
  // Dec 1: LY Corp announced Premium Block
  when(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'プレミアム')),d-0.8);
    cal('12月1日','発表',340,400,400,320,enter(u,0));
-   withEnter(enter(u,0.2),()=>text('LINEヤフー',CX,800,60,C.brand,'center',900,700));
    if(u>t1)tagI('プレミアムブロック',CX,930,(u-t1)/0.3,C.card2,'#FFFFFF',62);},
  // until now: you stayed on their list
  before(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'残った')),d-0.5);
-   stamp('これまで',CX,410,u/0.25,C.card2,52,0);
    withEnter(enter(u,0.1),()=>friendList(330,480,420,620,'相手の友だちリスト',0));
    if(u>t1){ring(540,480+620*0.44,200,58,(u-t1)/0.4,C.warn);tagI('残ったまま',CX,1150,(u-t1)/0.3,C.warn,'#FFFFFF',56);}},
  // now: your profile disappears from their list
  after(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'プロフィール')),d-0.8);
-   stamp('プレミアムブロック',CX,410,u/0.25,C.brand,48,0);
    friendList(330,480,420,620,'相手の友だちリスト',clamp((u-t1)/0.6));
    if(u>t1+0.4)tagI('消える',CX,1150,(u-t1-0.4)/0.3,C.acc,C.onAcc,64);},
  // why: users did not want to show up on their list
@@ -248,7 +245,7 @@ const S={
    withEnter(enter(u,0.6),()=>text('相手のリストに',730,760,44,C.sub,'center',800,400));},
  // how: turn it on in LINE Labs, then choose the person
  how(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'友だちリスト')),d-0.6);
-   if(u<t1||t1<0.5){withEnter(enter(u,0),()=>cropPic('lab',190,400,700,640,100,610,420,384,28,1.0+0.05*u/Math.max(1,d)));tagI('LINEラボでオン',CX,1110,u/0.3,C.brand,'#FFFFFF',56);}
+   if(u<t1||t1<0.5){withEnter(enter(u,0),()=>cropPic('lab',190,400,700,600,100,610,420,360,28,1.0+0.05*u/Math.max(1,d)));tagI('LINEラボでオン',CX,1110,u/0.3,C.brand,'#FFFFFF',56);}
    else{withEnter(enter(u,t1),()=>cropPic('steps',190,400,700,640,640,20,520,475,28,1.0+0.05*(u-t1)/Math.max(1,d)));tagI('相手を選ぶ',CX,1110,(u-t1)/0.3,C.acc,C.onAcc,60);}
    creditAt(CRS,880,1030);},
  // also: see who added you
@@ -261,8 +258,8 @@ const S={
    if(u>t1)tagI('全員が無料で',CX,880,(u-t1)/0.3,C.acc,C.onAcc,66);},
  // the official version: winter, paid plan from 508 yen a month
  price(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'508')),d-0.8);
-   withEnter(enter(u,0),()=>{card(170,410,740,200,32,C.card);text('正式版',CX,470,44,C.sub,'center',800,600);text('今冬以降',CX,550,70,C.brand,'center',900,600);});
-   withEnter(enter(u,t1),()=>{card(170,670,740,300,32,C.card);text('2つの有料プラン',CX,730,44,C.sub,'center',800,600);if(u>t1+0.15)text('月508円など',CX,850,96,C.acc,'center',900,680);});},
+   withEnter(enter(u,0),()=>{card(170,410,740,200,32,C.card);text('今冬以降',CX,510,80,C.brand,'center',900,600);});
+   withEnter(enter(u,t1),()=>{card(170,670,740,300,32,C.card);if(u>t1+0.15)text('月508円など',CX,820,96,C.acc,'center',900,680);});},
  // but: the chat stays on their LINE
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'トーク')),d-0.5);
    stamp('ただし',CX,410,u/0.25,C.warn,64);
@@ -271,8 +268,7 @@ const S={
  // also: if their LINE is old, you may still show up
  oldver(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'表示')),d-0.5);
    withEnter(enter(u,0),()=>friendList(330,440,420,620,'相手の友だちリスト',0));
-   tagI('相手のLINEが古い',CX,1120,u/0.3,C.card2,'#FFFFFF',52);
-   if(u>t1){ring(540,440+620*0.44,200,58,(u-t1)/0.4,C.warn);tagI('残る場合も',CX,1240,(u-t1)/0.3,C.warn,'#FFFFFF',56);}},
+   if(u>t1){ring(540,440+620*0.44,200,58,(u-t1)/0.4,C.warn);tagI('古いと残る場合も',CX,1150,(u-t1)/0.3,C.warn,'#FFFFFF',56);}},
  // the end: big rina talks (LongCat). The key visual grows to the full screen (loop to 0 s).
  verdict(u,d,L){bg(u);const t2=Math.max(0.8,d-1.3);const kz=ease((u-t2)/0.6);
    abs(()=>{if(kz<1)glow(CX,1250,600,C.brand,0.32);
