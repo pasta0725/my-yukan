@@ -1,0 +1,140 @@
+URL: https://www.itmedia.co.jp/news/article/2612/02/2000003599/
+TITLE: AI生成の“修正パッチ”、4回に3回は「欠陥あり」 1PasswordがChatGPT＆Claudeで6080件検証
+SITE: ITmedia AI+
+PUBLISHED: 2026-12-02 12:00 (page: 2026-12-02T12:00:00)
+OG_IMAGE: https://www.itmedia.co.jp/news/article/ogp/2612/02/2000003599/10013371/2048
+IMAGES:
+- https://www.itmedia.co.jp/news/article/image/2612/02/2000003599/10001106/728 | 
+- https://www.itmedia.co.jp/news/article/image/2612/02/2000003599/10013368/728 | 
+- https://www.itmedia.co.jp/news/article/image/2612/02/2000003599/10013369/728 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2605/11/1260511021/826646/280 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2605/11/1260511027/826679/280 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2605/25/1260525130/828423/280 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2608/03/2000000287/10001407/280 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2607/24/1260724070/851277/280 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2612/02/2000003599/10013370/232 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2612/02/2000003598/10013366/232 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2612/02/2000003627/10013459/232 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2612/02/2000003621/10013451/232 | 
+- https://www.itmedia.co.jp/news/article/thumbnail/2612/02/2000003619/10013445/232 | 
+
+TEXT:
+Share
+印刷する
+ちょっと昔のInnovative Tech
+AI生成の“修正パッチ”、4回に3回は「欠陥あり」　1PasswordがChatGPT＆Claudeで6080件検証
+公開
+2026年12月02日 12時00分
+著者
+山下（Seamless）
+[ITmedia]
+印刷する
+連載新着通知を受け取る
+Googleで優先するソースとして追加
+ちょっと昔のInnovative Tech：
+2019年の開始以来、多様な最新論文を取り上げている連載「Innovative Tech」。ここではその番外編として“ちょっと昔”に発表された世界中の個性的な研究論文を独自視点で厳選、解説する。執筆は研究論文メディア「
+Seamless
+」（シームレス）を主宰し、日課として数多くの論文に目を通す山下氏が担当。イラストや漫画は、同メディア所属のアーティスト・
+おね
+氏が手掛けている。X：
+＠shiropen2
+パスワード管理ツール「1Password」のセキュリティ研究チーム「Off-by-1 Labs」が8月に発表した論文「
+LLM-Generated Patches for Complex, Novel Vulnerabilities are Often F.L.A.W.E.D.
+」は、AIが生成する修正パッチが、脆弱性をどこまで正しく塞げるかを検証した研究報告だ。
+脆弱性の発見から修正までをAIエージェントで自動化する動きが業界で広がる中、研究チームは独自の評価基盤「FLAWED」を構築して、AIが脆弱性をどれだけ正確に修正できるかを検証した。
+FLAWEDの全体像
+実験では、「Claude Opus 4.8」と「GPT 5.5」を用い、学習データに含まれていない可能性が高い2026年春公開の影響度が高く複雑な脆弱性6件（Linuxカーネル、Google Chrome、Spring AI、Exim、ActiveMQ、Gemini CLI）を対象とした。
+テスト環境や与える情報の正確さや詳しさを変えながら、計6080回の有効なパッチ生成データを分析している。その結果、アプリの正常な動作を壊さず、すべての悪用経路を完全に塞いだ修正の割合は、全体平均で26.0％（約4回に1回）だった。
+一方、全体の約半数（51.5％）は元の脆弱性を塞ぎきれなかった。20.1％は脆弱性こそ塞いだもののアプリの挙動を意図せず変えてしまった。4.5％は新たな別の脆弱性をコードに埋め込んでいた（一部重複あり）。
+全6080回の結果の内訳、完全な修正（S1）は平均26.0%にとどまり、修正に失敗した割合（S3＋S5）は51.5%であった。
+AIがこれほど失敗する背景には、いくつかの理由があった。例えば、修正方針を一切与えない場合、問題のない完全な修正の割合は24.7％だったが、もっともらしいが間違った修正案をプロンプトに含めると、7.4％へと急落した。
+自動実行環境ではAIの迎合的な性質が強まる可能性があり、自らのツール呼び出しでプロンプトと矛盾する情報を得ていながら、最初の間違った指示にそのまま従ってしまうケースが見られた。与えられた再現テストが示す経路だけを塞いで、同じ欠陥を持つ隣接の別ルートを見落とす傾向や、目の前のコードだけを見て別ファイルにある関連処理を見落とす傾向も確認された。
+Source and Image Credits: Mierczuk, A., Michaels, S., & Hoodlet, K. (2026). LLM-Generated Patches for Complex, Novel Vulnerabilities are Often F.L.A.W.E.D.: Fix-Like Artifacts With Embedded Defects: Common failure modes of LLM-generated security patches (Rev. ed.).
+Copyright © ITmedia, Inc. All Rights Reserved.
+印刷する
+SNSでシェア
+コメントをすべて読むには、コメントの利用規約に同意し「アイティメディアID」および「ITmedia NEWS アンカーデスクマガジン」の登録、もしくは
+ログイン
+が必要です
+Special
+PR
+Innovative Tech
+2019年にスタートした本連載「Innovative Tech」は、世界中の幅広い分野から最先端の研究論文を独自視点で厳選、解説している。執筆は研究論文メディア「Seamless」（シームレス）を主宰し、日課として数多くの論文に目を通す山下氏が担当。イラストや漫画は、同メディア所属のアーティスト・おね氏が手掛けている。
+連載新着通知を受け取る
+この連載の記事をもっと見る
+この記事の著者
+山下（Seamless）
+2014年から幅広い分野の研究論文をピックアップして解説しているメディア「Seamless」（シームレス）を主宰している。
+関連記事
+AI生成の「ゴミ報告」が殺到、対応追い付かず疲弊……脆弱性発見の懸賞金制度に異変
+“ChatGPT以後”に公開のWebサイト、35％がAI生成に？　米スタンフォード大などが調査　広まる「不自然に明るい文章」
+「Claude Mythos」が1万件以上の脆弱性を発見　しかし修正追い付かず　Anthropicが報告書
+WAFを89％すり抜ける事例も──AIが休みなく仕掛けるWeb攻撃、予防策はあるか
+「2日かかる攻撃が25分に」生成AIで“爆速化”するサイバー攻撃、パロアルトの識者が警鐘
+Special
+PR
+こんなメディアも見られています
+ITmedia NEWSに関連する情報をお探しであれば、こちらのメディアもお役に立てるかもしれません。
+企業ITのトレンドを詳説
+ITmedia エンタープライズ
+エネルギーの専門メディア
+スマートジャパン
+建設×テクノロジーの最前線
+BUILT
+ビジネスと働き方のヒント
+ITmedia ビジネスオンライン
+メールマガジンを配信中
+メールマガジンを配信中
+国内外の業界動向、AIやクラウドなどの最新技術、キャリア情報など今知りたい情報をまとめてお届けします。
+いますぐご登録
+メールマガジン最新号
+AIでドーピングしたコンサルの実力は　使わない人材との能力差、BCG約500人で検証　Nature系列誌
+ドンキのAI社員「近藤あい」が正式デビュー　販促POPや動画で活躍へ　運営元「すでに裏に20人ぐらいいる」
+Special
+PR
+本日の新着記事
+AI生成の“修正パッチ”、4回に3回は「欠陥あり」　1PasswordがChatGPT＆Claudeで6080件検証
+「AIを月200回使え、未達なら罰金」　社員5000人に義務付けた企業の結末
+Amazon、1.1兆パラメータのオープンウェイトモデル「Ergo」公開　商用利用可、コーディングやAIエージェント向け
+NVIDIA、宇宙データセンター向け基盤「Kyber Galaxy」発表　SpaceXと共同設計
+病院Web予約システムに不正アクセス、患者の氏名や予約内容1万2428件漏えいか　富山赤十字病院など
+アクセスランキング
+1
+国費1480億円の“日本版スターリンク”始動　主導・楽天が挑む2年4カ月の大勝負
+2
+SES「エンジニアのミカタ」自己破産へ　Xで「経歴詐称」告発後、約2カ月で破綻
+3
+さよなら「Cursor」 SpaceXがAIコードエディタ「Grok Build」とブランド統合
+4
+「109シネマズ」不正アクセスのおそれ、チケットオンライン販売停止　劇場での当日販売のみに
+5
+「ロリポップ!」漏えい、なぜパスワードを平文保存？　GMOペパボに聞いてみたけれど……
+6
+日本版DBS、システム開発し直し　改修断念、本格稼働は1年程度後ろ倒し　脆弱性受け
+7
+最大69日かかるWindows Helloの4桁PIN総当たり攻撃、40時間以内に短縮　ドイツの研究チームが実演、57分で解除
+8
+AWS、AIエージェントのルール違反を自動推論で防ぐ「AWS Greenlight」をプレビュー公開
+9
+Metaのたまごっちのような「Muse Charm」、299ドルで発売
+10
+全国の警察に「サイバー被害110番」　企業向け通報窓口、専門人材が受け付け
+もっと見る
+ITmedia NEWS SNS
+ITmedia News
+Tweets by itmedia_news
+@itmedia_newsをフォロー
+インフォメーション
+注目情報をチェック
+メールマガジン
+Specialインデックス
+お問い合わせ
+ご意見・ご感想
+リリース送付先
+広告に関するお問い合わせ
+ITmediaNEWSをフォロー
+Facebook
+X（旧Twitter）
+RSS
+あなたにおすすめの記事
+PR
