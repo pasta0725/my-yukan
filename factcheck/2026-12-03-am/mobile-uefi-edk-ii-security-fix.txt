@@ -1,0 +1,273 @@
+===== https://pc.watch.impress.co.jp/docs/news/2161229.html
+(status 200)
+ニュース
+18年前からあったUEFIの脆弱性、AnthropicとGoogleがAIで発見
+宇都宮 充
+2026年12月2日 16:18
+CVE-2026-97631の概要
+ 　約18年間にわたって、UEFIにプリブート環境での任意コード実行につながる脆弱性が潜んでいたことが分かった。Anthropicは11月30日、ファームウェア開発環境「EDK II」に存在する脆弱性「CVE-2026-97631」について報告した。Claude(未公開の社内研究用バージョン)を利用して見つけたもので、パッチの開発もClaudeが行なった。開発元のTianoCoreにはあらかじめ報告済みで、10月15日にリファレンスコードへ修正が反映され、その後アドバイザリも公開されている。 
+ 　CVE-2026-97631は、EDK IIのネットワークドライバに存在するリモートコード実行の脆弱性。攻撃者はこれを悪用することで、セキュアブートによる保護が機能する前のプリブート環境で悪意あるコードを実行できる。2008年4月のコミットから存在しており、セキュリティ監査や自動テストでも発見できていなかったという。 
+ 　EDK IIでは、PXEドライバがICMPエラーを受信した際に、そのエラーを固定領域(504byte)にコピーするループ処理が組み込まれている。この処理において、データ量が504byteを超えた場合に超過した部分をコピーしてしまう問題と、各フラグメントの処理後に宛先のポインタをそれまでの累計サイズ分進めてしまう問題が存在していた。これを悪用するとバッファオーバーフローを引き起こし、プリブート環境での任意コード実行を実現できるという。 
+脆弱性の混入から修正までのタイムライン
+ 　なお、EDK IIはリファレンスコードであり、シリコンベンダーやPCメーカーなどを経て修正が提供される。Anthropicでは、エンドユーザーの手元までパッチが届くには数カ月程度かかる可能性があると説明している。あわせて、ユーザー側でできる対策として、プロビジョニング用ネットワークの分離や、不要な環境でのPXEの無効化などを推奨している。 
+ 　また、この脆弱性に関しては、Anthropicとほぼ同時期にGoogleでも発見されていたという。AnthropicではAIの普及によって、今回のように同じ脆弱性が複数の組織によって発見されるケースが増えていくだろうと予測している。 
+「Claude」関連書籍
+Amazonで購入
+
+===== https://xenospectrum.com/anthropic-google-server-firmware-discovery/
+(status 200)
+AD
+AD
+ã�“ã�®è¨˜äº‹ã�®ãƒ�ã‚¤ãƒ³ãƒˆ
+ä½•ã�Œèµ·ã��ã�Ÿã�‹: Anthropicã�¨Googleã�Œã€�ã��ã‚Œã��ã‚Œã�®AIãƒ¢ãƒ‡ãƒ«ã‚’ä½¿ã�£ã�¦ã‚µãƒ¼ãƒ�ãƒ¼ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�®åŸºç›¤ã�¨ã�ªã‚‹EDK IIã�«æ½œã‚€18å¹´å‰�ã�‹ã‚‰ã�®è„†å¼±æ€§ã‚’ç‹¬ç«‹ã�«ç™ºè¦‹ã�—ã€�å…±å�Œã�§ä¿®æ­£ã�«å�–ã‚Šçµ„ã‚“ã� ã€‚
+ã�ªã�œé‡�è¦�ã�‹: ã�“ã�®è„†å¼±æ€§ã�¯ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯èµ·å‹•æ™‚ã�«æ‚ªç”¨ã�•ã‚Œã‚‹æ��ã‚Œã�Œã�‚ã‚Šã€�ç ”ç©¶ãƒ�ãƒ¼ãƒ ã�¯è©¦é¨“ç’°å¢ƒã�§OSèµ·å‹•å‰�ã�®ä»»æ„�ã‚³ãƒ¼ãƒ‰å®Ÿè¡Œã‚’ç¢ºèª�ã�—ã�Ÿã€‚Secure Bootã�«ã‚ˆã‚‹OSã�®æ¤œè¨¼ã‚ˆã‚Šå‰�ã�®æ®µéš�ã�§ç™ºç”Ÿã�™ã‚‹å•�é¡Œã� ã€‚
+ä»Šå¾Œã�®æ³¨ç›®ç‚¹: 11æœˆ23æ—¥å…¬é–‹ã�®EDK IIå®‰å®šç‰ˆã�«ã�¯ä¿®æ­£ã�Œå�«ã�¾ã‚Œã�¦ã�Šã‚Šã€�ä¸€éƒ¨ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚‚å¯¾å¿œã‚’é€²ã‚�ã�¦ã�„ã‚‹ã€‚å®Ÿéš›ã�®é�©ç”¨çŠ¶æ³�ã�¯ã€�æ©Ÿç¨®ã‚„BIOSã�®ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³ã�”ã�¨ã�«ç¢ºèª�ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚
+å¤šã��ã�®ã‚µãƒ¼ãƒ�ãƒ¼ã�®èµ·å‹•å‡¦ç�†ã‚’æ”¯ã�ˆã‚‹å…±é€šã‚³ãƒ¼ãƒ‰ã�«ã€�18å¹´ä»¥ä¸Šã�«ã‚�ã�Ÿã�£ã�¦è¦‹é��ã�”ã�•ã‚Œã�¦ã��ã�Ÿè„†å¼±æ€§ã�Œã�‚ã�£ã�Ÿã€‚
+Anthropicã�Œ2026å¹´11æœˆ30æ—¥ã�«å…¬è¡¨ã�—ã�Ÿå ±å‘Š
+ã�«ã‚ˆã‚‹ã�¨ã€�å�Œç¤¾ã�¨
+Google
+ã�®ç ”ç©¶ãƒ�ãƒ¼ãƒ ã�¯ã�»ã�¼å�Œã�˜æ™‚æœŸã�«ã€�ã��ã‚Œã��ã‚Œã�®AIãƒ¢ãƒ‡ãƒ«ã‚’ä½¿ã�£ã�¦ã�“ã�®è„†å¼±æ€§ã‚’ç‹¬ç«‹ã�«ç™ºè¦‹ã�—ã�Ÿã€‚ä¸¡ãƒ�ãƒ¼ãƒ ã�¯ã��ã�®å¾Œã€�èª¿æŸ»çµ�æ�œã‚’å…±æœ‰ã�—ã�¦ä¿®æ­£ã�«å�”åŠ›ã�—ã€�10æœˆã�«ã�¯å…±é€šã‚³ãƒ¼ãƒ‰ã�«ä¿®æ­£ã�Œå�–ã‚Šè¾¼ã�¾ã‚Œã�Ÿã€‚AIã�«ã‚ˆã�£ã�¦è„†å¼±æ€§ã�®ç™ºè¦‹ã‚„ä¿®æ­£æ¡ˆã�®ä½œæˆ�ã�ŒåŠ é€Ÿã�™ã‚‹ä¸€æ–¹ã€�ã��ã�®ä¿®æ­£ã‚’å®Ÿéš›ã�®ã‚µãƒ¼ãƒ�ãƒ¼ã�«å±Šã�‘ã‚‹ã�¾ã�§ã�«ã�¯ã€�ä¾�ç„¶ã�¨ã�—ã�¦æ™‚é–“ã�Œã�‹ã�‹ã‚‹ã�¨ã�„ã�†èª²é¡Œã‚‚æµ®ã��å½«ã‚Šã�«ã�ªã�£ã�Ÿã€‚
+AD
+Anthropicã�¨Googleã�®AIã�Œå�Œã�˜è„†å¼±æ€§ã‚’ç‹¬ç«‹ã�«ç™ºè¦‹
+è„†å¼±æ€§ã�Œè¦‹ã�¤ã�‹ã�£ã�Ÿã€ŒEDK IIã€�ã�¯ã€�å¤šã��ã�®ã‚µãƒ¼ãƒ�ãƒ¼ã�§æ�¡ç”¨ã�•ã‚Œã�¦ã�„ã‚‹
+UEFI
+ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�®åŸºç›¤ã�¨ã�ªã‚‹ã‚ªãƒ¼ãƒ—ãƒ³ã‚½ãƒ¼ã‚¹ãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆã� ã€‚ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ãƒ¼ã�®é›»æº�æŠ•å…¥ã�‹ã‚‰ãƒ�ãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ã�®åˆ�æœŸåŒ–ã€�OSã�®èµ·å‹•ã�¾ã�§ã‚’æ‹…ã�†ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�®é–‹ç™ºã�«åˆ©ç”¨ã�•ã‚Œã�¦ã�„ã‚‹ã€‚é–‹ç™ºãƒ—ãƒ­ã‚¸ã‚§ã‚¯ãƒˆã�®TianoCoreã�¯ã€�10æœˆ22æ—¥ã�«å…¬é–‹ã�—ã�Ÿ
+ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£å‹§å‘Š
+ã�§ã€�è„†å¼±æ€§ã€ŒCVE-2026-97631ã€�ã�®ç™ºè¦‹ã�¨ä¿®æ­£æ¡ˆã�®æ��ä¾›ã�«ã�¤ã�„ã�¦ã€�
+Anthropic
+ã�®Alex Matrosovæ°�ã�¨Googleã�®Dan Holmes-Mitraæ°�ã�«è¬�æ„�ã‚’è¡¨ã�—ã�¦ã�„ã�Ÿã€‚ä»Šå›�ã�®å ±å‘Šã�§æ˜�ã‚‰ã�‹ã�«ã�ªã�£ã�Ÿã�®ã�¯ã€�åˆ¥ã€…ã�«èª¿æŸ»ã�—ã�¦ã�„ã�Ÿä¸¡ãƒ�ãƒ¼ãƒ ã�ŒAIã‚’ä½¿ã�£ã�¦å�Œã�˜è„†å¼±æ€§ã�«ã�Ÿã�©ã‚Šç�€ã�„ã�ŸçµŒç·¯ã� ã€‚
+Anthropicã�ŒEDK IIã�®ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯å‡¦ç�†ã‚’èª¿æŸ»ã�—ã�Ÿã�®ã�¯9æœˆåˆ�ã‚�ã�§ã€�è„†å¼±æ€§ã�®ç™ºè¦‹ã�«ã�¯æœªå…¬é–‹ã�®ç¤¾å†…ç ”ç©¶ãƒ¢ãƒ‡ãƒ«ã‚’ä½¿ç”¨ã�—ã�Ÿã€‚ã��ã�®å¾Œã€�ç ”ç©¶ãƒ�ãƒ¼ãƒ ã�¯ç®¡ç�†ã�•ã‚Œã�Ÿè©¦é¨“ç’°å¢ƒã�§å�‚ç…§ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ä¸Šã�®è„†å¼±æ€§ã‚’å†�ç�¾ã�—ã€�OSã�Œèµ·å‹•ã�™ã‚‹å‰�ã�«ä»»æ„�ã�®ã‚³ãƒ¼ãƒ‰ã‚’å®Ÿè¡Œã�§ã��ã‚‹ã�“ã�¨ã‚’ç¢ºèª�ã�—ã�Ÿã€‚
+Claude
+ã�¯ä¿®æ­£ãƒ‘ãƒƒãƒ�ã�«åŠ ã�ˆã€�å�˜ä½“ãƒ†ã‚¹ãƒˆã€�æ—§ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³å�‘ã�‘ã�®ä¿®æ­£ã€�æ¤œå‡ºãƒ«ãƒ¼ãƒ«ã‚‚ç”Ÿæˆ�ã�—ã�¦ã�Šã‚Šã€�ç ”ç©¶ãƒ�ãƒ¼ãƒ ã�¯ä¿®æ­£æ¡ˆã‚’æ¤œè¨¼ã�—ã�Ÿä¸Šã�§EDK IIã�®ä¿�å®ˆæ‹…å½“è€…ã�«æ��ä¾›ã�—ã�Ÿã€‚
+ä¸€æ–¹ã€�Googleã‚‚è‡ªç¤¾ã�®AIãƒ¢ãƒ‡ãƒ«ã‚’ä½¿ã�£ã�¦å�Œã�˜è„†å¼±æ€§ã‚’ç‹¬è‡ªã�«ç™ºè¦‹ã�—ã�¦ã�„ã�Ÿã€‚ã��ã�“ã�§ä¸¡ãƒ�ãƒ¼ãƒ ã�¯èª¿æŸ»çµ�æ�œã‚’å…±æœ‰ã�—ã€�ä¿®æ­£ä½œæ¥­ã‚’ä¸€æœ¬åŒ–ã�—ã�Ÿã€‚ä¿�å®ˆæ‹…å½“è€…ã�Œé‡�è¤‡ã�™ã‚‹å ±å‘Šã‚’ç²¾æŸ»ã�—ã€�è¤‡æ•°ã�®ä¿®æ­£æ¡ˆã‚’å€‹åˆ¥ã�«æ¤œè¨�ã�™ã‚‹è² æ‹…ã‚’æ¸›ã‚‰ã�™ã�Ÿã‚�ã� ã€‚Anthropicã�¯ã€�AIã‚’æ´»ç”¨ã�—ã�Ÿè„†å¼±æ€§èª¿æŸ»ã�Œåºƒã�Œã‚‹ã�«ã�¤ã‚Œã�¦ã€�ã�“ã�†ã�—ã�Ÿç‹¬ç«‹ã�—ã�Ÿç™ºè¦‹ã�Œé‡�ã�ªã‚‹ã‚±ãƒ¼ã‚¹ã‚‚å¢—ã�ˆã‚‹ã�¨ã�¿ã�¦ã�„ã‚‹ã€‚
+Secure Bootã�«ã‚ˆã‚‹æ¤œè¨¼å‰�ã�«ä»»æ„�ã‚³ãƒ¼ãƒ‰å®Ÿè¡Œã�®æ��ã‚Œ
+ãƒ‡ãƒ¼ã‚¿ã‚»ãƒ³ã‚¿ãƒ¼ã�§å¤šæ•°ã�®ã‚µãƒ¼ãƒ�ãƒ¼ã�«OSã‚’ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«ã�—ã�Ÿã‚Šã€�éšœå®³ã�‹ã‚‰å¾©æ—§ã�•ã�›ã�Ÿã‚Šã�™ã‚‹éš›ã�«ã�¯ã€�å†…è”µãƒ‡ã‚£ã‚¹ã‚¯ã�§ã�¯ã�ªã��ã€�ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯çµŒç”±ã�§èµ·å‹•ç”¨ãƒ—ãƒ­ã‚°ãƒ©ãƒ ã‚’èª­ã�¿è¾¼ã‚€ã�“ã�¨ã�Œã�‚ã‚‹ã€‚ã�“ã�®ä»•çµ„ã�¿ã‚’PXEï¼ˆPreboot Execution Environmentï¼‰ã�¨å‘¼ã�¶ã€‚ä»Šå›�ã�®å•�é¡Œã�¯ã€�EDK IIã�®PXEãƒ‰ãƒ©ã‚¤ãƒ�ãƒ¼ã�Œãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ã‚¨ãƒ©ãƒ¼æƒ…å ±ã‚’å‡¦ç�†ã�™ã‚‹éš›ã€�ç¢ºä¿�ã�•ã‚Œã�Ÿãƒ¡ãƒ¢ãƒªãƒ¼é ˜åŸŸã�®ç¯„å›²å¤–ã�«ãƒ‡ãƒ¼ã‚¿ã‚’æ›¸ã��è¾¼ã‚€æ��ã‚Œã�Œã�‚ã‚‹ã�¨ã�„ã�†ã€�ãƒ�ãƒƒãƒ•ã‚¡ãƒ¼ã‚ªãƒ¼ãƒ�ãƒ¼ãƒ•ãƒ­ãƒ¼ã�®è„†å¼±æ€§ã� ã€‚
+å•�é¡Œã�®å‡¦ç�†ã�¯ã€�OSã�Œèµ·å‹•ã�™ã‚‹å‰�ã€�Secure Bootã‚„Measured Bootã�ŒOSã�®æ§‹æˆ�è¦�ç´ ã‚’æ¤œè¨¼ãƒ»æ¸¬å®šã�™ã‚‹ã‚ˆã‚Šã‚‚æ—©ã�„æ®µéš�ã�§å®Ÿè¡Œã�•ã‚Œã‚‹ã€‚IPv4ã�¨IPv6ã�®ã�©ã�¡ã‚‰ã‚’ä½¿ã�£ã�Ÿãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯èµ·å‹•ã�§ã‚‚ã€�è„†å¼±ã�ªãƒ‰ãƒ©ã‚¤ãƒ�ãƒ¼ã‚’ä½¿ç”¨ã�—ã�¦ã�„ã‚Œã�°å½±éŸ¿ã‚’å�—ã�‘ã‚‹æ��ã‚Œã�Œã�‚ã‚‹ã€‚æ‚ªç”¨ã�•ã‚Œã�Ÿå ´å�ˆã€�ã‚µãƒ¼ãƒ�ãƒ¼ç¾¤ã�®ä¸€æ–‰ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã‚„å¾©æ—§å‡¦ç�†ã�Œå¦¨ã�’ã‚‰ã‚Œã‚‹ã�»ã�‹ã€�æ�¡ä»¶ã�«ã‚ˆã�£ã�¦ã�¯OSèµ·å‹•å‰�ã�«ä»»æ„�ã�®ã‚³ãƒ¼ãƒ‰ã�Œå®Ÿè¡Œã�•ã‚Œã‚‹å�¯èƒ½æ€§ã�Œã�‚ã‚‹ã€‚TianoCoreã�¯ã�“ã�®è„†å¼±æ€§ã‚’ã€�æ·±åˆ»åº¦ã‚’ç¤ºã�™å…±é€šæŒ‡æ¨™CVSS 4.0ã�§10ç‚¹æº€ç‚¹ä¸­9.5ç‚¹ã�¨è©•ä¾¡ã�—ã€�æœ€ã‚‚æ·±åˆ»ã�ªã€ŒCriticalã€�ã�«åˆ†é¡�ã�—ã�¦ã�„ã‚‹ã€‚
+ã�Ÿã� ã�—ã€�å½±éŸ¿ã‚’å�—ã�‘ã‚‹ã�®ã�¯ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯èµ·å‹•ä¸­ã�®æ©Ÿå™¨ã�§ã�‚ã‚Šã€�ãƒ­ãƒ¼ã‚«ãƒ«ãƒ‡ã‚£ã‚¹ã‚¯ã�‹ã‚‰ã�®ã�¿èµ·å‹•ã�™ã‚‹æ©Ÿå™¨ã�¯ã€�ã�“ã�®çµŒè·¯ã�§ã�®æ”»æ’ƒã�®å¯¾è±¡ã�¨ã�¯ã�ªã‚‰ã�ªã�„ã€‚ä¸€æ–¹ã€�ä»®æƒ³ãƒ�ã‚·ãƒ³ã�§ã�‚ã�£ã�¦ã‚‚ã€�EDK IIã‚’åŸºã�«ã�—ã�ŸUEFIãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã€ŒOVMFã€�ã‚’ä½¿ç”¨ã�—ã�¦ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯èµ·å‹•ã�™ã‚‹æ§‹æˆ�ã�§ã�‚ã‚Œã�°ã€�å�Œæ§˜ã�®å½±éŸ¿ã‚’å�—ã�‘ã‚‹å�¯èƒ½æ€§ã�Œã�‚ã‚‹ã€‚
+AD
+18å¹´ä»¥ä¸Šã�«ã‚�ã�Ÿã‚Šç›£æŸ»ã‚„è‡ªå‹•ãƒ†ã‚¹ãƒˆã‚’ã�™ã‚ŠæŠœã�‘ã�Ÿè„†å¼±æ€§
+Anthropicã�«ã‚ˆã‚‹ã�¨ã€�å•�é¡Œã�®ã‚³ãƒ¼ãƒ‰ã�¯2008å¹´4æœˆã�«è¿½åŠ ã�•ã‚Œã�¦ä»¥æ�¥ã€�2026å¹´10æœˆã�«ä¿®æ­£ã�•ã‚Œã‚‹ã�¾ã�§ã€�18å¹´6ã‚«æœˆã�«ã‚�ã�Ÿã�£ã�¦EDK IIã�®ã�™ã�¹ã�¦ã�®ãƒªãƒªãƒ¼ã‚¹ã�«å�«ã�¾ã‚Œã�¦ã�„ã�Ÿã€‚ã��ã�®é–“ã€�ä¿�å®ˆæ‹…å½“è€…ã�«ã‚ˆã‚‹4åº¦ã�®æ”¹ä¿®ã�«åŠ ã�ˆã€�ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£ç›£æŸ»ã‚„
+ãƒ•ã‚¡ã‚¸ãƒ³ã‚°
+ï¼ˆã�•ã�¾ã�–ã�¾ã�ªå…¥åŠ›ãƒ‡ãƒ¼ã‚¿ã‚’ä¸�ã�ˆã�¦ç•°å¸¸å‹•ä½œã‚’æ¤œå‡ºã�™ã‚‹ãƒ†ã‚¹ãƒˆæ‰‹æ³•ï¼‰ã‚‚è¡Œã‚�ã‚Œã�¦ã�„ã�Ÿã�Œã€�è„†å¼±æ€§ã�¯ç™ºè¦‹ã�•ã‚Œã�ªã�‹ã�£ã�Ÿã€‚
+èƒŒæ™¯ã�®ä¸€ã�¤ã�¨ã�—ã�¦Anthropicã�ŒæŒ‡æ‘˜ã�™ã‚‹ã�®ã�Œã€�ä¿�å®ˆæ‹…å½“è€…ã�®ä¸�è¶³ã� ã€‚PXEãƒ‰ãƒ©ã‚¤ãƒ�ãƒ¼ã‚’å�«ã‚€ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã€ŒNetworkPkgã€�ã�«ã�¯ã€�2023å¹´å�Šã�°ã�‹ã‚‰æ­£å¼�ã�ªä¿�å®ˆæ‹…å½“è€…ã�Œç½®ã�‹ã‚Œã�¦ã�„ã�ªã�‹ã�£ã�Ÿã€‚TianoCoreã�¯2026å¹´2æœˆã€�ä¿�å®ˆæ‹…å½“è€…ã�Œä¸�åœ¨ã�®ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã�®ä¸­ã�§ã€�NetworkPkgã�¸ã�®å¯¾å¿œã‚’æœ€å„ªå…ˆã�¨ä½�ç½®ä»˜ã�‘ã�¦ã�„ã�Ÿã€‚
+Anthropicã�¯ã€�å¾“æ�¥ã�®è‡ªå‹•æ¤œå‡ºãƒ„ãƒ¼ãƒ«ã�¨AIã�«ã‚ˆã‚‹ã‚³ãƒ¼ãƒ‰ãƒ¬ãƒ“ãƒ¥ãƒ¼ã�®é�•ã�„ã�«ã‚‚è¨€å�Šã�—ã�¦ã�„ã‚‹ã€‚ãƒ•ã‚¡ã‚¸ãƒ³ã‚°ã‚„é�™çš„è§£æ��ã€�ãƒ«ãƒ¼ãƒ«ãƒ™ãƒ¼ã‚¹ã�®æ¤œå‡ºãƒ„ãƒ¼ãƒ«ã�§ã�¯ã€�æ¤œæŸ»å¯¾è±¡ã‚„ç•°å¸¸ã�¨ã�¿ã�ªã�™æ�¡ä»¶ã�®è¨­å®šã�Œé‡�è¦�ã�«ã�ªã‚‹ã€‚ã�“ã‚Œã�«å¯¾ã�—ã€�ä»Šå›�ä½¿ç”¨ã�—ã�ŸAIãƒ¢ãƒ‡ãƒ«ã�¯ã€�æ—¢çŸ¥ã�®è„†å¼±æ€§ã�®ãƒ‘ã‚¿ãƒ¼ãƒ³ã‚„ã‚¯ãƒ©ãƒƒã‚·ãƒ¥æƒ…å ±ã�«é ¼ã‚‰ã�šã€�é€šå¸¸ã�¯å®Ÿè¡Œã�•ã‚Œã‚‹æ©Ÿä¼šã�®å°‘ã�ªã�„å‡¦ç�†ã�«ã�¤ã�„ã�¦ã‚‚ã‚³ãƒ¼ãƒ‰ã�®å‹•ä½œã‚’åˆ†æ��ã�—ã€�å•�é¡Œã‚’ç™ºè¦‹ã�—ã�Ÿã�¨ã�„ã�†ã€‚
+AIã�Œå¾“æ�¥ã�®ç›£æŸ»ã�§è¦‹è�½ã�¨ã�•ã‚Œã�¦ã��ã�Ÿè„†å¼±æ€§ã‚’ç™ºè¦‹ã�§ã��ã‚‹ã‚ˆã�†ã�«ã�ªã‚Œã�°ã€�é˜²å¾¡å�´ã� ã�‘ã�§ã�ªã��æ”»æ’ƒå�´ã‚‚ã��ã�®æ�©æ�µã‚’å�—ã�‘ã‚‹ã€‚Anthropicã�¯ã€�è„†å¼±æ€§ã�®ç™ºè¦‹ã�‹ã‚‰æ¤œè¨¼ã€�ä¿®æ­£æ¡ˆã�®ä½œæˆ�ã�¾ã�§ã�«ã�‹ã�‹ã‚‹æ™‚é–“ã�Œæ•°æ™‚é–“ã�‹ã‚‰æ•°æ—¥ã�¸ã�¨çŸ­ç¸®ã�•ã‚Œã‚‹ä¸€æ–¹ã€�ä¿®æ­£ã�®é…�å¸ƒã�«ã�¯æ•°ã‚«æœˆã‚’è¦�ã�™ã‚‹å ´å�ˆã�Œã�‚ã‚‹ã�“ã�¨ã‚’å•�é¡Œè¦–ã�—ã�¦ã�„ã‚‹ã€‚
+å�‚ç…§ã‚³ãƒ¼ãƒ‰ã�¯ä¿®æ­£æ¸ˆã�¿ã€�å®Ÿæ©Ÿã�¸ã�®é�©ç”¨ã�«ã�¯æ•°ã‚«æœˆã�‹ã�‹ã‚‹å�¯èƒ½æ€§
+TianoCoreã�®é–‹ç™ºè€…ã�¯ä¸¡ãƒ�ãƒ¼ãƒ ã�‹ã‚‰æ��ä¾›ã�•ã‚Œã�Ÿä¿®æ­£æ¡ˆã‚’ãƒ¬ãƒ“ãƒ¥ãƒ¼ã�—ã€�æ—¢å­˜ã�®ã‚³ãƒ¼ãƒ‰ã�«é�©å�ˆã�™ã‚‹ã‚ˆã�†èª¿æ•´ã�—ã�Ÿä¸Šã�§ã€�10æœˆ15æ—¥ã�«
+ãƒ—ãƒ«ãƒªã‚¯ã‚¨ã‚¹ãƒˆã€Œ#13302ã€�
+ã‚’EDK IIã�®å�‚ç…§ã‚³ãƒ¼ãƒ‰ã�«å�–ã‚Šè¾¼ã‚“ã� ã€‚ä¿®æ­£ã�«ã�¯å�˜ä½“ãƒ†ã‚¹ãƒˆã‚‚å�«ã�¾ã‚Œã�¦ã�Šã‚Šã€�ä¿®æ­£å‰�ã�«ã�¯å¤±æ•—ã�—ã�¦ã�„ã�Ÿãƒ†ã‚¹ãƒˆã�Œã€�ä¿®æ­£å¾Œã�«ã�¯æˆ�åŠŸã�™ã‚‹ã�“ã�¨ã�Œç¢ºèª�ã�•ã‚Œã�¦ã�„ã‚‹ã€‚
+10æœˆ22æ—¥ã�«å…¬é–‹ã�•ã‚Œã�Ÿã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£å‹§å‘Šã�§ã�¯ã€�ä¿®æ­£æ¸ˆã�¿ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³ã�®æ¬„ã�«ã€ŒNot patched currentlyã€�ã�¨è¨˜è¼‰ã�•ã‚Œã�¦ã�„ã‚‹ã�Œã€�ã��ã�®å¾Œã€�11æœˆ23æ—¥ã�«å…¬é–‹ã�•ã‚Œã�ŸEDK IIã�®å®‰å®šç‰ˆ
+ã€Œedk2-stable202611ã€�
+ã�«ã�¯ã€�ã�“ã�®ä¿®æ­£ã�Œå�«ã�¾ã‚Œã�¦ã�„ã‚‹ã€‚ã�Ÿã� ã�—ã€�EDK IIã�®æ–°ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³ã�Œå…¬é–‹ã�•ã‚Œã�¦ã‚‚ã€�ã��ã‚Œã‚’æ—¢å­˜ã�®ã‚µãƒ¼ãƒ�ãƒ¼ã�«ç›´æ�¥é�©ç”¨ã�§ã��ã‚‹ã‚�ã�‘ã�§ã�¯ã�ªã�„ã€‚
+UEFIãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�®é–‹ç™ºãƒ»ä¾›çµ¦ã�«ã�¯è¤‡æ•°ã�®ä¼�æ¥­ã�Œé–¢ã‚�ã�£ã�¦ã�„ã‚‹ã€‚ã�¾ã�šå�Šå°�ä½“ãƒ¡ãƒ¼ã‚«ãƒ¼ã�ŒEDK IIã�®å�‚ç…§ã‚³ãƒ¼ãƒ‰ã‚’è‡ªç¤¾ãƒ—ãƒ©ãƒƒãƒˆãƒ•ã‚©ãƒ¼ãƒ å�‘ã�‘ã�«èª¿æ•´ã�—ã€�ç‹¬ç«‹ç³»BIOSãƒ™ãƒ³ãƒ€ãƒ¼ã�Œã��ã‚Œã‚’åŸºã�«ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢è£½å“�ã‚’é–‹ç™ºã�™ã‚‹ã€‚ã�•ã‚‰ã�«æ©Ÿå™¨ãƒ¡ãƒ¼ã‚«ãƒ¼ã�Œã€�æ©Ÿç¨®ã‚„BIOSã�®ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³ã�«å¿œã�˜ã�¦å®Ÿæ©Ÿã�«é�©ç”¨ã�™ã‚‹ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã‚’ç”¨æ„�ã�™ã‚‹ã€‚å�„æ®µéš�ã�§å½±éŸ¿ã‚’å�—ã�‘ã‚‹è£½å“�ã‚’ç‰¹å®šã�—ã€�ä¿®æ­£ã‚’è‡ªç¤¾ã�®ã‚³ãƒ¼ãƒ‰ã�«å��æ˜ ã�—ã�Ÿä¸Šã�§ã€�å‹•ä½œã‚’æ¤œè¨¼ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚
+Anthropicã�«ã‚ˆã‚Œã�°ã€�1ç¤¾ã�Œæ‰±ã�†åŸºæ�¿ã�¨ãƒ—ãƒ­ã‚»ãƒƒã‚µãƒ¼ã�®çµ„ã�¿å�ˆã‚�ã�›ã� ã�‘ã�§ã‚‚ã€�æ•°ç™¾é€šã‚Šã�«ä¸Šã‚‹å ´å�ˆã�Œã�‚ã‚‹ã�¨ã�„ã�†ã€‚ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�®æ›´æ–°ã�«ä¸�å…·å�ˆã�Œã�‚ã‚Œã�°ã€�ã‚µãƒ¼ãƒ�ãƒ¼ã��ã�®ã‚‚ã�®ã�Œèµ·å‹•ã�—ã�ªã��ã�ªã‚‹æ��ã‚Œã‚‚ã�‚ã‚‹ã€‚æ©Ÿå™¨ãƒ¡ãƒ¼ã‚«ãƒ¼ã�«ã‚ˆã‚‹æ›´æ–°ã�®é…�å¸ƒã�Œå§‹ã�¾ã�£ã�Ÿå¾Œã‚‚ã€�é�‹ç”¨è€…ã�¯è‡ªç¤¾ã�®ç’°å¢ƒã�§å‹•ä½œã‚’æ¤œè¨¼ã�—ã€�å¤§é‡�ã�®ã‚µãƒ¼ãƒ�ãƒ¼ã‚’é †æ¬¡å†�èµ·å‹•ã�™ã‚‹ã�Ÿã‚�ã�®æ—¥ç¨‹ã‚’èª¿æ•´ã�—ã�ªã�‘ã‚Œã�°ã�ªã‚‰ã�ªã�„ã€‚
+ä»Šå›�ã€�ã�“ã�†ã�—ã�Ÿé–¢ä¿‚è€…é–“ã�®èª¿æ•´ã�«åˆ©ç”¨ã�•ã‚Œã�Ÿã�®ã�Œã€�Linux Foundationã‚„Open Source Security Foundationï¼ˆOpenSSFï¼‰ã€�Anthropicã€�Googleã�ªã�©ã�Œ2026å¹´ã�«è¨­ç«‹ã�—ã�Ÿå�–ã‚Šçµ„ã�¿ã€Œ
+Akrites
+ã€�ã� ã€‚AIã‚’æ´»ç”¨ã�—ã�Ÿè„†å¼±æ€§å ±å‘Šã�®å¢—åŠ ã�«å¯¾å¿œã�™ã‚‹ã�Ÿã‚�ã€�é‡�è¤‡å ±å‘Šã�®æ•´ç�†ã€�å„ªå…ˆé †ä½�ä»˜ã�‘ã€�ä¿®æ­£ã�®æ¤œè¨¼ã€�é–¢é€£ä¼�æ¥­ã�¸ã�®ä¿®æ­£ãƒ‘ãƒƒãƒ�ã�®é…�å¸ƒèª¿æ•´ã�ªã�©ã‚’æ”¯æ�´ã�—ã�¦ã�„ã‚‹ã€‚
+Anthropicã�¯ã€�AMIã€�Insydeã€�
+AMD
+ã€�
+Intel
+ã€�Dellã€�Supermicroã�ªã�©ã�¨å¯¾å¿œã‚’é€²ã‚�ã�¦ã�„ã‚‹ã€‚é��å�»ã�®UEFIãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�®è„†å¼±æ€§å¯¾å¿œã�«è¦�ã�—ã�ŸæœŸé–“ã‚„ã€�ä¾›çµ¦ç¶²ã�®è¤‡é›‘ã�•ã‚’è¸�ã�¾ã�ˆã€�11æœˆ30æ—¥æ™‚ç‚¹ã�§ã�¯å�„ç¤¾ã�®è£½å“�ç¾¤ã�«ä¿®æ­£ã�Œè¡Œã��æ¸¡ã‚‹ã�¾ã�§ã�«æ•°ã‚«æœˆã‚’è¦�ã�™ã‚‹ã�¨è¦‹è¾¼ã‚“ã�§ã�„ã‚‹ã€‚
+AD
+Supermicroã‚„Red Hatã�§ã�¯ã�™ã�§ã�«å¯¾å¿œã�Œé€²ã‚€
+ä¸€éƒ¨ã�®ãƒ¡ãƒ¼ã‚«ãƒ¼ã‚„ã‚½ãƒ•ãƒˆã‚¦ã‚§ã‚¢ãƒ™ãƒ³ãƒ€ãƒ¼ã�§ã�¯ã€�ã�™ã�§ã�«å…·ä½“çš„ã�ªå¯¾å¿œã�Œé€²ã‚“ã�§ã�„ã‚‹ã€‚
+AMDã�®ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£å‹§å‘Šï¼ˆAMD-SB-7081ï¼‰
+ã�¯ã€�è©²å½“ã�™ã‚‹EDK IIã�®PXEãƒ‰ãƒ©ã‚¤ãƒ�ãƒ¼ã‚’ä½¿ç”¨ã�™ã‚‹è£½å“�ã�Œå½±éŸ¿ã‚’å�—ã�‘ã‚‹ã�¨ã�—ã�¦ã€�åˆ©ç”¨è€…ã�«æ©Ÿå™¨ãƒ¡ãƒ¼ã‚«ãƒ¼ã�¸BIOSã�®æ›´æ–°çŠ¶æ³�ã‚’ç¢ºèª�ã�™ã‚‹ã‚ˆã�†æ�¨å¥¨ã�—ã�¦ã�„ã‚‹ã€‚
+Supermicroã�®ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£æƒ…å ±
+ã�§ã�¯ã€�å¤šæ•°ã�®è£½å“�ã�«ã�¤ã�„ã�¦ä¿®æ­£æ¸ˆã�¿BIOSã�®ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³ã�Œå…¬é–‹ã�•ã‚Œã�¦ã�„ã‚‹ã€‚ä¾‹ã�ˆã�°ã€�X13SAEã�¯ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³5.3aã€�X14SAEã�¯2.1aã€�X14SBHã�¯2.0ã�Œä¿®æ­£æ¸ˆã�¿ã�¨ã�—ã�¦è¨˜è¼‰ã�•ã‚Œã�¦ã�„ã‚‹ã€‚ä¸€æ–¹ã€�ä¸€éƒ¨ã�®æ—§ä¸–ä»£è£½å“�ã�«ã�¤ã�„ã�¦ã�¯ã€�å€‹åˆ¥ã�®å•�ã�„å�ˆã‚�ã�›ã�«ã‚ˆã‚‹å¯¾å¿œã�¨ã�ªã�£ã�¦ã�„ã‚‹ã€‚
+ä»®æƒ³åŒ–ç’°å¢ƒå�‘ã�‘ã�®ãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�«ã�¤ã�„ã�¦ã‚‚ä¿®æ­£ã�Œé€²ã‚€ã€‚
+Red Hatã�®è„†å¼±æ€§æƒ…å ±
+ã�«ã‚ˆã‚‹ã�¨ã€�
+Red Hat
+ Enterprise Linuxï¼ˆRHELï¼‰10å�‘ã�‘ã�®ä¿®æ­£ã�¯11æœˆ9æ—¥ã€�RHEL 9å�‘ã�‘ã�¯11æœˆ19æ—¥ã�«å…¬é–‹ã�•ã‚Œã�Ÿã€‚ã�•ã‚‰ã�«ã€�å�Œç¤¾ã�®
+è„†å¼±æ€§ç®¡ç�†ã‚·ã‚¹ãƒ†ãƒ 
+ã�§ã�¯ã€�11æœˆ30æ—¥ã�«RHEL 8å�‘ã�‘ã�®ä¿®æ­£ã‚‚å ±å‘Šã�•ã‚Œã�¦ã�„ã‚‹ã€‚
+Debianã�®ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£ãƒˆãƒ©ãƒƒã‚«ãƒ¼
+ã�§ã‚‚ã€�ä¸�å®‰å®šç‰ˆï¼ˆsidï¼‰ã�®EDK IIãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã€Œ2026.11+ds-1ã€�ã�§ä¿®æ­£æ¸ˆã�¿ã�¨ã�ªã�£ã�¦ã�„ã‚‹ä¸€æ–¹ã€�å®‰å®šç‰ˆã�ªã�©ã�«ã�¯æœªä¿®æ­£ã�®ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã�Œæ®‹ã�£ã�¦ã�„ã‚‹ã€‚
+ã‚µãƒ¼ãƒ�ãƒ¼ã�®é�‹ç”¨è€…ã�¯ã€�åˆ©ç”¨ã�—ã�¦ã�„ã‚‹æ©Ÿå™¨ãƒ¡ãƒ¼ã‚«ãƒ¼ã�®ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£å‹§å‘Šã‚„BIOSã�®æ›´æ–°æƒ…å ±ã�«åŠ ã�ˆã€�ä»®æƒ³åŒ–ç’°å¢ƒã�§ä½¿ç”¨ã�—ã�¦ã�„ã‚‹UEFIãƒ•ã‚¡ãƒ¼ãƒ ã‚¦ã‚§ã‚¢ã�®æ›´æ–°çŠ¶æ³�ã‚‚ç¢ºèª�ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚ä¿®æ­£ã‚’é�©ç”¨ã�§ã��ã‚‹ã�¾ã�§ã�®æš«å®šå¯¾ç­–ã�¨ã�—ã�¦ã€�Anthropicã�¯ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯èµ·å‹•ã‚’å¿…è¦�ã�¨ã�—ã�ªã�„æ©Ÿå™¨ã�§ã�¯PXEã‚’ç„¡åŠ¹åŒ–ã�—ã€�ä¸€æ–‰ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ã�ªã�©ã�§å¿…è¦�ã�¨ã�™ã‚‹ç’°å¢ƒã�§ã�¯ã€�ã‚»ãƒƒãƒˆã‚¢ãƒƒãƒ—ç”¨ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯ã‚’åˆ†é›¢ã�™ã‚‹ã�“ã�¨ã‚’æ�¨å¥¨ã�—ã�¦ã�„ã‚‹ã€‚
+Sources
+ä¸€æ¬¡è³‡æ–™
+Anthropic â€” Finding and fixing an 18-year-old vulnerability in server firmware
+TianoCore â€” Pre-boot RCE in EDK II PXE driver
+2026-12-01 å�‚ç…§ç¢ºèª�
+é–¢é€£ã�™ã‚‹äº‹ç‰©
+ä¼�æ¥­
+Anthropic
+ä¼�æ¥­
+Google
+ç”¨èª�
+UEFI
+ç”¨èª�
+ãƒ•ã‚¡ã‚¸ãƒ³ã‚°
+æŠ€è¡“ãƒ»è£½å“�
+Claude
+ä¼�æ¥­
+SuperMicro
+ä¼�æ¥­
+Red Hat
+ä¼�æ¥­
+Dell Technologies
+ä¼�æ¥­
+Debian
+ä¼�æ¥­
+AMD
+ä¼�æ¥­
+Intel
+ãƒ†ãƒ¼ãƒ�
+Cybersecurity & Privacy
+ã�“ã�®è¨˜äº‹ã�¯ã�„ã�‹ã�Œã�§ã�—ã�Ÿã�‹ï¼Ÿ
+ğŸ“š
+å­¦ã�³ã�«ã�ªã�£ã�Ÿ
+0
+ğŸ’¡
+æ–°ã�—ã�„è¦–ç‚¹
+0
+ğŸ› ï¸�
+å®Ÿç”¨çš„
+0
+ğŸ“£
+ç¶šã��ã�Œèª­ã�¿ã�Ÿã�„
+0
+ã�‚ã�¨ã�§èª­ã‚€
+Share
+ãƒ�ã‚¹ãƒˆ
+LINE
+Bluesky
+Threads
+ã�¯ã�¦ã�ª
+Readwise
+ã‚³ãƒ”ãƒ¼
+AD
+é–¢é€£è¨˜äº‹
+ä¿�å­˜æ¸ˆã�¿ âœ“
+ãƒ•ã‚¡ã‚¤ãƒ«ã‚’å�—ã�‘å�–ã‚‹å‰�ã�‹ã‚‰å�±é™ºï¼ŸAirDropã�¨Quick Shareã�§è¦‹ã�¤ã�‹ã�£ã�Ÿ6ä»¶ã�®è„†å¼±æ€§
+CISPAã�¯ã€�AirDropã�¨Quick Shareã�§å ±å‘Šã�•ã‚Œã�Ÿè„†å¼±æ€§6ä»¶ã�Œã�™ã�¹ã�¦ä¿®æ­£æ¸ˆã�¿ã� ã�¨èª¬æ˜�ã�—ã�Ÿã€‚æŸ»èª­æ¸ˆã�¿è«–æ–‡ã�Œå®Ÿæ©Ÿã�§ç¢ºã�‹ã‚�ã�Ÿå½±éŸ¿ã�¨ã€�ä¿®æ­£ã�®é�©ç”¨ç¯„å›²ã�«ã�¤ã�„ã�¦åˆ†ã�‹ã�£ã�¦ã�„ã‚‹ã�“ã�¨ã‚’è¿½ã�†ã€‚
+2026å¹´11æœˆ22æ—¥
+ä¿�å­˜æ¸ˆã�¿ âœ“
+Ubuntuã�¨Debianã�«æ·±åˆ»ã�ªè„†å¼±æ€§ã€�ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã�®ç½²å��æ¤œè¨¼ã‚’å›�é�¿ã�—rootæ¨©é™�ã�§ã‚³ãƒ¼ãƒ‰å®Ÿè¡Œã�®æ��ã‚Œ
+æ›´æ–°ã‚’å®ˆã‚‹ç½²å��ã�Œã�‚ã�£ã�¦ã‚‚ã€�å�–å¾—ãƒ•ã‚¡ã‚¤ãƒ«ã�®æ‰±ã�„ã�«ç©´ã�Œã�‚ã�£ã�Ÿã€‚APTã�®ä¿®æ­£å·®åˆ†ã�‹ã‚‰å�Ÿå› ã‚’èª­ã�¿è§£ã��ã€�HTTPSã€�å†�è©¦è¡Œå�œæ­¢ã€�ä¿®æ­£ç‰ˆã�®å°�å…¥ã�Œã��ã‚Œã��ã‚Œä½•ã‚’é˜²ã��ã�®ã�‹ã‚’æ•´ç�†ã�™ã‚‹ã€‚
+2026å¹´11æœˆ6æ—¥
+ä¿�å­˜æ¸ˆã�¿ âœ“
+OSèµ·å‹•å‰�ã�«ä¹—ã�£å�–ã‚‰ã‚Œã‚‹æ��ã‚Œã€�UEFIã�«æ·±åˆ»ã�ªè„†å¼±æ€§ã�Œç™ºè¦šï¼šä¿®æ­£ã‚³ãƒ¼ãƒ‰ã�¯å…¬è¡¨24æ—¥å‰�ã�‹ã‚‰å…¬é–‹ã�•ã‚Œã�¦ã�„ã�Ÿ
+TianoCoreã�®EDK IIã�§ã€�PXEãƒ–ãƒ¼ãƒˆä¸­ã�®ICMPå‡¦ç�†ã�«é‡�å¤§ã�ªæ¬ é™¥ï¼ˆCVE-2026-97631ã€�CVSS v4ã�§9.5ï¼‰ã�Œè¦‹ã�¤ã�‹ã�£ã�Ÿã€‚æ‚ªç”¨ã�«ã�¯æ©Ÿç¨®ã�”ã�¨ã�®èª¿æ•´ã�Œè¦�ã‚‹ä¸€æ–¹ã€�ä¿®æ­£ã‚³ãƒ¼ãƒ‰ã�¯ã‚¢ãƒ‰ãƒ�ã‚¤ã‚¶ãƒªãƒ¼å…¬é–‹ã�®24æ—¥å‰�ã�‹ã‚‰å…¬é–‹PRã�«ã�‚ã�£ã�Ÿã€‚æ›´æ–°ã�Œè¡Œã��æ¸¡ã‚‹ã�¾ã�§ã�®æ™‚é–“å·®ã‚’ã€�æ—¥ä»˜ã�¨ä¿®æ­£çŠ¶æ³�ã�‹ã‚‰èª­ã�¿è§£ã��ã€‚
+2026å¹´10æœˆ29æ—¥
+æ¬¡ã�«èª­ã‚€
+ãƒ•ã‚¡ã‚¤ãƒ«ã‚’å�—ã�‘å�–ã‚‹å‰�ã�‹ã‚‰å�±é™ºï¼ŸAirDropã�¨Quick Shareã�§è¦‹ã�¤ã�‹ã�£ã�Ÿ6ä»¶ã�®è„†å¼±æ€§
+
+===== https://www.de-line.net/2026/12/server-firmware-update-uefi-pxe-flaw-en/
+(status 200)
+A bug written in 2008, found in 2026
+The first code a server runs at power-on is not the operating system. It is the firmware on the motherboard, usually called BIOS or UEFI. Most server firmware is built on the reference code of one open-source project, EDK II.
+On October 22, 2026, TianoCore, the project that maintains EDK II, published a 
+security advisory
+ for CVE-2026-97631. It is rated Critical, 9.5 under CVSS 4.0, and it sits in the driver that handles network boot (PXE). According to both Anthropic and Google, the faulty logic dates back to April 2008. It survived 18 years of revisions, a dedicated audit and fuzzing.
+AI
+ models found it. For IT managers, the interesting part is less the bug than what it exposes: in many companies, nobody owns the server firmware update process.
+What happened
+The flaw.
+ When a server boots from the network, its firmware first obtains an address and then downloads a boot program. TianoCore’s advisory says that during this window, an unauthenticated attacker who can deliver crafted ICMP error messages to the machine can corrupt firmware memory and run code before the operating system loads. That is earlier than the point where Secure Boot verifies anything. In its 
+technical analysis
+, Google describes a full proof of concept in its lab: with Secure Boot still enabled, the firmware booted an unsigned OS image.
+Who found it.
+ Google says its firmware security team identified the flaw in May 2026 with a Gemini-based review pipeline. Anthropic says in a 
+post dated November 30
+ that it found the same flaw in early September while analysing EDK II’s networking code with an unreleased internal research model, which also drafted a patch. TianoCore’s advisory credits researchers from both companies. Google adds that a silicon vendor found it independently as well: three teams in four months.
+Where the fix stands.
+ The patch was merged into the EDK II reference code on October 15. A fixed reference tree does not fix the servers in your rack. Google states that no exploitation in the wild has been observed.
+Which machines are exposed.
+ Both companies agree: only a machine that is in the middle of a network boot is exposed, for the seconds to minutes that boot takes. Machines that boot only from local disk are not reachable through this path. Google sorts fleets into three tiers:
+Not exposed: machines that boot from local disk with PXE disabled, and fleets that use UEFI HTTP(S) Boot, which follows a different code path.
+Conditionally exposed: machines that normally boot from disk but still have PXE in the boot order. They become reachable during reimaging, or when a failed drive makes the boot fall through to the network.
+Directly exposed: environments that provision and recycle hosts over PXE, and diskless workstations that boot from the network every time.
+Anthropic adds a detail that is easy to miss: many servers ship with network boot first in the boot order.
+Why fixed code does not reach your server
+Firmware is a stack of layers, each built by a different party. Anthropic’s post walks through the chain: TianoCore publishes the reference code, silicon vendors wrap it in platform packages, independent BIOS vendors build products on top, and server makers produce a separate image for every model and BIOS version. Each party has to work out which products contain the code, merge the patch and test it. The testing is not optional, because a bad firmware update can leave a machine unable to boot. After that, operators still have to qualify the update and schedule downtime.
+Anthropic therefore expects this fix to take months to reach deployed machines. Google notes that the industry has historically worked with 6-to-12-month embargoes for firmware flaws. Some vendors have published specifics; 
+Supermicro’s advisory
+, for example, lists the fixed BIOS version board by board. Anthropic says it has been coordinating with vendors including AMI, Insyde, AMD, Intel, Dell and Supermicro. For your own brand and model, the vendor’s support page is the place to check.
+Our take
+Discovery got faster. Firmware delivery did not.
+ A flaw that sat for 18 years was found by three separate teams within four months. Both companies make the same point in their write-ups: anyone with similar tools could have found it, attackers included. Finding and fixing now takes hours or days, while the update takes months to arrive. In between, configuration and network isolation carry the load.
+For most organisations this one is manageable, provided you know how your machines boot.
+ An attacker has to get packets to a machine while it is network-booting. The realistic case is an attacker who already controls another host on the same segment. If the provisioning network is routable from office or production networks, the reach is wider. Many teams cannot say which servers have PXE enabled or what the boot order is.
+Firmware is the layer that gets skipped.
+ Operating systems and applications have patch management and scanners that nag. A BIOS update needs downtime, carries risk and has no one chasing it, so the version a server shipped with is often the version it retires with. Updating a related operating-system package does not update the BIOS of a physical server either. Old code like this will keep being re-examined, and faster. Someone needs to own firmware.
+A checklist for IT teams
+Inventory how machines boot.
+ For every physical server and diskless endpoint, record whether PXE is in the boot order, where it sits and whether it is actually used. Include virtual machines that boot from the network.
+Turn PXE off where it is not used, and put it after local disk where it is.
+ Enable it only for provisioning. Both companies recommend this, and it needs no downtime.
+Isolate the provisioning network.
+ Keep it separate from office and production networks, reachable only by the provisioning server. Google gives finer-grained guidance: on the router or switch in front of provisioning subnets, drop ICMP error packets larger than 500 bytes and fragmented ICMP packets. Do not block all ICMP, which breaks normal network behaviour. Follow Google’s post for the exact rules.
+Ask your hardware vendor about the BIOS update.
+ Check the security advisories for your brand and models, and confirm whether a version containing the fix for CVE-2026-97631 exists or when it will. Older, out-of-warranty models may need a separate request.
+Plan a firmware window.
+ Validate on one or two non-critical machines, then roll out in batches. Confirm out-of-band management works and that you have a way back before you start.
+Make firmware part of routine patching.
+ Record each server’s BIOS version and last update date in the asset register, and compare against vendor advisories every quarter.
+How DELine can help
+DELine provides day-to-day IT operations and network services for businesses. Three parts of that apply here: an inventory of how your servers boot and which firmware they run, kept as a maintainable asset list; design and isolation of the provisioning network, with the access rules applied on your switches and routers; and firmware updates planned against vendor advisories, including validation, downtime windows and rollback. If you want to know how many servers in your racks still have network boot enabled, or how far behind their BIOS versions are, 
+get in touch
+.
+References
+TianoCore security advisory: Pre-boot RCE in EDK II PXE driver (GHSA-99cj-7hg9-mp4m, October 22, 2026)
+Anthropic: Finding and fixing an 18-year-old vulnerability in server firmware (November 30, 2026)
+Google: PXECUTE (CVE-2026-97631): Eighteen years in plain sight and the new reality of firmware embargoes (November 25, 2026)
+Supermicro: PXE Network Boot Buffer Overflow in EDK II Vulnerability, October 2026
+Tags
+#
+ AI Security
+#
+ BIOS
+#
+ IT operations
+#
+ server firmware update
+#
+ vulnerability
+
+===== https://www.anthropic.com/research/server-firmware-vulnerability
+(status 200)
+01
+Vulnerability overview
+Alex Matrosov
+In early September, we used an unreleased, internal research model to analyze the networking code in EDK II, an open-source project that underpins most server firmware, and identified a security flaw, 
+CVE-2026-97631
+. Our team reproduced the vulnerability on reference firmware in a controlled lab environment and confirmed code execution using a test harness. Alongside these findings, Claude developed a patch, which our team verified and shared with EDK II’s maintainers during the disclosure process. They merged a refined version into the EDK II reference code on October 15.
+CVE-2026-97631 is a remote code execution flaw in the TianoCore EDK II network-boot driver. The vulnerable code runs before the operating system loads and before Secure Boot can block untrusted software. It dates back to April 2008 and, despite security audits and automated testing, was present in every EDK II release until the patch was merged.
+We’re highlighting this flaw for two reasons. First, it went unnoticed for 18 years in a codebase that maintainers had revised, auditors had reviewed, and fuzzing projects had targeted. This shows the kind of flaw that AI-assisted review can now find. Second, when it finally surfaced, our team and a team at Google discovered it independently at around the same time, which suggests that others with similar tools could have found it too. We expect parallel discovery like this to become more common, which makes it urgent for defenders to find and fix these flaws before attackers do.
+In this post, we share the technical details of the flaw, its attack surface, who can realistically reach it, and what impact it could have. While AI-driven security analysis has shortened the time needed to discover, validate, and develop remediations for critical flaws to hours or days, deploying updates to end-user systems can still take several months. Unfortunately, attackers benefit from the same speedup. They can rediscover a flaw on their own or work it out from a public patch, meaning an exploit may be ready long before the update reaches deployed machines. Most operators can’t patch firmware themselves, so until an update for their specific device is released, the best they can do is limit their exposure—for example, by isolating the networks they use to set up machines, or by turning off network boot where it isn’t needed. We explain why these types of fixes take months in the section on coordinating this disclosure, below.
+Vulnerability overview
+An unauthenticated attacker who can deliver a crafted ICMP error message to a machine while it boots over the network using PXE (the Preboot Execution Environment) can corrupt firmware memory and execute code in the pre-boot environment. TianoCore, the project behind EDK II, rates the flaw 9.5 out of 10 under CVSS 4.0.
+PXE lets a server boot from the network instead of a local disk: the firmware obtains an address over DHCP, downloads a small boot program over TFTP, and runs it. Data centers use it constantly to install, reimage, and recover machines, and many servers ship with network boot first in the boot order, so the PXE code runs every time the server powers on and receives a DHCP response.
+The vulnerable code is exposed from the moment the firmware gets its address until the boot program stops using PXE, typically seconds to a few minutes per boot. The most realistic attacker already controls another machine on the same network segment, such as a compromised server waiting to be reimaged, and can learn the target’s address and timing by watching the DHCP exchange. ICMP errors are routable, so if the provisioning network isn’t isolated, a host elsewhere can reach the flaw too, though it has to learn the address and timing some other way. Virtual machines that boot over the network with OVMF, the EDK II firmware for VMs, are exposed to anything that can reach their virtual network. In each case, reach and timing are enough to hang the boot, while running code also requires tailoring the attack to the target’s firmware build.
+CVE-2026-97631’s attack surface and impact.
+The UEFI specification requires the PXE driver to report ICMP errors to its caller. EDK II does this by copying each incoming ICMP error into a fixed 504-byte field (Mode.IcmpError), fragment by fragment.
+The copy loop contains two coding errors:
+Once the running total exceeds 504 bytes, the loop copies the number of bytes over the limit rather than the number that would still fit.
+After each fragment, the destination pointer advances by the running total, rather than by the length just copied.
+Either coding error on its own can make the loop write past the end of the field. Both are covered by the same CVE and fixed by the same patch, so we refer to them as a single flaw.
+The same vulnerable code, 18 years apart.
+Understanding the flaw’s operational constraints is as important as evaluating its real-world impact. Exploitation requires network access to the target while it is booting over the network; systems that boot exclusively from local disk remain unaffected. For fleets provisioned over the network, the practical risks are fleet-wide denial of provisioning and pre-OS code execution on any devices that are actively booting at the time.
+This code has been revised, audited, and fuzzed over the past 18 years, yet the flaw went undetected. One reason may have been a lack of active maintainers, at least in recent years. NetworkPkg, the EDK II package that includes the PXE driver, has not had a designated owner since mid-2023. In February 2026, TianoCore named it its highest-priority unmaintained package.
+Another reason may be that previous detection tools work in a fundamentally different way from AI models. Traditional fuzzers, static analyzers, and rule-based detectors typically need precise instructions on where to inspect and what counts as a flaw. Claude (in this case, an unreleased internal research model) didn’t need such instructions. Like an expert vulnerability researcher, it questioned the logic of the copy loop’s else branch, analyzed the execution flow when handling oversized payloads, and evaluated the impact of an abnormally large ICMP error—a scenario that human reviewers, who may assume such errors remain small, typically overlook. Operating without preexisting signatures, crash dumps, or test harnesses, it systematically evaluated cold paths. This shift in discovery mechanisms cuts both ways: defenders can find latent vulnerabilities in legacy software without decades of historical domain knowledge, but so can attackers.
+Implications for modern security audits
+Beyond making analysis faster, AI-driven code review also makes coverage broader and deeper. Models can systematically inspect full codebases with expert-level scrutiny, evaluating obscure paths that manual audits only sample and automated fuzzers can miss. This capability surfaces quiet, deeply embedded defects in code long presumed secure. Indeed, this flaw endured for 18 years, survived four revisions by maintainers, and slipped past dedicated security audits and fuzzing initiatives. This is part of a broader pattern. Over the past year, Anthropic’s disclosure initiatives submitted 
+thousands of findings
+ to major open-source projects.
+What earlier methods missed, AI can find.
+Furthermore, AI expands what a security review can deliver. In addition to identifying the issue, the model generated the remediation patch, unit tests, backported fixes, and detection rules, changing the output from a simple bug report to an actionable fix.
+Coordination on this disclosure
+This flaw was discovered independently by two teams at around the same time. Google had also found it using one of its models, so we collaborated with Dan Holmes-Mitra and his team to consolidate our research and remediation efforts. Overlapping discoveries like this are happening more often as AI-assisted vulnerability research spreads to more teams. That makes such coordination increasingly important, because it spares maintainers and vendors from sorting through duplicate reports and competing patches.
+The fix we proposed is simple. It limits each copy to the space left in the field and advances the pointer by only the number of bytes actually copied, so an oversized message is cut short instead of writing past the end of the field. TianoCore’s developers refined the fix during review to better fit the codebase and merged it into the EDK II reference code on October 15. TianoCore published its advisory a week later.
+UEFI fix delivery timeline.
+Getting the fix onto deployed machines is much harder because of the way UEFI firmware is built and shipped. UEFI firmware is not a single product but a stack of layers, each built by a different party. TianoCore publishes the reference code. Silicon vendors wrap it in platform packages. Independent BIOS vendors build products on top of those packages. Device manufacturers (OEMs and ODMs) then produce a separate image for every model and BIOS version, sometimes through a contractor that maintains the BIOS on the manufacturer’s behalf. Related projects also inherit the same files, including Microsoft’s Project Mu, the OVMF firmware used by many virtual machines, and the Arm and DPU forks.
+A fix to the reference code has to pass through each of these layers before it reaches end-user systems, which is why it can take months to arrive. Each party has to work out which of its products include the affected code, merge the patch into its own branch, and test the result before passing it on. That testing is thorough for good reason, since a vendor may support hundreds of board and processor combinations, and a faulty firmware update can leave a machine unable to boot. Operators then have to qualify the update and schedule reboots across their fleets.
+The UEFI firmware supply chain. Each layer forks the code from the layer above it.
+To manage disclosure, we used the 
+Akrites
+ initiative, which was established in 2026 by the Linux Foundation, OpenSSF, and other partners, including Anthropic and Google. Akrites aims to help open-source maintainers handle the growing volume of AI-assisted security reports and duplicate findings. By establishing a unified response structure, it facilitates triage, deduplication, fix verification, and coordinated ecosystem-wide patch distribution. This disclosure went through the Akrites workflow, which involved upstream maintainers and numerous downstream hardware vendors.
+Conclusion
+The vulnerability is now fixed in the EDK II reference code on GitHub, and we have been coordinating with TianoCore and vendors including AMI, Insyde, AMD, Intel, Dell, and Supermicro. The fix still has to move downstream into vendors’ firmware and across product lines. Given the complexity of the UEFI ecosystem and how long similar vulnerabilities have taken to patch in the past, we expect this process to take months.
+That time frame is not unique to this flaw. Traditional vulnerability response processes for system firmware are struggling to keep pace with AI-powered vulnerability discovery. New approaches to coordination, testing, mitigation, and security updates are needed to address the growing threat of AI-enabled attacks. Anthropic is investing significantly in proactively hardening foundational system firmware, including through disclosures like this one. As industry-wide discussions about improving firmware security response continue, we will keep working with TianoCore, firmware vendors, and Akrites to help fixes reach machines sooner.
