@@ -14,8 +14,9 @@ def nearest_gaps(gaps, weights, first, last):
     used = set()
     for k in range(1, len(weights)):
         want = first + (last - first) * sum(weights[:k]) / total
+        # 長い間を優先しすぎると、文の途中の読点で切ってしまう。
         best = min((g for g in gaps if g not in used),
-                   key=lambda g: abs((g[0] + g[1]) / 2 - want) / 100 - (g[1] - g[0]) / 40)
+                   key=lambda g: abs((g[0] + g[1]) / 2 - want) - (g[1] - g[0]))
         used.add(best)
     return sorted(used)
 
@@ -41,6 +42,8 @@ if sys.argv[1:] == ["--selftest"]:
     assert select_gaps([(40, 100), short_pause, second_end], [10, 10, 10], 0, 600) == [short_pause, second_end]
     comma, first_end, second_end, extra_pause = (285, 315), (400, 480), (610, 690), (720, 780)
     assert select_gaps([comma, first_end, second_end, extra_pause], [10, 10, 10], 0, 900) == [first_end, second_end]
+    comma, first_end, second_end = (474, 547), (575, 635), (1110, 1170)
+    assert select_gaps([comma, first_end, second_end], [10, 10, 10], 0, 1710) == [first_end, second_end]
     sys.exit(0)
 
 import numpy as np

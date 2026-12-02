@@ -14,6 +14,7 @@ Replaces the Claude Sonnet sub-agent of tools/auto_short.md 3-3. Used by .github
 import argparse, json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+CHANNEL_TAGS = {"星餓りな", "AIニュース"}  # tools/metadata_rules.md の固定タグ
 
 
 def read(spec):
@@ -71,7 +72,8 @@ def prep(a):
             d = json.loads(m)
             out.append("\n## タイトル\n" + d.get("title", ""))
             out.append("\n## 概要欄\n" + d.get("description", ""))
-            if d.get("tags"): out.append("\n## タグ\n" + "、".join(d["tags"]))
+            tags = [tag for tag in d.get("tags") or [] if tag.strip().removeprefix("#") not in CHANNEL_TAGS]
+            if tags: out.append("\n## タグ\n" + "、".join(tags))
             if d.get("title_en") or d.get("description_en"):
                 out.append("\n## 英語のタイトル・概要欄\n" + d.get("title_en", "") + "\n" + d.get("description_en", ""))
             if d.get("comment"): out.append("\n## 固定コメント\n" + d["comment"])

@@ -21,9 +21,10 @@ almost always too many (results with too many rewrites are thrown away). Do NOT 
 the style of keys/point (short bullet wording is fine there), do NOT add 「〇〇によると」 to facts that a readable page
 supports (refs already show the sources), do NOT add new facts, and do NOT "improve" precision of a correct statement.
 How to fix:
-1. A fact that a readable page contradicts: correct it to what the page says (if pages disagree with each other, write
-   both with their source, e.g. 「〇〇は△△と伝えています」). Before calling two figures inconsistent, check what each one
-   measures and compare them in the same unit.
+1. 読めた資料と記事の事実が食い違うときは、該当する事実だけを直す。
+   数字や日付を比べる前に、同じ製品・版・時点・項目を指すか、単位が同じかを確かめる。掲載日と出来事の日付は別で、別の版や別の項目の数字は訂正に使わない。
+   同じ事実について資料の内容が本当に食い違い、読者に必要な違いであれば、style.md の6・7に従って出どころを添える。
+   調べた経緯や記事の掲載日の違いは changes.txt に書き、見出しやリードを媒体ごとの説明に書き換えない。
 2. A fact that no readable page contains: if it is important and plausible, attribute it softly as
    「〜と伝えられています」 (or name the outlet if the article says which one reported it); if it is a detail or looks
    invented, delete it. Do not attribute or delete facts that ARE on a readable page.
@@ -35,6 +36,7 @@ How to fix:
    Add 「発表されていません」 only to correct an existing claim about a relevant detail the readable sources leave unanswered.
    Do not add a caveat just because the article omits availability in Japan or support for Japanese. For example, an article
    about a company expanding its AI consulting team does not need a caveat about the launch of a product in Japan.
+   国内向けの提供が資料にある製品は、提供地域を明記した一文がなくても「日本での提供は未発表」と書かない。
 3. If no page could be read for this article, only fix internal contradictions (title vs body, stat vs body, wrong
    day-of-week for a date, different numbers for the same thing) and do not delete facts just because pages failed.
 4. 数字の欄（`stat`）は、数字の意味が本文に説明されているかを確かめる。説明のない項目は直すか外す。

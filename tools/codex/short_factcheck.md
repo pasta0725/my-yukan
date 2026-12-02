@@ -29,6 +29,8 @@ Do NOT report: the intro line 「このニュース、（秒数）でまとめ�
 URLs, the source list under 「▼出典」 / "Sources" (outlet names and dates there; report one only if a reference
 contradicts it), 「※ショート動画では、概要欄のURLはタップできません」, kana spellings of the same value, small wording differences with
 the same meaning, and opinions (りなの見方) — but DO check the facts inside an opinion. Do not judge style or Japanese.
+「#AIニュース」「#星餓りな」はチャンネルの決まったハッシュタグです。話題がAIと関係なくても、これらを「資料に記載なし」として指摘しません。
+タグ欄の「AIニュース」「星餓りな」も同じ扱いです。製品名など、話題に関わるタグは確かめます。
 Be strict: when unsure, report it (the maker decides). One item per problem; the same wrong fact in several places = one
 item that names all the places.
 
