@@ -1,0 +1,168 @@
+{
+ "id": "ai-aws-greenlight",
+ "category": "ai",
+ "title": "AWS、AIの違反操作を防ぐGreenlight公開",
+ "summary": "エージェントの操作を実行前にルールと照らし、違反を止める仕組みです。",
+ "image": {
+  "src": "https://www.itmedia.co.jp/news/article/image/2612/02/2000003614/10013433/728",
+  "kind": "ogp",
+  "credit": "AWS（ITmedia掲載）",
+  "page": "https://www.itmedia.co.jp/news/article/2612/02/2000003614/"
+ },
+ "visual": {
+  "icon": "lock",
+  "kicker": "AI統制"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "AWSが、AIに業務ルールを守らせる企業向けサービスを試験公開しました。",
+    "500ドルを超える返金など、承認が必要な操作を実行前に止められます。",
+    "航空会社や住宅ローン審査を支える会社が導入を計画しています。"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "AWSは米国時間12月1日、年次会議「re:Invent」で「AWS Greenlight」を試験公開しました。ルールに反するAIの操作を実行前に止めます。"
+  },
+  {
+   "type": "h",
+   "text": "なぜ人の確認が必要なのか"
+  },
+  {
+   "type": "p",
+   "text": "AIエージェントは、頼まれた仕事を自分で進めるAIです。送金や航空券の予約では、手順を誤ると利用者にも影響します。AWSの発表では、顧客データを扱う業務などで、多くの企業が操作ごとに人の確認を挟んでいます。"
+  },
+  {
+   "type": "p",
+   "text": "事前テストでは、人が想定した場面での動きを確かめます。AIが仕事を終えるまでの手順は数千通りに及ぶため、テストだけで調べ切るのは難しいとAWSは説明します。"
+  },
+  {
+   "type": "h",
+   "text": "数学でルールを確かめる"
+  },
+  {
+   "type": "p",
+   "text": "仕組みの土台は「自動推論」です。数学を使い、1つずつ試さずに、決めた条件でルールが成り立つかを確かめます。AWSは10年以上、通信の安全性や暗号の仕組みを確かめるのに使ってきました。AWSは、この方法でAIの操作を制御する初のサービスと位置づけています。"
+  },
+  {
+   "type": "h",
+   "text": "操作を止める仕組みと限界"
+  },
+  {
+   "type": "p",
+   "text": "AWSは、AIが書き換えたり回避したりできないよう、ルールをAIの外側に置きました。そこを通る操作をルールと照らし合わせ、違反するものを実行前に止めます。適用先の1つが、ソフトの中身を公開した隔離用の環境「Strands Box」です。"
+  },
+  {
+   "type": "p",
+   "text": "たとえば500ドルを超える返金は、管理者の承認が済んでから実行するよう定められます。DevelopersIOによると、AWSは2026年8月に操作の順番を条件にできる仕組みを用意しました。それまでの仕組みでは、操作ごとに許可するかを判定していました。"
+  },
+  {
+   "type": "p",
+   "text": "もう1つの適用先は「Amazon Bedrock AgentCore Gateway」です。AIと業務システムの間で操作を受け付けます。ルールの承認後は、拒否の対象になる操作を止めずに記録する設定も選べます。本番で操作を止めるかは、記録を見た担当者の判断です。"
+  },
+  {
+   "type": "p",
+   "text": "Unite.AIは、初期設定ではAIの機能の使用やネットへの接続をすべて拒むと報じました。企業が必要な機能や接続先をルールで許可します。"
+  },
+  {
+   "type": "p",
+   "text": "判定には、操作の内容をルールと照合できる情報が必要です。データベースに自由な文面で指示する操作などは、ルールを適用しきれない場合があります。"
+  },
+  {
+   "type": "h",
+   "text": "ルールの作り方と見直し"
+  },
+  {
+   "type": "p",
+   "text": "企業は、守らせたいルールを普通の文章で書けます。AWSの説明では、数学の専門知識がなくても、数時間でルールを作れます。場合によっては数分です。手順書などの業務資料や安全基準から、Greenlightがルールを提案します。"
+  },
+  {
+   "type": "p",
+   "text": "Greenlightは、過去の操作記録から書かれていないルールも推定します。検証で見つけるのは、たとえば許可した操作の組み合わせで顧客データを社外に出せてしまう抜け道です。矛盾や抜け道には修正案が出ます。担当者が検証結果を確認し、使うルールを承認します。"
+  },
+  {
+   "type": "p",
+   "text": "使い始めた後も、Greenlightに操作の記録を渡すと改善案が出ます。担当者が案を比べ、承認した変更を反映できます。AIの運用中も動きを見守る仕組みが必要だと、AWSのShawn Bice氏はFortuneの取材で語りました。"
+  },
+  {
+   "type": "h",
+   "text": "試し方と企業の導入事例"
+  },
+  {
+   "type": "p",
+   "text": "開発者は、AWSの開発ツール「Kiro」に機能を追加して試せます。Anthropicの「Claude Code」とOpenAIの「Codex」にも追加できます。AWSは、そこで「govern my agent」と入力すれば、ルール案の作成が始まると案内しています。"
+  },
+  {
+   "type": "p",
+   "text": "AWSは、利用中または検討中の企業として17社を挙げました。Salesforceは、自社の「Agentforce」で動くAIが業務ルールを守るか確かめています。Delta Air Linesは、旅行の手配に使うAIの検証に取り入れる計画です。同社は年間200万便を運航し、2億人を運びます。"
+  },
+  {
+   "type": "p",
+   "text": "住宅ローンの審査を支援するLoanLogicsにも導入計画があります。審査中のAIの操作が決まりを守っているかを確かめるためです。AIが出した判断の理由も、後から点検できる形で残せるか確認します。"
+  },
+  {
+   "type": "p",
+   "text": "Datadogは、AIの利用料の合計に上限を設けられるよう、自社の仕組みをGreenlightにつないでいます。ServiceNowは、AIに与えたルールの漏れを探し、修正案を出すために使っています。"
+  },
+  {
+   "type": "p",
+   "text": "AWSは今後、複数のAIエージェントが連携する場合にも対応する予定です。業務情報のつながりを整理する「AWS Context」との連携も深めます。料金と、日本向けの提供や日本語対応の予定は未公表です。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "17社",
+     "label": "名前が挙がった利用・検討企業"
+    },
+    {
+     "value": "500ドル",
+     "label": "承認が要る返金額の例"
+    },
+    {
+     "value": "10年以上",
+     "label": "AWSが自動推論を使ってきた期間"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "導入の担当者は、ルール案を承認する前に、制限できる操作の範囲を検証結果で確認します。",
+    "開発者は、本番で操作を止める前に、Gatewayの記録設定で対象を確認できます。",
+    "一般の利用者は、今のところ特にすることはありません。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "承認を誰に求めるかがはっきりした仕事なら、AIに任せやすくなりそうです。例外が多い仕事では、どんな判断を人に残すかも導入の決め手です。"
+  }
+ ],
+ "source_name": "ITmedia AI+",
+ "source_url": "https://www.itmedia.co.jp/news/article/2612/02/2000003614/",
+ "published": "2026-12-02",
+ "refs": [
+  {
+   "name": "ITmedia AI+",
+   "url": "https://www.itmedia.co.jp/news/article/2612/02/2000003614/"
+  },
+  {
+   "name": "Fortune",
+   "url": "https://fortune.com/2026/12/01/aws-greenlight-automated-reasoning-ai-agents-shawn-bice-doctor-strange/"
+  },
+  {
+   "name": "DevelopersIO",
+   "url": "https://dev.classmethod.jp/articles/aws-greenlight-automated-reasoning-preview/"
+  },
+  {
+   "name": "Unite.AI",
+   "url": "https://www.unite.ai/aws-previews-greenlight-to-verify-and-enforce-ai-agent-policies/"
+  },
+  {
+   "name": "AWS",
+   "url": "https://aws.amazon.com/jp/blogs/news/aws-greenlight-automated-reasoning-ai-agents/"
+  }
+ ]
+}
