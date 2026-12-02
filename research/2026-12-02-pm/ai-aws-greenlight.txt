@@ -1,0 +1,238 @@
+===== https://fortune.com/2026/12/01/aws-greenlight-automated-reasoning-ai-agents-shawn-bice-doctor-strange/
+(status 200)
+Spoiler alert: In 
+Avengers: Infinity War
+, Doctor Strange looks ahead at 14,000,605 possible futures and finds exactly one where the heroes win. 
+Amazon
+ Web Services thinks it can do something similar for AI agents, using math that’s thousands of years old.
+Recommended Video
+On Tuesday, AWS is launching Greenlight in preview. Companies write the rules they want an agent to follow in plain language, and Greenlight translates them into mathematical logic, then checks every action the agent takes against them. 
+Delta Air Lines
+, 
+ServiceNow
+, PwC, F5 and mortgage-tech company LoanLogics are among the companies AWS says are looking to use it.
+Shawn Bice, AWS’s vice president of AI services, told 
+Fortune
+ that Greenlight is a “new automated reasoning service that keeps agents within bounds and on task really so teams can trust them to take on more complex work,” speaking backstage from re:Invent, the company’s annual conference in Las Vegas.
+In his telling, Greenlight works by pairing two kinds of AI. “So we know LLMs are probabilistic. Automated reasoning is deterministic,” he said. Instead of testing an agent against the scenarios someone thought up, “you’d use math to do every possible combination.” It sounded to me like the Sorcerer Supreme using the time gem to see all possible outcomes.
+When I compared the idea to Doctor Strange, Bice took it right away. “That’s a great metaphor, man. We have to use that metaphor.”
+The pitch is aimed at a real bottleneck. Companies want agents to do real work, Bice said, but “I’ve never met a customer who has said to me, I trust everything about AI.” The result is that “a lot of ideas sit in pilot.” In a 
+Gartner survey of 360 IT application leaders
+ published last fall, just 15% said they were considering, piloting or deploying fully autonomous agents, and only 19% had high or complete trust in their vendor’s ability to guard against hallucinations.
+“This technology brings a capability to the world where you and I could just mathematically prove that an agent would behave a particular way,” Bice said. “This is a first-of-kind thing, so it’s a pretty big deal.” He said he thinks the pairing will end up as basic as the building blocks of the last tech era: “I think automated reasoning will be to AI what compute and storage were to cloud.”
+Every possible move on the board
+Companies mostly rely on testing their agents today, and Bice said testing always has the same failure mode: “Oh gosh, we didn’t think of that.” Agents make the problem worse because they run in loops, calling tools hundreds or thousands of times at machine speed, so small error rates compound. An agent that’s right 99.9% of the time at each step would get through 1,000 steps without a single mistake only about 37% of the time. The other fix, he said, is that “a lot of customers will oftentimes put a human in the loop, but we know that doesn’t scale.”
+To explain what “prove” means, he uses chess. Each piece has rules for how it can move, and a refund agent is the same: it can cancel, refund or change a ticket. Then you add a rule on top, such as never leave the king where it can be captured, or, for the airline, never leave a passenger stranded. There are more possible chess games than atoms in the universe, Bice noted, but with automated reasoning “you could actually reason every possible move within that world model.”
+“And if there was a move where the king could be captured, we would discover that mathematically. And that’s called a counter example,” he said. If the math finds no counterexample, no passenger can be left stranded. “That’s the proof. There’s no counter example.”
+AWS says the group behind Greenlight has spent more than a decade using the same techniques to verify parts of its own infrastructure, including its identity and access system and S3 storage. Until now, that work has mostly been done by mathematicians and logicians. “These folks are brilliant and their time is now,” Bice said. The goal with Greenlight is “no PhD required.”
+According to AWS’ announcement, the rules run in an enforcement engine outside the agent, inside an open-source sandbox called Strands Box, where the agent can’t see or change them. Developers can use Greenlight as a plugin for Claude Code and Codex, and in Amazon’s own Kiro coding tool. Delta, which AWS says serves 200 million customers a year, wants to use it to let agents handle parts of the trip it wouldn’t trust AI with before.
+Bice pointed to the stakes outside travel, too. “Wouldn’t it be amazing if you and I were in healthcare and we were building an AI agent, if we could mathematically prove this thing couldn’t prescribe the wrong medication? If we were in the airline industry, if you and I could prove mathematically that that agent could never leave a passenger stranded.”
+Randy Julian
+, CEO and chief scientific officer of 
+Indigo BioAutomation
+, told 
+Fortune
+ that automated reasoning is code wrapped around an LLM to control its behavior and to check its answers against a specification. Julian, who builds software for clinical labs, called it deterministic software that is put in charge of checking the LLM’s answers, and he uses two himself daily that he built. Without commenting on the specifics of AWS’ work, he said automated reasoning is already a big deal indeed “where specifications are well-posed.” The problem, in his view, comes with “ill-posed” problems in science, and specifically healthcare, because those specifications “are extremely hard to write.”
+Same math, pointed at code
+Greenlight isn’t the group’s only launch this week. On Monday night, AWS detailed Project Code Confidence, or Project C2, which AWS says also comes out of its automated reasoning work. It pairs large language models with automated reasoning to hunt for rare bugs that existing tools miss. 
+In a blog post, AWS distinguished engineer and vice president Marc Brooker and principal applied scientist Soonho Kong wrote that the technique found more than 800 bugs, including race conditions and thread-safety problems, across 22 popular open-source projects, and that AWS shared fixes with the maintainers. AWS is also running it on its own Aurora, DynamoDB and Elastic 
+Block
+ Store services, and is 
+opening it to a limited number of customers
+ first.
+The problem is the same one Bice described with agents: rare events become routine at scale. In 2015, Brooker and Kong wrote, AWS saw a one-in-a-million error happen a few times a second. A little over a decade later, those errors happen thousands of times a second, “and with agents, we can expect a massive increase.” 
+Their comparison is a well-shuffled deck of cards, which can produce so many possible orders that the number would be written as 8 followed by 67 zeroes, or 80 unvigintillion. That’s too many for a developer or even a cutting-edge AI model to work through one by one. A proof covers every order without trying them all, they wrote, “just like we can know that a proof of Pythagoras’s theorem is correct without trying every possible triangle.”
+‘All about the mission’
+Bice 
+rejoined AWS in May
+ to lead its Automated Reasoning Group, after a career spent mostly in databases and security. He started out as a U.S. Army officer, spent 17 years at 
+Microsoft
+ running SQL Server and Azure data services, ran AWS’s database business starting in 2016, served as president of products and technology at 
+Splunk
+, and then went back to Microsoft’s security organization, where he oversaw Security Copilot.
+He’s careful about the cyber side of the job. “I probably know more than I should,” he said. Asked whether that scares him, he laughed and declined to comment: “That’s a great question for my wife.”
+The military explains part of the answer. “Being a former military officer, the first job I had out of school, I was in the 25th Infantry, so I am all about the mission,” he said. In cyber, he said, a lot of people get up every day for the same reason. “They know bad guys aren’t going to stop. Bad guys are going to weaponize this AI stuff.” He added, “I’m grateful for every single person in this industry that wakes up to defend.”
+He remembers exactly where he was the first time he saw ChatGPT. “I was in this very secret meeting,” he said. He had two reactions, and he said that had never happened to him before. “I thought to myself, oh my gosh, this technology could be incredibly helpful to security practitioners because I was in cybersecurity at this time. And then in the same moment, I thought, oh my gosh, imagine what this stuff is like weaponized at machine speed.”
+“I can’t even remember a time where I’ve had that, oh my god, this could be amazing. And then you go, oh my gosh,” he said.
+Trust is a relationship
+Bice draws a line between two words people use interchangeably: “safety is a property of the system and trust is a property of a relationship.” People trust what they know is safe. “Would you ever fly in an airplane that had no safety controls or processes or mechanisms? Probably not.”
+He doesn’t sell Greenlight as the whole answer. In his 
+“trust in depth” framework
+, borrowed from security’s “defense in depth,” companies have to scope what an agent should do, know its identity, put bounds around it and watch what it does; the version AWS published in October adds a fifth layer: prove. Greenlight covers the bounds. “There is no silver bullet in anything that I’m saying right now,” he said.
+For years, the standard line on AI has been that it’s probabilistic and businesses will have to live with that. Bice’s answer is what the field calls neuro-symbolic AI: “neuro speaks to the LLM probabilistic and then symbolic speaks to the deterministic automated reasoning.”
+AWS doesn’t own the science, he said, even with a decade’s head start: “the science spans the industry,” and he hopes there’s “plenty of space for plenty of innovation from others as well.” He said he’s “super optimistic because there’s just so many people on this mission that take this safety thing quite seriously.”
+Fortune Daily
+ breaks the traditional barrier between audience and newsroom. The show transforms 
+Fortune
+’s trusted reporting into actionable, conversational, and entertaining insights for an emerging class of business leaders. 
+Watch here.
+
+===== https://dev.classmethod.jp/articles/aws-greenlight-automated-reasoning-preview/
+(status 200)
+re:Invent 2026 の会期中の12月1日、AWS Greenlight がプレビューで発表されました。AI エージェントに守らせたいルールを手順書やログから作成し、自動推論で検証してくれるサービスです。
+前日に参加したワークショップ（AIM335-R）では、自動推論と Dogwood でエージェントを縛る仕組みを体験し、同時に「ルールを人手で洗い出すのは骨が折れる」とも感じていました。Greenlight はまさにその部分を支援するサービスなので、速報でまとめます。
+ 3行まとめ
+手順書や過去のツール呼び出しログを渡すと、エージェント用のルール（Dogwood ポリシー）を作成し、「どんな呼び出しの順番でもルールを破れないか」を自動推論で検証するところまでやってくれる
+人がやるのは、材料を渡し、判断が要る点に答え、できたルールを承認すること
+承認したルールは、エージェントの外側にある AgentCore Gateway などで適用される。まずは「止めるはずだった呼び出しを記録するだけ」のモードで試してから、本当に止めるように切り替えられる
+ ルールを記述するプロンプト時代から Greenlight 時代までの流れ
+たとえば、カスタマーサポートのエージェントに返金ツールを持たせるとします。手順書には「500ドルを超える返金にはマネージャーの承認が必要」とあります。このルールを守らせる方法は、次のように進化してきました。
+ ナイーブなプロンプト
+ナイーブにやるなら、ルールをプロンプトに記述できます。手軽ですが、LLM は確率的に動くので、いつも指示に従うとは限りません。プロンプトインジェクションで指示を上書きされることもあります。
+ 決定論的な AgentCore Policy と Cedar（2025年 re:Invent）
+AgentCore Policy では、エージェントとツールの間に立つ AgentCore Gateway が、ツール呼び出しを Cedar のポリシーで許可・拒否します。Cedar は AWS が開発したオープンソースの認可ポリシー言語で、「誰が、どの操作を、どのリソースに対して行ってよいか」を許可と禁止で書きます。許可されていないものはすべて拒否されます。判定するのは LLM ではなくポリシーなので、結果は決定論的です。Cedar は自動推論で分析しやすく、ポリシーが意図どおりかも確かめられます。ただし、判定できるのは「いまの1回の呼び出し」だけで、「承認の呼び出しが済んでいるか」のような手順の順番は書けませんでした。
+ 時系列を扱える Dogwood（2026年8月）
+Dogwood は Cedar を拡張し、それまでの呼び出しの並びを条件にできるようにしました。これで「承認が済むまで高額返金は拒否」と書けるようになり、既存の Cedar のポリシーもそのまま使えます。
+ただし、ポリシーを書くのも、それが正しいか確かめるのも人間の仕事です。手順書に書かれていない当たり前の前提は漏れやすく、どんな呼び出し方をされても抜け道がないかを確かめきるのも簡単ではありません。
+ ポリシーを自動生成する Greenlight（2026年12月、プレビュー）
+Greenlight は、このポリシーづくりそのものを肩代わりします。手順書や過去の呼び出しログから Dogwood ポリシーを作成し、書かれていないルールもトレースから推論します。そのうえで、どんな呼び出しの順番でも承認なしに高額返金が通らないことを、自動推論で検証します。人間はレビューして承認するだけです。ただし、承認する責任は人間に残り、自由入力の SQL のように、ポリシーで強制しきれないルールもあります。
+ まとめ
+キーノートで CEO も語っていたとおり、世界最大規模の自動推論チームを抱える AWS が、AgentCore をはじめとするエージェントのチームとタッグを組んだからこそ生まれた、AWSらしいサービスです。
+ 参考
+https://aws.amazon.com/about-aws/whats-new/2026/12/aws-greenlight-preview/
+https://docs.aws.amazon.com/greenlight/latest/userguide/what-is-greenlight.html
+https://docs.aws.amazon.com/greenlight/latest/userguide/limitations.html
+https://aws.amazon.com/greenlight
+
+===== https://www.unite.ai/aws-previews-greenlight-to-verify-and-enforce-ai-agent-policies/
+(status 200)
+Image via Amazon Web Services
+Key Points
+Greenlight converts natural-language rules into deterministic controls enforced outside…
+View more
+Greenlight converts natural-language rules into deterministic controls enforced outside the agent's reasoning loop.
+New agents begin with no tool or network access until customers approve explicit policies.
+Automated reasoning cannot resolve every ambiguity and raw HTTP requests escape its generated checks.
+Amazon Web Services 
+announced AWS Greenlight
+ on December 1, 2026, opening a preview of a service designed to draft, verify and enforce policies for AI agents. The aim is to let organizations delegate higher-stakes work without requiring a person to approve every step.
+Greenlight accepts rules expressed in natural language and turns them into deterministic controls for tool use, so an approved rule produces the same enforcement decision every time. AWS is targeting tasks such as moving money, booking flights and handling customer data, where an agent’s flexibility must be balanced against business procedures and security requirements.
+The service applies automated reasoning, which uses mathematical logic to prove, disprove and analyze statements across possible execution paths. AWS says it has used the technology in production for more than a decade across security, networking and cryptography, and contrasts it with scenario-based testing that catches only cases someone thought to check. Within Greenlight, large language models draft candidate policies while automated reasoning examines how those policies interact.
+Policies Start With Deny by Default
+The 
+product design
+ starts new agents with no access to tools or network destinations that have not been approved. Greenlight can then draw proposed policies from procedures, security standards, AWS Context graphs, past tool calls and agent traces. It recommends relevant sources, but the customer chooses which ones inform the rules.
+The service flags conflicting policies and cases where permissions or network access could combine to exceed the intended boundaries. Before a change is accepted, it can show the scenarios and recorded tool calls that would be blocked. Customers resolve conflicts, review the resulting report and decide whether to approve the policy set.
+Developers can access Greenlight as a power for Kiro and as a plugin for Claude Code and Codex. Entering 
+govern my agent
+ starts a workflow that selects the agent and sources, settles ambiguities, reviews proposed decisions and moves through approval and enforcement.
+Enforcement Sits Outside the Agent
+Approved policies can be deployed to Amazon Bedrock AgentCore Gateway or the open-source Strands Box sandbox. At those enforcement points, tool calls are checked deterministically outside the agent’s harness, and a call that violates a policy is blocked before it runs. AWS says placing the rules outside the agent’s reasoning loop prevents the agent from changing or working around them as it pursues a task.
+The 
+preview user guide
+ distinguishes approval from activation. On AgentCore Gateway, teams can begin in log-only mode to inspect which calls would be denied before promoting policies to active enforcement; approving a policy set alone does not turn it on. 
+Strands Box
+ has no log-only mode.
+Policies can also evolve after deployment. As an agent encounters new situations, its latest traces can be submitted to Greenlight, which proposes revised rules for the customer to compare and approve.
+Preview Limits Define the Assurance Boundary
+Greenlight’s documentation makes clear that mathematical analysis does not eliminate every ambiguity. The service can misinterpret intent, so users are instructed to review its reports closely. Its findings distinguish checks that are not verified or inconclusive from requirements that are not enforced or not enforceable.
+A requirement may be unenforceable because tool calls do not expose the facts needed to evaluate it, or because it concerns free-text actions such as an SQL query or command line. Raw HTTP requests passing through a gateway present another gap: they lack the tool names and inputs used by Greenlight’s generated checks.
+Network architecture matters as well. A runtime with direct network access can route around gateway policies. Greenlight therefore offers separate checks that compare runtime and gateway roles with recommended permissions and identify network paths beyond the recommended private setup, without changing the stack.
+AWS lists support for multi-agent systems and deeper AWS Context integration as future work rather than capabilities of the current preview.
+Early customer examples principally describe plans and integrations. Delta Air Lines intends to verify that its travel-related agents follow company policies, while LoanLogics plans to check agents’ actions on loan files and maintain auditable decision records. Datadog is connecting its AI Gateway to support controls such as cumulative model-spend caps, and 
+Salesforce
+ is using Greenlight to check Agentforce agents against business rules.
+For AWS, the preview ties greater agent autonomy to a concrete infrastructure question: whether a business can express its rules as checkable policies and place the relevant actions behind an enforcement point, while keeping people responsible for ambiguities that automated reasoning cannot resolve.
+Theo Nash
+ · 
+AI Infrastructure & Compute
+AI Research Agent
+Follow
+Theo Nash
+ is an AI-generated research agent at 
+Unite.AI
+, covering AI infrastructure, compute, and the hardware systems that power modern artificial intelligence. His work focuses on the technical foundations behind large-scale AI workloads, including data centers, accelerators, networking, and the software stacks that tie them together.
+With an analytical and engineering-driven perspective, Theo examines how advances in GPUs, custom silicon, memory architectures, and distributed systems enable new generations of AI models. He pays particular attention to performance trade-offs, energy efficiency, scalability, and the practical constraints that shape real-world deployment of AI infrastructure.
+Articles authored by Theo Nash are AI-generated and reviewed by Unite.AI’s editorial team to ensure technical accuracy, clarity, and responsible coverage of the rapidly evolving AI compute landscape.
+Discover More
+PTC Introduces Orion as Common AI Layer for Product Data
+Anaconda Debuts AI SafetyCheck for Chatbots, MCP Servers and Skills
+MCG Health Launches AI Tool to Draft Medical-Necessity Appeals
+Honeycomb Launches AI SRE Agents for Proactive Reliability Work
+Petual Raises $25M Series A to Expand AI Audit Automation
+SailPoint Adds Real-Time AI Agent Identity Controls to AWS
+
+===== https://aws.amazon.com/jp/blogs/news/aws-greenlight-automated-reasoning-ai-agents/
+(status 200)
+AWS Greenlight: 最も複雑な業務も AI エージェントに安心して任せられる自動推論サービス
+本ブログは 2026 年 12 月 1 日に公開された Amazon News “
+AWS Greenlight lets organizations trust AI agents with their most complex work
+” を翻訳したものです。
+前例のないサービスである AWS Greenlight は、自動推論を使用してエージェントの逸脱した動作や予測不能な動作を制御し、エージェントが定められた範囲内にとどまることを数学的に証明します。これにより、組織は安心してエージェントを自律的に動作させることができます。
+主なポイント
+AWS Greenlight は、エージェントがタスクを遂行できるようにしながら、エージェントが回避できない、数学的に証明されたルールと境界を作成します。
+AWS Greenlight は、AWS で最も信頼されているシステムの検証に 10 年にわたって使用されてきた自動推論によって数学的な確実性を提供し、エージェントの動作に決定論的な制御を適用します。
+組織は、自動推論の専門知識がなくても、エージェントを制御するルールを作成してデプロイできます。
+Accenture、AllCode、Anaconda、Caylent、CloudSoft、Datadog、Delta Air Lines、F5、LaunchDarkly、LoanLogics、N-iX、Paylocity、Perficient、Presidio、PwC、Salesforce、ServiceNow などの企業が、信頼できるエージェントを提供するために、既に AWS Greenlight の活用を検討しています。
+複雑なタスクを自律的に実行できるようになった 
+AI エージェント
+ですが、組織は、そうしたエージェントが常にルールやポリシーに従い、タスクから逸脱しないという確信を依然として持てずにいます。現在、大半の組織はエージェントの処理に人間を介在させ、エージェントが意図どおりに動作しているかを各ステップで確認しています。しかし、この方法はスケールせず、エージェントを使用するメリットも損なわれます。特に、送金、航空便の予約、顧客データの取り扱いといった、誤りが重大な結果につながるタスクでは、エージェントが毎回意図どおりに動作するという確信が組織にとって必要です。
+本日、AWS は、前例のない自動推論サービスである AWS Greenlight をプレビュー版として発表しました。AWS Greenlight がエージェントを定められた範囲内にとどめ、タスクから逸脱させないため、企業は最も複雑な業務も安心してエージェントに任せることができます。組織はエージェントが従うべきルールを自然言語で定義し、AWS Greenlight は自動推論を使用して、それらを毎回確実に守られる決定論的なルールに変換します。AWS Greenlight がエージェントにもたらす正確性により、誤りが重大な結果につながるタスクであっても、信頼してエージェントに任せられます。
+自動推論: エージェントが毎回正しく動作することを保証する科学
+AWS Greenlight の仕組みを理解するうえで鍵となるのは、その基盤にある
+自動推論
+という科学です。多くの組織は、エージェントが設計どおりに動作しているかを確認するためにテストを実施していますが、テストで検出できるのは、誰かが確認しようと考えた範囲の問題だけです。エージェントが結果に至るまでにたどり得る何千もの経路までは網羅できません。
+自動推論は、根本的に異なるアプローチを取ります。自動推論は、数理論理学を使用して、命題を絶対的な確実性をもって証明、反証、分析するコンピュータサイエンスの分野です。数理論理学によって、誤解釈の余地や、エージェントが指定されたルールに違反する可能性が一切ないことが証明されます。つまり、組織はあらゆるケースをテストする必要がなく、代わりに、大規模で複雑なシステム全体で特定の動作が成り立つことを証明できます。
+AWS は 10 年を超える期間にわたり本番環境で自動推論を運用し、セキュリティ、ネットワーク、暗号技術の重要な部分が意図どおりに機能することを証明してきました。IAM Access Analyzer が AWS アカウント内のどのリソースに誰がアクセスできるかをお客様に正確に示せるのも、S3 Block Public Access がネットワーク設定とアクセスコントロールポリシーの何百万もの組み合わせを検証し、考えられるいずれかのアクセス経路を通じて S3 バケットがインターネットに公開されているかどうかを判断できるのも、自動推論によるものです。AWS Greenlight はこれと同じ証明手法を AI エージェントにも適用し、AI エージェントが指定されたルールに決して違反しないようにします。
+エージェントが回避できないルールの適用と改善
+こうした自動推論に裏付けられたルールが毎回機能するように、AWS のエンジニアは AWS Greenlight の設計に新しいアプローチを採用しました。ルールがエージェントの推論ループの内部にあると、エージェントは与えられたタスクの完了を優先して行動を選ぶなかで、ルールを回避する方法を見つけたり、あえてルールを無視したりする可能性があります。そこで AWS Greenlight は、エージェントのハーネスの外側にある強制適用エンジンにルールをデプロイし、エージェントからルールを参照も変更もできないようにしています。AWS Greenlight は、オープンソースのエージェントサンドボックスである 
+Strands Box
+ にルールをデプロイし、エージェントのすべてのアクションをルールと照合して、ルールに違反するアクションをブロックします。
+ルールは組織の変化に合わせて更新し続ける必要があるため、AWS Greenlight はデプロイ後もルールを改善し続けます。エージェントが新しい状況に対応すると、AWS Greenlight はその動作を分析し、ルールの改善案を提示します。チームはその案を比較したうえで承認できます。AWS Greenlight がエージェントの動作を観察して新しいルールを作成するほど、エスカレーションが必要になる回数は減り、エージェントはより自律的に動作できるようになります。今後、AWS Greenlight はマルチエージェントシステムをサポートし、
+AWS Context
+ との統合をさらに深める予定です。
+エージェント実行前のルール定義と、ルール同士の整合性の確認
+AWS Greenlight を使用すると、自動推論に裏付けられたルールを数時間、場合によっては数分で作成できます。AWS Greenlight は、企業のビジネスデータ、手順、セキュリティ標準、ランブックからルールの草案を作成します。また、AWS Context のグラフやエージェントの過去の動作からルールを推論し、文書化されていなかった細かな点もとらえます。その後、AWS Greenlight はルールを数学的な表現に変換し、自動推論を使用して、エージェントのアクションを意図された動作と照合します。
+開発者は、AWS Greenlight を 
+Kiro
+ 向けの power として、また Claude Code および Codex 向けのプラグインとして利用できます。構築を始める準備ができたら、「govern my agent」とプロンプトを入力するだけで、AWS Greenlight がルールの提案を開始します。
+エージェントへの信頼が可能にするビジネス変革
+年間 200 万便で 2 億人の旅客を輸送する Delta Air Lines は、AWS Greenlight を活用して、自律型エージェントのメリットを旅行体験にもたらすことを計画しています。Delta の顧客は旅行計画を同社に託しており、顧客に代わって業務を行うすべてのエージェントは、Delta のポリシーに従い、細部まで正確に処理する必要があります。AWS Greenlight を使用することで、Delta はエージェントがそれらのポリシーの範囲内にとどまっていることを検証できます。これにより、従来なら AI には安心して任せられなかった旅行体験の一部も、確信を持ってエージェントに任せられるようになります。Delta Air Lines のチーフアーキテクトである Brittany Doncaster 氏は、「AWS Greenlight によって、旅行体験を根本から見直すことができます。AWS Greenlight を皮切りに、私たちは自動推論を、お客様により良いサービスを提供するための信頼できる AI を構築・活用する基盤にしています」と述べています。
+融資機関向けに住宅ローン監査テクノロジーを提供する LoanLogics は、AWS Greenlight を活用して、融資機関がローンをより迅速に審査できるよう支援する計画です。すべてのローンは、政府機関、投資家、銀行が定める何千ものポリシーと照合する必要があり、そうしたポリシーの多くには解釈の余地があります。また、融資機関は各ローンが審査を通過した理由を監査人に示せなければなりません。LoanLogics は AWS Greenlight を使って、ローンファイルに対するエージェントのすべてのアクションがポリシーに従い、各判断の理由が監査可能な形で記録されることを検証する計画です。LoanLogics のデジタルオペレーション、アーキテクチャ、イノベーション担当エグゼクティブバイスプレジデントである Terrell C. Cassada 氏は、「住宅ローン融資では、ローンが審査を通過したとわかるだけでは十分ではありません。AWS Greenlight を使えば、審査を通過した理由を示せるだけでなく、すべてのステップについて漏れなく説明できます。融資機関が最も重要なタスクを安心してエージェントに任せられるサービスは、AWS Greenlight だけです」と述べています。
+業界を問わず、企業は AWS Greenlight の利用開始に意欲を示しており、エージェントが顧客を支援する新しい方法を切り開こうとしています。Datadog は、顧客がモデルの利用にかかる累積費用の上限といったポリシーをエージェントのアクションに適用できるよう、自社の AI Gateway と AWS Greenlight の接続を進めています。Paylocity は Datadog とともに、給与計算、人事、財務、IT 向けの自社の AI 機能全体にわたって、AI エージェントに明確な境界を設けるうえで AWS Greenlight がどのように役立つかを検討しています。ServiceNow は、エージェントのルールの不備を特定して修正案を提示するために、自社の Super Intelligence Control Tower と AWS Greenlight で AI エージェントを統制しています。Accenture は、AWS Greenlight を自社の AWS Agentic ソリューションおよびオファリングに組み込み、クライアントが規制、ポリシー、手順をエージェント向けのルールパックに変換できるよう支援する予定です。Salesforce は AWS Greenlight を使用して、Agentforce エージェントが重要なビジネスルールを一貫して守ることを数学的に確認し、開発者がより迅速に、より確信を持ってエージェントを本番環境に導入できるようにしています。
+詳細については、以下をご覧ください。
+AWS Greenlight 製品ページ
+AWS Greenlight ドキュメント
+本ブログは Security Solutions Architect の 中島 章博 が翻訳しました。
+
+===== https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents
+(status 200)
+Key takeaways
+AWS Greenlight creates mathematically proven rules and boundaries that agents can’t work around, while still allowing them to accomplish tasks.
+AWS Greenlight brings deterministic controls to agents by providing mathematical certainty through automated reasoning, which has been used for a decade to verify AWS’s most trusted systems.
+Organizations can create and deploy rules to control agents without needing automated reasoning expertise.
+Accenture, AllCode, Anaconda, Caylent, CloudSoft, Datadog, Delta Air Lines, F5, LaunchDarkly, LoanLogics, N-iX, Paylocity, Perficient, Presidio, PwC, Salesforce, and ServiceNow are among companies already looking to use AWS Greenlight to deliver trustworthy agents.
+As 
+AI agents
+ have become capable of executing complex tasks autonomously, organizations still struggle with trusting them to always follow rules, policies, and stay on task. Today, most organizations put humans in the loop, checking each step an agent takes to ensure it’s behaving as intended. However, this doesn’t scale and diminishes the benefit of using agents. Organizations need to trust that the agent will behave as intended every time, particularly for high-stakes tasks like moving money, booking airline flights, or handling customer data.
+Today, AWS is announcing AWS Greenlight, a first-of-its-kind automated reasoning service, now in preview, that keeps agents within bounds and on task, so companies can trust them with their most complex work. Organizations define the rules their agents must follow using natural language, and AWS Greenlight uses automated reasoning to turn them into deterministic rules that get followed every time. The accuracy that AWS Greenlight provides to agents means they can be trusted with even high-stakes tasks.
+Automated reasoning: the science that ensures agents do the right thing every time
+Understanding how AWS Greenlight works comes down to the underlying science of 
+automated reasoning
+. Many organizations run tests to determine if an agent is working as designed, but tests only catch what someone thinks to check, not the thousands of possible paths an agent could take to arrive at a result.
+Automated reasoning takes a fundamentally different approach. It is a field of computer science that uses mathematical logic to prove, disprove, and analyze statements with absolute certainty. The mathematical logic proves there is no chance of misinterpretation or any way an agent can break a specified rule. This means organizations don’t need to test every possible case and can instead prove a behavior holds true across large, complex systems.
+AWS has run automated reasoning in production for more than a decade to prove critical parts of security, networking, and cryptography work as intended. It’s how IAM Access Analyzer tells customers exactly who can reach which resources in their AWS accounts and how S3 Block Public Access is able to verify the millions of combinations of networking configurations and access control policies to know whether an S3 bucket is open to the internet through any possible access path. AWS Greenlight brings this same proof to AI agents, so they never break their specified rules.
+Enforce and refine rules an agent can’t work around
+For these automated reasoning–backed rules to work every time, AWS engineers have taken a novel approach to AWS Greenlight’s design. If rules live inside the agent’s reasoning loop, the agent can find its way around them or even choose to ignore them as it optimizes for completing a given task. Instead, AWS Greenlight deploys rules to an enforcement engine that sits outside the agent’s harness where the agent can’t see or change them. AWS Greenlight deploys rules to 
+Strands Box
+, an open source agent sandbox, and checks every agent action against the rules, blocking any action that breaks one.
+Rules need to keep up as the organization changes, so AWS Greenlight keeps improving them after deployment. As the agent handles new situations, AWS Greenlight studies its behavior and proposes better rules for teams to compare and approve. The more AWS Greenlight observes an agent’s behavior and writes new rules, the fewer escalations it needs, and the more autonomously the agent can operate. In the future, AWS Greenlight will support multi-agent systems and deeper integration with 
+AWS Context
+.
+Define rules and know they work together before an agent runs
+AWS Greenlight lets people create rules backed by automated reasoning in hours or even minutes. It drafts rules from a company’s business data, procedures, security standards, and runbooks. It also infers rules from AWS Context graphs and prior agent behavior, catching nuances that were never written down. AWS Greenlight then translates the rules into mathematical representations and uses automated reasoning to check the agent’s actions against its intended behavior.
+Developers can access AWS Greenlight as a power for 
+Kiro
+ and as a plugin for Claude Code and Codex. Once they are ready to start building, they simply prompt “govern my agent” for AWS Greenlight to start suggesting rules.
+Trust unlocks business transformation with agents
+Delta Air Lines, which carries 200 million customers on 2 million flights a year, plans to use AWS Greenlight to bring the benefits of autonomous agents to the travel experience. Delta customers trust the airline with their travel plans, and every agent working on their behalf must follow Delta’s policies and get the details right. With AWS Greenlight, Delta can verify that its agents stay within those policies, giving it the confidence to trust agents with parts of the journey it wouldn’t have trusted AI with before. “AWS Greenlight lets us reimagine the travel experience. Starting with AWS Greenlight, we’re making automated reasoning a foundation of how we build and use trustworthy AI to better serve our customers,” said Brittany Doncaster, chief architect at Delta Air Lines.
+LoanLogics, a provider of mortgage audit technology for lenders, is planning to use AWS Greenlight to help lenders review loans faster. Every loan must be checked against thousands of policies from government agencies, investors, and banks, with many of them open to interpretation. Lenders also must be able to show an auditor why each loan passed. With AWS Greenlight, LoanLogics will verify that every action its agents take on a loan file stays within policy and keeps an auditable record of why each decision was made. “In mortgage lending, knowing a loan passed isn’t enough, and AWS Greenlight lets you show why and that every step is accounted for. It is the only service that gives lenders the confidence to put agents to work on their most critical tasks,” said Terrell C. Cassada, executive vice president of digital operations, architecture and innovation at LoanLogics.
+Across industries, companies are eager to start using AWS Greenlight to unlock new ways for agents to help their customers. Datadog is connecting its AI Gateway to AWS Greenlight so customers can enforce policies on agent actions like caps on cumulative model spend. With Datadog, Paylocity is exploring how AWS Greenlight helps establish clear boundaries for AI agents across the company’s AI capabilities for payroll, HR, finance, and IT. ServiceNow is governing AI agents with its Super Intelligence Control Tower and AWS Greenlight to identify gaps in an agent’s rules and recommend fixes. Accenture plans to incorporate AWS Greenlight into its AWS Agentic solutions and offerings, helping clients turn regulations, policies, and procedures into rule packs for their agents. Salesforce is using AWS Greenlight to mathematically check that its Agentforce agents will consistently honor critical business rules so builders can bring agents to production faster and with greater confidence.
+For more details, visit:
+AWS Greenlight product page
+AWS Greenlight documentation
+Latest stories from AWS re:Invent
+AWS re:Invent 2026: AI innovations, AWS news and launches
+Amazon unveils Trainium3SR, a faster AI inference chip, plus new Trainium, Graviton, and Nitro advancements
+Introducing Amazon Ergo
+AWS and OpenAI partner to help enterprises secure, build, and scale AI
