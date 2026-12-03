@@ -1,0 +1,427 @@
+===== https://forest.watch.impress.co.jp/docs/news/2161423.html
+(status 200)
+ニュース
+ゲームサイズをもっと小さく ～「DirectStorage 1.4」「GACL 1.2」がプレビューを卒業
+ 「Zstd」圧縮に対応、テクスチャーの圧縮効率を高める 
+樽井 秀人
+2026年12月3日 15:21
+「DirectX Developer Blog」における発表
+ 　米Microsoftは12月1日（現地時間）、ゲームのデータ読み込みを高速化するAPI「DirectStorage 1.4」と、テクスチャーの圧縮効率を高めるライブラリ「Game Asset Conditioning Library（GACL）1.2」を正式リリースした。いずれも今年3月と6月にプレビュー版が公開されていた。 
+Zstd圧縮をサポートした「DirectStorage」
+ 　「DirectStorage」は、ゲームのロード時間を短縮する技術。近年の3Dゲームは小さなデータを大量に読み込む必要があるが、そのケースに特化してCPUのオーバーヘッドを最小限に抑えるために開発された。もともとは「XBOX Series X/S」で活用されていたが、PC/XBOXで移植が簡単に行えるようにAPIを統一。「DirectStorage 1.4」の開発にはAMD、Intel、NVIDIA、Qualcommも協力しているという。 
+ 　最新版となる「DirectStorage 1.4」の目玉は、オープンな圧縮形式「Zstd」（Zstandard、RFC 8878）へ対応したことだ。従来の「GDeflate」に加え、組み込みの圧縮形式として「Zstd」を選べるようになった。 
+ 　「Zstd」圧縮はOSやクラウド、Webで広く使われており、CPUでの展開（解凍）が高速なのが特徴。 
+ 　「DirectStorage 1.4」は、GPUを利用できる環境ではMicrosoftのオープンソースのコンピュートシェーダーで「Zstd」を展開し、それ以外ではCPUで展開する。GPUをレンダリングに専念させたい場合は、開発者が設定で展開をCPUに切り替えられる。 
+ 　GPUでの「Zstd」展開はプレビュー版より高速化されており、「Zstd」「GDeflate」ともに、実際のゲームで必要とされる速度を大きく上回っているという。現時点では、形式がシンプルな「GDeflate」のほうがデコードの遅延は小さいが、その分圧縮率は制限される。「Zstd」なら、後述の「GACL」と組み合わせることで、ゲームアセットをより小さくできるとのこと。 
+ 　なお、「GDeflate」も引き続きフルサポートされる。 
+「Game Asset Conditioning Library」（GACL）
+ 　一方の「GACL」は、ゲームのパッケージサイズの大部分を占めるテクスチャー（BCn形式）を、コンテンツパイプラインの中で「Zstd」により圧縮しやすく調整（コンディショニング）するライブラリだ。 
+ビルド時に必要に応じて「GACL」でテクスチャーを調整し、「Zstd」で圧縮。読み込み時は「DirectStorage 1.4」で展開し、シャッフルを施したデータは並び順を元に戻す
+ 　具体的には以下の3つの手法を備える。 
+シャッフル（可逆）
+：BCn（Block Compression）データを並べ替えて「Zstd」が一致を見つけやすくする。「Zstd」単体と比べて、圧縮後のサイズを最大10％さらに削減
+BLER（非可逆、調整可能）
+：ブロック単位でエントロピーを削減。ほぼ同一に見えるBCnブロックを同一にすることで、PSNR（Peak Signal-to-Noise Ratio）を40dB以上に保ったまま圧縮後のサイズを最大50％削減できる。GPUで使われるテクスチャーの圧縮形式BC1～BC5およびBC7に対応し、出力は通常のBCnのため読み込み時の追加処理は不要
+CLER（試験的）
+：コンポーネント単位でエントロピーを削減。機械学習ベースの知覚品質指標を用いる。現在はBC1に対応
+ 　「GACL 1.2」では、これまで試験的だったBC7の分割モードが正式対応となった。「DirectStorage 1.4」は、BC1、BC3、BC4、BC5に加え、このモードでシャッフルしたBC7テクスチャーも読み込み時に元の並び順へ戻せる。「GACL 1.2」には、圧縮率を高めるインデックス予測符号化やリマッピングなども追加された。 
+ 　「GACL」は「MIT」ライセンスで公開されているオープンソースソフトウェアで、「GitHub」や「vcpkg」から入手可能。「DirectStorage 1.4」は「NuGet」から入手できる。 
+既知の問題と今後の展開
+ 　なお、「Radeon RX 9000」シリーズでは、一部の旧ドライバーで「DirectStorage」が「GACL」のシェーダー用パイプラインステートオブジェクト（PSO）を作成する際にクラッシュすることがある。Microsoftは、修正済みの「AMD Software: Adrenalin Edition 26.11.2」以降の利用を案内している。 
+ 　今後は、GPUでの「Zstd」展開のさらなる高速化や、BC7の結合モードといった「GACL」のプレビュー機能の開発も進めていくとのこと。 
+Amazonで購入
+「DirectX」関連商品
+Amazonで購入
+
+===== https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/
+(status 200)
+Today we’re releasing 
+DirectStorage 1.4
+ and the 
+Game Asset Conditioning Library (GACL) 1.2
+. Both previewed earlier this year, in March and June, adding 
+Zstd
+ as a compression option for game assets on Windows. Thank you to everyone who tried the previews and told us what worked and what didn’t. With this release, both move out of preview.
+Together, DirectStorage 1.4 and GACL 1.2 give developers new options for reducing game size and improving asset streaming on Windows. DirectStorage adds support for Zstd decompression on both the CPU and GPU, while GACL can help textures compress more efficiently before they ship. These releases establish a foundation that we look forward to building on with additional capabilities and performance improvements over time.
+Where GACL and Zstd fit: condition and compress once at build time; decompress and unshuffle with DirectStorage on every load.
+What’s new in DirectStorage 1.4
+Zstd on the CPU or the GPU.
+ DirectStorage 1.4 adds Zstd to its built-in compression formats, alongside GDeflate. Zstd is an open standard (
+RFC 8878
+), widely used across operating systems, cloud and web, and fast to decompress on the CPU. With Zstd, you choose where decompression runs. DirectStorage uses the GPU where it can, with Microsoft’s 
+open-source Zstd compute shader
+ on DirectX 12 GPUs, and the CPU otherwise. If you’d rather keep the GPU for rendering, a single setting moves decompression to the CPU.
+Where GPU performance stands.
+ Zstd decompression on the GPU is faster than it was in the preview, and both Zstd and GDeflate now decompress well beyond what we see real-world games need. GDeflate’s simpler format still gives it lower decode latency today, but that simplicity also limits its compression, so Zstd makes game assets smaller, especially with GACL. We’ll keep improving Zstd on the GPU, and GDeflate remains fully supported. Use the benchmark sample to measure both on your content.
+Game Asset Conditioning Library 1.2
+Textures make up the largest portion of most games’ package size. GACL works in your content pipeline to help BCn textures compress better with Zstd: it conditions them, then compresses them with Zstd. It offers three techniques:
+Shuffle (lossless).
+ Rearranges BCn data so Zstd finds more matches, for up to a further 10% reduction in compressed size compared with Zstd alone.
+Block-level entropy reduction, or BLER (lossy, tunable).
+ Makes BCn blocks that look nearly identical into identical ones. It can reduce compressed size by up to 50% while keeping PSNR at 40 dB or higher, and it supports BC1 to BC5 and BC7. The output is ordinary BCn, so nothing extra happens at load time.
+Component-level entropy reduction, or CLER (experimental).
+ Uses machine-learning-based perceptual quality measures to guide entropy reduction. It currently supports BC1.
+Unshuffled as textures load, now including BC7.
+ DirectStorage 1.4 reverses the shuffle as the data loads, so textures arrive ready to render. It does this for BC1, BC3, BC4 and BC5, and now BC7, because GACL 1.2 moves BC7 split mode out of experimental. GACL 1.2 also adds index prediction coding, remapping and other features that improve compression ratios.
+Savings vary widely by texture, so measure on your own content. GACL is open source under the MIT license, on 
+GitHub
+ and in 
+vcpkg
+.
+Built with our GPU partners
+We’ve continued to co-engineer with AMD, Intel, NVIDIA and Qualcomm through this release. On some GPUs, DirectStorage 1.4 decompresses Zstd on the CPU instead of the GPU. This applies only to Zstd, and games don’t need any changes. For more on this partnership, see our 
+March announcement
+.
+How you can use it
+Starting a new project?
+ Choose Zstd from day one. The same package can be decompressed on the CPU or the GPU, and you can condition textures with GACL as part of your normal build.
+Building an engine or tools?
+ Add Zstd and GACL to your content pipeline as an option, so the teams using your engine can adopt them when they’re ready.
+Shipping with GDeflate?
+ Nothing changes: GDeflate remains fully supported. Try Zstd and GACL on your next project.
+Get started
+Get 
+DirectStorage 1.4 from NuGet
+. As with earlier releases, your game ships the DirectStorage runtime (
+DStorage.dll
+ and 
+DStorageCore.dll
+) alongside its executable.
+Get GACL 1.2 from 
+GitHub
+ or 
+vcpkg
+ (the 
+microsoft-gacl
+ port) and add it to your content pipeline.
+Run the 
+GameAssetConditioningDemo
+ sample to see the whole flow: condition and compress textures at build time, then load and render them with DirectStorage and D3D12.
+Run the 
+GpuDecompressionBenchmark
+ sample on your own content and target PCs to compare throughput and CPU usage across formats.
+Read the updated 
+Developer Guidance
+ for best practices, such as how to compress Zstd content for the GPU, and the 
+DirectStorage API documentation
+.
+Known issue
+AMD Radeon RX 9000 Series GPUs: use the latest AMD driver.
+AMD Software: Adrenalin Edition 26.11.2
+ and newer, available from AMD, fix a crash that some earlier drivers hit when DirectStorage creates a pipeline state object (PSO) for a GACL shader.
+What’s next
+1.4 is a starting point, and it will keep getting better:
+Faster Zstd on the GPU.
+ We’ll keep tuning Microsoft’s shader in the coming months.
+More from GACL.
+ We’ll keep developing GACL in the open, including preview features, such as BC7 join mode, that you can try on GitHub today.
+What you need.
+ Your feedback sets our priorities, so tell us what you need next.
+Thank you
+Thanks to the developers who tried the previews and sent us feedback; to AMD, Intel, NVIDIA and Qualcomm for co-engineering; to the Zstd maintainers and community; and to our colleagues across Xbox, including the Advanced Technology Group, who wrote the GPU Zstd decoder.
+Tell us what you think
+Tell us what works, what doesn’t and what you need next, especially from real content pipelines and production streaming. Open an issue on the 
+DirectStorage
+ or 
+GACL
+ GitHub, email 
+askwindstorage@microsoft.com
+, or join the 
+#directstorage
+ channel on the DirectX Discord.
+
+===== https://www.tomshardware.com/video-games/pc-gaming/directstorage-1-4-brings-zstd-compression-and-up-to-50-percent-smaller-textures-to-pc-games-developers-must-rebuild-titles-and-some-gpus-still-fall-back-to-cpu-decompression
+(status 200)
+(Image credit: Tom’s Hardware)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+0
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Microsoft
+’s DirectStorage 1.4 
+is out
+, and it 
+brings Zstd compression
+, for smaller assets and CPU or GPU decompression, to PC games, along with the Game Asset Conditioning Library (GACL) texture tool that can cut compressed texture sizes by up to 50%, at some cost to quality. These features allow for smaller, better-streaming game assets, and they are now in developer hands. The downsides: studios have to rebuild their games to use them, and more work needs to be done on the GPU side.
+DirectStorage is a technology for 
+NVMe SSDs
+ that lets games stream assets off your drives with less CPU overhead. Since version 1.1, released in late 2022, a DX12-capable graphics card (GPU) can do the decompression instead of the CPU. The type of workload done is different from the normal one you’d expect; instead of low-queue-depth 4KB reads, I/O tends to be 32KB or larger and can have hundreds of requests queued at once. Phison, a popular SSD controller designer, built and previewed its 
+I/O+ firmware
+ for the new workload type in 2022. DirectStorage 1.4 attacks the other side: smaller packages mean less data to read.
+(Image credit: 
+Microsoft
+)
+Existing compression support includes 
+GDeflate
+, which cuts requests into 64KB chunks and stays fully supported, so games that already use DirectStorage are good to go. Zstd (short for Zstandard), an open compression standard new to DirectStorage, can get files smaller by treating a whole request as one piece — Microsoft recommends up to 256KB per request — and is therefore able to find more repeated data for compression. DirectStorage unpacks it on the GPU where it can, with Microsoft’s own open-source GPU program, and on the CPU otherwise. The goal is size: Microsoft says “Zstd makes game assets smaller, especially with GACL.”
+Latest Videos From
+Tom's Hardware
+Watch full video here: 
+(Image credit: Tom’s Hardware)
+Textures, especially high-quality textures, are big, and, in fact, Microsoft calls them the biggest part of 
+most games’ package size
+. Games tend to store textures in GPU formats called BCn — with the “n” being from 1 to 7 — which a card can read directly. GACL is a free, open-source tool developers run when they build a game so textures are prepared for Zstd.
+Savings, Microsoft says, “vary widely by texture,” but the goal is to maintain image quality while using less storage space and, ultimately, improving asset streaming. GACL works through three methods: shuffling the texture data with no quality loss, now including the high-quality BC7 format, for compressed textures up to 10% smaller than with Zstd alone; merging blocks of a texture that look almost the same, which is lossy but can cut compressed size by up to 50% while holding a minimum image-quality score; and, experimentally, using machine learning to determine what the eye can see.
+Swipe to scroll horizontally
+GACL 1.2 texture techniques (savings in compressed size)
+Technique
+Lossless
+Formats
+Claimed saving
+Status
+Shuffle
+Yes
+BC1, BC3, BC4, BC5, BC7
+Up to 10% vs. Zstd alone
+Supported
+BLER
+No
+BC1 to BC5, BC7
+Up to 50%, PSNR 40 dB+
+Supported
+CLER
+No
+BC1
+Not stated
+Experimental
+Current games won’t get Zstd or GACL by swapping in the new DirectStorage files; the assets have to be compressed with Zstd during game construction, and the game’s code has to ask for it. Microsoft hasn’t named a game using 1.4 yet. Work is also still needed on the GPU side as 1.4 unpacks Zstd on the CPU instead for some graphics cards, which Microsoft doesn’t list. In March, AMD and Nvidia said they’d deliver Zstd driver optimizations for the second half of this year, Qualcomm by the end of the year, and Intel said it would share improvements “in the months ahead”; the release doesn’t mention those 
+drivers
+.
+(Image credit: Tom’s Hardware)
+Speaking of drivers, if you’re a 
+Radeon
+ RX 9000 owner, you should use AMD’s Adrenalin 26.11.2 driver or newer, as some older versions can crash when DirectStorage sets up GACL for the GPU. Microsoft, meanwhile, will keep tuning its own GPU program “in the coming months,” with additional GACL features in the works.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Follow 
+Tom’s Hardware on Google News
+, or 
+add us as a preferred source
+, to get our latest news, analysis, & reviews in your feeds.
+TOPICS
+See all comments (0)
+Shane Downing
+Contributing Writer
+Shane Downing is a Contributing Writer for Tom’s Hardware, covering consumer storage, PC hardware, and AI.
+No comments yet
+Comment from the forums
+
+===== https://xenospectrum.com/directstorage-14-texture-compression-release/
+(status 200)
+AD
+AD
+ã�“ã�®è¨˜äº‹ã�®ãƒ�ã‚¤ãƒ³ãƒˆ
+ä½•ã�Œèµ·ã��ã�Ÿ: Microsoftã�¯12æœˆ1æ—¥ã€�BC7ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�®åœ§ç¸®åŠ¹ç�‡ã‚’é«˜ã‚�ã‚‹æ–°æ©Ÿèƒ½ã‚’æ�­è¼‰ã�—ã�Ÿã€ŒDirectStorage 1.4ã€�ã�¨ã€ŒGACL 1.2ã€�ã‚’æ­£å¼�å…¬é–‹ã�—ã�Ÿã€‚
+ã�ªã�œé‡�è¦�ã�‹: é–‹ç™ºè€…ã�Œã‚²ãƒ¼ãƒ ç´ æ��ã‚’å†�åœ§ç¸®ã�™ã‚‹ã�“ã�¨ã�§ã€�GPUã�Œæ��ç”»ã�«ä½¿ç”¨ã�™ã‚‹ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£å½¢å¼�ã‚’ç¶­æŒ�ã�—ã�ªã�Œã‚‰ã€�ã‚²ãƒ¼ãƒ ã�®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã‚’å‰Šæ¸›ã�§ã��ã‚‹ã€‚
+æ¬¡ã�«è¦‹ã‚‹ã�¹ã��ç‚¹: æ�¡ç”¨ã‚²ãƒ¼ãƒ ã�§ã�®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã�¨ãƒ­ãƒ¼ãƒ‰æ™‚é–“ã�®æ”¹å–„å¹…ã€�æ—¢å­˜ã‚²ãƒ¼ãƒ ã�Œæ–°æ–¹å¼�ã�¸ç§»è¡Œã�™ã‚‹éš›ã�®ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆå®¹é‡�ã€‚
+Microsoftã�¯2026å¹´12æœˆ1æ—¥ã€�Windowså�‘ã�‘ã�®ã‚¹ãƒˆãƒ¬ãƒ¼ã‚¸APIã€ŒDirectStorage 1.4ã€�ã�¨ã€�ã‚²ãƒ¼ãƒ ç´ æ��ã�®å‰�å‡¦ç�†ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã€ŒGame Asset Conditioning Libraryï¼ˆGACLï¼‰1.2ã€�ã‚’
+æ­£å¼�å…¬é–‹ã�—ã�Ÿ
+ã€‚DirectStorage 1.4ã�¯3æœˆã�®ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ç‰ˆã�§ã€�ã‚²ãƒ¼ãƒ ç´ æ��ã�®åœ§ç¸®æ–¹å¼�ã�¨ã�—ã�¦ã€ŒZstandardï¼ˆZstdï¼‰ã€�ã�«å¯¾å¿œã�—ã�¦ã�„ã�Ÿã€‚ä»Šå›�ã�®æ­£å¼�ç‰ˆã�§ã�¯ã€�GPUã�Œæ��ç”»ã�«ä½¿ç”¨ã�™ã‚‹ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£åœ§ç¸®å½¢å¼�ã€ŒBC7ã€�ã�®ãƒ‡ãƒ¼ã‚¿ã‚’GACLã�§ä¸¦ã�¹æ›¿ã�ˆã�¦Zstdã�§åœ§ç¸®ã�—ã€�èª­ã�¿è¾¼ã�¿æ™‚ã�«DirectStorageã�§å±•é–‹ã�—ã�¦å…ƒã�®é…�åˆ—ã�«å¾©å…ƒã�§ã��ã‚‹ã‚ˆã�†ã�«ã�ªã�£ã�Ÿã€‚
+ã�“ã‚Œã�«ã‚ˆã‚Šã€�ã‚²ãƒ¼ãƒ é–‹ç™ºè€…ã�¯GPUã�Œæ‰±ã�†ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£å½¢å¼�ã‚’å¤‰æ›´ã�™ã‚‹ã�“ã�¨ã�ªã��ã€�ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã‚’å‰Šæ¸›ã�§ã��ã‚‹ã€‚å®Ÿéš›ã�®å‰Šæ¸›å¹…ã�¯å¯¾è±¡ã�¨ã�ªã‚‹ç´ æ��ã�®ç¨®é¡�ã‚„åœ§ç¸®ç�‡ã�«ã‚ˆã�£ã�¦ç•°ã�ªã‚Šã€�ãƒ­ãƒ¼ãƒ‰æ™‚é–“ã�«ã�¯ãƒ‡ãƒ¼ã‚¿ã�®èª­ã�¿å‡ºã�—é‡�ã�«åŠ ã�ˆã€�å±•é–‹å‡¦ç�†ã�®é€Ÿåº¦ã‚‚å½±éŸ¿ã�™ã‚‹ã€‚
+AD
+DirectStorage 1.4æ­£å¼�ç‰ˆã�§BC7ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�®å¾©å…ƒã�«å¯¾å¿œ
+3æœˆ11æ—¥ã�®ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ç‰ˆå…¬é–‹
+ã�§ã�¯ã€�å¾“æ�¥ã�®GDeflateã�«åŠ ã�ˆã€�Zstdã�§åœ§ç¸®ã�—ã�Ÿã‚²ãƒ¼ãƒ ç´ æ��ã‚’CPUã‚„GPUã�§å±•é–‹ã�§ã��ã‚‹ã‚ˆã�†ã�«ã�ªã�£ã�Ÿã€‚å½“æ™‚ã€�GACLã�§ä¸¦ã�¹æ›¿ã�ˆã�Ÿãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã‚’èª­ã�¿è¾¼ã�¿æ™‚ã�«å¾©å…ƒã�§ã��ã�Ÿã�®ã�¯ã€�BC1ã€�BC3ã€�BC4ã€�BC5ã�®å�„å½¢å¼�ã� ã�£ã�Ÿã€‚BC7ã�«ã�¤ã�„ã�¦ã‚‚å¾Œæ—¥å¯¾å¿œã�™ã‚‹äºˆå®šã�§ã�‚ã‚‹ã�“ã�¨ã�¯ã€�
+XenoSpectrumã�®3æœˆã�®å ±é�“
+ã�§ä¼�ã�ˆã�¦ã�„ã�Ÿã€‚ãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ç‰ˆã�«å¯¾å¿œã�™ã‚‹GACLã�®è¨­å®šã�§ã�¯ã€�BC7ã�®ãƒ‡ãƒ¼ã‚¿ã�¯ä¸¦ã�¹æ›¿ã�ˆã‚’è¡Œã‚�ã�šã€�Zstdã�®ã�¿ã�§åœ§ç¸®ã�—ã�¦ã�„ã�Ÿã€‚
+ä»Šå›�ã�®æ­£å¼�ç‰ˆã�§å¯¾å¿œã�—ã�Ÿã€ŒBC7 Splitã€�ã�¯ã€�BC7ã�®ãƒ‡ãƒ¼ã‚¿ã‚’Zstdã�§åœ§ç¸®ã�—ã‚„ã�™ã�„é…�åˆ—ã�«å¤‰æ�›ã�™ã‚‹æŠ€è¡“ã� ã€‚å¯¾å¿œã�™ã‚‹å¯¸æ³•ã�®ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�§ã�¯ã€�ç”»åƒ�ä¸Šã�§éš£æ�¥ã�™ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã�Œãƒ‡ãƒ¼ã‚¿ä¸Šã�§ã‚‚è¿‘ã��ã�ªã‚‹ã‚ˆã�†ã�«é…�ç½®ã�§ã��ã‚‹ã€‚é€šå¸¸ã�®ã‚ˆã�†ã�«ç”»åƒ�ãƒ‡ãƒ¼ã‚¿ã‚’æ¨ªä¸€åˆ—ã�šã�¤æ ¼ç´�ã�™ã‚‹ã�¨ã€�ç”»åƒ�ä¸Šã�§ä¸Šä¸‹ã�«éš£æ�¥ã�™ã‚‹æ¨¡æ§˜ã�Œã€�ãƒ‡ãƒ¼ã‚¿ä¸Šã�§ã�¯å¤§ã��ã��é›¢ã‚Œã�¦ã�—ã�¾ã�†ã�Ÿã‚�ã� ã€‚
+GACLã�®é–‹ç™ºè³‡æ–™
+ã�«ã‚ˆã‚‹ã�¨ã€�DirectStorage 1.4ã�®æ­£å¼�ç‰ˆã�§ã�¯ã€�ã�“ã�®é…�ç½®å¤‰æ�›ã‚‚èª­ã�¿è¾¼ã�¿æ™‚ã�«å¾©å…ƒã�§ã��ã‚‹ã€‚ä¸€æ–¹ã€�åˆ¥ã�®å¤‰æ�›æ–¹å¼�ã�§ã�‚ã‚‹ã€ŒBC7 Joinã€�ã�¯å¼•ã��ç¶šã��å®Ÿé¨“æ®µéš�ã�«ã�‚ã‚‹ã€‚
+ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�®åœ§ç¸®åŠ¹ç�‡ã‚’é«˜ã‚�ã‚‹2ã�¤ã�®æŠ€è¡“
+ã�™ã�§ã�«BC7ã�§åœ§ç¸®ã�•ã‚Œã�Ÿãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�§ã‚‚ã€�ãƒ‡ãƒ¼ã‚¿ã�®é…�åˆ—ã‚’å¤‰æ›´ã�™ã‚‹ã�“ã�¨ã�§ã€�å�Œã�˜ãƒ�ã‚¤ãƒˆåˆ—ã�®ç¹°ã‚Šè¿”ã�—ã‚’æ¤œå‡ºã�—ã‚„ã�™ã��ã�ªã‚‹ã€‚GACLã�®ã€ŒShuffleã€�ã�¯ã€�ã��ã�®ã�Ÿã‚�ã�®å�¯é€†å¤‰æ�›æŠ€è¡“ã� ã€‚é–‹ç™ºè€…ã�¯ã‚²ãƒ¼ãƒ ã�®ãƒ“ãƒ«ãƒ‰æ™‚ã�«ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ãƒ‡ãƒ¼ã‚¿ã‚’ä¸¦ã�¹æ›¿ã�ˆã€�Zstdã�§åœ§ç¸®ã�—ã�Ÿä¸Šã�§ã‚²ãƒ¼ãƒ ã�®ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã�«æ ¼ç´�ã�™ã‚‹ã€‚å®Ÿè¡Œæ™‚ã�«ã�¯DirectStorageã�Œé€†ã�®æ‰‹é †ã�§å‡¦ç�†ã�—ã€�Zstdã‚’å±•é–‹ã�—ã�Ÿå¾Œã�«å…ƒã�®ãƒ‡ãƒ¼ã‚¿é…�åˆ—ã‚’å¾©å…ƒã�™ã‚‹ã€‚Microsoftã�«ã‚ˆã‚‹ã�¨ã€�å�Œã�˜ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã‚’Zstdã�®ã�¿ã�§åœ§ç¸®ã�—ã�Ÿå ´å�ˆã�¨æ¯”ã�¹ã€�åœ§ç¸®å¾Œã�®ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚ºã‚’ã�•ã‚‰ã�«æœ€å¤§
+10%
+å‰Šæ¸›ã�§ã��ã‚‹ã�¨ã�„ã�†ã€‚å‰Šæ¸›å¹…ã�¯ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�«ã‚ˆã�£ã�¦å¤§ã��ã��ç•°ã�ªã‚‹ã€‚
+ã‚‚ã�†ä¸€ã�¤ã�®æŠ€è¡“ã�Œã€ŒBLERï¼ˆBlock-Level Entropy Reductionï¼šãƒ–ãƒ­ãƒƒã‚¯å�˜ä½�ã�®ã‚¨ãƒ³ãƒˆãƒ­ãƒ”ãƒ¼ä½�æ¸›ï¼‰ã€�ã� ã€‚ã�“ã�¡ã‚‰ã�¯ãƒ‡ãƒ¼ã‚¿ã‚’ä¸¦ã�¹æ›¿ã�ˆã‚‹å‰�ã�«ã€�ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã‚’æ§‹æˆ�ã�™ã‚‹ãƒ–ãƒ­ãƒƒã‚¯ã��ã�®ã‚‚ã�®ã‚’å¤‰æ›´ã�™ã‚‹ã€‚GACLã�¯4Ã—4ç”»ç´ å�˜ä½�ã�®ãƒ–ãƒ­ãƒƒã‚¯ã‚’å±•é–‹ã�—ã�Ÿéš›ã�®è‰²ã‚’æ¯”è¼ƒã�—ã€�è¦–è¦šçš„ã�«è¿‘ã�„ã‚‚ã�®ã‚’å�Œã�˜ç¬¦å�·åŒ–æ¸ˆã�¿ãƒ–ãƒ­ãƒƒã‚¯ã�«ç½®ã��æ�›ã�ˆã‚‹ã€‚å�Œã�˜ãƒ�ã‚¤ãƒˆåˆ—ã�Œå¢—ã�ˆã‚‹ã�“ã�¨ã�§ã€�Zstdã�«ã‚ˆã‚‹åœ§ç¸®åŠ¹ç�‡ã�Œå�‘ä¸Šã�™ã‚‹ä»•çµ„ã�¿ã� ã€‚BLERã�¯é��å�¯é€†å¤‰æ�›ã�§ã�‚ã‚Šã€�ã‚²ãƒ¼ãƒ ã�¯ç½®ã��æ�›ã�ˆå¾Œã�®ãƒ–ãƒ­ãƒƒã‚¯ã‚’BC7ã�ªã�©ã�®åœ§ç¸®å½¢å¼�ã�®ã�¾ã�¾æ��ç”»ã�«ä½¿ç”¨ã�™ã‚‹ã€‚
+Microsoftã�®æ­£å¼�ç™ºè¡¨
+ã�«ã‚ˆã‚‹ã�¨ã€�BLERã�¯BC1ã€œBC5ã�Šã‚ˆã�³BC7ã�«å¯¾å¿œã�—ã€�PSNRï¼ˆãƒ”ãƒ¼ã‚¯ä¿¡å�·å¯¾é›‘éŸ³æ¯”ï¼‰ã‚’40 dBä»¥ä¸Šã�«ç¶­æŒ�ã�—ã�ªã�Œã‚‰ã€�å¯¾è±¡ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�®åœ§ç¸®å¾Œã�®ãƒ‡ãƒ¼ã‚¿é‡�ã‚’æœ€å¤§
+50%
+å‰Šæ¸›ã�§ã��ã‚‹ã�¨ã�„ã�†ã€‚PSNRã�¯ç”»ç´ å€¤ã�®èª¤å·®ã‚’æ•°å€¤åŒ–ã�—ã�Ÿç”»è³ªè©•ä¾¡æŒ‡æ¨™ã� ã�Œã€�å�Œã�˜å€¤ã�§ã‚‚è¦–è¦šçš„ã�ªå½±éŸ¿ã�¯ç´ æ��ã�«ã‚ˆã�£ã�¦ç•°ã�ªã‚‹ã€‚æœ€å¤§ã�®å‰Šæ¸›åŠ¹æ�œã�Œå¾—ã‚‰ã‚Œã�Ÿéš›ã�®è©³ç´°ã�ªåœ§ç¸®è¨­å®šã‚„ã€�ç´ æ��ã�”ã�¨ã�®å‰Šæ¸›å¹…ã�®åˆ†å¸ƒã�¯å…¬è¡¨ã�•ã‚Œã�¦ã�„ã�ªã�„ã€‚ã�¾ã�Ÿã€�æ©Ÿæ¢°å­¦ç¿’ãƒ¢ãƒ‡ãƒ«ã‚’ç”¨ã�„ã�¦çŸ¥è¦šç”»è³ªã‚’è©•ä¾¡ã�—ã�ªã�Œã‚‰åœ§ç¸®åŠ¹ç�‡ã‚’é«˜ã‚�ã‚‹ã€ŒCLERï¼ˆComponent-Level Entropy Reductionï¼‰ã€�ã‚‚é–‹ç™ºã�•ã‚Œã�¦ã�„ã‚‹ã�Œã€�ç�¾æ™‚ç‚¹ã�§ã�¯BC1å�‘ã�‘ã�®å®Ÿé¨“æ©Ÿèƒ½ã�¨ã�ªã�£ã�¦ã�„ã‚‹ã€‚
+AD
+å‰Šæ¸›ã�•ã‚Œã‚‹ã�®ã�¯SSDä¸Šã�®ãƒ‡ãƒ¼ã‚¿å®¹é‡�
+Microsoftã�®BC7ä»•æ§˜
+ã�§ã�¯ã€�ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�®4Ã—4ç”»ç´ ã‚’1ãƒ–ãƒ­ãƒƒã‚¯ã�¨ã�—ã€�ç”»åƒ�ã�®è¤‡é›‘ã�•ã�«ã�‹ã�‹ã‚�ã‚‰ã�š16ãƒ�ã‚¤ãƒˆã�§æ ¼ç´�ã�™ã‚‹ã€‚ã‚²ãƒ¼ãƒ ã�§ã�¯ã€�ç‰©ä½“ã�®ç”»é�¢ä¸Šã�§ã�®å¤§ã��ã�•ã�«å¿œã�˜ã�¦è§£åƒ�åº¦ã�®ç•°ã�ªã‚‹ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã‚’ä½¿ã�„åˆ†ã�‘ã‚‹ã€‚ã�“ã‚Œã‚‰ã�¯ãƒŸãƒƒãƒ—ã�¨å‘¼ã�°ã‚Œã€�æœ€ä¸Šä½�ãƒŸãƒƒãƒ—ã�Œæœ€ã‚‚è§£åƒ�åº¦ã�®é«˜ã�„ç”»åƒ�ã�¨ã�ªã‚‹ã€‚
+ä¾‹ã�ˆã�°ã€�4,096Ã—4,096ç”»ç´ ã�®BC7ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�§ã�¯ã€�é…�å¸ƒæ™‚ã�«ã�©ã‚Œã� ã�‘ãƒ‡ãƒ¼ã‚¿ã‚’åœ§ç¸®ã�—ã�¦ã‚‚ã€�èª­ã�¿è¾¼ã�¿å¾Œã�®æœ€ä¸Šä½�ãƒŸãƒƒãƒ—ã�®BC7ãƒ‡ãƒ¼ã‚¿é‡�ã�¯ä»¥ä¸‹ã�®è¨ˆç®—ã�§16 MiBã�¨ã�ªã‚‹ã€‚
+ï¼ˆ4,096 Ã· 4ï¼‰Ã—ï¼ˆ4,096 Ã· 4ï¼‰Ã— 16ãƒ�ã‚¤ãƒˆ ï¼� 16,777,216ãƒ�ã‚¤ãƒˆ
+GACLã�¨Zstdã�«ã‚ˆã�£ã�¦å‰Šæ¸›ã�•ã‚Œã‚‹ã�®ã�¯ä¸»ã�«SSDã�ªã�©ã�«ä¿�å­˜ã�•ã‚Œã‚‹ãƒ‡ãƒ¼ã‚¿é‡�ã�§ã�‚ã‚Šã€�èª­ã�¿è¾¼ã�¿å¾Œã�®BC7ãƒ‡ãƒ¼ã‚¿é‡�ã�¯å¤‰ã‚�ã‚‰ã�ªã�„ã€‚å®Ÿéš›ã�®GPUãƒ¡ãƒ¢ãƒªï¼ˆVRAMï¼‰ã�®ä½¿ç”¨é‡�ã�«ã�¯ã€�ä»–ã�®ãƒŸãƒƒãƒ—ã‚„ãƒ¡ãƒ¢ãƒªã�®å‰²ã‚Šå½“ã�¦å�˜ä½�ã€�å±•é–‹å‡¦ç�†ã�«å¿…è¦�ã�ªä¸€æ™‚é ˜åŸŸã‚‚é–¢ä¿‚ã�™ã‚‹ã€‚
+ã‚²ãƒ¼ãƒ å…¨ä½“ã�®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã�Œã�©ã‚Œã� ã�‘æ¸›å°‘ã�™ã‚‹ã�‹ã�¯ã€�å¯¾è±¡ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�Œå…¨ä½“ã�«å� ã‚�ã‚‹å‰²å�ˆã�¨ã€�ã��ã�®åœ§ç¸®ç�‡ã�«ã‚ˆã�£ã�¦æ±ºã�¾ã‚‹ã€‚ä¾‹ã�ˆã�°ã€�ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�
+100GB
+ã�®ã‚²ãƒ¼ãƒ ã�«å¯¾è±¡ã�¨ã�ªã‚‹åœ§ç¸®æ¸ˆã�¿ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã�Œ
+40GB
+å�«ã�¾ã‚Œã�¦ã�Šã‚Šã€�ã��ã�®ãƒ‡ãƒ¼ã‚¿é‡�ã‚’
+25%
+å‰Šæ¸›ã�§ã��ã�Ÿã�¨ä»®å®šã�™ã‚‹ã€‚ä»–ã�®ãƒ‡ãƒ¼ã‚¿ã‚„ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã�®ç®¡ç�†é ˜åŸŸã�Œå¤‰ã‚�ã‚‰ã�ªã�‘ã‚Œã�°ã€�å‰Šæ¸›ã�•ã‚Œã‚‹å®¹é‡�ã�¯
+10GB
+ã�¨ã�ªã‚Šã€�ã‚²ãƒ¼ãƒ å…¨ä½“ã�®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã�¯
+90GB
+ã€�å¾“æ�¥æ¯”ã�§
+10%
+æ¸›ã�¨ã�ªã‚‹ã€‚
+ãƒ­ãƒ¼ãƒ‰æ™‚é–“ã�®çŸ­ç¸®ã‚’å·¦å�³ã�™ã‚‹GPUå±•é–‹å‡¦ç�†
+GDeflateã�¨Zstdã�§ã�¯ã€�GPUã�Œä¸¦åˆ—ã�«å±•é–‹ã�§ã��ã‚‹ãƒ‡ãƒ¼ã‚¿ã�®å�˜ä½�ã�Œç•°ã�ªã‚‹ã€‚
+Microsoftã�®DirectStorageé–‹ç™ºã‚¬ã‚¤ãƒ‰
+ã�«ã‚ˆã‚‹ã�¨ã€�GDeflateã�¯1ä»¶ã�®èª­ã�¿è¾¼ã�¿ãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚’ç‹¬ç«‹ã�—ã�Ÿ64 KiBã�®åŒºç”»ã�«åˆ†å‰²ã�—ã€�è¤‡æ•°ã�®åŒºç”»ã‚’ä¸¦åˆ—ã�«å±•é–‹ã�§ã��ã‚‹ã€‚ã�“ã‚Œã�«å¯¾ã�—ã€�DirectStorageã�®Zstdã�§ã�¯ã€�ãƒªã‚¯ã‚¨ã‚¹ãƒˆ1ä»¶ã�Œç‹¬ç«‹ã�—ã�Ÿå±•é–‹å�˜ä½�ã�¨ã�ªã‚‹ã€‚å…ˆã�«å±•é–‹ã�—ã�Ÿãƒ‡ãƒ¼ã‚¿ã‚’å�‚ç…§ã�—ã�¦ç¹°ã‚Šè¿”ã�—ã‚’å¾©å…ƒã�™ã‚‹ã�Ÿã‚�ã€�å�Œã�˜å�˜ä½�ã�®ä¸­ã�§ã�¯é †æ¬¡å‡¦ç�†ã�Œå¿…è¦�ã�¨ã�ªã‚Šã€�GPUã�®ä¸¦åˆ—å‡¦ç�†èƒ½åŠ›ã‚’å¼•ã��å‡ºã�™ã�«ã�¯è¤‡æ•°ã�®ãƒªã‚¯ã‚¨ã‚¹ãƒˆã‚’å�Œæ™‚ã�«å‡¦ç�†ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚ä¸€æ–¹ã€�GACLã�§åœ§ç¸®ã�—ã�ŸZstdãƒ‡ãƒ¼ã‚¿ã�§ã�¯æœ€å¤§256 KiBå‰�ã�®ãƒ‡ãƒ¼ã‚¿ã‚’å�‚ç…§ã�§ã��ã‚‹ã�Ÿã‚�ã€�GDeflateã‚ˆã‚Šé›¢ã‚Œã�Ÿä½�ç½®ã�«ã�‚ã‚‹ç¹°ã‚Šè¿”ã�—ã‚‚åœ§ç¸®ã�«åˆ©ç”¨ã�§ã��ã‚‹ã€‚
+Microsoftã�ŒGPUã�§ã�®å±•é–‹å‡¦ç�†ã�«æ�¨å¥¨ã�—ã�¦ã�„ã‚‹ã�®ã�¯ã€�Zstdã�®1ãƒªã‚¯ã‚¨ã‚¹ãƒˆå½“ã�Ÿã‚Šã�®å±•é–‹å¾Œã�®ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚ºã‚’256 KiBä»¥ä¸‹ã�«ã�™ã‚‹ã�“ã�¨ã� ã€‚å¤§ã��ã�ªç´ æ��ã�¯èª­ã�¿è¾¼ã�¿ç¯„å›²ã�”ã�¨ã�«åˆ†å‰²ã�—ã€�ãƒ“ãƒ«ãƒ‰æ™‚ã�«ã��ã‚Œã��ã‚Œã‚’ç‹¬ç«‹ã�—ã�¦åœ§ç¸®ã�—ã�¦ã�Šã��ã€‚1ãƒªã‚¯ã‚¨ã‚¹ãƒˆã�®ã‚µã‚¤ã‚ºã�Œå¤§ã��ã��ã�ªã‚‹ã�¨ã€�GPUãƒ¡ãƒ¢ãƒªã�®ä¸€æ™‚é ˜åŸŸã�«å��ã�¾ã‚‹ãƒªã‚¯ã‚¨ã‚¹ãƒˆæ•°ã�Œæ¸›å°‘ã�™ã‚‹ã€‚å��å¯¾ã�«ã€�ç´°ã�‹ã��åˆ†å‰²ã�—ã�™ã��ã‚‹ã�¨ã€�å�Œã�˜ãƒ‡ãƒ¼ã‚¿ã�®ç¹°ã‚Šè¿”ã�—ã‚’æ¤œå‡ºã�§ã��ã‚‹ç¯„å›²ã�Œç‹­ã�¾ã‚Šã€�åœ§ç¸®ç�‡ã�Œä½�ä¸‹ã�™ã‚‹ã€‚ä¸€æ™‚é ˜åŸŸã‚’æ‹¡å¤§ã�™ã‚‹ã�“ã�¨ã�§å¾…ã�¡æ™‚é–“ã‚’æ¸›ã‚‰ã�›ã‚‹å ´å�ˆã‚‚ã�‚ã‚‹ã�Œã€�ã��ã�®åˆ†ã€�æ��ç”»ã�«åˆ©ç”¨ã�§ã��ã‚‹GPUãƒ¡ãƒ¢ãƒªã�Œå°‘ã�ªã��ã�ªã‚‹ã€‚
+Microsoftã�«ã‚ˆã‚‹ã�¨ã€�æ­£å¼�ç‰ˆã�§ã�¯Zstdã�®GPUå±•é–‹å‡¦ç�†ã�Œãƒ—ãƒ¬ãƒ“ãƒ¥ãƒ¼ç‰ˆã‚ˆã‚Šé«˜é€ŸåŒ–ã�•ã‚Œã�Ÿã‚‚ã�®ã�®ã€�å±•é–‹å‡¦ç�†è‡ªä½“ã�®é�…å»¶ã�¯å¼•ã��ç¶šã��GDeflateã�®æ–¹ã�Œå°�ã�•ã�„ã€‚DirectStorageã�¯å¯¾å¿œã�™ã‚‹DirectX 12 GPUã�§ã�¯ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ãƒˆã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã‚’ç”¨ã�„ã�¦Zstdã‚’å±•é–‹ã�—ã€�ä¸€éƒ¨ã�®GPUã�§ã�¯CPUã�§å‡¦ç�†ã�™ã‚‹ã€‚ã‚²ãƒ¼ãƒ å�´ã�®è¨­å®šã�§CPUã�«ã‚ˆã‚‹å±•é–‹ã‚’é�¸æŠ�ã�™ã‚‹ã�“ã�¨ã‚‚ã�§ã��ã€�å�Œã�˜Zstdåœ§ç¸®ãƒ‡ãƒ¼ã‚¿ã‚’ä½¿ç”¨ã�§ã��ã‚‹ã€‚ã�Ÿã� ã�—ã€�GACLã�§å¤‰æ›´ã�—ã�Ÿãƒ‡ãƒ¼ã‚¿é…�åˆ—ã‚’å¾©å…ƒã�™ã‚‹å‡¦ç�†ã�¯GPUä¸Šã�§å®Ÿè¡Œã�•ã‚Œã‚‹ã�Ÿã‚�ã€�ã��ã�®ãƒªã‚¯ã‚¨ã‚¹ãƒˆã�®å®›å…ˆã�«ã�¯GPUãƒªã‚½ãƒ¼ã‚¹ã‚’æŒ‡å®šã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚
+SSDã�‹ã‚‰ã�®ãƒ‡ãƒ¼ã‚¿èª­ã�¿å‡ºã�—ã�Œãƒœãƒˆãƒ«ãƒ�ãƒƒã‚¯ã�¨ã�ªã‚‹å ´é�¢ã�§ã�¯ã€�åœ§ç¸®ç�‡ã�®å�‘ä¸Šã�«ã‚ˆã�£ã�¦ãƒ­ãƒ¼ãƒ‰æ™‚é–“ã�®çŸ­ç¸®ã�ŒæœŸå¾…ã�§ã��ã‚‹ã€‚ä¸€æ–¹ã€�å±•é–‹å‡¦ç�†ã�Œãƒœãƒˆãƒ«ãƒ�ãƒƒã‚¯ã�¨ã�ªã‚‹å ´é�¢ã�§ã�¯ã€�ãƒªã‚¯ã‚¨ã‚¹ãƒˆã�®åˆ†å‰²æ–¹æ³•ã‚„ä¸¦åˆ—å‡¦ç�†ã�®åŠ¹ç�‡ã�Œé‡�è¦�ã�«ã�ªã‚‹ã€‚æ��ç”»ã�¨ãƒ‡ãƒ¼ã‚¿å±•é–‹ã�Œå�Œã�˜GPUä¸Šã�§å�Œæ™‚ã�«è¡Œã‚�ã‚Œã‚‹å ´å�ˆã�«ã�¯ã€�äº’ã�„ã�®å‡¦ç�†æ™‚é–“ã�«å½±éŸ¿ã�™ã‚‹ã�“ã�¨ã‚‚ã�‚ã‚‹ã€‚
+ã�ªã�Šã€�
+Radeon RX 9000ã‚·ãƒªãƒ¼ã‚º
+ã�§ã�¯ã€�ä¸€éƒ¨ã�®æ—§ãƒ‰ãƒ©ã‚¤ãƒ�ãƒ¼ã‚’ä½¿ç”¨ã�—ã�Ÿå ´å�ˆã€�DirectStorageã�ŒGACLç”¨ã‚·ã‚§ãƒ¼ãƒ€ãƒ¼ã�®ãƒ‘ã‚¤ãƒ—ãƒ©ã‚¤ãƒ³ã‚¹ãƒ†ãƒ¼ãƒˆã‚’ä½œæˆ�ã�™ã‚‹éš›ã�«ã‚¯ãƒ©ãƒƒã‚·ãƒ¥ã�™ã‚‹å•�é¡Œã�Œç¢ºèª�ã�•ã‚Œã�¦ã�„ã‚‹ã€‚Microsoftã�«ã‚ˆã‚‹ã�¨ã€�ã�“ã�®å•�é¡Œã�¯AMD Software: Adrenalin Edition 26.11.2ä»¥é™�ã�§ä¿®æ­£ã�•ã‚Œã�¦ã�„ã‚‹ã€‚
+AD
+æ—¢å­˜ã‚²ãƒ¼ãƒ ã�¸ã�®å°�å…¥ã�«ã�¯å†�åœ§ç¸®ã�Œå¿…è¦�ã€�Steamã�®æ›´æ–°å®¹é‡�ã�«ã‚‚å½±éŸ¿
+æ—¢å­˜ã‚²ãƒ¼ãƒ ã�®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã‚’å‰Šæ¸›ã�™ã‚‹ã�«ã�¯ã€�é–‹ç™ºè€…ã�Œã‚²ãƒ¼ãƒ ç´ æ��ã‚’å†�åœ§ç¸®ã�—ã�¦ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã‚’ä½œã‚Šç›´ã�—ã€�æ–°ã�—ã�„å½¢å¼�ã�®ãƒ‡ãƒ¼ã‚¿ã‚’èª­ã�¿è¾¼ã‚�ã‚‹ã‚ˆã�†ã�«ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚ã‚²ãƒ¼ãƒ ã�¯DirectStorageã�®ãƒ©ãƒ³ã‚¿ã‚¤ãƒ ãƒ©ã‚¤ãƒ–ãƒ©ãƒªã‚’å®Ÿè¡Œãƒ•ã‚¡ã‚¤ãƒ«ã�¨ã�¨ã‚‚ã�«é…�å¸ƒã�™ã‚‹ã€‚
+NuGetã�®DirectStorage 1.4.0ã�®å¤‰æ›´å±¥æ­´
+ã�«ã‚ˆã‚‹ã�¨ã€�æ­£å¼�ç‰ˆã�§Zstdåœ§ç¸®ãƒ‡ãƒ¼ã‚¿ã‚’èª­ã�¿è¾¼ã‚€ã�«ã�¯ã€�æ–°ã�—ã�„APIã�§ã�‚ã‚‹ 
+CreateQueue1()
+ ã�§ã‚­ãƒ¥ãƒ¼ã‚’ä½œæˆ�ã�—ã€�å¯¾å¿œã�™ã‚‹åœ§ç¸®å½¢å¼�ã‚’æŒ‡å®šã�™ã‚‹ã€‚GACLã�«ã‚ˆã‚‹ãƒ‡ãƒ¼ã‚¿é…�åˆ—ã�®å¾©å…ƒã‚’è¡Œã�†å ´å�ˆã‚‚ã€�ã‚­ãƒ¥ãƒ¼ä½œæˆ�æ™‚ã�«ã��ã�®æ—¨ã‚’æŒ‡å®šã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚
+DirectStorageã�¯æŒ‡å®šã�•ã‚Œã�Ÿåœ§ç¸®å½¢å¼�ã�¨å¤‰æ�›å‡¦ç�†ã�«å¿…è¦�ã�ªGPUãƒªã‚½ãƒ¼ã‚¹ã�®ã�¿ã‚’ç¢ºä¿�ã�—ã€�å�Œã�˜GPUãƒ‡ãƒ�ã‚¤ã‚¹ä¸Šã�®ã‚­ãƒ¥ãƒ¼é–“ã�§å…±æœ‰ã�™ã‚‹ã€‚ã�“ã‚Œã�«ã‚ˆã‚Šã€�Zstdã‚„GACLã‚’ä½¿ç”¨ã�—ã�ªã�„ã‚²ãƒ¼ãƒ ã�§ä¸�è¦�ã�ªGPUãƒ¡ãƒ¢ãƒªã�Œç¢ºä¿�ã�•ã‚Œã‚‹ã�“ã�¨ã‚’é˜²ã��ã€‚å¾“æ�¥ã�® 
+CreateQueue()
+ ã�§ä½œæˆ�ã�—ã�Ÿã‚­ãƒ¥ãƒ¼ã�Œå¯¾å¿œã�™ã‚‹åœ§ç¸®å½¢å¼�ã�¯ã€�DirectStorage 1.3ã�¨å�Œã�˜ã� ã€‚
+æ—¢å­˜ã‚²ãƒ¼ãƒ ã�Œæ–°ã�—ã�„åœ§ç¸®æ–¹å¼�ã�«ç§»è¡Œã�™ã‚‹å ´å�ˆã€�ãƒ—ãƒ¬ã‚¤ãƒ¤ãƒ¼ã�Œãƒ€ã‚¦ãƒ³ãƒ­ãƒ¼ãƒ‰ã�™ã‚‹ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆã�®å®¹é‡�ã�«ã‚‚å½±éŸ¿ã�Œå�Šã�¶ã€‚
+Valveã�®SteamPipeé…�ä¿¡ã‚¬ã‚¤ãƒ‰
+ã�«ã‚ˆã‚‹ã�¨ã€�
+Steam
+ã�¯ãƒ•ã‚¡ã‚¤ãƒ«ã‚’ç´„
+1MB
+ã�®ãƒ�ãƒ£ãƒ³ã‚¯ã�«åˆ†å‰²ã�—ã�¦å€‹åˆ¥ã�«åœ§ç¸®ã�—ã€�ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆæ™‚ã�«ã�¯æ—§ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³ã�¨ä¸€è‡´ã�™ã‚‹ãƒ�ãƒ£ãƒ³ã‚¯ã‚’å†�åˆ©ç”¨ã�™ã‚‹ã€‚ãƒ†ã‚¯ã‚¹ãƒ�ãƒ£ã‚’å†�åœ§ç¸®ã�™ã‚‹ã�“ã�¨ã�§ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸å†…ã�®ç´ æ��ã�®ä½�ç½®ã‚„ãƒ‡ãƒ¼ã‚¿é…�åˆ—ã�Œå¤‰ã‚�ã‚‹ã�¨ã€�æ—§ãƒ�ãƒ¼ã‚¸ãƒ§ãƒ³ã�¨ä¸€è‡´ã�™ã‚‹ãƒ�ãƒ£ãƒ³ã‚¯ã�Œæ¸›å°‘ã�™ã‚‹å ´å�ˆã�Œã�‚ã‚‹ã€‚ã��ã�®ã�Ÿã‚�ã€�æ–°ã�—ã�„ãƒ‘ãƒƒã‚±ãƒ¼ã‚¸ã�®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã�Œå¾“æ�¥ã‚ˆã‚Šå°�ã�•ã��ã�ªã�£ã�¦ã‚‚ã€�ç§»è¡Œæ™‚ã�®ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆå®¹é‡�ã�¯å¤§ã��ã��ã�ªã‚‹å�¯èƒ½æ€§ã�Œã�‚ã‚‹ã€‚
+Microsoftã�®æ­£å¼�ç™ºè¡¨ã�§ã�¯ã€�æ�¡ç”¨ã‚¿ã‚¤ãƒˆãƒ«ã�”ã�¨ã�®ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã‚„ãƒ­ãƒ¼ãƒ‰æ™‚é–“ã�®å®Ÿæ¸¬çµ�æ�œã�¯ã�¾ã� ç¤ºã�•ã‚Œã�¦ã�„ã�ªã�„ã€‚ä»Šå¾Œã�¯ã€�å¯¾å¿œã‚²ãƒ¼ãƒ ã�§ã‚¤ãƒ³ã‚¹ãƒˆãƒ¼ãƒ«å®¹é‡�ã�Œã�©ã�®ç¨‹åº¦å‰Šæ¸›ã�•ã‚Œã‚‹ã�‹ã�«åŠ ã�ˆã€�å�Œã�˜PCã�§ã�®ãƒ­ãƒ¼ãƒ‰æ™‚é–“ã�®æ”¹å–„å¹…ã‚„ã€�æ—¢å­˜ã‚²ãƒ¼ãƒ ã�®ç§»è¡Œæ™‚ã�«å¿…è¦�ã�¨ã�ªã‚‹ã‚¢ãƒƒãƒ—ãƒ‡ãƒ¼ãƒˆå®¹é‡�ã‚‚ã€�å°�å…¥åŠ¹æ�œã‚’è©•ä¾¡ã�™ã‚‹ä¸Šã�§ã�®åˆ¤æ–­æ��æ–™ã�¨ã�ªã‚‹ã€‚
+Sources
+ä¸€æ¬¡è³‡æ–™
+Microsoft DirectX Developer Blog â€” DirectStorage 1.4 and the Game Asset Conditioning Library 1.2 are now available
+Microsoft DirectX Developer Blog â€” DirectStorage 1.4 Release Adds Support for Zstandard
+NuGet Gallery â€” Microsoft.Direct3D.DirectStorage 1.4.0
+Microsoft GitHub â€” Game Asset Conditioning Library
+Microsoft GitHub â€” DirectStorage Developer Guidance
+Microsoft Learn â€” BC7 format
+Steamworks Documentation â€” Uploading to Steam
+2026-12-02 å�‚ç…§ç¢ºèª�
+é–¢é€£ã�™ã‚‹äº‹ç‰©
+æŠ€è¡“ãƒ»è£½å“�
+Steam
+æŠ€è¡“ãƒ»è£½å“�
+Radeon RX 9000ã‚·ãƒªãƒ¼ã‚º
+ãƒ†ãƒ¼ãƒ�
+Gaming
+Memory & Storage
+PODCAST
+XenoSpectrum Daily
+XenoSpectrumã�®æœ€æ–°è¨˜äº‹ã‚’éŸ³å£°ã�§å±Šã�‘ã‚‹ãƒ‡ã‚¤ãƒªãƒ¼ãƒ†ã‚¯ãƒ�ãƒ­ã‚¸ãƒ¼ãƒ‹ãƒ¥ãƒ¼ã‚¹ã�§ã�™ã€‚
+YouTubeã�§è�´ã��
+RSSã�§è³¼èª­
+ã�“ã�®è¨˜äº‹ã�¯ã�„ã�‹ã�Œã�§ã�—ã�Ÿã�‹ï¼Ÿ
+ğŸ“š
+å­¦ã�³ã�«ã�ªã�£ã�Ÿ
+0
+ğŸ’¡
+æ–°ã�—ã�„è¦–ç‚¹
+0
+ğŸ› ï¸�
+å®Ÿç”¨çš„
+0
+ğŸ“£
+ç¶šã��ã�Œèª­ã�¿ã�Ÿã�„
+0
+ã�‚ã�¨ã�§èª­ã‚€
+Share
+ãƒ�ã‚¹ãƒˆ
+LINE
+Bluesky
+Threads
+ã�¯ã�¦ã�ª
+Readwise
+ã‚³ãƒ”ãƒ¼
+AD
+é–¢é€£è¨˜äº‹
+ä¿�å­˜æ¸ˆã�¿ âœ“
+AIæ¨¡å€£ã�¸ã�®æ‡¸å¿µã�§ã‚²ãƒ¼ãƒ ä½“é¨“ç‰ˆã�®ä¸€èˆ¬å…¬é–‹ã‚’ä¸­æ­¢ã€�ã‚¢ãƒ©ã‚¤ã‚¢ãƒ³ã‚¹ãƒ»ã‚¢ãƒ¼ãƒ„ã�®é�¸æŠ�
+ã‚²ãƒ¼ãƒ ã�®ä½“é¨“ç‰ˆã‚’åºƒã��é…�ã‚‹ä»£ã‚�ã‚Šã�«ã€�æŠ½é�¸ã�§é�¸ã‚“ã� äººã�‹ã‚‰æ„�è¦‹ã‚’é›†ã‚�ã‚‹ã€‚ã‚¢ãƒ©ã‚¤ã‚¢ãƒ³ã‚¹ãƒ»ã‚¢ãƒ¼ãƒ„ã�®å…¬å¼�å‘ŠçŸ¥ã�¨å�‚åŠ è¦�ç´„ã�‹ã‚‰ã€�AIæ¨¡å€£ã�¸ã�®è­¦æˆ’ã�Œå…¬é–‹æ–¹æ³•ã�«å�Šã�¼ã�—ã�Ÿå¤‰åŒ–ã‚’èª­ã�¿è§£ã��ã€‚
+2026å¹´10æœˆ20æ—¥
+ä¿�å­˜æ¸ˆã�¿ âœ“
+AMDã€�SSDã�¸ã�®é��å‰°ã�ªæ›¸ã��è¾¼ã�¿å•�é¡Œã‚’ä¿®æ­£ã€€Radeonå�‘ã�‘æ–°ãƒ‰ãƒ©ã‚¤ãƒ�ãƒ¼ã€Œ26.11.1ã€�ã‚’å…¬é–‹
+AMDã�®Adrenalin 26.11.1ã�¯ã‚·ã‚¹ãƒ†ãƒ ãƒ‰ãƒ©ã‚¤ãƒ–ã�¸ã�®é��å‰°ã�ªæ›¸ã��è¾¼ã�¿2é …ç›®ã‚’ä¿®æ­£ã€‚å¯¾è±¡GPUã�®æ�¡ä»¶ã�¨ã€�æ—§ç‰ˆã�‹ã‚‰æ®‹ã‚‹ã‚²ãƒ¼ãƒ ãƒ»SAMã�®å•�é¡Œã‚’æ•´ç�†ã�™ã‚‹ã€‚
+2026å¹´11æœˆ13æ—¥
+ä¿�å­˜æ¸ˆã�¿ âœ“
+Steamã‚²ãƒ¼ãƒ ã�®ä¾¡æ ¼ã�¯å›½ã�«ã‚ˆã�£ã�¦ã�ªã�œé�•ã�†ï¼Ÿ 7,375ã‚¿ã‚¤ãƒˆãƒ«ã‚’åˆ†æ��ã�—ã�¦è¦‹ã�ˆã�Ÿã€Œ4ã�¤ã�®ä¾¡æ ¼æˆ¦ç•¥ã€�
+Steamã�®åœ°åŸŸåˆ¥ä¾¡æ ¼ã‚’268ç¤¾ãƒ»7,375ã‚¿ã‚¤ãƒˆãƒ«ã�§æ¯”ã�¹ã‚‹ã�¨4é¡�å�‹ã�«åˆ†ã�‹ã‚Œã�Ÿã€‚è¦³å¯Ÿç ”ç©¶ã�§ã�‚ã‚Šã€�ä¼�æ¥­ç³»åˆ—ã�Œä¾¡æ ¼å·®ã‚’ç”Ÿã‚€å› æ�œã‚„æœ€é�©æˆ¦ç•¥ã‚’ç¤ºã�—ã�Ÿçµ�æ�œã�§ã�¯ã�ªã�„ã€‚
+2026å¹´8æœˆ28æ—¥
+æ¬¡ã�«èª­ã‚€
+AIæ¨¡å€£ã�¸ã�®æ‡¸å¿µã�§ã‚²ãƒ¼ãƒ ä½“é¨“ç‰ˆã�®ä¸€èˆ¬å…¬é–‹ã‚’ä¸­æ­¢ã€�ã‚¢ãƒ©ã‚¤ã‚¢ãƒ³ã‚¹ãƒ»ã‚¢ãƒ¼ãƒ„ã�®é�¸æŠ�
+
+===== https://www.tweaktown.com/news/115068/microsofts-directstorage-1-4-is-out-of-preview-and-it-could-cut-pc-game-installs-by-up-to-50-percent/index.html
+(status 200)
+What you need to know
+DirectStorage 1.4 and GACL 1.2 are now publicly released, adding Zstd compression and texture-preparation tools that may shrink game assets by as much as 50%. Developers can balance storage savings against decompression speed, but must rebuild and integrate assets before existing or future games benefit.
+As an Amazon Associate, we earn from qualifying purchases. TweakTown may also earn commissions from Newegg, PC Case Gear, and Best Buy and other affiliate partners at no extra cost to you.
+Listen to this story
+3 min and 34 sec audio version
+Voice: Hassam Nasir
+Speed 
+0.75x
+1x
+1.25x
+1.5x
+2x
+0:00 / 3:34
+Use left and right arrow keys to seek audio.
+AAA PC games keep eating up SSD space, and Microsoft is now trying to tackle the problem at the source. DirectStorage 1.4 and the Game Asset Conditioning Library (GACL) 1.2, first shown at GDC 2026, have officially left preview.
+Go ad-free with Supporter
+See plans and prices
+The biggest addition in DirectStorage 1.4 is native support for Zstandard (Zstd), an open-source lossless compression format created by Meta. It generally compresses data better than GDeflate, the GPU-focused format NVIDIA contributed when DirectStorage introduced GPU decompression. But GDeflate still has lower decoding latency, so Zstd isn't replacing it. Instead, developers can now choose between faster decompression and smaller asset sizes.
+Read more
+: 
+Intel's Texture Set Neural Compression will also save big on VRAM usage when gaming
+Read more
+: 
+NVIDIA and Microsoft could reduce VRAM consumption in games by up to 90%
+4
+In DirectStorage’s GPU decompression path, game assets stay compressed until they reach graphics memory.
+VIEW GALLERY - 4 IMAGES
+Zstd assets can be decompressed on either the GPU or CPU. Microsoft provides an open-source compute shader for GPU decompression, while developers can also force CPU decompression to free the graphics card for rendering. Microsoft says GPU Zstd performance has improved since the preview, and both compression formats now exceed the throughput required by real-world games. The company plans further GPU Zstd optimizations in the coming months and has worked with AMD, NVIDIA, Intel, and Qualcomm to tune the technology for their hardware.
+The other half of the update is GACL, a build-time tool that prepares textures before compression. Rather than changing how games decompress assets, it reduces their size before they ever reach the player. GACL currently offers three techniques, each with a different approach to saving space.
+4
+The DirectStorage 1.4 workflow applies Zstd compression when developers package a game, then lets the CPU or GPU decompress textures as they load.
+GACL offers three techniques to reduce texture sizes. 
+Shuffling
+ is a lossless method that rearranges texture data to help Zstd compress it more efficiently, saving up to another 10%. 
+Block-Level Entropy
+Reduction (BLER)
+ uses lossy compression to cut sizes by up to 50% while maintaining a PSNR of at least 40 dB. 
+Component-Level Entropy Reduction (CLER)
+ is still experimental and uses machine-learning-based quality metrics, but currently supports BC1 textures only.
+GACL 1.2 also moves BC7 split-mode shuffling out of experimental status. This lets DirectStorage reverse the transformation at runtime for that texture format. In Microsoft's demonstration, some assets reportedly shrank to nearly a third of their original size.
+4
+In Microsoft’s Game Asset Conditioning demo, the flower texture compresses to about a third of its original size, while the leaf opacity texture stays the same size.
+There is a catch, though. None of this will automatically shrink your existing game library. Developers first need to integrate GACL into their asset pipelines and rebuild their game assets, so it could take a while before players see the benefits. GPU decompression itself also took time to reach games, with GDeflate not appearing in shipped titles until mid-2023.
+Story Q&A
+Powered by TweakBot
+From TweakTown's coverage of this story.
+How do developers integrate GACL 1.2 into a game’s asset pipeline and rebuild assets for smaller installs?
+See answer
+What hardware and Windows requirements apply to GPU-based Zstd decompression in DirectStorage 1.4?
+See answer
+How do real-game benchmarks compare Zstd decompression on the GPU versus the CPU?
+See answer
+How do Zstd and GDeflate balance asset size and decompression latency in shipped games?
+See answer
+Got another question? Ask TweakBot.
+Answering your question
+×
+TweakBot is analyzing your question…
+Couldn't get an answer
+TweakBot is generating an answer
+Related coverage
+Was TweakBot helpful?
+Thanks for the feedback!
+DirectStorage has also had a mixed reception in games. Players have reported frame-pacing issues in Ratchet & Clank: Rift Apart and Spider-Man 2, while Monster Hunter Wilds reportedly runs better with the technology disabled. That said, Microsoft notes that RX 9000 owners should install Adrenalin Edition 26.11.2 or newer to avoid a possible crash involving GACL shaders.
+Share this Story
