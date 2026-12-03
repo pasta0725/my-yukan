@@ -1,0 +1,388 @@
+===== https://www.neowin.net/news/microsoft-hints-windows-11-to-lose-many-usb-components-apple-firewire-and-more/
+(status 403)
+
+
+===== https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features
+(status 200)
+Table of contents 
+Exit editor mode
+Ask Learn
+Ask Learn
+Reading mode
+Table of contents
+Read in English
+Add
+Add to Plans
+Edit
+Copy Markdown
+Print
+Note
+						Access to this page requires authorization. You can try 
+signing in
+ or 
+changing directories
+.
+						Access to this page requires authorization. You can try 
+changing directories
+.
+Deprecated features for Windows client
+Applies to: ✅ 
+Windows 11
+, ✅ 
+Windows 10
+Feedback
+						Summarize this article for me
+Each version of Windows client adds new features and functionality. Occasionally, new versions also remove features and functionality, often because they added a newer option. This article provides details about the features and functionalities that are no longer being developed in Windows client.
+ For more information about features that were removed, see 
+Windows features removed
+.
+To understand the distinction between 
+deprecation
+ and 
+removal
+, see 
+Windows client features lifecycle
+.
+For more information about how deprecation fits into the Windows lifecycle, see 
+Deprecation: What it means in the Windows lifecycle
+.
+For more information about features removed on upgrade to Windows 11 from Windows 10, see 
+Feature deprecations and removals
+.
+The features in this article are no longer being actively developed, and might be removed in a future update. Some features were replaced with other features or functionality and some are now available from other sources.
+Tip
+You can use RSS to be notified when this page is updated.
+ For example, the following RSS link includes this article:
+https://learn.microsoft.com/api/search/rss?search=%22details+about+the+features+and+functionalities+that+are+no+longer+being+developed+in+Windows%22&locale=en-us&%24filter=%28category+eq+%27Documentation%27%29
+This example includes the 
+&locale=en-us
+ variable. The 
+locale
+ variable is required, but you can change it to another supported locale. For example, 
+&locale=ja-jp
+.
+For more information on using RSS for notifications, see 
+How to use the docs
+ in the Intune documentation.
+Deprecated features
+The following list is subject to change and might not include every affected feature or functionality.
+Note
+If you have feedback about the proposed replacement of any of these features, you can use the 
+Feedback Hub app
+.
+Feature
+Details and mitigation
+Deprecation announced
+IEEE 1394 (FireWire) driver stack
+The Windows IEEE 1394 driver stack is deprecated and is no longer being actively developed. For new hardware designs, use a supported alternative interface that meets your device requirements. This announcement does not remove the driver or disable existing IEEE 1394 devices.
+December 1, 2026
+USB Type-C Port Controller Interface class extension (UcmTcpciCx)
+The USB Type-C Port Controller Interface class extension, 
+UcmTcpciCx.sys
+, is deprecated and is no longer being actively developed. For new system designs, use the 
+USB Type-C Connector System Software Interface (UCSI)
+. ACPI-based UCSI designs use the Windows-provided 
+UcmUcsiCx.sys
+ and 
+UcmUcsiAcpiClient.sys
+ drivers. Moving to UCSI requires a compatible hardware and firmware implementation; it is not a driver-only replacement. This deprecation does not apply to USB Type-C or USB Power Delivery as a whole.
+December 1, 2026
+ChipIdea USB function controller driver (UfxChipidea)
+The Windows-provided ChipIdea USB function controller driver, 
+UfxChipidea.sys
+, is deprecated and is no longer being actively developed. Do not use this driver for new hardware designs. This deprecation applies only to the ChipIdea controller driver.
+December 1, 2026
+Legacy USB host controller drivers (EHCI, OHCI, and UHCI)
+This announcement does not remove USB support or deprecate USB ports or USB peripheral devices, including USB 1.x and USB 2.0 devices. Only the Windows drivers for EHCI, OHCI, and UHCI host controllers are deprecated and are no longer being actively developed. This announcement does not remove these drivers or Windows support for existing EHCI, OHCI, or UHCI controllers. On modern PCs that use xHCI controllers, USB 1.x and USB 2.0 devices connect through xHCI and use the 
+Windows xHCI driver stack
+, not these legacy controllers or their drivers. New system designs should use xHCI-compatible controllers and the Windows xHCI driver stack.
+December 1, 2026
+Serial framework extension version 1 (SerCx)
+Version 1 of the serial framework extension (SerCx) is deprecated and is no longer being actively developed. New serial controller drivers should use 
+version 2 of the serial framework extension (SerCx2)
+.
+December 1, 2026
+MTP over Bluetooth
+MTP over Bluetooth is deprecated and might be removed in a future release of Windows. This deprecation applies to applications that use Media Transfer Protocol (MTP) over a Bluetooth connection to manage files on a compatible device. You can continue using MTP over USB to manage files on your media devices.
+November 2026
+Family Safety app
+The Microsoft Family Safety app for Windows is deprecated and is planned for removal from Windows in a future OS release. Customers can continue to access and manage Family Safety features through the Microsoft Family Safety mobile app or the 
+Family Safety web portal
+.
+November 2026
+Telnet Client
+Telnet Client (
+telnet.exe
+) is deprecated and will be removed from Windows in a future release.
+November 2026
+3D Viewer
+3D Viewer was removed from the Microsoft Store on July 1, 2026. For viewing 3D content, you can use 
+Babylon.js Sandbox
+. For more information, see 
+Resources for deprecated features
+.
+February 2026
+Legacy Web View
+ Windows 8/8.1/UWP HTML/JavaScript apps (also known as Hosted Web Applications and Windows Web Applications 
+ Legacy Progressive Web Apps (PWA) 
+ Legacy Microsoft Edge (EdgeHTML) DevTools 
+Legacy Web View
+, 
+Windows 8/8.1/UWP HTML/JavaScript apps (also known as Hosted Web Applications and Windows Web Applications)
+, 
+legacy Progressive Web Apps (PWA)
+, and 
+legacy Microsoft Edge (EdgeHTML) DevTools
+ are deprecated. These components, built on the EdgeHTML engine, are no longer in active development and are being phased out. While no specific retirement or end-of-support date is being committed at this time, they're expected to eventually stop receiving nonsecurity and security updates and will be removed from future versions of Windows. Developers are strongly encouraged to migrate to 
+WebView2
+, 
+Chromium-based PWAs
+, or other supported technologies.
+September 2025
+Windows Management Instrumentation command-line (WMIC) utility. 
+Deprecation reminder: The WMIC utility is deprecated and will be removed in an upcoming Windows release. This utility is superseded by 
+Windows PowerShell for WMI
+. This deprecation applies to only the 
+command-line management utility
+. WMI itself isn't affected. 
+[Update - August 2026]
+: WMIC is removed and is no longer available as a Feature on Demand (FoD) on Windows 11, version 24H2 and above. For more information about this change, see 
+Windows Management Instrumentation Command-line (WMIC) removal from Windows
+.
+Original announcement: Windows 10, version 21H1 
+ Courtesy reminder: September 2025
+Windows PowerShell 2.0 
+Deprecation reminder: Windows PowerShell 2.0 is deprecated and will be removed in an upcoming Windows release. Applications and components should be migrated to PowerShell 5.0+.
+Original announcement: Windows 10, version 1709 
+ Courtesy reminder: June 2025
+Device metadata 
+Device metadata is deprecated and will be removed in a future release of Windows. For more information about the replacement for this functionality, see 
+Driver Package Container Metadata
+.
+May 2025
+Maps app 
+Maps app is deprecated. It will be removed from the Microsoft Store by July 2025 and will no longer be supported. For more information, see 
+Resources for deprecated features
+.
+April 2025
+VBS enclaves for Windows 11, version 23H2 and earlier 
+VBS enclaves
+ are being deprecated on Windows 11, version 23H2 and earlier versions of Windows. Support for VBS enclaves will continue for Windows 11, version 24H2 and later. 
+[Update May 2025]
+ Existing enclaves signed with the EKU 1.3.6.1.4.1.311.76.57.1.15 will continue to be supported for all  Windows 11, version 23H2 and earlier versions of Windows, so long as no changes are made to the enclave that requires a re-sign of it. If a re-sign of the enclave occurs, the new EKU is used to re-sign and the enclave will only be supported on Windows 11, version 24H2 and later. Existing enclaves signed with EKU 1.3.6.1.4.1.311.76.57.1.15 will continue to function without disruption on the following operating systems until a re-sign is needed: 
+Windows 10, version 22H2 
+ Windows 11, version 22H2 
+ Windows 11, version 23H2 
+Windows 11, version 24H2 and later
+April 2025
+Windows UWP Map control and Windows Maps platform APIs 
+The 
+Windows UWP Map control
+ and 
+Windows Maps platform APIs
+ within Windows are deprecated as of April 8, 2025. The Maps UWP Control and Maps platform support within Windows will continue to function but won't be updated. For more information, see 
+Resources for deprecated features
+.
+April 8, 2025
+Line printer daemon (LPR/LPD) 
+Deprecation reminder: 
+The line printer daemon protocol (LPR/LPD) was deprecated
+ starting in Windows Server 2012. As removal of the line printer daemon protocol nears, we'd like to remind customers to ensure their environments are prepared for removal. When these features are eventually removed, clients that print to a server using this protocol, such as UNIX clients, won't be able to connect or print. Instead, UNIX clients should use IPP. Windows clients can connect to UNIX shared printers using the 
+Windows Standard Port Monitor
+.
+Original announcement: Windows Server 2012
+ Courtesy reminder: February 2025
+Location History 
+We're deprecating and removing the Location History feature, an 
+API
+ that allowed Cortana to access 24 hours of device history when location was enabled. With the removal of the Location History feature, location data will no longer be saved locally and the corresponding settings will also be removed from the 
+Privacy & Security
+ > 
+Location
+ page in 
+Settings
+.
+February 2025
+Suggested actions 
+Suggested actions that appear when you copy a phone number or future date in Windows 11 are deprecated and will be removed in a future Windows 11 update.
+December 2024
+Legacy DRM services 
+Legacy DRM services, used by either Windows Media Player, Silverlight clients, Windows 7, or Windows 8 clients are deprecated. The following functionality won't work when these services are fully retired: 
+Playback of protected content in the legacy Windows Media Player on Windows 7
+ Playback of protected content  in a Silverlight client and Windows 8 clients
+ In-home streaming playback from a Silverlight client or Windows 8 client to an Xbox 360
+Playback of protected content ripped from a personal CD on Windows 7 clients using Windows Media Player 
+September 2024
+Paint 3D 
+Paint 3D was removed from the Microsoft Store on November 4, 2024. To view and edit 2D images, you can use 
+Paint
+ or 
+Photos
+. For viewing 3D content, you can use 
+Babylon.js Sandbox
+. For more information, see 
+Resources for deprecated features
+. 
+[Update - May 2025]
+ Paint 3D was deprecated in August 2024 and was removed from the Microsoft Store on November 4, 2024. To view and edit 2D images, you can use 
+Paint
+ or 
+Photos
+. For viewing 3D content, you can use 
+Babylon.js Sandbox
+. For more information, see 
+Resources for deprecated features
+.
+August 2024
+Adobe Type1 fonts 
+Adobe PostScript Type1 fonts are deprecated and support will be removed in a future release of Windows.
+ In January 2023, Adobe announced the 
+end of support for PostScript Type1 fonts
+ for their latest software offerings. Remove any dependencies on this font type by selecting a supported font type. To display currently installed fonts, go to 
+Settings
+ > 
+Personalization
+ > 
+Fonts
+. Application developers and content owners should test their apps and data files with the Adobe Type1 fonts removed. For more information, contact the application vendor or Adobe.
+August 2024
+DirectAccess 
+DirectAccess is deprecated and will be removed in a future release of Windows. We recommend 
+migrating from DirectAccess to Always On VPN
+.
+June 2024
+NTLM 
+All versions of 
+NTLM
+, including LANMAN, NTLMv1, and NTLMv2, are no longer under active feature development and are deprecated. Use of NTLM will continue to work in the next release of Windows Server and the next annual release of Windows. Calls to NTLM should be replaced by calls to Negotiate, which tries to authenticate with Kerberos and only falls back to NTLM when necessary. For more information, see, 
+Resources for deprecated features
+. 
+[Update - November 2024]
+: NTLMv1 is 
+removed
+ starting in Windows 11, version 24H2 and Windows Server 2025. 
+June 2024
+Driver Verifier GUI (verifiergui.exe) 
+Driver Verifier GUI, verifiergui.exe, is deprecated and will be removed in a future version of Windows. You can use the 
+Verifier Command Line
+ (verifier.exe) instead of the Driver Verifier GUI.
+May 2024
+NPLogonNotify and NPPasswordChangeNotify APIs 
+Starting in Windows 11, version 24H2, the inclusion of password payload in MPR notifications is set to 
+disabled
+ by default through group policy in 
+NPLogonNotify
+ and 
+NPPasswordChangeNotify
+ APIs. The APIs may be removed in a future release. The primary reason for disabling this feature is to enhance security. When enabled, these APIs allow the caller to retrieve a user's password, presenting potential risks for password exposure and harvesting by malicious users. To include password payload in MPR notifications, set the 
+EnableMPRNotifications
+ policy to 
+enabled
+.
+March 2024
+TLS server authentication certificates using RSA keys with key lengths shorter than 2048 bits 
+Support for certificates using RSA keys with key lengths shorter than 2048 bits is deprecated. Internet standards and regulatory bodies disallowed the use of 1024-bit keys in 2013, recommending specifically that RSA keys should have a key length of 2048 bits or longer. For more information, see 
+Transitioning of Cryptographic Algorithms and Key Sizes - Discussion Paper (nist.gov)
+. This deprecation focuses on ensuring that all RSA certificates used for TLS server authentication must have key lengths greater than or equal to 2048 bits to be considered valid by Windows.
+ TLS certificates issued by enterprise or test certification authorities (CA) aren't impacted with this change. However, we recommend that they be updated to RSA keys greater than or equal to 2048 bits as a security best practice. This change is necessary to preserve security of Windows customers using certificates for authentication and cryptographic purposes.
+March 2024
+Test Base 
+Test Base for Microsoft 365
+, an Azure cloud service for application testing, is deprecated. The service will be retired in the future and will be no longer available for use after retirement.
+March 2024
+Windows Mixed Reality 
+Windows Mixed Reality
+ is deprecated and will be removed in Windows 11, version 24H2. This deprecation includes the 
+Mixed Reality Portal
+ app, 
+Windows Mixed Reality for SteamVR
+, and Steam VR Beta. Existing Windows Mixed Reality devices will continue to work with Steam through November 2026, if users remain on their current released version of Windows 11, version 23H2. After November 2026, Windows Mixed Reality will no longer receive security updates, nonsecurity updates, bug fixes, technical support, or online technical content updates.
+December 2023
+Microsoft Defender Application Guard for Edge 
+Microsoft Defender Application Guard
+, including the 
+Windows Isolated App Launcher APIs
+, is deprecated for Microsoft Edge for Business and 
+will no longer be updated
+. To learn more about Edge for Business security capabilities, see 
+Microsoft Edge security for your business
+. 
+[Update - October 2024]
+: Starting with Windows 11, version 24H2, Microsoft Defender Application Guard, including the 
+Windows Isolated App Launcher APIs
+, is no longer available. 
+[Update - April 2024]
+: Because Application Guard is deprecated there won't be a migration to Edge Manifest V3. The corresponding extensions and associated Windows Store app won't be available after May 2024. This change affects the following browsers: 
+Application Guard Extension - Chrome
+ and 
+Application Guard Extension - Firefox
+. If you want to block unprotected browsers until you're ready to retire MDAG usage in your enterprise, we recommend using AppLocker policies or 
+Microsoft Edge management service
+. For more information, see 
+Microsoft Edge and Microsoft Defender Application Guard
+. 
+December 2023
+Legacy console mode 
+The 
+legacy console mode
+ is deprecated and no longer being updated. In future Windows releases, it will be available as an optional 
+Feature on Demand
+. This feature won't be installed by default.
+December 2023
+Windows speech recognition 
+Windows speech recognition
+ is  deprecated and is no longer being developed. This feature is being replaced with 
+voice access
+. Voice access is available for Windows 11, version 22H2, or later devices. Currently, voice access supports five English locales: English - US, English - UK, English - India, English - New Zealand, English - Canada, and English - Australia. For more information, see 
+Setup voice access
+.
+December 2023
+Microsoft Defender Application Guard for Office 
+Microsoft Defender Application Guard for Office
+, including the 
+Windows Isolated App Launcher APIs
+, is being deprecated and will no longer be updated. We recommend transitioning to Microsoft Defender for Endpoint 
+attack surface reduction rules
+ along with 
+Protected View
+ and 
+Windows Defender Application Control
+.
+November 2023
+Steps Recorder (psr.exe) 
+Steps Recorder is no longer being updated and will be removed in a future release of Windows. For screen recording, we recommend the Snipping Tool, Xbox Game Bar, or Microsoft Clipchamp.
+November 2023
+Tips 
+The Tips app is deprecated and will be removed in a future release of Windows. Content in the app will continue to be updated with information about new Windows features until the app is removed.
+November 2023
+Computer Browser 
+The Computer Browser driver and service are deprecated. The browser (browser protocol and service) is a dated and insecure device location protocol. This protocol, service, and driver were first disabled by default in Windows 10 with the removal of the SMB1 service. For more information on Computer Browser, see 
+MS-BRWS Common Internet File System
+.
+November 2023
+Webclient (WebDAV) Service 
+The Webclient (WebDAV) service is deprecated. The Webclient service isn't started by default in Windows. For more information on WebDAV, see 
+WebDAV - Win32 apps
+.
+November 2023
+Remote Mailslots 
+Remote Mailslots are deprecated. The Remote Mailslot protocol is a dated, simple, unreliable, insecure IPC method first introduced in MS DOS. This protocol was first disabled by default in 
+Windows 11 Insider Preview Build 
+. For more information on Remote Mailslots, see 
+About Mailslots
+ and 
+[MS-MAIL]: Remote Mailslot Protocol
+.
+November 2023
+Timeline for Microsoft Entra accounts 
+Cross-device syncing of Microsoft Entra user activity history will stop starting in January 2024. Microsoft will stop storing this data in the cloud, aligning with 
+the previous change for Microsoft accounts (MSA)
+ in 2021. The timeline user experience was retired in Windows 11, although it remains in Windows 10. The timeline user experience and all your local activity history still remains on Windows 10 devices. Users can access web history using their browser and access recent files through OneDrive and Office.
+October 2023
+VBScript 
+VBScript is deprecated. In future releases of Windows, VBScript will be available as a feature on demand before its removal from the operating system. For more information, see 
+Resources for deprecated features
+.
+October 2023
+WordPad 
+WordPad is no lon
