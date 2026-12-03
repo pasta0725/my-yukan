@@ -1,0 +1,41 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2161500.html
+TITLE: 人気のWebフレームワーク「Laravel」、今度は「Go」言語に対応／コンパイルが速く、シンプルな構文が魅力。「PHP」でも「Rust」でもない選択肢
+SITE: 窓の杜
+PUBLISHED: 2026-12-03 13:26 (page: 2026-12-03T13:26:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2161/500/laravel_and_go.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/500/image1_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4814401191.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+人気のWebフレームワーク「Laravel」、今度は「Go」言語に対応
+コンパイルが速く、シンプルな構文が魅力。「PHP」でも「Rust」でもない選択肢
+樽井 秀人
+2026年12月3日 13:26
+Laravel公式ブログにおける「Laravel Go」の発表
+Webアプリケーションフレームワーク「Laravel」の開発チームは12月3日（日本時間）、「Laravel Go」を発表した。前日に発表された
+「Laravel Rust」
+に続くもので、「Laravel」の思想と機能を「Go」言語に持ち込んだフルスタックフレームワークだ。ルーティング、ミドルウェア、セッション、認証、データベースモデル、キュー、メール、ワークフロー、テスト支援機能などを備えており、現在、初のベータ版が利用可能。
+「Laravel Go」は、「Laravel Rust」や「Laravel PHP」の構文をそのまま写すのではなく、同等の機能を「Go」らしいシンプルな書き方で提供するという。
+「Laravel PHP」と比べて桁違いの性能向上を実現している点、より堅牢なアプリを構築できる点などは「Laravel Rust」と同じ。「Laravel Rust」と比べると最高速度でわずかに劣るものの、Webアプリの速度はネットワークやデータベースのレイテンシーにも大きく依存するため、実用上の速度やスループットはほぼ変わらないだろう。
+「Go」らしいシンプルな構文に加え、コンパイルが速く、ディスク使用量を抑えられるのも利点だ。「Go」標準の『net/http』を土台としているため、既存のHTTPハンドラーやミドルウェアも組み込める。
+そのほかにも、「Laravel Rust」と同様、AIを使った開発を強く意識しているのも特徴。新規アプリケーションには『エージェントスキル』が初めから組み込まれ、AIエージェントに「Laravel Go」のコーディングとテストの書き方を教える。
+開発チームは「Go」について、バックエンドで広く使われている言語でありながら、モダンなフロントエンドとも組み合わせられる決定版のフルスタックフレームワークがなかったと指摘。「Laravel Go」でその空白を埋めたいとしている。
+導入方法
+利用には「Go 1.27」以降、「Node.js」、「Git」が必要。新しい「Laravel CLI」をインストールし、［laravel new］コマンドで言語に「Go」を選ぶ（または［--go］オプションを付ける）と、「Laravel Go」でアプリケーションが作成される。Windowsでは、まず「PowerShell」で「Laravel CLI」をインストールする。
+powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
+続いて「PowerShell」を開き直し、以下のコマンドで新規アプリを作成すればよい。
+laravel new example-app --go
+新規アプリには「Inertia」「React」「TypeScript」「Tailwind」「Vite Plus」があらかじめ設定されている。データベースは標準で「PostgreSQL」を使うが、「SQLite」「MySQL」「MariaDB」に切り替えることも可能。完成したアプリケーションは、コンパイルしたバイナリーを自前のサーバーに配置するか、「Laravel Cloud」にデプロイできる。
+なお、v1.0に達するまではAPIや設定に互換性のない変更が加えられる可能性がある点には注意。ベータ版では、以下の機能が利用できる。
+数日～数週間にわたる処理を1つのメソッドとして記述できるワークフロー機能
+複数の処理を並行して実行する「task」パッケージ
+データベース、Redis、Amazon SQS、Laravel Cloudに対応したキュー
+ResendとAmazon SESに対応したメール送信
+イベントをWebSocketで配信する機能。Go製の「Reverb」サーバーを同梱し、ローカル開発に利用できる
+React、Vue、Svelteのフロントエンドを構築できる「Inertia」に完全対応
+OpenTelemetryによる自動トレース、Google/GitHub/MicrosoftでのOAuthログイン、フィーチャーフラグ
+Amazonで購入
+「Go言語」関連商品
+Amazonで購入

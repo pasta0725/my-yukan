@@ -1,0 +1,43 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2161423.html
+TITLE: ゲームサイズをもっと小さく ～「DirectStorage 1.4」「GACL 1.2」がプレビューを卒業／「Zstd」圧縮に対応、テクスチャーの圧縮効率を高める
+SITE: 窓の杜
+PUBLISHED: 2026-12-03 15:21 (page: 2026-12-03T15:21:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2161/423/directx12_ultimate.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/423/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/423/image2_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B082WY8HDH.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+ゲームサイズをもっと小さく ～「DirectStorage 1.4」「GACL 1.2」がプレビューを卒業
+「Zstd」圧縮に対応、テクスチャーの圧縮効率を高める
+樽井 秀人
+2026年12月3日 15:21
+「DirectX Developer Blog」における発表
+米Microsoftは12月1日（現地時間）、ゲームのデータ読み込みを高速化するAPI「DirectStorage 1.4」と、テクスチャーの圧縮効率を高めるライブラリ「Game Asset Conditioning Library（GACL）1.2」を正式リリースした。いずれも今年3月と6月にプレビュー版が公開されていた。
+Zstd圧縮をサポートした「DirectStorage」
+「DirectStorage」は、ゲームのロード時間を短縮する技術。近年の3Dゲームは小さなデータを大量に読み込む必要があるが、そのケースに特化してCPUのオーバーヘッドを最小限に抑えるために開発された。もともとは「XBOX Series X/S」で活用されていたが、PC/XBOXで移植が簡単に行えるようにAPIを統一。「DirectStorage 1.4」の開発にはAMD、Intel、NVIDIA、Qualcommも協力しているという。
+最新版となる「DirectStorage 1.4」の目玉は、オープンな圧縮形式「Zstd」（Zstandard、RFC 8878）へ対応したことだ。従来の「GDeflate」に加え、組み込みの圧縮形式として「Zstd」を選べるようになった。
+「Zstd」圧縮はOSやクラウド、Webで広く使われており、CPUでの展開（解凍）が高速なのが特徴。
+「DirectStorage 1.4」は、GPUを利用できる環境ではMicrosoftのオープンソースのコンピュートシェーダーで「Zstd」を展開し、それ以外ではCPUで展開する。GPUをレンダリングに専念させたい場合は、開発者が設定で展開をCPUに切り替えられる。
+GPUでの「Zstd」展開はプレビュー版より高速化されており、「Zstd」「GDeflate」ともに、実際のゲームで必要とされる速度を大きく上回っているという。現時点では、形式がシンプルな「GDeflate」のほうがデコードの遅延は小さいが、その分圧縮率は制限される。「Zstd」なら、後述の「GACL」と組み合わせることで、ゲームアセットをより小さくできるとのこと。
+なお、「GDeflate」も引き続きフルサポートされる。
+「Game Asset Conditioning Library」（GACL）
+一方の「GACL」は、ゲームのパッケージサイズの大部分を占めるテクスチャー（BCn形式）を、コンテンツパイプラインの中で「Zstd」により圧縮しやすく調整（コンディショニング）するライブラリだ。
+ビルド時に必要に応じて「GACL」でテクスチャーを調整し、「Zstd」で圧縮。読み込み時は「DirectStorage 1.4」で展開し、シャッフルを施したデータは並び順を元に戻す
+具体的には以下の3つの手法を備える。
+シャッフル（可逆）
+：BCn（Block Compression）データを並べ替えて「Zstd」が一致を見つけやすくする。「Zstd」単体と比べて、圧縮後のサイズを最大10％さらに削減
+BLER（非可逆、調整可能）
+：ブロック単位でエントロピーを削減。ほぼ同一に見えるBCnブロックを同一にすることで、PSNR（Peak Signal-to-Noise Ratio）を40dB以上に保ったまま圧縮後のサイズを最大50％削減できる。GPUで使われるテクスチャーの圧縮形式BC1～BC5およびBC7に対応し、出力は通常のBCnのため読み込み時の追加処理は不要
+CLER（試験的）
+：コンポーネント単位でエントロピーを削減。機械学習ベースの知覚品質指標を用いる。現在はBC1に対応
+「GACL 1.2」では、これまで試験的だったBC7の分割モードが正式対応となった。「DirectStorage 1.4」は、BC1、BC3、BC4、BC5に加え、このモードでシャッフルしたBC7テクスチャーも読み込み時に元の並び順へ戻せる。「GACL 1.2」には、圧縮率を高めるインデックス予測符号化やリマッピングなども追加された。
+「GACL」は「MIT」ライセンスで公開されているオープンソースソフトウェアで、「GitHub」や「vcpkg」から入手可能。「DirectStorage 1.4」は「NuGet」から入手できる。
+既知の問題と今後の展開
+なお、「Radeon RX 9000」シリーズでは、一部の旧ドライバーで「DirectStorage」が「GACL」のシェーダー用パイプラインステートオブジェクト（PSO）を作成する際にクラッシュすることがある。Microsoftは、修正済みの「AMD Software: Adrenalin Edition 26.11.2」以降の利用を案内している。
+今後は、GPUでの「Zstd」展開のさらなる高速化や、BC7の結合モードといった「GACL」のプレビュー機能の開発も進めていくとのこと。
+Amazonで購入
+「DirectX」関連商品
+Amazonで購入

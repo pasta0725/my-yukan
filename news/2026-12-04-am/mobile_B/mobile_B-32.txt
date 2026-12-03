@@ -1,0 +1,41 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2161417.html
+TITLE: PythonのWebフレームワーク「Django」に「Django4Shell」、リモートコード実行のおそれ／修正版のv6.1.4/v6.0.11/v5.2.20が公開。ほかにも6件の脆弱性に対処
+SITE: 窓の杜
+PUBLISHED: 2026-12-03 10:45 (page: 2026-12-03T10:45:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2161/417/image_top.png
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/417/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/417/image2_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4873119359.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+PythonのWebフレームワーク「Django」に「Django4Shell」、リモートコード実行のおそれ
+修正版のv6.1.4/v6.0.11/v5.2.20が公開。ほかにも6件の脆弱性に対処
+樽井 秀人
+2026年12月3日 10:45
+「Django4Shell」のWebサイト
+「Python」向けWebアプリケーションフレームワーク「Django」で12月2日（協定世界時）、「Django4Shell」と呼ばれる脆弱性が公表された。悪用されると、リモートコード実行（RCE）につながるおそれがある。「CVE-2026-124827」として追跡されており、発見者は深刻度を「Critical」としている。
+本脆弱性は、10月の「Django 6.1.2」で修正された脆弱性「CVE-2026-87890」への対策を回避できてしまうというもの。地理空間データを扱うための拡張機能「GeoDjango」（django.contrib.gis）で、「RasterField」フィールドに特定のドライバーを指定したラスターデータ定義を代入すると、「GDAL」（地理空間データの変換ライブラリ）が攻撃者の指定した場所にファイルを書き込んでしまうという。ラスタードライバーによってはリモートコード実行も可能になる。
+「RasterField」は既定でテキスト入力用の「CharField」フォームフィールドとして扱われるため、「RasterField」を含むモデルを管理画面（Django Admin）に登録していたり、「ModelForm」や書き込み可能なシリアライザーで扱っていたりすると、既定の状態で影響を受ける。開発チームによる深刻度の評価は
+「CVSS 4.0」
+の基本値で「8.7」（High）。
+この脆弱性は、同日付けでリリースされた「Django 6.1.4」「Django 6.0.11」「Django 5.2.20」で修正済み。「CVE-2026-124827」のほかにも、以下の脆弱性が対処されている。
+CVE-2026-132092
+：「range」「in」ルックアップにおけるSQLインジェクションの可能性（High）
+CVE-2026-115868
+：「truncatechars_html」テンプレートフィルターにおけるクロスサイトスクリプティング（XSS）の可能性（Moderate）
+CVE-2026-125673
+：リクエストパスのドットセグメントによるキャッシュポイズニングの可能性（Low）
+CVE-2026-119642
+：OneToOneFieldの「pk」エイリアスを介した管理画面の一覧での情報漏洩（Low）
+CVE-2026-127929
+：逆参照を介した管理画面の一覧での情報漏洩（Low）
+CVE-2026-132809
+：「OGRGeometry.wkb」におけるヒープバッファーオーバーフロー（Low）
+なお、「CVE-2026-125673」については、アップデートしても既存のキャッシュは無効化されない。影響を受けた可能性のあるキャッシュを消去する必要がある。
+影響を受けるのは、「Django 6.1」系のv6.1.4未満、「Django 6.0」系のv6.0.11未満、「Django 5.2」系のv5.2.20未満。開発ブランチの「main」にも修正が適用されている。サポートが終了した「Django 5.1」「Django 5.0」「Django 4.2」なども影響を受ける可能性があるが、評価は行われていない。「Django」プロジェクトは、すべてのユーザーにできるだけ早くアップグレードするよう呼びかけている。
+「Django」プロジェクトのセキュリティリリース告知
+Amazonで購入
+「Python」関連商品
+Amazonで購入

@@ -1,0 +1,287 @@
+URL: https://atmarkit.itmedia.co.jp/ait/articles/2612/03/news005.html
+TITLE: 「外部AIにデータが漏れない」 オンデバイスAIをiPhoneアプリに実装する数行のコード
+SITE: ITmedia AI+
+PUBLISHED: 2026-12-03 05:00 (page: )
+OG_IMAGE: https://image.itmedia.co.jp/ait/articles/2612/03/cover_news005.jpg
+IMAGES:
+- https://image.itmedia.co.jp/ait/articles/2612/03/news005_on_device.png | 
+- https://image.itmedia.co.jp/ait/articles/2612/03/news005_app_sample_1.png | 
+- https://image.itmedia.co.jp/ait/articles/2612/03/news005_app_sample_2.png | 
+- https://image.itmedia.co.jp/ait/articles/2610/02/news004.jpg | Hugging FaceのローカルLLMモデル名「Q4_K_M」「A3B」の読み方と失敗しない選び方
+- https://image.itmedia.co.jp/ait/articles/2608/28/news020.jpg | ローカルLLMの壁を打ち破る「Unsloth Desktop」登場！ 画像生成・コード実行・API化を1つのアプリに統合
+- https://image.itmedia.co.jp/ait/articles/2608/18/news049.jpg | ブラウザ内AI推論を「最大60倍」速く Web AIランタイム「LiteRT.js」をGoogleが発表
+- https://image.itmedia.co.jp/ait/articles/2508/22/news016.png | SLM（小規模言語モデル）とは？ 導入のメリット、デメリット、活用例を分かりやすく解説
+- https://image.itmedia.co.jp/ait/articles/2403/28/news087.jpg | オンデバイスでLLMを実行できる「MediaPipe LLM Inference API」、Googleがリリース
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook1__1_1787481479.jpg | AIに「絶対するな」は通じない、Anthropicが明かすClaude Code使いこなし術まとめ
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook2__1_1787481479.png | 5大コーディングエージェントを検証 バイブコーディング時代のリスクと対策
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook3__1_1787481479.jpg | “応用情報が消える”って本当？ 「生成AIパスポート」って何？ IT資格の今を読む
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook4__1_1787481479.jpg | 「光ファイバーはもう古い」「2035年宇宙の旅」 実運用へ向かうデータセンター新技術
+
+TEXT:
+メディア
+連載一覧
+連載まとめ読み＠IT eBook
+記事ランキング
+＠IT Special
+セミナー
+ホワイトペーパー
+クラウド
+AI IoT
+アジャイル/DevOps
+セキュリティ
+キャリア&スキル
+Windows
+初・中級者向けAI
+その他
+Server & Storage
+HTML5 + UX
+Smart & Social
+Coding Edge
+Java Agile
+Database Expert
+Linux ＆ OSS
+Master of IP Network
+Security & Trust
+Test & Tools
+Insider.NET
+ブログ
+情報漏えい“その先の危機”
+AIを作り動かし守り生かす
+クラウドネイティブ
+Microsoft&Windows
+その他の特集
+＠IT
+AI IoT
+Smart & Social
+「外部AIにデータが漏れない」　オンデバイスAIをiPhoneアプリに実装する数行のコード
+：
+Apple Intelligenceで作るオンデバイスAIアプリ入門（1）
+「Swift」から「Apple Intelligence」の機能を利用する方法を、サンプルを作成しながら説明する連載。初回は、改めてApple Intelligenceとは何か、オンデバイスAIアプリとは何かを解説し、数行のコードでiPhoneやiPad、Macなどのアプリに実装する方法を紹介する。
+»
+2026年12月03日 05時00分 公開
+[
+片渕 彼富（著）／監修：山田祥寛（WINGSプロジェクト）
+，
+＠IT
+]
+この記事は会員限定です。
+会員登録（無料）
+すると全てご覧いただけます。
+本連載では、「SwiftUI」の基本的なプログラミングができる読者を対象に、「Swift」から「Apple Intelligence」の機能を利用する方法を、サンプルを作成しながら説明します。
+対象読者をSwiftUIの基本的な事柄が分かる方としている関係上、SwiftUIの基本仕様や「Xcode」の使い方については、必要に応じて説明を省略します。Swift自体の説明も十分でない場合がありますので、適宜、末尾の参考資料なども参照してください。
+Apple Intelligenceとは
+Apple Intelligenceは、AppleがiPhoneやiPad、Macなどに提供している生成AI機能の総称です。同機能では、OSに組み込まれたAIモデルを利用して文章の生成や要約などの処理ができます。
+Apple IntelligenceとオンデバイスAI
+Apple IntelligenceはiOS 18などで導入され、文章の書き直しや要約、通知やメールの整理、「Siri」の機能強化など、さまざまな場面でAIを活用できるようになりました。
+アプリ開発では、Apple Intelligenceを支える言語モデルをSwiftから利用できる「Foundation Models framework」が提供されています。これにより、AIモデルを外部サービスとして個別に用意することなく、Appleが提供するフレームワークを通じて、アプリにAI機能を組み込めます。
+Foundation Models frameworkで利用できるオンデバイスモデルは、iPhoneやiPad、Macなどの端末内でAI処理を実行します。このように、端末内で処理を行う方式を「オンデバイスAI」といいます。
+従来の生成AIサービスとオンデバイスAIの違い
+従来の生成AIサービスでは、入力した文章などをインターネット経由で外部のサーバに送り、そこでAIに処理してもらう方式が一般的でした。一方、オンデバイスAIでは、端末内のAIモデルを使って処理するので、AIモデルへの問い合わせにインターネット接続が不要で、入力した情報を外部のAIサーバに送信せずに処理できます。通信環境の影響を受けにくく、プライバシーにも配慮しやすいというメリットがあります。
+ただし、Apple Intelligenceの全ての処理が端末内で完結するわけではありません。より高度な処理が必要な場合には、「Private Cloud Compute」（PCC）というAppleのクラウド基盤を利用することがあります。機能によっては「ChatGPT」との連携も利用できます。
+まとめると、Apple Intelligenceをアプリ開発に活用する主なメリットは、次の2点です。
+SwiftからAppleが提供するフレームワークを通じてAI機能を利用できる
+文章生成や要約などの多くの処理を端末内で実行でき、通信やプライバシーに関する制約を抑えやすい
+SwiftからApple Intelligenceを利用する3つの代表的な仕組み
+SwiftアプリからApple Intelligenceに関連する機能を利用する場合、実装したい機能に応じて使用するフレームワークやAPIが異なります。「AIに文章を作ってもらいたい」「Siriから自分のアプリを操作したい」「画像を生成したい」といった目的に応じて適切な仕組みを選びます。ここでは、代表的な3つの仕組みを紹介します。
+【1】Foundation Models framework
+Foundation Models frameworkは、Appleが提供する言語モデルをSwiftから利用するためのフレームワークです。「質問に対する回答を生成する」「長い文章を要約する」「テキストや画像の内容を理解する」といったAI機能をアプリに組み込めます。
+開発者はSwiftからプロンプト（AIへの指示や質問）を渡し、AIが生成した結果を受け取ることができます。対応する言語モデルを利用することで、文章の生成や理解などの処理をアプリ内で実現できます。
+【2】App Intents framework
+App Intents frameworkは、アプリの機能やデータをOSの他の機能から利用できるようにする仕組みです。AIモデルそのものを呼び出すのではなく、アプリが提供する操作や情報を、Apple IntelligenceやSiri、「ショートカット」などから利用できるようにします。
+例えば、家計簿アプリで「今日の支出を登録して」とSiriに話し掛けたときに、アプリの「支出を登録する」という機能を呼び出せるようにするといった使い方ができます。アプリが管理する予定や写真、文書などの情報を、システムから検索、利用できるようにすることもできます。
+このように、App Intents frameworkは、アプリの機能やデータをOSの機能と連携させるための仕組みです。
+【3】Image Playground
+Image Playgroundは、Appleが提供する画像生成機能をアプリから利用するためのフレームワークです。
+例えば、「宇宙を飛ぶ猫」「海辺を走る犬」といった画像の内容を指定し、画像を生成できます。開発者が独自の画像生成AIモデルを用意する必要はなく、Image Playgroundが提供するシステムの画面をアプリから呼び出して利用できます。生成した画像は、アプリのコンテンツに組み込むことができます。
+3つのフレームワークの概要をまとめると、次の表のようになります。
+SwiftからApple Intelligenceを利用する3つの代表的な仕組み
+フレームワーク
+概要
+Foundation Models
+アプリの中でAIに文章生成や推論をさせる
+App Intents
+Apple IntelligenceやSiriから自分のアプリを操作できるようにする
+Image Playground
+アプリの中から画像生成機能を利用する
+今回の記事では、この中でも特に分かりやすい「Foundation Modelsによる文章生成」と「Image Playgroundによる画像生成」を、のSwiftコードを使って試してみます。
+アプリからApple Intelligenceの機能を利用する
+具体的なサンプルを作成し、SwiftからApple Intelligenceの機能を利用する方法を確認してみましょう。以降では、説明を簡潔にするため、文脈に応じてApple Intelligenceの機能や言語モデルを単に「AI」と呼ぶことがあります。
+なお、サンプルを実行する際は、対応する実機を使用してください。シミュレーターでは、利用できる機能や実行条件が実機と異なる場合があります。
+文章を生成する機能を利用する
+Foundation Models frameworkを使って、AIに文章を生成してもらう簡単な例を見てみましょう。このサンプルでは、テキストフィールドに質問を入力して「AIに聞く」ボタンを押すと、AIモデルが回答を生成し、画面に表示します。
+import SwiftUI
+import FoundationModels  // ----- 【1】
+struct FoundationModelsDemoView: View {
+  @State private var prompt = "SwiftUIの魅力を一文で教えて" // ユーザーが入力する質問
+  @State private var result = ""                        // AIからの回答を入れる変数
+  @State private var isGenerating = false               // 生成中フラグ
+  var body: some View {
+    VStack(spacing: 20) {
+      TextField("プロンプト", text: $prompt)
+        .textFieldStyle(.roundedBorder)
+      Button(isGenerating ? "生成中..." : "AIに聞く") {
+        Task {
+          await generate()
+        }　
+      }
+      // 生成中や未入力時にはボタンを無効化
+      .disabled(isGenerating || prompt.isEmpty)
+      Text(result)
+    }
+    .padding()
+  }
+  // AIへプロンプトを送信して回答を受け取る関数
+  private func generate() async {
+    isGenerating = true
+    defer { isGenerating = false } // 処理が終わったら必ず生成中フラグをfalseに
+    do {
+      // AIセッションを作成  【2】
+      let session = LanguageModelSession(
+        instructions: "簡潔に日本語で答えてください。"
+      )
+      // AIに質問を投げてレスポンスを待つ 【3】
+      let response = try await session.respond(to: prompt)
+      result = response.content
+    } catch {
+      // エラー発生時にはエラーメッセージを表示
+      result = error.localizedDescription
+    }
+  }
+}
+リスト1　FoundationModelsDemoView.swift
+文章を生成する機能の利用
+最初にFoundationModelsフレームワークをimportします【1】。Foundation Models frameworkのLanguageModelSessionクラスは、言語モデルとのやりとりを管理するセッションを表します。AIに質問を送り、回答を受け取る際に使用します【2】。
+セッションは、次のように生成します。
+let session = LanguageModelSession(
+  instructions: ％AIがどう振る舞うかを指示する文章％
+)
+instructionsには、AIにどのように応答してほしいかを指定します。この例では、簡潔な日本語で回答するように指示しています。
+セッションを生成した後は、respond(to:)メソッドを使ってAIに質問や指示を送り、その回答を受け取ります。to引数には、AIに実行してほしい作業や質問を記述した文章（プロンプト）を指定します【3】。
+respond(to:)メソッドは非同期処理であり、エラーが発生する可能性もあるので、try awaitを使って呼び出します。回答の本文は、戻り値のresponse.contentから取得できます。エラーが発生した場合は、catch節でエラーメッセージを表示します。
+このように、比較的短いコードで、AIによる文章生成機能をアプリに組み込むことができます。
+画像を生成する機能を利用する
+ImagePlaygroundフレームワークを使って、AIによる画像生成機能を利用する例を見てみましょう。このサンプルでは、「AIで画像を生成する」ボタンを押すと、システムが提供する画像生成画面が開き、生成した画像をアプリの画面に表示します。
+import SwiftUI
+import ImagePlayground  // ----- 【1】
+struct ImageGenDemoView: View {
+  // 端末がImage Playgroundに対応しているかをチェックする環境変数 【4】
+  @Environment(\.supportsImagePlayground) private var supportsImagePlayground
+  @State private var isShowingPlayground = false  // AI画像生成画面開閉フラグ
+  @State private var generatedImageURL: URL?      // AIが生成した画像のURL
+  var body: some View {
+    VStack(spacing: 20) {
+      // 端末が対応している場合と、そうでない場合で画面表示を分ける
+      if supportsImagePlayground {
+        Button("AIで画像を生成する") {
+          isShowingPlayground = true
+        }
+        // AI画像生成画面を開くモディファイア 【2】
+        .imagePlaygroundSheet(
+          isPresented: $isShowingPlayground, // シートの開閉状態
+          concept: "宇宙を飛ぶ猫"              // AIが生成する画像のテーマ
+        ) { url in
+          // 生成された画像のURL
+          generatedImageURL = url
+        }
+        // 生成済みの画像があれば画面に表示 【3】
+        if let url = generatedImageURL,
+           let uiImage = UIImage(contentsOfFile: url.path) {
+          Image(uiImage: uiImage)
+            .resizable()
+            .scaledToFit()
+            .frame(maxHeight: 300)
+            .clipShape(RoundedRectangle(cornerRadius: 12))
+        }
+      } else {
+        // 未対応の端末
+        Text("この端末ではImage Playgroundを利用できません")
+      }
+    }
+  }
+}
+リスト2　ImageGenDemoView.swift
+画像を生成する機能の利用
+最初にImagePlaygroundフレームワークをimportします【1】。次に、imagePlaygroundSheetモディファイアを使って、システムが提供する画像生成画面を表示します【2】。
+imagePlaygroundSheetモディファイアは、次のように指定します。
+.imagePlaygroundSheet(
+  isPresented: ％画像生成画面を表示するかどうかのフラグ％,
+  concept: ％AIで生成したい画像のテーマ、生成AIでいうプロンプトに相当％
+) { url in
+  // 完成した画像のURLがクロージャに渡される
+}
+isPresentedには画像生成画面の表示状態を管理する値を、conceptには生成したい画像の内容を表す文字列を指定します。ここでは、「宇宙を飛ぶ猫」を指定しています。
+画像生成画面で画像が生成されると、完了時のクロージャにその画像のURLが渡されます。このサンプルでは、受け取ったURLをgeneratedImageURLに保存しています。
+保存したURLを使って画像を読み込み、Imageビューに渡すことで、生成した画像を画面に表示できます【3】。resizable()とscaledToFit()は画像を表示領域に合わせて拡大、縮小するための指定です。
+Image Playgroundを利用できるかどうかは、EnvironmentからsupportsImagePlaygroundを読み取ることで確認できます。この値がtrueの場合に画像生成ボタンを表示し、falseの場合には利用できないことを示すメッセージを表示しています【4】。
+このように、imagePlaygroundSheetモディファイアを利用すると、システムが提供する画像生成画面をアプリから呼び出し、生成した画像をアプリ内で利用できます。
+まとめ
+今回は、SwiftからApple Intelligenceに関連する機能を利用するための基本的な仕組みを紹介しました。Foundation Models frameworkを使った文章生成や、Image Playgroundを使った画像生成を通じて、Appleが提供するAI機能を比較的少ないコードでアプリに組み込めることを確認しました。
+次回は、AIへの指示を工夫するプロンプト設計と、生成結果を逐次受け取るStreaming応答について説明します。
+参考資料
+Apple Intelligence - Apple Developer
+シミュレータまたは実機でアプリを実行する | Apple Developer Documentation
+Apple Developer Documentation SwiftUI
+関連記事
+Hugging FaceのローカルLLMモデル名「Q4_K_M」「A3B」の読み方と失敗しない選び方
+Hugging FaceでローカルLLMを探すと、「Qwen3.8-27B-Q4_K_M.gguf」のような英数字の羅列に戸惑うだろう。実はモデル名には、規模や世代、圧縮の度合い、ファイル形式といった情報が詰まっている。Qwenシリーズを例に、名前の読み方からPCのメモリに合ったモデルの選び方までを解説する。
+ローカルLLMの壁を打ち破る「Unsloth Desktop」登場！　画像生成・コード実行・API化を1つのアプリに統合
+クラウド生成AIの普及が進む一方、情報漏えいを防ぎコストを抑えるローカルLLMへの注目が集まっている。本Tech TIPSでは2026年8月に登場した「Unsloth Desktop」を解説する。チャットだけでなくノーコード学習や画像生成までGUIで完結する本ツールの特徴や、定番LM Studioとの違い、Windows 11での導入手順をまとめた。
+ブラウザ内AI推論を「最大60倍」速く　Web AIランタイム「LiteRT.js」をGoogleが発表
+Googleは、同社のオンデバイス推論ライブラリ「LiteRT」のJavaScriptバインディングである「LiteRT.js」を発表した。「TensorFlow」がルーツにあり、「PyTorch」「JAX」「Keras」といったフレームワークでも同様に高いパフォーマンスを発揮するという。
+SLM（小規模言語モデル）とは？　導入のメリット、デメリット、活用例を分かりやすく解説
+SLMとは、LLMよりも軽量で、特定のタスクに特化させたAIモデルのことだ。本記事では、このSLMとは何か、LLMとはどう違うのかといった基本的な知識から、具体的なメリット、デメリット、ビジネスでの活用例までを分かりやすく解説する。
+オンデバイスでLLMを実行できる「MediaPipe LLM Inference API」、Googleがリリース
+Googleは「MediaPipe」を通じてオンデバイスでLLMを実行できるLLMを実行できる「MediaPipe LLM Inference API」の実験的リリースを発表した。MediaPipe LLM Inference APIでは、LLMを使ったアプリケーションをスマートフォンなどのデバイス上で使用することができる。
+Copyright © ITmedia, Inc. All Rights Reserved.
+Special
+PR
+アイティメディアからのお知らせ
+キャリア採用の応募を受け付けています
+スポンサーからのお知らせ
+PR
+Special
+PR
+＠IT eBook
+AIに「絶対するな」は通じない、Anthropicが明かすClaude Code使いこなし術まとめ
+5大コーディングエージェントを検証　バイブコーディング時代のリスクと対策
+“応用情報が消える”って本当？　「生成AIパスポート」って何？　IT資格の今を読む
+「光ファイバーはもう古い」「2035年宇宙の旅」　実運用へ向かうデータセンター新技術
+»
+一覧ページへ
+注目のテーマ
+システム開発ノウハウ 【発注ナビ】
+PR
+あなたにおすすめの記事
+PR
+@ITについて
+お問い合わせ
+広告について
+採用広告について
+利用規約
+著作権・リンク・免責事項
+サイトマップ
+RSSについて
+＠ITのRSS一覧
+アイティメディアIDについて
+アイティメディアIDとは
+メールマガジン登録
+＠ITのメールマガジンは、 もちろん、すべて無料です。ぜひメールマガジンをご購読ください。
+申し込みページへ
+ITmediaはアイティメディア株式会社の登録商標です。
+メディア一覧
+|
+公式SNS
+|
+広告案内
+|
+お問い合わせ
+|
+プライバシーポリシー
+|
+RSS
+|
+運営会社
+|
+採用情報
+|
+推奨環境

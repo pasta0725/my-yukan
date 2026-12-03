@@ -1,0 +1,24 @@
+URL: https://pc.watch.impress.co.jp/docs/news/2161627.html
+TITLE: 音声版Jev型“判断だけAI”「Qwen-Audio-Jev」、オープンウェイト公開
+SITE: PC Watch
+PUBLISHED: 2026-12-03 17:51 (page: 2026-12-03T17:51:17+09:00)
+OG_IMAGE: https://pc.watch.impress.co.jp/img/pcw/list/2161/627/1.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/pcw/docs/2161/627/1_l.jpg | 
+- https://asset.watch.impress.co.jp/img/pcw/docs/2161/627/2_l.jpg | 
+- https://images-na.ssl-images-amazon.com/images/P/B0BPM2LR7C.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+音声版Jev型“判断だけAI”「Qwen-Audio-Jev」、オープンウェイト公開
+劉 尭
+2026年12月3日 17:51
+“判断だけAI”のJevにならった仕組みを、音声で使えるようにしたモデルが登場した。QwenAudioは11月30日、音声を入力に、文章を生成せず確率やスコアだけを返す音声意思決定モデル「Qwen-Audio-Jev」を、オープンウェイト(モデルの重み)として公開した。重みはHugging FaceとModelScopeから、推論コードはGitHubから入手できる。ライセンスはモデルの重みがCC BY-NC-SA 4.0、推論コードがMITライセンスで、重みの利用は非営利目的に限られる。
+Qwen-Audio-Jevは、TypeSafe AIの「Jev」が採用する型付きの判断形式を参考に、音声向けに実装したもの。音声を扱える同種の仕組みとしては、11月11日に発表された米Googleの「Gemini Decisions API」が先行していたが、こちらはクラウドAPIとしての提供だった。Qwen-Audio-Jevは音声の判定を手元のGPUで行なえる。
+判定の形式は3種類ある。感情や方言、環境音などを候補から選ぶ「Choice」、話者照合や発話の終了、合成音声かどうかをYes/Noで判定する「Noul」、音声品質や発音、流暢さを段階評価する「Score」だ。
+モデルは2種類。「Qwen-Audio-3.1-Jev」は、総パラメータ数35B(350億)、アクティブパラメータ数3B(30億)のMoE型言語モデル「Qwen3.5-35B-A3B」をベースとする汎用モデル。「Qwen-Audio-3.1-Jev-Tiny」は、パラメータ数0.8B(8億)の「Qwen3.5-0.8B」をベースとする軽量版で、160msごとに判定を更新するストリーミング推論にも対応する。
+モデルのアーキテクチャ
+どちらも文章生成用の出力層を持たず、1回の順伝播で判定結果を読み出す。なお、論文では、音声理解コーパスで事前学習した音声言語モデルに専用の判定ヘッドを追加した構成として説明されている。
+公式のベンチマークでは、音声QAのMMAU(Full)での正解率がQwen-Audio-3.1-Jevで79.23%、Qwen-Audio-3.1-Jev-Tinyで71.79%。話者照合のVoxCeleb1-Oでは前者が94.20%、後者が93.23%で、差は1ポイント以内に収まった。
+「GPU」関連アイテム
+Amazonで購入
