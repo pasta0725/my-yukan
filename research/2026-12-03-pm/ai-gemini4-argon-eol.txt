@@ -1,0 +1,248 @@
+===== https://docswatch.stevetoth.ai/gemini/gemini-models-list/2026-12-02-2/
+(status 200)
+Gemini 4 Argon requests now route to Gemini 4 Carbon
+Google has deprecated Gemini 4 Argon. From December 15, 2026, API calls to it are served by Gemini 4 Carbon and billed at Carbon rates.
+Medium impact
+Dec 2, 2026
+By Steve Toth
+Source
+: Google AI for Developers
+ ↗
+13 versions
+See the change side by side »
+Share on LinkedIn
+·
+Add to preferred sources
+Preferred sources
+What changed
+Medium impact
+The platform's behavior changed in a narrow way: a detail, a limit, an example, a date.
+Google's Gemini models page now labels Gemini 4 Argon as deprecated. The heading changed from "Gemini 4 Argon" to "Gemini 4 Argon (Deprecated)", and the model's spec card is gone: the model code, the 1M token context, the "64K / 1M tokens" max output, the list of modalities (text, image, audio, video, PDF) and the "Try in AI Studio" link were all removed.
+In their place the page reads: "gemini-4-argon is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to gemini-4-carbon at Gemini 4 Carbon rates." It tells developers to "Update your model string to gemini-4-carbon, or use gemini-4-neon for faster responses," and links a migration guide for each.
+Why it matters
+Any script, content tool or AEO tracking setup that calls the Gemini API with gemini-4-argon is affected. Requests are routed rather than rejected, so after December 15, 2026 those calls return Gemini 4 Carbon output and are charged at Carbon rates without a code change on the caller's side. The practical effect is that outputs and costs can shift with no error to flag it, and any time series of Argon results breaks at that date. The same page already applies this auto-routing approach to gemini-2.5-pro and gemini-2.5-flash.
+Take action
+Search code, configs and no-code tools for the string gemini-4-argon and replace it with gemini-4-carbon, or gemini-4-neon where response speed matters, before December 15, 2026.
+Read the Gemini 4 Carbon or Gemini 4 Neon migration guide linked on the models page before switching.
+Compare Gemini 4 Carbon pricing against current Argon spend so the rate change does not show up first on an invoice.
+Mark December 15, 2026 in benchmark and tracking logs as a model change point, since Argon-labeled runs after that date measure Carbon.
+Take this into your own Claude
+One context block, ready to go: the platform and the page, the old and the new wording of every changed passage, the plain-words summary, the live page for the "after" and our archived copy for the "before". Your Claude starts with all of it and can fetch both pages itself. Nothing is written here and nothing is stored.
+What your Claude receives
+Documentation change tracked by AI Docs Watch (Steve Toth, docswatch.stevetoth.ai).
+Platform: Gemini
+Page: Gemini models list
+Live page (current wording, fetch this for the "after"): https://ai.google.dev/gemini-api/docs/models
+Previous version: none, this is the first capture.
+Changed: Dec 2, 2026
+Rating: Medium impact. The platform's behavior changed in a narrow way: a detail, a limit, an example, a date.
+What changed: Gemini API deprecates Gemini 4 Argon and reroutes its calls to Gemini 4 Carbon at Carbon rates
+In plain words: Google has deprecated Gemini 4 Argon. From December 15, 2026, API calls to it are served by Gemini 4 Carbon and billed at Carbon rates.
+The changed passages:
+Passage 1 (removed):
+  Before: "Model code gemini-4-argon"
+  After:  (removed)
+Passage 2 (removed):
+  Before: "Context 1M tokens"
+  After:  (removed)
+Passage 3 (removed):
+  Before: "Max output 64K / 1M tokens"
+  After:  (removed)
+Chat about this in Claude »
+Copy the context
+Copy works for ChatGPT, Gemini or anywhere else.
+Every version of this page
+Gemini API now sends 2.5 Pro and Flash calls to Flash models
+Dec 1, 2026 · the page changed
+Open the archived page
+Read the change
+Genie 4 joins the Gemini API with real-time world streaming
+Nov 20, 2026 · the page changed
+Open the archived page
+Read the change
+Gemini API adds Gemini 4 Neon as a fourth Gemini 4 model
+Nov 19, 2026 · the page changed
+Open the archived page
+Read the change
+Gemini API models page now links a Choosing a model guide comparing reasoning depth, speed and cost
+Nov 18, 2026 · low impact edit
+Open the archived page
+Read the change
+Gemini API models page now lists a 64K max output for all three Gemini 4 models
+Nov 14, 2026 · low impact edit
+Open the archived page
+Read the change
+Gemini API now recommends Gemini 4 Hydrogen for new projects
+Nov 13, 2026 · the page changed
+Open the archived page
+Read the change
+Gemini API adds Gemini Decision for yes/no and score answers
+Nov 12, 2026 · the page changed
+Open the archived page
+Read the change
+Gemini 4 Carbon joins Argon in the Gemini API
+Nov 11, 2026 · the page changed
+Open the archived page
+Read the change
+Gemini API adds Omni Flash 1.2 with a 15-second video cap
+Nov 6, 2026 · the page changed
+Open the archived page
+Read the change
+Captured, nothing had changed
+Nov 4, 2026 · captured, no change recorded
+Open the archived page
+Captured, nothing had changed
+Nov 3, 2026 · captured, no change recorded
+Gemini Embedding 2 drops its preview tag in API docs
+Oct 29, 2026 · the page changed
+Open the archived page
+Read the change
+The first capture we hold of this page
+Oct 27, 2026 · first capture
+Open the archived page
+Older on this page
+Gemini API now recommends Gemini 4 Live for real-time voice
+More from Gemini
+Medium impact
+Tasks and workflows in Gemini
+Dec 2, 2026
+Gemini tasks drop the paid plan requirement in most markets
+Medium impact
+Gemini API pricing
+Dec 2, 2026
+Gemini API now routes Gemini 4 Argon calls to Carbon
+Medium impact
+Gemini API deprecations
+Dec 2, 2026
+Gemini API moves gemini-4-argon calls to Carbon on Dec 15
+Every change on this page
+All Gemini pages
+How Gemini's search works
+How Gemini search works
+AI Telemetry
+How AI search works
+AI Telemetry
+Read the LinkedIn ranking study
+Research
+Get Docs Watch updates by email
+Daily, weekly or monthly.
+Subscribe
+Email updates
+Get Docs Watch updates by email
+When Google, OpenAI, Anthropic and the other platforms change their docs or policies, get what moved and what it means. Pick how often.
+
+===== https://llmmatchmaker.com/blog/gemini-4-argon-deprecated-dec-15
+(status 200)
+Gemini 4 Argon has had a short life. It went generally available on October 13. Its introductory price ended on November 30, and today, December 1, Google's changelog confirmed standard rates of $4.00 input and $20.00 output per million tokens including thinking, with cached input at $0.20. That is a doubling from the $2.00 and $10.00 it had cost until yesterday.
+Within hours of that taking effect, Google AI Studio emailed developers who had been calling the model. The subject line reads "
+[
+Deprecation] Gemini 4 Argon redirects to Gemini 4 Carbon Dec 15," and the body says Argon "is being deprecated. Effective December 15, 2026, it will no longer be available as a standalone model in the Gemini API or Google AI Studio, and all requests to gemini-4-argon will automatically redirect to gemini-4-carbon." When Pydantic's Samuel Colvin posted that this must be a mistake, Google's Logan Kilpatrick replied: "Not a mistake, though moving models is painful and I feel it. Neon growth is mind blowing and so we need to have less models spreading our TPU's across them, especially given Carbon is in the same family and much better." So this is a capacity decision, said out loud. We read the email text as posted by multiple developers, Kilpatrick's reply, and every relevant Google page. Here is what held up.
+What Happens on December 15
+Gemini 4 Argon deprecation
+The notice
+Email from Google AI Studio to developers who called the model, sent December 1
+Effective
+December 15, 2026
+What ends
+Availability "as a standalone model in the Gemini API or Google AI Studio"
+What replaces it
+All requests to gemini-4-argon "automatically redirect to gemini-4-carbon"
+Google's reassurance
+"No code changes required." Both share the Interactions API and GenerateContent schemas, a million-token context, long decode, and tools. Saved AI Studio prompts keep working
+Google's own warning
+"gemini-4-carbon can spend more tokens per turn on complex tasks," with Gemini 4 Neon suggested for "faster responses and lower token spend"
+The stated reason
+"Neon growth is mind blowing and so we need to have less models spreading our TPU's across them, especially given Carbon is in the same family and much better"
+Argon price from December 1
+$4.00 input, $20.00 output, $0.20 cached
+Carbon price
+The same $4.00 and $20.00
+Neon price
+$3.00 and $15.00
+Lifespan
+Generally available October 13 to December 15, which is 63 days, on 14 days of notice, by our arithmetic
+The public page
+Google's deprecations page still listed gemini-4-argon with "No shutdown date announced" afterwards
+Related
+Argon and Gemini 3.8 Flash are also leaving Antigravity, per its lead
+What Holds Up and What Does Not
+Fourteen days of notice, delivered by email, for a model that is nine weeks old.
+ The public deprecations page, which is the thing a careful team would monitor, still said no shutdown date had been announced. Anyone who called Argon from a service account nobody reads mail on will find out from their logs.
+Same rate card, possibly larger bill.
+ Carbon lists the identical $4.00 and $20.00, so on paper this is price-neutral. Google's own email then says Carbon "can spend more tokens per turn on complex tasks," and thinking tokens bill as output. A price-neutral redirect to a model that thinks longer is a cost increase that will not appear in any price table.
+A silent redirect is a behaviour change, not an administrative one.
+ After December 15 the same model string returns answers from a different model. Any evaluation suite, tuned prompt, or product with a particular voice was calibrated on Argon and will be served by Carbon without notice in the response path.
+The honesty about why is worth crediting.
+ Kilpatrick did not claim Argon was redundant on quality grounds alone; he said Google needs its TPUs spread across fewer models because Neon demand is growing. That is a more useful explanation than most deprecation notices contain, and it fits what Google is doing elsewhere: pushing Neon in Antigravity, pricing Neon below both larger models, and pulling Argon out of the editor.
+Compare the notice periods Google itself gives.
+ The December 1 reroutes of gemini-2.5-pro and gemini-2.5-flash were posted in the changelog on November 2, roughly a month ahead. Anthropic's retirement of Sonnet 4.5 sat on a public deprecations page for weeks. Argon got 14 days and an email.
+One correction worth making.
+ Colvin's post says Argon was released in September. Google's own page gives October 13 as the general availability date; September was the cyber-defender preview.
+Verified vs Unconfirmed: The Scorecard
+Claim
+Verdict
+The email's subject and body text, including the December 15 date and the redirect
+Verified
+ as a screenshot and as identical text posted by several developers. We did not receive the email ourselves
+"No code changes required" and the shared schemas, context, and tools
+Verified
+ (email text)
+"gemini-4-carbon can spend more tokens per turn on complex tasks"
+Verified quote
+ (email)
+Kilpatrick's "Not a mistake" and the TPU reasoning
+Verified
+ (his public reply)
+Argon's October 13 availability date and the $4.00 and $20.00 standard rates
+Verified
+ (Google deprecations page and December 1 changelog)
+Carbon at the same rates, Neon at $3.00 and $15.00
+Verified
+ (pricing page)
+The 63-day lifespan and 14-day notice
+Our arithmetic
+ on Google's dates
+The public deprecations page still showing no shutdown date
+Verified
+ at our read
+Argon and 3.8 Flash leaving Antigravity
+Verified
+ as its lead's statement
+A social claim that Argon is "deprecated by Dec 30"
+Unverified
+ and inconsistent with the email
+A social claim that Pro users in AI Studio may lose Carbon access
+Unverified
+What To Do
+Grep for gemini-4-argon today and decide deliberately, because on December 15 the decision gets made for you.
+ The default is Carbon at the same list price with potentially more tokens per turn. The alternative Google itself suggests is Neon at $3.00 and $15.00 for faster responses and lower token spend.
+Set a budget alert on output tokens for anything that will redirect.
+ This is the specific failure mode: the price per token is unchanged, so a cost dashboard keyed to rates will show nothing while the token count climbs.
+Rerun your evaluations on Carbon before the fifteenth rather than after.
+ A different model answering the same string is a quality change you want to measure on your schedule.
+Do not rely on the deprecations page as your only signal.
+ It was still showing no shutdown date after the emails went out, so watch whichever address is attached to your AI Studio account.
+The frontier is elsewhere:
+ this lands in the middle of a broader 
+Gemini price day
+, and the model Google is consolidating around is 
+Gemini 4 Neon
+. Our 
+model comparison
+ has the current standings side by side.
+Sources
+Samuel Colvin on X: the deprecation email
+Logan Kilpatrick on X: not a mistake
+Google: Gemini API deprecations
+Google: Gemini API changelog
+Google: Gemini API pricing
+Varun Mohan on X: Argon leaving Antigravity
+*Not sure which Gemini model to land on before the fifteenth? 
+Take the free 2-minute quiz
+ and get matched. Then read everything else that changed price this week: 
+December 1 is Gemini price day
+.*
+
+===== https://aistudio.google.com/docs/changelog
+(status 200)
+Release notes - Gemini API | Google AI Studio
