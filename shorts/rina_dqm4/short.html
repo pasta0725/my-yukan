@@ -237,12 +237,12 @@ const S={
  // 500+ monster species (count up), throw meat to scout
  monsters(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.4,telHas(L,'肉')),d-0.6);
    withEnter(enter(u,0),()=>{cropPic('hero',150,420,780,520,0,520,1222,480,28,1.0+0.05*u/Math.max(1,d));creditAt(CSE,915,905);});
-   withEnter(enter(u,0.2),()=>{card(200,970,680,160,32,C.card);const n=cnt(u,0.25,0.9,500);text(n+'種族以上',CX,1050,92,C.acc,'center',900,620);});
+   withEnter(enter(u,0.2),()=>{card(200,970,680,160,32,C.card);text('500種族以上',CX,1050,92,C.acc,'center',900,620);});
    if(u>t1)tagI('肉を投げて誘う',CX,1200,(u-t1)/0.3,C.brand,'#FFFFFF',56);},
  // fusion: two Lv10+ monsters -> a new one
  haigo(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'新しい')),d-0.6);
-   withEnter(enter(u,0),()=>mon(290,620,150,'#7FC97A','Lv10以上'));
-   withEnter(enter(u,0.25),()=>mon(790,620,150,'#7FB3E6','Lv10以上'));
+   withEnter(enter(u,0),()=>mon(290,620,150,'#7FC97A'));
+   withEnter(enter(u,0.25),()=>mon(790,620,150,'#7FB3E6'));
    withEnter(enter(u,0.45),()=>text('＋',CX,620,120,C.text));
    stamp('配合',CX,400,(u-0.3)/0.25,C.card2,56,0);
    if(u>t1){arrowV(CX,800,900,C.acc,(u-t1)/0.35,34);withEnter(enter(u,t1+0.3),()=>{mon(CX,1040,150,'#C9A3E0');tagI('新しいモンスター',CX,1240,(u-t1-0.4)/0.3,C.acc,C.onAcc,52);});}},
@@ -254,20 +254,19 @@ const S={
  // demo -> full game on the same platform, up to 8 (count up)
  taiken(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'同じ機種')),d-1.0),t2=Math.min(Math.max(t1+0.6,telHas(L,'最大')),d-0.5);
    withEnter(enter(u,0),()=>pad(150,430,300,280,'体験版',C.bar,'watabo_talk'));
-   if(u>t1){arrowR(470,600,570,(u-t1)/0.35);withEnter(enter(u,t1+0.2),()=>pad(630,430,300,280,'製品版',C.brand,'main'));tagI('同じ機種だけ',CX,820,(u-t1-0.3)/0.3,C.card2,'#FFFFFF',50);}
-   if(u>t2)withEnter(enter(u,t2),()=>{card(220,920,640,210,32,C.card);text('最大'+cnt(u,t2,0.6,8)+'体',CX,1025,104,C.acc,'center',900,560);});},
+   if(u>t1){arrowR(470,600,570,(u-t1)/0.35);withEnter(enter(u,t1+0.2),()=>pad(630,430,300,280,'製品版',C.brand,'main'));}
+   if(u>t2)withEnter(enter(u,t2),()=>{card(220,820,640,210,32,C.card);text('最大8体',CX,925,104,C.acc,'center',900,560);});},
  // but: back to level 1, items and money not carried over
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'レベル')),d-1.0),t2=Math.min(Math.max(t1+0.6,telHas(L,'アイテム')),d-0.5);
    stamp('ただし',CX,400,u/0.25,C.warn,64);
    if(u>t1)withEnter(enter(u,t1),()=>{mon(330,640,110,'#7FC97A');tagI('Lv1に戻る',330,850,1,C.warn,'#FFFFFF',50);});
-   if(u>t2)withEnter(enter(u,t2),()=>{card(560,540,330,220,32,C.card);text('アイテム',725,610,50,C.text,'center',900,290);text('お金',725,690,50,C.text,'center',900,290);cross(880,560,40,(u-t2-0.2)/0.3);tagI('対象外',725,850,1,C.warn,'#FFFFFF',50);});},
+   if(u>t2)withEnter(enter(u,t2),()=>{card(560,560,330,160,32,C.card);text('アイテム・お金',725,640,44,C.text,'center',900,290);cross(880,560,40,(u-t2-0.2)/0.3);});},
  // the end: big rina talks (LongCat). The key visual grows back to the 0 s picture (loop).
  verdict(u,d,L){bg(u);const t2=Math.max(0.8,d-1.3);const kz=ease((u-t2)/0.6);
    abs(()=>{if(kz<1)glow(CX,1250,600,C.brand,0.32);
      if(kz>0){g.save();g.globalAlpha=kz;openPic(1.11);g.restore();}
      if(kz<1){g.save();g.globalAlpha=1-kz;cropPic('hero',250,290,580,270,300,190,620,289);creditAt(CSE,1000,320);g.restore();}
-     if(kz>0.95)creditAt(CSE,1020,1330);
-     bigRina(VERD_R);});},
+     bigRina(VERD_R);if(kz>0.95)creditAt(CSE,1020,340);});},
 };
 function arrowH(x0,x1,k){if(k<=0)return;const x=x0+(x1-x0)*ease(k);g.save();g.strokeStyle=C.acc;g.fillStyle=C.acc;g.lineWidth=24;g.lineCap='round';g.beginPath();g.moveTo(x0,570);g.lineTo(x-20,570);g.stroke();g.beginPath();g.moveTo(x-34,540);g.lineTo(x-34,600);g.lineTo(x+6,570);g.closePath();g.fill();g.restore();}
 const BIGS=['hook','verdict'];
