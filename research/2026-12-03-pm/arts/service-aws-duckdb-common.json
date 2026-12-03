@@ -1,0 +1,152 @@
+{
+ "id": "service-aws-duckdb-common",
+ "category": "service",
+ "title": "AWSがDuckDBを共通基盤に、Athenaで試用開始",
+ "summary": "Athenaでは、AWSに置いたデータを移さず、大きな集計も同じ書き方で頼めます。",
+ "image": {
+  "src": "https://www.publickey1.jp/2026/duckdb-scales-ann01.png",
+  "kind": "ogp",
+  "credit": "Publickey",
+  "page": "https://www.publickey1.jp/blog/26/awsduckdbduckdb_scales.html"
+ },
+ "visual": {
+  "icon": "chart",
+  "kicker": "AWS データ分析"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "AWSが分析の仕組みをDuckDBにそろえる方針。最初の対応先はAthena",
+    "Athenaは従来より最大2倍速く、大規模版は2027年上半期に公開予定",
+    "Athena利用者は、AWSに置いたデータを移さずに新しい分析機能を試せる"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "AWSは12月1日、年次イベントの基調講演でDuckDBを分析の共通基盤にすると発表しました。大規模版を含め、Amazon Athenaで試用を始めました。"
+  },
+  {
+   "type": "h",
+   "text": "パソコン1台で動くソフト"
+  },
+  {
+   "type": "p",
+   "text": "DuckDBは、パソコン1台でもデータを速く分析できる無料のソフトです。オープンソースなので、誰でも中身を確認できます。10月にはDuckDB 2.0が出ました。"
+  },
+  {
+   "type": "p",
+   "text": "AWSは2026年8月に開発元のDuckLabsを買収しました。GeekWireによると、ソフト自体は非営利のDuckDB Foundationが持っています。今後もオランダのチームが開発を続けます。"
+  },
+  {
+   "type": "h",
+   "text": "Athenaでできること"
+  },
+  {
+   "type": "p",
+   "text": "Athenaの試用版では、AWSの保管サービス「Amazon S3」にデータを置いたまま分析できます。分析専用の保管場所を別に用意する必要はありません。"
+  },
+  {
+   "type": "p",
+   "text": "AWSによると、試用版は従来の処理の仕組み「Athenaエンジン第3版」より最大2倍速くなります。100ギガバイト以上の集計では、費用が従来より最大50%減です。The Registerは、費用が下がる条件を100ギガバイト超と伝えています。"
+  },
+  {
+   "type": "h",
+   "text": "大量のデータを調べる仕組み"
+  },
+  {
+   "type": "p",
+   "text": "DuckDB Scalesは、数十台から数千台に仕事を分ける仕組みです。テラバイトより大きいペタバイト単位のデータも分析できます。開発元の見立てでは、分析の95%は1テラバイト以下です。それでも、巨大なデータも扱いたいという声が届いていました。"
+  },
+  {
+   "type": "p",
+   "text": "開発元のDuckLabsは、集計をまず1台で始める仕組みにしました。数秒で終わらなければ、複数台に分ける処理も始めます。先に終わった方の結果を返し、もう片方は止めます。作業の一部が失敗しても、その分だけやり直せます。"
+  },
+  {
+   "type": "p",
+   "text": "開発元は、100テラバイトのデータで処理時間を比べました。中央値（短い順に並べた真ん中）は、以前の1台での試験では1.19時間でした。Scalesを256台で動かした試験では57.1秒です。"
+  },
+  {
+   "type": "h",
+   "text": "大規模版の公開と正式提供"
+  },
+  {
+   "type": "p",
+   "text": "DuckLabsは、2027年上半期にScalesをオープンソースで公開する予定です。Amazonは、Athenaの正式版と同時に公開すると説明しました。Scalesでも今のDuckDBと同じ書き方で集計を頼めます。開発元は、将来はAWS以外でも使えるようにしたい考えです。"
+  },
+  {
+   "type": "p",
+   "text": "AWSの担当者はGeekWireに、Athenaの正式提供を2027年の早い時期に見込むと話しました。従来版も引き続き使えます。AWSは、AIで新版への移行を助ける道具も用意する予定です。新版の詳しい料金やScalesを使える地域は発表されていません。"
+  },
+  {
+   "type": "h",
+   "text": "ほかのサービスへの展開"
+  },
+  {
+   "type": "p",
+   "text": "AWSを率いるマット・ガーマン氏は、分析の指示に使う言葉をDuckDB SQLにそろえる考えです。AIエージェント（自分で作業を進めるAI）は、一度に何十件もの集計を頼みます。共通の書き方になれば、AIが指示を書き換えるときの間違いを減らせます。"
+  },
+  {
+   "type": "p",
+   "text": "データ処理の「Amazon EMR」では、今使っている道具にDuckDBを加える予定です。データをまとめてためる「Amazon Redshift」には、DuckDBを直接組み込みます。この2つの対応時期は、まだ発表されていません。AWSは2027年中にほかのサービスにも広げる予定です。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "最大2倍",
+     "label": "Athenaの速度（第3版との比較）"
+    },
+    {
+     "value": "最大50%",
+     "label": "100ギガバイト以上での費用減（AWS）"
+    },
+    {
+     "value": "2027年上半期",
+     "label": "Scalesの公開予定"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "Athenaを使っている人は、試用版で普段の集計にかかる時間を比べてみてください。",
+    "Athenaの正式版に切り替える前に、自分の使い方でかかる費用を確かめてください。",
+    "EMRやRedshiftを使う人は、対応が始まってから新しい書き方を試せます。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "小さな集計と大きな集計で、指示を書き直さずに済むのは助かります。1台で足りる集計が多いか、もっと大きなデータを扱うかで、新版のありがたみは変わりそうです。"
+  }
+ ],
+ "source_name": "Publickey",
+ "source_url": "https://www.publickey1.jp/blog/26/awsduckdb_sqlawsamazon_athenaamazon_emramazon_redshift.html",
+ "published": "2026-12-02",
+ "refs": [
+  {
+   "name": "Publickey",
+   "url": "https://www.publickey1.jp/blog/26/awsduckdb_sqlawsamazon_athenaamazon_emramazon_redshift.html"
+  },
+  {
+   "name": "Publickey",
+   "url": "https://www.publickey1.jp/blog/26/awsduckdbduckdb_scales.html"
+  },
+  {
+   "name": "DuckLabs",
+   "url": "https://ducklabs.com/news/2026/12/01/duckdb-scales"
+  },
+  {
+   "name": "GeekWire",
+   "url": "https://www.geekwire.com/2026/amazons-duckdb-bet-takes-shape-as-aws-rebuilds-athena-data-service-around-the-popular-database/"
+  },
+  {
+   "name": "The Register",
+   "url": "https://www.theregister.com/ai-and-ml/2026/12/01/faced-with-ai-agent-quack-up-aws-embraces-duck/5313745"
+  },
+  {
+   "name": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/amazon-athena-duckdb-faster-analytics-queries"
+  }
+ ]
+}
