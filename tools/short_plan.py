@@ -77,6 +77,7 @@ def chunks(s):
 def caption_warnings(lines):
     polite_phrase = re.compile(r"[一-龯々ぁ-ゖァ-ヶー]+(?:ます|ました|ません)")
     particle_break = re.compile(r"[をにはがでとのもへや][一-龯々ァ-ヶ]")
+    numbered_name = re.compile(r"[ァ-ヶー]{6,}[0-9０-９]+(?:です|でした)?")
     for i, line in enumerate(lines, 1):
         if line.get("big") or line.get("scene") in ("open", "intro", "verdict"):
             continue
@@ -86,7 +87,9 @@ def caption_warnings(lines):
                 yield i, f"{left}｜{right}", "は英数字の途中で字幕が切れています。"
         for piece in pieces:
             text = re.sub(r"[、。]$", "", piece)
-            if len(text) >= 7 and polite_phrase.fullmatch(text) and not particle_break.search(text[1:]):
+            if numbered_name.fullmatch(text):
+                yield i, text, "は吹き出しで字が小さくなることがあります。"
+            elif len(text) >= 7 and polite_phrase.fullmatch(text) and not particle_break.search(text[1:]):
                 yield i, text, "は吹き出しで言葉の途中に改行が入ることがあります。"
 
 
@@ -120,6 +123,9 @@ if sys.argv[1:] == ["--selftest"]:
     assert crossing_word(CAPTION_WORD, "有料のMicrosoft 365を", len("有料のM"))
     assert crossing_word(CAPTION_WORD, "有料のMicrosoft 365を", len("有料のMicrosoft 3"))
     assert not crossing_word(CAPTION_WORD, "有料のMicrosoft 365を", len("有料のMicrosoft 365"))
+    with open("shorts/rina_dqm4/spec.json", encoding="utf-8") as f:
+        line = next(line for line in json.load(f)["lines"] if line["scene"] == "when")
+    assert any(text == "モンスターズ4です" for _, text, _ in caption_warnings([line]))
     sys.exit(0)
 
 import numpy as np

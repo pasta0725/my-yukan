@@ -6,7 +6,26 @@ Finds: misreadings (8日間 read as ようとうかん), leftover pieces of othe
 spec.json = the short's spec (lines[].say). Runs on GitHub Actions (.github/workflows/voice-check.yml).
 Exit code 0 = no difference except English/number notation (similarity_adjusted >= 0.95), 2 = differences to look at (see the report; every difference must be explained or fixed). Numbers/English written differently
 in the transcript can show up as small differences; the report gives the context so a person/agent can judge."""
-import json, re, sys, difflib, argparse, subprocess, os
+import json, re, sys, difflib, argparse, subprocess
+
+
+def normalize_body_count(text):
+    # pykakasi can read the kanji 体 as からだ even when it follows a number.
+    readings = {"2": "にたい", "２": "にたい", "8": "はったい", "８": "はったい"}
+    return re.sub(r"(?<![\d.．])([2２8８])\s*体", lambda m: readings[m[1]], text)
+
+
+if sys.argv[1:] == ["--selftest"]:
+    with open("shorts/rina_dqm4/spec.json", encoding="utf-8") as f:
+        script = {line["scene"]: line["say"] for line in json.load(f)["lines"]}
+    for scene, reading, written in (("haigo", "にたい", "2体"), ("taiken", "はったい", "8体")):
+        said = script[scene]
+        assert reading in said
+        assert normalize_body_count(said.replace(reading, written)) == said
+    assert normalize_body_count("２体・８体") == "にたい・はったい"
+    assert normalize_body_count("18体、1.2体、2からだ、体験版") == "18体、1.2体、2からだ、体験版"
+    assert normalize_body_count("8体") != normalize_body_count("2体")
+    sys.exit(0)
 
 ap = argparse.ArgumentParser(); ap.add_argument("media"); ap.add_argument("spec"); ap.add_argument("--out", default="voice_report.json")
 ap.add_argument("--model", default="large-v3-turbo")
@@ -16,6 +35,7 @@ import pykakasi
 kks = pykakasi.kakasi()
 def kana(t):
     t = re.sub(r"\{SEC\}", "", t)
+    t = normalize_body_count(t)
     h = "".join(x["hira"] for x in kks.convert(t))
     return re.sub(r"[\s、。,.!?！？「」『』（）()・…ー〜~\-:：]", "", h).lower()
 

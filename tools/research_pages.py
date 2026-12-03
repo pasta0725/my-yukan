@@ -13,8 +13,37 @@ Runs on GitHub Actions (.github/workflows/codex-research.yml).
           official pages Codex found -> {"<id>": [url]} for official-images.yml's "extra" input
 """
 import json, os, re, sys, concurrent.futures as cf
+from urllib.parse import urlparse
 
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Safari/605.1.15"}
+
+# Codex sometimes labels a news site or a social post as an official page.
+NOT_OFFICIAL = {"seroundtable.com", "cbsnews.com", "kabutan.jp", "smartscope.blog", "newsweekjapan.jp", "muse.ai", "itmedia.co.jp",
+                "impress.co.jp", "gizmodo.jp", "gizmodo.com", "techcrunch.com", "theverge.com", "engadget.com", "cnet.com", "zdnet.com",
+                "mynavi.jp", "nikkei.com", "reuters.com", "bloomberg.com", "bloomberg.co.jp", "news.yahoo.co.jp", "finance.yahoo.co.jp",
+                "livedoor.com", "4gamer.net", "famitsu.com", "dengekionline.com", "gamespark.jp", "gigazine.net", "gori.me", "sorae.info",
+                "minkabu.jp", "kabuyoho.jp", "traders.co.jp", "note.com", "hatenablog.com", "hatenablog.jp", "medium.com", "wikipedia.org",
+                "reddit.com", "9to5mac.com", "9to5google.com", "macrumors.com", "androidauthority.com", "wccftech.com", "tomshardware.com",
+                "phileweb.com", "ascii.jp", "businessinsider.com", "businessinsider.jp", "forbes.com", "forbesjapan.com", "cnbc.com", "bbc.com",
+                "nhk.or.jp", "asahi.com", "yomiuri.co.jp", "mainichi.jp", "sankei.com", "jiji.com", "kyodo.co.jp",
+                "saitama-np.co.jp", "roadandtrack.com", "fox2detroit.com", "xenospectrum.com", "tweaktown.com",
+                "digitaltoday.co.kr", "tv-asahi.co.jp"}
+
+
+def page_host(url):
+    try:
+        parsed = urlparse(url)
+        if parsed.scheme in ("http", "https"):
+            return (parsed.hostname or "").rstrip(".")
+    except ValueError:
+        pass
+    return ""
+
+
+def not_official(host):
+    if host in {"x.com", "www.x.com", "twitter.com", "www.twitter.com", "mobile.twitter.com"}:
+        return True
+    return any(host == domain or host.endswith("." + domain) for domain in NOT_OFFICIAL)
 
 
 def text_of(u):
@@ -53,8 +82,11 @@ elif sys.argv[1] == "fetch":
     def job(item):
         sid, f = item
         refs = [r for r in f.get("refs", []) if isinstance(r, dict) and str(r.get("url", "")).startswith("http")][:5]
-        off = f.get("official") or {}
-        urls = [r["url"] for r in refs] + ([off["url"]] if str(off.get("url", "")).startswith("http") else [])
+        off = f.get("official")
+        host = page_host(str(off.get("url", ""))) if isinstance(off, dict) else ""
+        if not host or not_official(host):
+            off = {}
+        urls = [r["url"] for r in refs] + ([off["url"]] if off else [])
         parts, ok = [], 0
         for u in dict.fromkeys(urls):
             st, t = text_of(u)
@@ -104,24 +136,12 @@ elif sys.argv[1] == "import":
 
 elif sys.argv[1] == "imgjobs":
     src, out = sys.argv[2], sys.argv[3]
-    # Codex sometimes gives a news site, a stock site or a blog as the "official" page (2026-11-11 Issue #9).
-    # Those are dropped here; the image picker still checks the rest by credit/page.
-    from urllib.parse import urlparse
-    NOT_OFFICIAL = {"seroundtable.com", "cbsnews.com", "kabutan.jp", "smartscope.blog", "newsweekjapan.jp", "muse.ai", "itmedia.co.jp",
-                    "impress.co.jp", "gizmodo.jp", "gizmodo.com", "techcrunch.com", "theverge.com", "engadget.com", "cnet.com", "zdnet.com",
-                    "mynavi.jp", "nikkei.com", "reuters.com", "bloomberg.com", "bloomberg.co.jp", "news.yahoo.co.jp", "finance.yahoo.co.jp",
-                    "livedoor.com", "4gamer.net", "famitsu.com", "dengekionline.com", "gamespark.jp", "gigazine.net", "gori.me", "sorae.info",
-                    "minkabu.jp", "kabuyoho.jp", "traders.co.jp", "note.com", "hatenablog.com", "hatenablog.jp", "medium.com", "wikipedia.org",
-                    "reddit.com", "9to5mac.com", "9to5google.com", "macrumors.com", "androidauthority.com", "wccftech.com", "tomshardware.com",
-                    "phileweb.com", "ascii.jp", "businessinsider.com", "businessinsider.jp", "forbes.com", "forbesjapan.com", "cnbc.com", "bbc.com",
-                    "nhk.or.jp", "asahi.com", "yomiuri.co.jp", "mainichi.jp", "sankei.com", "jiji.com", "kyodo.co.jp"}
-    def not_official(host): return any(host == d or host.endswith("." + d) for d in NOT_OFFICIAL)
     jobs, dropped = {}, []
     for f in sorted(os.listdir(src)):
         if not f.endswith(".json"): continue
         u = str((json.load(open(f"{src}/{f}")).get("official") or {}).get("url", ""))
-        host = urlparse(u).netloc.lower()
-        if not u.startswith("http"): continue
+        host = page_host(u)
+        if not host: continue
         if not_official(host): dropped.append(f"{f[:-5]} {host}"); continue
         jobs[f[:-5]] = [u]
     if dropped: print("not official (dropped):", *dropped, sep="\n  ")
