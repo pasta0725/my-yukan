@@ -1,0 +1,165 @@
+{
+ "id": "mobile-directstorage-gacl",
+ "category": "mobile",
+ "title": "マイクロソフト、PCゲームの容量を抑える技術を正式公開",
+ "summary": "対応するゲームでは、画面の素材を圧縮して保存容量を抑えられます。",
+ "image": {
+  "src": "https://asset.watch.impress.co.jp/img/wf/docs/2161/423/image1_l.png",
+  "kind": "ogp",
+  "credit": "窓の杜",
+  "page": "https://forest.watch.impress.co.jp/docs/news/2161423.html"
+ },
+ "visual": {
+  "icon": "pc",
+  "kicker": "ゲーム開発"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "マイクロソフトが、ゲームの読み込みと圧縮を助ける開発ツールを正式公開しました。",
+    "画像に手を加える方法では、圧縮後の素材の容量を最大で半分まで減らせます。",
+    "手元のゲームの容量は自動で減りません。開発元の対応が必要で、利用者が切り替える機能はありません。"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "米マイクロソフトは12月1日（現地時間）、Windowsパソコン向けのゲーム開発ツール2種を正式公開しました。"
+  },
+  {
+   "type": "h",
+   "text": "読み込みを速くする技術"
+  },
+  {
+   "type": "p",
+   "text": "DirectStorageは、小さなデータを大量に読む3Dゲームで、本体の処理の負担を減らす仕組みです。もともとはXbox Series X/Sで使われました。PCとの間でゲームを移しやすいよう、共通の仕組みになりました。"
+  },
+  {
+   "type": "h",
+   "text": "圧縮方式で変わる容量と速さ"
+  },
+  {
+   "type": "p",
+   "text": "正式版のDirectStorage 1.4は、従来のGDeflateに加えて、圧縮方式のZstdを扱えます。マイクロソフトの説明では、素材を小さくしやすいのはZstdです。展開（圧縮を解く処理）の待ち時間は、GDeflateの方が短くなります。どちらも実際のゲームに必要な処理速度は満たしています。"
+  },
+  {
+   "type": "p",
+   "text": "Zstdは、DirectX 12（ゲーム用の機能）対応の一部のGPU（映像処理用の部品）で展開できます。GPUで展開できない場合は、CPU（パソコンの主な計算を担う部品）が処理します。開発者はCPUでの展開を選び、GPUを画面表示に回すこともできます。どのGPUでCPUに切り替わるかは公表されていません。"
+  },
+  {
+   "type": "p",
+   "text": "AMDのRadeon RX 9000シリーズでは、古い制御ソフトの一部でゲームが止まる場合があります。新しい画像圧縮の仕組みを使うための準備中に起こる不具合です。マイクロソフトは、修正済みのAdrenalin Edition 26.11.2以降を案内しています。"
+  },
+  {
+   "type": "h",
+   "text": "画像素材を小さくする方法"
+  },
+  {
+   "type": "p",
+   "text": "GACL 1.2は、物の表面などを描く画像素材を圧縮しやすい状態に整えます。データを並べ替えると、見た目を保ったまま、Zstdだけで圧縮した場合より最大10%小さくできます。正式版では、画像形式のBC7にもこの方法を使えます。ゲームが素材を読み込む際に、DirectStorageが元の並びに戻します。"
+  },
+  {
+   "type": "p",
+   "text": "開発者は、画像のよく似た部分を同じデータに置き換える方法も選べます。置き換えた部分は、元の画像と見た目に差が出る場合があります。マイクロソフトの説明では、圧縮後の画像素材の容量を最大50%減らせます。元の画像との近さを示す指標で、40dB以上を保った場合です。"
+  },
+  {
+   "type": "p",
+   "text": "TweakTownが紹介した実演では、花の画像素材が元の約3分の1になりました。葉の透け方を表す素材は同じ容量でした。"
+  },
+  {
+   "type": "img",
+   "src": "https://asset.watch.impress.co.jp/img/wf/docs/2161/423/image2_l.png",
+   "kind": "ogp",
+   "credit": "窓の杜",
+   "page": "https://forest.watch.impress.co.jp/docs/news/2161423.html",
+   "caption": "画像素材を圧縮し、ゲームの読み込み時に展開する流れ"
+  },
+  {
+   "type": "h",
+   "text": "既存ゲームが対応する条件"
+  },
+  {
+   "type": "p",
+   "text": "すでに出ているゲームを対応させるには、開発元が素材を圧縮し直す必要があります。ゲーム側も新しい形式を読み込めるように作り替えます。従来のGDeflateは引き続き利用できます。マイクロソフトは新しく作るゲームにはZstdを勧めています。"
+  },
+  {
+   "type": "p",
+   "text": "ゲーム配信サービスのSteamでは、方式を切り替える際のダウンロード量が増えるかもしれません。XenoSpectrumは、圧縮し直すと以前のデータを使い回しにくくなると指摘しました。"
+  },
+  {
+   "type": "p",
+   "text": "採用作品の発表はまだありません。作品全体で減る容量や、実際に遊ぶときの読み込み時間も未公表です。"
+  },
+  {
+   "type": "h",
+   "text": "ツールの入手先と今後の改良"
+  },
+  {
+   "type": "p",
+   "text": "DirectStorage 1.4はNuGetという開発者向けの配布サービスで入手できます。マイクロソフトはGACL 1.2のソースコード（プログラムの元になる記述）を公開しています。GitHubやvcpkgから無料で入手できます。"
+  },
+  {
+   "type": "p",
+   "text": "両ツールは3月と6月に試用版が出ました。正式版では、GPUによるZstdの展開が速くなりました。マイクロソフトは今後数カ月でこの処理をさらに速める方針です。GACLでは、BC7の画像を並べ替える別の方法の試験も続けます。"
+  },
+  {
+   "type": "p",
+   "text": "マイクロソフトはAMDなどGPUメーカー4社と共同で開発しました。Tom’s Hardwareによると、AMDとNVIDIAは3月に、年の後半に制御ソフトを改良すると表明しました。Qualcommは年内、Intelは3月以降の数カ月に改善を予定していました。正式版の発表では、各社の改良が済んだかは明らかになっていません。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "1.4",
+     "label": "読み込み技術の正式版"
+    },
+    {
+     "value": "1.2",
+     "label": "画像圧縮ツールの正式版"
+    },
+    {
+     "value": "50%",
+     "label": "画質に影響する方式での画像素材の最大削減幅"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "ゲームを入れる空き容量が気になる人は、購入前に作品ごとの必要容量を確認してください。",
+    "Radeon RX 9000で対応作品を使う場合は、制御ソフトが26.11.2以降か確かめてください。",
+    "Steamで手元の作品が対応したら、更新前にダウンロード容量を確認してください。",
+    "対応するゲームを使う予定がなければ、今回の発表を受けて行う作業はありません。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "空き容量の少ないパソコンでは、読み込み時間と同じくらい、実際に何GB空くかが気になります。採用タイトルが出たら、作品ごとの差を見たいところです。"
+  }
+ ],
+ "source_name": "窓の杜",
+ "source_url": "https://forest.watch.impress.co.jp/docs/news/2161423.html",
+ "published": "2026-12-03",
+ "refs": [
+  {
+   "name": "窓の杜",
+   "url": "https://forest.watch.impress.co.jp/docs/news/2161423.html"
+  },
+  {
+   "name": "Microsoft",
+   "url": "https://devblogs.microsoft.com/directx/directstorage-1-4-and-the-game-asset-conditioning-library-1-2-are-now-available/"
+  },
+  {
+   "name": "Tom’s Hardware",
+   "url": "https://www.tomshardware.com/video-games/pc-gaming/directstorage-1-4-brings-zstd-compression-and-up-to-50-percent-smaller-textures-to-pc-games-developers-must-rebuild-titles-and-some-gpus-still-fall-back-to-cpu-decompression"
+  },
+  {
+   "name": "XenoSpectrum",
+   "url": "https://xenospectrum.com/directstorage-14-texture-compression-release/"
+  },
+  {
+   "name": "TweakTown",
+   "url": "https://www.tweaktown.com/news/115068/microsofts-directstorage-1-4-is-out-of-preview-and-it-could-cut-pc-game-installs-by-up-to-50-percent/index.html"
+  }
+ ]
+}
