@@ -1,0 +1,155 @@
+{
+ "id": "mobile-windows-11-disc-driver-boot",
+ "category": "mobile",
+ "title": "Windows 11更新で起動不良、旧式ソフトが影響",
+ "summary": "古いCDやDVDの書き込みソフトが残るPCは、更新前に対処できます。",
+ "visual": {
+  "icon": "pc",
+  "kicker": "更新不具合"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "Windows 11の更新後、一部のPCで再起動の繰り返しや起動時の停止が起きます。",
+    "古い書き込み用ファイルが残り、保護機能がオンだと、DVDドライブがないPCでも起きます。",
+    "更新前なら関連ソフトの更新や削除が可能です。起動できないときは回復画面から対処します。"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Microsoftは米国時間の12月2日、Windows 11の更新後に起動できなくなる不具合を公表しました。古い書き込み用ソフトが入った一部のPCが対象です。"
+  },
+  {
+   "type": "h",
+   "text": "対象の更新と起動時の症状"
+  },
+  {
+   "type": "p",
+   "text": "Microsoftは、Windows 11の次の版で起きると案内しています。\n・24H2\n・25H2\n・26H1\n・26H2\n10月28日配信のKB5127936以降の更新が対象です。TechRadarは、11月末の任意の先行配信だけが対象だと伝えています。"
+  },
+  {
+   "type": "p",
+   "text": "The Registerによると、10月28日の更新はセキュリティ修正を含まない先行配信でした。サーバー向けのWindows Serverは影響を受けません。"
+  },
+  {
+   "type": "p",
+   "text": "更新後に再起動を繰り返すのが症状の一例です。Windowsのロゴで止まる場合もあります。自動修復や回復画面に切り替わる場合もあります。"
+  },
+  {
+   "type": "h",
+   "text": "古いソフトと保護機能の影響"
+  },
+  {
+   "type": "p",
+   "text": "原因は、CDやDVDへの書き込みを助けるドライバー「PxHlpa64.sys」の旧版です。Windowsの保護機能「仮想化ベースのセキュリティ」がオンだと、起動時に旧版を読み込めません。影響するのは3.1.16以前です。3.1.17以降は影響を受けません。"
+  },
+  {
+   "type": "p",
+   "text": "このドライバーは、Adobe Photoshop Elements 9以前などの古いソフトに付属します。The Registerによれば、バージョン9の発売は2010年です。Microsoftは、Sonicの古い書き込みソフトも例に挙げています。Corelによると、他社のソフトにも同じ書き込みの仕組みが使われています。"
+  },
+  {
+   "type": "p",
+   "text": "次のソフトの古い版にも付属すると、BleepingComputerが報じました。\n・Roxio Creator\n・Corel WinDVD\n・Adobe Premiere Elements\nDVDドライブがないPCにも、このファイルが入る場合があります。"
+  },
+  {
+   "type": "h",
+   "text": "更新前にできる確認と対処"
+  },
+  {
+   "type": "p",
+   "text": "Microsoftは、Windowsの更新前にドライバーの版を確かめるよう案内しています。Windowsフォルダー内の「System32」から「drivers」を開きます。「PxHlpa64.sys」を右クリックし、「プロパティ」を開きます。「詳細」タブでファイルの版を確認できます。"
+  },
+  {
+   "type": "p",
+   "text": "3.1.16以前なら、関連ソフトを最新版にしてドライバーを入れ替えます。もう使わないソフトなら、「設定」から「アプリ」を開きます。「インストールされているアプリ」で削除し、PCを再起動します。ドライバーが消えたかも確かめるよう、TechRadarは勧めています。"
+  },
+  {
+   "type": "p",
+   "text": "対処が済んだら、「設定」の「Windows Update」を開きます。「更新プログラムのチェック」を押し、表示された更新を入れます。"
+  },
+  {
+   "type": "h",
+   "text": "起動できない場合の復旧手順"
+  },
+  {
+   "type": "p",
+   "text": "起動できないときは、回復画面の「トラブルシューティング」から「詳細オプション」へ進みます。次に、文字で指示を入れる「コマンドプロンプト」を開きます。回復画面では、Windowsが入ったドライブの文字が普段と違う場合があります。PC Watchが掲載した確認用のコマンドで、対象ファイルがある場所を調べます。"
+  },
+  {
+   "type": "p",
+   "text": "BitLocker（保存したデータを暗号で守る機能）がオンだと、回復キーを求められる場合があります。Tom's Hardwareによると、回復キーはMicrosoftアカウントで確認できます。"
+  },
+  {
+   "type": "p",
+   "text": "案内に沿ってファイル名の末尾に「.old」を付けます。名前を変えると、起動時に古いドライバーを読み込まなくなります。「exit」と入力して、コマンドプロンプトを閉じます。「続行」を選ぶと、Windowsの起動に戻ります。"
+  },
+  {
+   "type": "h",
+   "text": "復旧後の対処と修正版の予定"
+  },
+  {
+   "type": "p",
+   "text": "起動できたら、関連ソフトを更新して対応するドライバーに入れ替えます。もう使わないソフトなら削除します。"
+  },
+  {
+   "type": "p",
+   "text": "Microsoftは告知時点で、修正版を数日中に出す予定でした。12月の通常更新に修正が入るかは、まだわかっていません。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "10月28日",
+     "label": "影響する更新の初回配信"
+    },
+    {
+     "value": "3.1.16",
+     "label": "影響する旧版の上限"
+    },
+    {
+     "value": "3.1.17",
+     "label": "影響を受けない版の下限"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "古い書き込みソフトを使う人は、Windowsの更新前にドライバーの版を確認してください。",
+    "書き込みソフトが不要になった人は、更新前に設定から削除して再起動してください。",
+    "更新後に起動できない人は、回復画面でMicrosoftの案内に沿って対処してください。",
+    "起動を直せた人は、関連ソフトを更新するか、使わないソフトなら削除してください。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "昔のソフトを開く機会が減っても、付属のドライバーは残ることがあります。以前にどのソフトを入れたか覚えていないときは、ファイル名が手がかりです。"
+  }
+ ],
+ "source_name": "PC Watch",
+ "source_url": "https://pc.watch.impress.co.jp/docs/news/2162097.html",
+ "published": "2026-12-04",
+ "refs": [
+  {
+   "name": "PC Watch",
+   "url": "https://pc.watch.impress.co.jp/docs/news/2162097.html"
+  },
+  {
+   "name": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/"
+  },
+  {
+   "name": "TechRadar",
+   "url": "https://www.techradar.com/computing/windows/windows-11s-latest-update-packs-a-nasty-bug-caused-by-a-dvd-writer-driver-heres-how-to-check-if-you-might-be-affected"
+  },
+  {
+   "name": "Tom's Hardware",
+   "url": "https://www.tomshardware.com/software/windows/windows-11-lockouts-being-caused-by-legacy-optical-disc-driver-says-microsoft-recent-updates-clash-with-a-driver-used-by-old-adobe-roxio-corel-and-sonic-software"
+  },
+  {
+   "name": "The Register",
+   "url": "https://www.theregister.com/os-platforms/2026/12/03/old-disc-burning-driver-sends-windows-11-pcs-into-a-spin/5314197"
+  }
+ ]
+}
