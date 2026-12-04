@@ -197,7 +197,7 @@ function cropPic(k,x,y,w,h,sx,sy,sw,sh,r=28,z=1){const i=IMG[k];if(!i)return;g.s
 function ring(cx,cy,rx,ry,k,col){if(k<=0)return;g.save();g.strokeStyle=col||C.warn;g.lineWidth=12;g.lineCap='round';g.beginPath();g.ellipse(cx,cy,rx,ry,-0.05,-Math.PI/2,-Math.PI/2+Math.PI*2*ease(k));g.stroke();g.restore();}
 function arrowR(x0,x1,y,k,col){if(k<=0)return;const x=x0+(x1-x0)*ease(k);g.save();g.strokeStyle=col||C.acc;g.fillStyle=col||C.acc;g.lineWidth=22;g.lineCap='round';g.beginPath();g.moveTo(x0,y);g.lineTo(x-24,y);g.stroke();g.beginPath();g.moveTo(x-40,y-32);g.lineTo(x-40,y+32);g.lineTo(x+6,y);g.closePath();g.fill();g.restore();}
 // the 0 s picture: Amazon's photo of a delivery partner with boxes (also the last frame = loop)
-function openPic(z){fullPic('partner',z,0.30,0.45);}
+function openPic(z){fullPic('partner',z,0.34,0.45);}
 function card16(k,x,y,w,z=1,fx=0.5,fy=0.5){ipic(k,x,y,w,w*9/16,28,z,fx,fy);}
 function coin(x,y,r,k){if(k<=0)return;g.save();g.translate(x,y);g.fillStyle='#F2B630';g.beginPath();g.arc(0,0,r,0,7);g.fill();g.lineWidth=r*0.09;g.strokeStyle='#C98A12';g.stroke();
   g.beginPath();g.arc(0,0,r*0.78,0,7);g.lineWidth=r*0.04;g.stroke();g.restore();text('500',x,y-r*0.12,r*0.62,'#7A4A00','center',900,r*1.4);text('円',x,y+r*0.45,r*0.32,'#7A4A00','center',900);}
@@ -238,15 +238,15 @@ const S={
    if(u>t1+0.4)tagI('など',CX,1050,(u-t1-0.4)/0.3,C.card2,'#FFFFFF',50);},
  // how: search in the app and tap the banner
  how(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'案内')),d-0.6);
-   withEnter(enter(u,0),()=>{phone(330,400,420,760);rrect(365,470,350,80,40,'#EEF2F7',C.bar);
-     const s='ドライバーさんにありがとう';const n=Math.min(s.length,Math.floor(cnt(u,0.2,1.2,s.length)));text(s.slice(0,n),390,510,26,C.text,'left',800,300);});
-   if(u>t1)withEnter(enter(u,t1),()=>{rrect(365,600,350,180,24,C.acc);heart(540,665,38,'#FFFFFF');text('案内をタップ',540,740,36,'#FFFFFF','center',900,320);
-     const k=(u-t1-0.3)/0.5;if(k>0&&k<1.4){g.save();g.globalAlpha=Math.max(0,1-k/1.4);g.strokeStyle=C.brand;g.lineWidth=8;g.beginPath();g.arc(620,720,30+60*ease(k),0,7);g.stroke();g.restore();}});},
+   withEnter(enter(u,0),()=>{phone(240,400,600,700);rrect(290,470,500,90,45,'#EEF2F7',C.bar);
+     const s='ドライバーさんにありがとう';const n=Math.min(s.length,Math.floor(cnt(u,0.2,1.2,s.length)));text(s.slice(0,n),320,515,34,C.text,'left',800,450);});
+   if(u>t1)withEnter(enter(u,t1),()=>{rrect(290,620,500,260,28,C.acc);heart(540,710,56,'#FFFFFF');text('案内をタップ',540,820,52,'#FFFFFF','center',900,440);
+     const k=(u-t1-0.3)/0.5;if(k>0&&k<1.4){g.save();g.globalAlpha=Math.max(0,1-k/1.4);g.strokeStyle=C.brand;g.lineWidth=10;g.beginPath();g.arc(680,760,40+80*ease(k),0,7);g.stroke();g.restore();}});},
  // within 14 days, the latest delivery, delivery boxes are fine
  target(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'直近')),d-1.0),t2=Math.min(Math.max(t1+0.6,telHas(L,'宅配')),d-0.5);
    withEnter(enter(u,0),()=>{card(200,420,680,250,32,C.card);text('受け取りから',CX,480,40,C.sub,'center',800);text('14日以内',CX,580,110,C.acc,'center',900,600);});
    if(u>t1)tagI('直近1回の配達',CX,760,(u-t1)/0.3,C.card2,'#FFFFFF',56);
-   if(u>t2)withEnter(enter(u,t2),()=>{box(400,960,1);text('宅配ボックスも',650,935,44,C.text,'center',900,320);check(650,1010,34,(u-t2-0.2)/0.3);});},
+   if(u>t2)withEnter(enter(u,t2),()=>{box(330,960,1);text('宅配ボックスも',660,935,48,C.text,'center',900,340);check(660,1015,34,(u-t2-0.2)/0.3);});},
  // but: many thanks for one delivery count once
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'届く')),d-0.6);
    stamp('ただし',CX,400,u/0.25,C.warn,64);
@@ -267,7 +267,7 @@ const S={
  // Rina's view: even without meeting at the door, the thanks gets there
  view(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'お礼')),d-0.6);
    withEnter(enter(u,0),()=>{door(380,760,1);box(560,960,0.8);tagI('置き配',380,1110,1,C.card2,'#FFFFFF',46);});
-   if(u>t1){const k=ease((u-t1)/0.8);heart(560+180*k,820-260*k,40+20*k,C.warn);if(k>0.9)withEnter(enter(u,t1+0.8),()=>{person(780,620,0.9,C.brand,null);text('配達の人',780,745,36,C.text,'center',900,240);});}},
+   if(u>t1){const k=ease((u-t1)/0.8);heart(560+130*k,820-240*k,40+20*k,C.warn);if(k>0.9)withEnter(enter(u,t1+0.8),()=>{person(860,700,0.9,C.brand,null);text('配達の人',860,825,36,C.text,'center',900,240);});}},
  // the end: big rina talks (LongCat). The 0 s photo grows back (loop).
  verdict(u,d,L){bg(u);const t2=Math.max(0.8,d-1.3);const kz=ease((u-t2)/0.6);
    abs(()=>{if(kz<1)glow(CX,1250,600,C.brand,0.32);
