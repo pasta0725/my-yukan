@@ -1,0 +1,181 @@
+{
+ "id": "mobile-docker-vmm-ga",
+ "category": "mobile",
+ "title": "Docker Desktopの独自基盤が正式版に",
+ "summary": "メモリを自動で返し、ファイル操作も速い独自基盤が3つのOSで使えます。",
+ "image": {
+  "src": "https://asset.watch.impress.co.jp/img/wf/docs/2161/830/image1_l.png",
+  "kind": "ogp",
+  "credit": "Docker公式ブログ（窓の杜掲載）",
+  "page": "https://forest.watch.impress.co.jp/docs/news/2161830.html"
+ },
+ "visual": {
+  "icon": "pc",
+  "kicker": "Docker新基盤"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "米Dockerが、Docker Desktopの新基盤「Docker VMM」を正式提供します。",
+    "Windows側に置いたコードの検索は、Dockerの計測でWSL 2の19.5倍でした。",
+    "更新で設定は変わらず、切り替える場合はデータの引き継ぎに注意が必要です。"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "米Dockerは12月1日（現地時間）、新基盤「Docker VMM」の正式提供を発表しました。Docker Desktop 4.101以降で使えます。"
+  },
+  {
+   "type": "h",
+   "text": "Docker VMMの仕組み"
+  },
+  {
+   "type": "p",
+   "text": "Docker Desktopは、アプリを「コンテナー」という入れ物ごと動かすPC向けソフトです。MacやWindowsでは、PCの中にLinuxが動く仮想のPCを用意します。Docker VMMは、仮想のPCを動かすためにDockerが自社で作った仕組みです。"
+  },
+  {
+   "type": "p",
+   "text": "Dockerの更新案内では、4.101.0の公開日は11月30日です。自社開発版は8月にMacとWindowsで試験公開されました。Linuxでも4.98から試せました。正式版を出す当初の目標は10月末です。"
+  },
+  {
+   "type": "p",
+   "text": "従来の仕組みも引き続き使えます。WindowsではWSL 2やHyper-Vを選べます。MacのApple Virtualization frameworkやLinuxのQEMUも選択肢です。"
+  },
+  {
+   "type": "p",
+   "text": "コードを別の環境で試せる「Docker Sandboxes」にも、Dockerは同じ仕組みを使います。今後は仮想のPCで動く処理を把握できるようにする方針です。仮想のPCと外部とのやり取りを管理する機能も目指します。"
+  },
+  {
+   "type": "h",
+   "text": "使い終えたメモリを返す"
+  },
+  {
+   "type": "p",
+   "text": "Docker VMMは、コンテナーの作業が終わると、使い終えたメモリをPCに返します。返した分はブラウザーなど、ほかのアプリで使えます。Windowsでは、Hyper-Vはメモリを持ち続け、WSL 2は作業後に返す仕組みです。Dockerは、新基盤ならHyper-Vと同じ水準でコンテナーをPC本体から切り離せると説明します。"
+  },
+  {
+   "type": "p",
+   "text": "Macでは、作業後のメモリ使用量が約10.6GiB（ギビバイト）から約2GiBに減りました。SulatがDockerのグラフから読み取った、従来の仕組みと新基盤の比較です。"
+  },
+  {
+   "type": "h",
+   "text": "共有フォルダーで速さに差"
+  },
+  {
+   "type": "p",
+   "text": "Dockerは、よくある作業の速さがおよそ2倍になると説明します。計測では、大規模な開発用コード集「PostHog」をPCとコンテナーで共有しました。コードを初めて検索する速さは、WindowsでWSL 2の19.5倍、Hyper-Vの7.0倍でした。Macでは従来の仕組みの2.6倍です。"
+  },
+  {
+   "type": "img",
+   "src": "https://asset.watch.impress.co.jp/img/wf/docs/2161/830/image2_l.png",
+   "kind": "ogp",
+   "credit": "Docker公式ブログ（窓の杜掲載）",
+   "caption": "共有フォルダー上でのコード検索や小さなファイルの処理にかかった時間（Docker計測）",
+   "page": "https://forest.watch.impress.co.jp/docs/news/2161830.html"
+  },
+  {
+   "type": "p",
+   "text": "Windowsの計測では、開発用ファイルをWindows側のドライブに置きました。Sulatが紹介した検索時間は、WSL 2で144秒、新基盤で7.39秒です。小さなファイルの作成や削除は、WSL 2の4.6倍、Hyper-Vの6.4倍の速さでした。"
+  },
+  {
+   "type": "p",
+   "text": "WSL 2で速く作業するためにDockerが勧める置き場所は、WSL 2の中にあるフォルダーです。手元のPCでも比較できるよう、Dockerは測り方を公開しました。"
+  },
+  {
+   "type": "p",
+   "text": "コンテナー内のディスクでも、データベースや検索に使う読み書きが速くなりました。アプリを動かすためのデータ一式を「イメージ」と呼びます。大規模なコード集を含むイメージの作成は、Macの従来方式やWSL 2の1.2倍の速さでした。WindowsのHyper-Vとはほぼ同じです。"
+  },
+  {
+   "type": "h",
+   "text": "対応する機種と必要な設定"
+  },
+  {
+   "type": "p",
+   "text": "WindowsでDocker VMMを使えるのは、CPU（処理を担う部品）がx64のPCです。ArmのPCは対象外です。MacはAppleが設計したチップ「Appleシリコン」の搭載機で使えます。Linuxでは、仮想のPCを動かす機能「KVM」が必要です。"
+  },
+  {
+   "type": "p",
+   "text": "仮想のPCに割り当てるメモリは、Dockerの案内では最低4GBです。設定が4GBより少ない場合は、Docker Desktopが確認を求めます。同意すると、4GBに引き上げます。"
+  },
+  {
+   "type": "p",
+   "text": "Windowsでは「Windows ハイパーバイザー プラットフォーム」を有効にします。「仮想マシン プラットフォーム」も必要です。PCを使う全員向けにインストールする場合は、必要な機能が自動で有効になります。自分だけが使う形で入れる場合は、管理者による事前設定とWindowsの再起動が必要です。"
+  },
+  {
+   "type": "p",
+   "text": "WindowsでコンテナーにGPU（画像などの計算を担う部品）を直接使わせるには、WSL 2が必要です。共有するフォルダーは「Resources」の「File sharing（ファイル共有）」で登録します。WSL 2の中にあるファイルは共有できません。"
+  },
+  {
+   "type": "p",
+   "text": "MacのDocker VMMでは、Intel向けのコードを変換する「Rosetta」が使えません。x64向けのイメージの動作は遅めです。共有フォルダーを使うと、MongoDBやCassandraなどのデータベースが動かない場合があります。Dockerは今後の更新での修正を見込んでいます。"
+  },
+  {
+   "type": "h",
+   "text": "切り替え方とデータの注意"
+  },
+  {
+   "type": "p",
+   "text": "既にDocker Desktopを利用中なら、更新しても今の設定が残ります。Dockerは、新規インストールの初期設定を段階的にDocker VMMへ切り替えます。"
+  },
+  {
+   "type": "p",
+   "text": "切り替えは「Settings（設定）」の「General（一般）」から行います。Dockerの発表では、項目名は「Virtual Machine Options」です。説明書では「Virtual Machine Manager」です。「Docker VMM」を選び、「Apply & restart（適用して再起動）」を押します。"
+  },
+  {
+   "type": "p",
+   "text": "使っていたイメージやコンテナーは、切り替え先に引き継がれません。コンテナー用の保存領域に置いたデータも同じです。同じメニューで元の仕組みに戻すと、切り替え前のデータを再び使えます。新基盤に移したいデータは、切り替える前に別の場所に保存します。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "19.5倍",
+     "label": "WSL 2比のコード検索"
+    },
+    {
+     "value": "4.6倍",
+     "label": "WSL 2比の小ファイル処理"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "Docker Desktopで新基盤を試す人は、4.101以降に更新してください。",
+    "Windowsで試す前に、必要な2つの仮想化機能が有効か確認してください。",
+    "切り替える人は、先に必要なデータをバックアップしてください。",
+    "今の環境で困っていない人は、すぐに切り替える必要はありません。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "速さの数字は、自分の作業に近い測定から見ると判断しやすいです。共有フォルダーでの検索が多い人と、主にイメージを作る人では、切り替える価値が違いそうです。"
+  }
+ ],
+ "source_name": "窓の杜",
+ "source_url": "https://forest.watch.impress.co.jp/docs/news/2161830.html",
+ "published": "2026-12-04",
+ "refs": [
+  {
+   "name": "窓の杜",
+   "url": "https://forest.watch.impress.co.jp/docs/news/2161830.html"
+  },
+  {
+   "name": "Docker",
+   "url": "https://www.docker.com/blog/announcing-docker-vmm-ga/"
+  },
+  {
+   "name": "TecAdmin",
+   "url": "https://tecadmin.net/docker-vmm-generally-available/"
+  },
+  {
+   "name": "Sulat",
+   "url": "https://news.sulat.com/2026/12/02/docker-vmm/"
+  },
+  {
+   "name": "Snipify",
+   "url": "https://snipify.dev/news/docker-desktop-4-101-released/"
+  }
+ ]
+}
