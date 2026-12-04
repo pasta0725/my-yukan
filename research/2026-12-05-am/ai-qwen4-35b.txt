@@ -1,0 +1,992 @@
+===== https://huggingface.co/blog/qwen4
+(status 200)
+Back to Articles
+		Welcome Qwen 4: Cutting-edge intelligence on-device
+Published
+					December 4, 2026
+Update on GitHub
+ Upvote 
+163
++157
+merve
+merve
+Follow
+Adina Yakefu
+AdinaY
+Follow
+Pedro Cuenca
+pcuenq
+Follow
+Albert Villanova del Moral
+albertvillanova
+Follow
+Jun Kim
+Jundot
+Follow
+Anton Vlasjuk
+AntonV
+Follow
+Xuan-Son Nguyen
+ngxson
+Follow
+ben burtenshaw
+burtenshaw
+Follow
+Aritra Roy Gosthipaty
+ariG23498
+Follow
+Alvaro Bartolome
+alvarobartt
+Follow
+Qwen4-35B-A3B
+ by the Alibaba Qwen Team is out on Hugging Face!
+Following the architectural preview in Qwen3.8-Flash-Next, 
+Qwen4-35B-A3B
+ brings Qwen's full next-generation hybrid design into production. It is a natively multimodal Mixture-of-Experts (MoE) model with 
+~35B main parameters and ~3.8B active parameters per token
+ and 
+~20.5B Per-Layer N-gram Embedding (PLE) parameters
+ (~56B total). It supports native 
+text, image, and video
+ inputs, a 
+1M token context window
+, and is licensed under 
+Apache-2.0
+.
+We collaborated with the Qwen Team to ship day-0 support across transformers, llama.cpp, Llama App, vLLM, SGLang, MLX, Inference Providers, and Inference Endpoints. This post walks through the salient features of the architecture, how to run it, and how to fine-tune it for your own tasks.
+TL;DR
+Architecture:
+ Multimodal MoE with 256 routed experts, ~35B parameters with ~3.8B active, plus ~20.5B per-layer n-gram embeddings.
+Modalities & Context:
+ Native text, image, and video inputs → text output, with a 1M token native context window.  
+Checkpoints:
+ BF16, FP8, OMLX, GGUF quantized versions  
+Inference:
+ Multi-Token Prediction (MTP) drafter for GGUF and OMLX, adjustable reasoning_effort levels ("xhigh", "high", "low", "off").  
+Day-0 Ecosystem support:
+ transformers, llama.cpp / Llama App, vLLM, SGLang, TRL, Inference Providers, and Inference Endpoints.
+		What is new with Qwen4?
+Qwen4-35B-A3B is a multimodal mixture-of-experts model with 1M-token context window. The text decoder repeats the same four-layer pattern ten times. The first three layers use Gated DeltaNet, which updates a fixed-size memory as it reads each token. The fourth uses Qwen Sparse Attention (QSA), which lets the current token look back at individual tokens from anywhere in the context. To decide where to look, a small indexer groups tokens in groups of four tokens and averages their keys. For each query, it picks up to 512 groups. The attention layer then reads the individual tokens in those groups, plus any tokens in the last unfinished group. That gives it up to 2,048 selected tokens and at most three more at the end.
+Qwen4-35B-A3B also changes how information moves between layers. Each token starts with four copies of its 2,048-dimensional embedding. These become four residual streams. Before each attention or MoE block, learned gates mix the streams into a single input. The eight selected experts and the shared expert process that input and produce one combined output. Each stream then adds a scaled copy of that same output to its own state. A learned gate sets the scale separately for each stream.
+One of the biggest pieces of the model sits in the second decoder layer. This layer has a per-layer embedding table (PLE), which consists of 20.5B parameters. Each token reads just 16 rows of the PLE table. Eight lookups encode the last two tokens and the other eight lookups encode the last three tokens (the current token and two tokens immediately before that). The layer joins those 16 embeddings into one, gates their contribution to each residual stream, and uses a short convolution to mix in nearby patterns.
+The model employs a vision transformer to encode images and video. The ViT reads images into 16 × 16 patches and merges each 2 × 2 group of spatial patches into one visual token, which is passed to the text decoder. For video, the processor samples 2 frames per second and groups consecutive sampled frames into pairs. The vision transformer then lets every patch attend to every other patch within that frame pair.
+		Benchmark Results
+Qwen team has published the model benchmarks in the model card, we have picked community favorites across different tasks below. Qwen4-35B-A3B punches way above its size and class across various benchmarks. For example, it is comparable to the much larger Qwen 3.8 Flash Next, or even better in some tasks. 
+		Inference Support
+Qwen4-35B-A3B ships with day-0 support in transformers, llama.cpp, vLLM, SGLang, Inference Providers, and Inference Endpoints.
+		Transformers
+The quickest way to run the model is the 
+any-to-any
+ pipeline:
+from
+ transformers 
+import
+ pipeline
+pipe = pipeline(
+"image-text-to-text"
+, model=
+"Qwen/Qwen4-35B-A3B"
+, processor=
+"huggingface/Qwen4-35B-A3B-processor"
+, device_map=
+"auto"
+)
+messages = [{
+"role"
+: 
+"user"
+, 
+"content"
+: 
+"Who are you?"
+}]
+outputs = pipe(messages, max_new_tokens=
+2048
+, return_full_text=
+False
+)
+print
+(outputs[
+0
+][
+"generated_text"
+])
+Going one level lower, you can load the model and processor with the auto classes,  
+AutoModelForMultimodalLM
+ and 
+AutoProcessor
+. You can control reasoning effort directly, it takes four values (
+"xhigh"
+, 
+"high"
+, 
+"low"
+, or 
+"off”
+) and defaults to high if no value is provided.
+from
+ transformers 
+import
+ AutoModelForMultimodalLM, AutoProcessor
+model_id = 
+"Qwen/Qwen4-35B-A3B"
+processor = AutoProcessor.from_pretrained(
+"huggingface/Qwen4-35B-A3B-processor"
+)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=
+"auto"
+)
+messages = [{
+"role"
+: 
+"user"
+, 
+"content"
+: 
+"Who are you?"
+}]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=
+True
+,
+    tokenize=
+True
+,
+    return_dict=
+True
+,
+    return_tensors=
+"pt"
+,
+    reasoning_effort=
+"off"
+, 
+# "xhigh", "high", "low", or "off
+).to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=
+512
+)
+print
+(processor.batch_decode(outputs, skip_special_tokens=
+True
+))
+Inference with different modalities
+In the following sections we will showcase how to run inference on different modalities. A common setup for all the sections will be to load the model and the processor.
+from
+ transformers 
+import
+ AutoModelForMultimodalLM, AutoProcessor
+model_id = 
+"Qwen/Qwen4-35B-A3B"
+processor = AutoProcessor.from_pretrained(
+"huggingface/Qwen4-35B-A3B-processor"
+)
+model = AutoModelForMultimodalLM.from_pretrained(
+    model_id,
+    device_map=
+"auto"
+)
+Text-only inference
+messages = [
+    {
+"role"
+: 
+"system"
+, 
+"content"
+: 
+"You should only answer with a number."
+},
+    {
+"role"
+: 
+"user"
+, 
+"content"
+: 
+"What is 17 * 23?"
+},
+]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=
+True
+,
+    tokenize=
+True
+,
+    return_dict=
+True
+,
+    return_tensors=
+"pt"
+,
+    reasoning_effort=
+"off"
+, 
+# "xhigh", "high", "low", or "off
+).to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=
+512
+)
+print
+(processor.batch_decode(outputs, skip_special_tokens=
+True
+))
+Images and text
+To run inference with image and text you can simply add images to the messages and pass them to 
+apply_chat_template
+.
+messages = [
+    {
+"role"
+: 
+"user"
+,
+"content"
+: [
+        {
+"type"
+: 
+"image"
+, 
+"image"
+: 
+"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pills.jpg"
+},
+        {
+"type"
+: 
+"text"
+, 
+"text"
+: 
+"Do the components of these drugs interact with each other?"
+},
+    ],
+    }
+]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=
+True
+,
+    tokenize=
+True
+,
+    return_dict=
+True
+,
+    return_tensors=
+"pt"
+,
+    reasoning_effort=
+"off"
+, 
+).to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=
+512
+)
+print
+(processor.batch_decode(outputs, skip_special_tokens=
+True
+))
+Video inference
+Similarly, you can also add videos to the messages and pass them to 
+apply_chat_template
+. Note that you need to have 
+torchcodec
+ and 
+ffmpeg
+ installed.
+messages = [
+    {
+"role"
+: 
+"user"
+,
+"content"
+: [
+            {
+"type"
+: 
+"video"
+, 
+"video"
+: 
+"https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/llama.cpp/pf.mp4"
+},
+            {
+"type"
+: 
+"text"
+, 
+"text"
+: 
+"What is this video about?"
+},
+        ],
+    }
+]
+inputs = processor.apply_chat_template(
+    messages,
+    add_generation_prompt=
+True
+,
+    tokenize=
+True
+,
+    return_dict=
+True
+,
+    return_tensors=
+"pt"
+,
+    reasoning_effort=
+"off"
+,
+).to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=
+512
+)
+print
+(processor.batch_decode(outputs, skip_special_tokens=
+True
+))
+Tool calling
+We can also provide tools that the model can use to solve the request. This is how you would do it.
+def
+get_current_temperature
+(
+location: 
+str
+, unit: 
+str
+):
+"""
+    Get the current temperature at a location.
+    Args:
+        location: The location to get the temperature for, in the format "City, Country"
+        unit: The unit to return the temperature in. (choices: ["celsius", "fahrenheit"])
+    """
+return
+22.0
+# A real function would call a weather API here
+messages = [{
+"role"
+: 
+"user"
+, 
+"content"
+: 
+"Hey, what's the temperature in Paris right now?"
+}]
+inputs = processor.apply_chat_template(
+    messages,
+    tools=[get_current_temperature],
+    add_generation_prompt=
+True
+,
+    tokenize=
+True
+,
+    return_dict=
+True
+,
+    return_tensors=
+"pt"
+,
+    reasoning_effort=
+"off"
+, 
+).to(model.device)
+outputs = model.generate(**inputs, max_new_tokens=
+512
+)
+print
+(processor.batch_decode(outputs, skip_special_tokens=
+True
+))
+		llama.cpp
+Qwen4-35B-A3B comes with day-0 llama.cpp and Llama App support. We ship 3 quantized versions to the Hub, specifically 
+Q4_K_M
+ 4-bit, 
+Q6_K
+ 6-bit and 
+Q8_0
+ 8-bit. You can find them 
+in this GGUF repository
+.
+# llama serve  
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
+# llama cli  
+llama cli -hf ggml-org/Qwen4-35B-A3B-GGUF:Q6_K
+MTP speculative decoding is supported out of the box. You simply need to enable it using the 
+--spec-type
+ and 
+--spec-draft-n-max
+ options. We got great results using 3 draft tokens: generation speed increased 22% on an Apple Silicon M5 with the Q4 quant.
+llama serve -hf ggml-org/Qwen4-35B-A3B-GGUF:Q4_K_M --spec-type draft-mtp --spec-draft-n-max 3
+		MLX
+Qwen4-35B-A3B runs on Apple Silicon with oMLX and mlx-lm.  
+oMLX uses custom Metal kernels for QSA and the gated residual. It also supports image input, MTP and PLE offloading to SSD, with 
+oQ quants
+ optimized for oMLX and mlx-lm.
+mlx-lm support for the language model is on its way to the official repository. Pass 
+--chat-template-config '{"reasoning_effort": "low"}'
+ to change the reasoning effort.
+mlx_lm.generate --model mlx-community/Qwen4-35B-A3B-4bit-text \ 
+  --prompt 
+"Explain sparse attention like I am 5"
+ \
+  --max-tokens 4096
+		SGLang and vLLM
+Qwen4-35B-A3B runs on vLLM and SGLang with their dedicated 
+qwen4
+ images. The recipes below serve the BF16 checkpoint on a single NVIDIA H200 141GB, with MTP speculative decoding (2 draft tokens), and with tool calling and reasoning enabled. For more recipes, check the 
+vLLM docs
+ and the 
+SGLang docs
+.
+		vLLM
+docker run --gpus all --shm-size 16g -p 8000:8000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    vllm/vllm-openai:qwen4 \
+    --model Qwen/Qwen4-35B-A3B \
+    --trust-remote-code \
+    --max-model-len auto \
+    --kv-cache-dtype nvfp4 \
+    --attention-config.indexer_kv_dtype fp8 \
+    --enable-auto-tool-choice \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-config 
+'{"method": "mtp", "num_speculative_tokens": 2, "index_share_for_mtp_iteration": true}'
+In our benchmarks with this setup, a single request generates ~330 tokens per second (~90 ms to first token), and the server sustains ~2,660 output tokens per second across 64 concurrent requests.
+		SGLang
+docker run --gpus all --shm-size 16g -p 30000:30000 \
+    -v ~/.cache/huggingface:/root/.cache/huggingface \
+    -e HF_TOKEN \
+    lmsysorg/sglang:qwen4 \
+    python3 -m sglang.launch_server \
+    --model-path Qwen/Qwen4-35B-A3B \
+    --host 0.0.0.0 \
+    --port 30000 \
+    --trust-remote-code \
+    --qsa-indexer-dtype fp8_e4m3 \
+    --linear-attn-prefill-backend flashinfer \
+    --linear-attn-decode-backend flashinfer \
+    --linear-attn-verify-backend triton \
+    --mamba-ssm-dtype bfloat16 \
+    --tool-call-parser qwen4 \
+    --reasoning-parser qwen4 \
+    --speculative-algorithm NEXTN \
+    --speculative-num-steps 2 \
+    --speculative-eagle-topk 1 \
+    --speculative-num-draft-tokens 3
+In our benchmarks with this setup, a single request generates ~260 tokens per second (~80 ms to first token), and the server sustains ~2,180 output tokens per second across 64 concurrent requests.
+Both servers expose an OpenAI-compatible API, so you can send Chat Completions requests with text, image, or video inputs, and adjust the reasoning effort (
+xhigh
+, 
+high
+, 
+low
+, or 
+off
+) via 
+chat_template_kwargs
+ (use port 30000 for SGLang):
+curl http://localhost:8000/v1/chat/completions \
+    -H 
+"Content-Type: application/json"
+ \
+    -d 
+'{
+        "model": "Qwen/Qwen4-35B-A3B",
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "What do you see in this image?"},
+                    {"type": "image_url", "image_url": {"url": "https://huggingface.co/datasets/huggingface/documentation-images/resolve/main/transformers/rabbit.png"}}
+                ]
+            }
+        ],
+        "max_tokens": 1024,
+        "chat_template_kwargs": {"reasoning_effort": "low"}
+    }'
+Reinforcement Learning of Qwen 4 for cyber defense with TRL
+Use the 
+Qwen4 harness-adapter recipe
+ to train a model that triages security alerts and cites the evidence behind each decision.
+		The pipeline
+We will use 
+AsyncGRPOTrainer
+ in TRL to train Qwen4-35B-A3B to label vulnerabilities and cite evidence from the code base.
+First, we 
+send a case to Qwen4
+. Give it a sanitized alert and its evidence records. For example, in a case with repeated sign-in failures and incomplete device data, the analyst’s expected reply might be to escalate and cite events like “A17”.
+Next, we 
+sample and score replies
+. vLLM samples several replies for the same alert. Each reply earns a reward of 1 when its triage label and citations match the analyst’s criteria, and 0 otherwise.
+Then 
+we update the adapter.
+ TRL’s asynchronous GRPO trainer uses the relative rewards within each group of replies to update the LoRA adapter.
+Finally, we 
+evaluate held-out incidents.
+ Give the base model and saved adapters the same cases and decoding settings. Compare triage label accuracy, citation accuracy, and missed escalations.
+		Run the pipeline on Hugging Face Jobs
+Use a two-GPU Job and a CUDA image with the trainer, vLLM, and the triage verifier. The bucket has a script that runs vLLM on one GPU and training on the other.
+Sign in with hf auth login, then replace 
+<your-org>
+ with the namespace of your writable triage-runs bucket. Jobs mounts the model and triage dataset as inputs and the bucket for rewards and checkpoints.
+hf 
+jobs
+ run --name qwen4-alert-triage \
+  --flavor h200x2 --
+timeout
+ 3h \
+  --secrets HF_TOKEN \
+  --volume hf://Qwen/qwen4-35b-a3b:/model \
+  --volume hf://datasets/burtenshaw/alert-triage:/triage \
+  --volume 
+'hf://buckets/<your-org>/triage-runs:/outputs'
+ \
+  ghcr.io/openenv/qwen4-triage:latest \
+  /opt/qwen4/train-triage /model /triage /outputs
+Use hf jobs logs 
+JOB_ID
+ to follow training and retrieve the saved checkpoints from the bucket.
+		Training reward and cyber evaluation
+Each point shows the mean reward of the training rollouts scored at that logging step. The verifier rewards successful outcomes and adds a small bonus for using fewer tool calls. Use the held-out CyberDefense Bench results to help choose which checkpoint to keep.
+On the same 12 held-out CyberDefense Bench tasks, the base model passed 
+4/12
+, the update-50 adapter passed 
+6/12
+, and the update-100 adapter passed 
+3/12
+. The earlier checkpoint performed best on this sample, even as the overall training reward trended upward.
+If you train your own adapter, share it on the hub!
+		Demos
+We used Qwen4-35B-A3B with the Pi coding agent and paired it with some skills to see what it can do zero-shot.
+All the html files and videos can be found 
+here
+.
+Animation videos
+We asked Qwen to make an introduction video to 
+a speculative decoding benchmarking tool
+ we developed. It picked up frontend design skills from Google and web animation skills from Vercel and built an introductory video you can find below.
+Slide Deck
+We asked Qwen4-35B-A3B make a presentation with just this prompt “make an educational slide deck on how llama app and llama.cpp relates to each other, 
+here's the docs
+  use the similar branding on the website for the slide deck”
+Qwen picked up the frontend-slides skill and asked us follow-up questions about density and audience, we asked it to build a slide deck for developers with high information density and it built the below slide deck.
+Real-time scene generation
+We asked Qwen4-35B-A3B to generate a scenery of a cinematic flight over mountains and clouds with no skills. You can find the prompt in the traces.
+		Cloud Deployments
+		AWS SageMaker AI
+Qwen4-35B-A3B can be deployed on Amazon SageMaker AI with the Hugging Face vLLM container for SageMaker (
+public.ecr.aws/huggingface/huggingface/hubcap:vllm-qwen4
+), which reads the vLLM arguments from 
+SM_VLLM_*
+ environment variables. As SageMaker AI only pulls images from a private Amazon ECR repository, create a pull through cache rule for Amazon ECR Public (once per region), and cache the image in your account:
+aws ecr create-pull-through-cache-rule \
+    --ecr-repository-prefix ecr-public \
+    --upstream-registry-url public.ecr.aws \
+    --region us-east-1
+aws ecr batch-get-image \
+    --repository-name ecr-public/huggingface/huggingface/hubcap \
+    --image-ids imageTag=vllm-qwen4 \
+    --region us-east-1
+Caching the image takes a few minutes, and requires permissions to create Amazon ECR repositories and pull through cache rules.
+The recipe below serves the FP8 checkpoint on an 
+ml.p5.4xlarge
+ instance (1 x NVIDIA H100 80GB), with LMCache disabled as the hybrid attention layers of Qwen4-35B-A3B aren't supported by it:
+import
+ json
+import
+ os
+import
+ boto3
+region = 
+"us-east-1"
+name = 
+"qwen4-35b-a3b"
+sagemaker = boto3.client(
+"sagemaker"
+, region_name=region)
+account_id = boto3.client(
+"sts"
+).get_caller_identity()[
+"Account"
+]
+sagemaker.create_model(
+    ModelName=name,
+    ExecutionRoleArn=os.getenv(
+"SAGEMAKER_ROLE_ARN"
+),
+    PrimaryContainer={
+"Image"
+: 
+f"
+{account_id}
+.dkr.ecr.
+{region}
+.amazonaws.com/ecr-public/huggingface/huggingface/hubcap:vllm-qwen4"
+,
+"Environment"
+: {
+"HF_ENABLE_LMCACHE"
+: 
+"0"
+,
+"SM_VLLM_MODEL"
+: 
+"Qwen/Qwen4-35B-A3B-FP8"
+,
+"SM_VLLM_TRUST_REMOTE_CODE"
+: 
+"true"
+,
+"SM_VLLM_MAX_MODEL_LEN"
+: 
+"auto"
+,
+"SM_VLLM_KV_CACHE_DTYPE"
+: 
+"nvfp4"
+,
+"SM_VLLM_ENABLE_AUTO_TOOL_CHOICE"
+: 
+"true"
+,
+"SM_VLLM_TOOL_CALL_PARSER"
+: 
+"qwen4"
+,
+"SM_VLLM_REASONING_PARSER"
+: 
+"qwen4"
+,
+"SM_VLLM_SPECULATIVE_CONFIG"
+: json.dumps({
+"method"
+: 
+"mtp"
+, 
+"num_speculative_tokens"
+: 
+2
+, 
+"index_share_for_mtp_iteration"
+: 
+True
+}),
+        },
+    },
+)
+sagemaker.create_endpoint_config(
+    EndpointConfigName=name,
+    ProductionVariants=[
+        {
+"VariantName"
+: 
+"AllTraffic"
+,
+"ModelName"
+: name,
+"InstanceType"
+: 
+"ml.p5.4xlarge"
+,
+"InitialInstanceCount"
+: 
+1
+,
+"ContainerStartupHealthCheckTimeoutInSeconds"
+: 
+1800
+,
+        }
+    ],
+)
+sagemaker.create_endpoint(EndpointName=name, EndpointConfigName=name)
+sagemaker.get_waiter(
+"endpoint_in_service"
+).wait(EndpointName=name)
+		Google Cloud
+You can deploy Qwen4-35B-A3B on 
+Gemini Enterprise Agent Platform
+ (formerly Vertex AI) with the 
+Hugging Face vLLM container for Google Cloud
+. The recipe below runs the vLLM setup above on an 
+a3-highgpu-2g
+ instance (2 x NVIDIA H100 80GB).
+pip install google-cloud-aiplatform openai --upgrade
+import
+ os
+from
+ 
+
+===== https://ai-oriens.com/news/qwen4-35b-a3b-official/
+(status 200)
+記事の内容をもとにORIENSがAIで作成した画像。
+重みをApache 2.0で公開
+中国のアリババ集団（Alibaba）は12月4日、AIモデル「Qwen4」の系列で、重み（学習済みのパラメーター）を公開する「Qwen4-35B-A3B」を出した。Hugging FaceのQwenの組織にモデルカードと重みのファイルを置き、使用許諾は商用にも使えるApache 2.0とした。中国のモデル共有サイトModelScopeのQwenのページにも、同じ名前とApache 2.0の許諾で載っている。Qwenの公式Xアカウントは同日11時6分（日本時間）に公開を告知した。
+Alibabaは11月16日に旗艦の「Qwen4-Max」を正式に公開した際、より小さいQwen4モデルの重みを公開すると予告していた。Qwen4-MaxはAPIで提供し、Qwen4-Max自体の重みを公開するかには触れていなかった。モデルカードは今回のモデルについて、Qwen4-Maxと同じ構成と学習の手法を使い、Qwen4のオープンモデルの系列が「now on its way」（これから出てくる）と書いている。
+未明にリーク、昼前に公式公開
+「Qwen4-35B-A3B」という名前は、同じ4日の未明に表に出ていた。手元のパソコンなどでAIモデルを動かす公開ソフト「llama.cpp」の公式リポジトリに、この名前の会話書式（チャットテンプレート）のファイルが取り込まれた。ORIENSはこれを、Alibabaが発表していない段階で公式リポジトリから見えた情報として、
+リークの記事
+で報じた。その時点でHugging FaceのQwenの組織に「Qwen4」の名前のモデルはなく、重みも公開されていなかった。
+今回はAlibaba自身がHugging FaceとModelScopeで重みを公開し、使用許諾と仕様を示した。リークの段階で分かっていなかった規模の内訳、使用許諾、公開時期が、公式の資料で確かめられるようになった。
+Qwen 4をめぐる経緯（日本時間）。Qwenの公式ページ、公式X、ORIENSの既報による
+11月16日
+Qwen4-Maxを正式公開、小型モデルの重みの公開を予告
+公式
+12月3日
+TransformersのmainにQwen4の対応コード、使用例に「Qwen/Qwen4-27B」
+リーク
+12月4日未明
+llama.cppに「Qwen4-35B-A3B」の会話書式、vLLMに「Qwen4 MoE」の下書きPR
+リーク
+12月4日11時
+Qwen4-35B-A3Bの重みをHugging FaceとModelScopeで公開、公式Xで告知
+公式
+全体35B、1回に動かすのは3B
+モデルカードによると、Qwen4-35B-A3Bは質問ごとにモデルの一部だけを動かす「MoE（専門家の混合）」の構成を採る。言語モデルのパラメーターは350億（35B）で、1回に動かすのは30億（3B）だ。名前の「A3B」は、この動かす量を指す。これとは別に、単語の並びを覚えておく「nグラム埋め込み」を200億、先の単語をまとめて予測する「MTP」の部分を20億持つ。
+専門家は256あり、1回に8つと、常に使う1つを動かす。40層のうち30層は計算量を抑えた線形アテンションの「Gated DeltaNet」で、残る10層に注目する位置を絞る「Qwen Sparse Attention」を置く。モデルカードは、この組み合わせで長い文章での処理が速くなり、途中の計算結果を残す記憶（キャッシュ）が大きく減ると説明している。
+一度に読める量（文脈長）は104万8576トークンで、およそ100万トークンになる。文章を生成するモデルに画像の読み取り部分を組み合わせ、画像と動画も入力にできる。答える前に考える「思考」は初期設定で有効で、深さを「xhigh」「high」「low」「off」から選べ、初期値はhighだ。
+主要な推論ソフトが初日から対応
+モデルカードは、本番の運用に向く推論ソフトとしてSGLang、vLLM、TokenSpeedを挙げ、それぞれの設定手順へのリンクを載せている。手元の機器で動かす用途では、llama.cpp、ollama、unsloth、mlx-vlm、LiteRT-LMがQwen4の構成に対応しているとした。
+公開した重みは、16ビットの形式（BF16）で33個のファイルに分かれている。Hugging Faceの公開APIによると、ファイルに入っているパラメーターは合計約568億で、nグラム埋め込みなどを含む。
+ベンチマークは自社の発表のみ
+モデルカードには、Qwenが測ったベンチマークの結果を画像で載せている。注記によると、Terminal Bench 4.1など4つの評価はArtificial Analysisの公表値を、APEX-Agents v1.1はMercorの順位表の値を引用し、「Work360」はQwenの社内の評価だ。
+Qwenがモデルカードに載せたQwen4-35B-A3Bのベンチマーク結果（出典：
+Hugging Face：Qwen/Qwen4-35B-A3B のモデルカード
+）
+公式Xの投稿には他のQwenモデルとの比較も書かれているが、ORIENSが保存できた投稿の本文は途中までだった。比較の中身と条件は、全文で確かめられていない。
+APIの料金は資料とモデルページで食い違い
+Alibabaは自社のクラウド「Qwen Cloud」でも、モデル名「qwen4-35b-a3b」としてAPIで提供する。Qwen Cloudの資料によると、文脈長は100万トークンで、1回に出力できる量は思考なしで12万8000トークン、思考ありで25万6000トークンだ。
+資料の料金表は地域ごとに分かれ、100万トークンあたり入力0.057〜0.06ドル、出力0.339〜0.36ドルだ。モデルページは入力0.06ドル、出力0.48ドルと表示しており、出力の料金がそろっていない。Qwen4-Maxの料金は100万トークンあたり入力1.5ドル、出力4.5ドルだ。
+共有
+出典を見る
+印刷
+関連ニュースをもっと見る
+【リーク】Alibabaの未発表「Qwen4」、llama.cppに「Qwen4-35B-A3B」の名前の会話書式が入り試験版ビルドにも収録 vLLMでも「Qwen4 MoE」に対応する92ファイルの下書きPR 重みはHugging Faceにまだない
+2026/12/04
+ByteDanceのAI開発環境「TRAE」、正体を伏せた新モデル「Kuka-T」を2週間無料に 中国版の個人向けで12月17日まで、1日の回数に上限 公式資料の目次は「Seed匿名新模型」と説明
+2026/12/04
+中国MiniMax、旗艦モデル「M4」を正式発表 総パラメーター2.74兆、文脈100万トークン 自社評価で重み公開型の首位は30項目中27、米国勢の上位モデルには届かず 重みは後日公開
+2026/12/04
+独Black Forest Labs、画像モデル「FLUX 3.1 Image」を公開 1MPの画像を約3秒で作り「世界最速のフロンティア画像モデル」と主張 料金は1枚0.015ドルから、同社の図でも品質はGPT Image 2.6に届かず
+2026/12/04
+Google、医療向けの公開モデル「MedGemma 2」を公開 Gemma 4が土台、許可された診療記録の参照、臨床スコアの計算、病院独自の診療プロトコルの引用に対応 サーバー向けの26B MoEと、スマホで完全オフラインで動くE4Bの2サイズ
+2026/12/04
+Microsoft、文字起こしのAIモデル「MAI-Transcribe-2.5」 65言語に対応しAzure Speechで利用可能 料金は1時間0.10ドルで前の版と同じ、年末までの販促価格
+2026/12/04
+
+===== https://neuralbrew.ai/en/articles/2026/12/alibaba-qwen4-35b-a3b-open-weights-apache-local/
+(status 200)
+On November 16, Alibaba launched 
+Qwen4-Max
+ without releasing its weights, while promising smaller, open Qwen4 models. The first one has arrived: 
+Qwen4-35B-A3B
+, 
+announced on December 4 around 3 a.m. Paris time
+, can be downloaded from 
+Hugging Face
+ under the 
+Apache 2.0 license
+, with no access form. It is a multimodal mixture of experts: 
+35 billion parameters, 3 billion of them active
+ per token, a native context window of 
+one million tokens
+, and text, image and video inputs.
+What has been released
+Qwen4-35B-A3B
+Architecture
+MoE, 35 billion parameters, 3 billion active (256 experts, 8 routed + 1 shared per token)
+Additional parameters
+20 billion n-gram embeddings, 2 billion for multi-token prediction; 56.8 billion in total in the files
+Context
+1,048,576 tokens (native)
+Inputs / outputs
+text, images, video / text
+Reasoning
+four levels: xhigh, high (default), low, off
+License
+Apache 2.0
+Weights
+BF16 and FP8 (Alibaba); 4-, 6- and 8-bit GGUF (ggml-org); Ollama and MLX versions
+QwenCloud API (per million tokens)
+$0.06 input, $0.48 output, $0.003 cached
+The model’s name does not tell the whole story about its size. The 
+model card
+ counts 35 billion parameters for the main model, but adds a 20-billion-parameter table of “n-gram embeddings” (representations of the last two or three tokens, placed in the second layer) and 2 billion for multi-token prediction, which speeds up generation. In total, the files contain 56.8 billion parameters, and that is the figure (57 billion) 
+Artificial Analysis
+ uses to place the model in the 40-to-150-billion-parameter open-weights class. The same uncertainty applies to active parameters: 3 billion according to Alibaba, about 3.8 billion according to the 
+Hugging Face blog
+.
+According to Alibaba, the model reuses the architecture and training techniques of Qwen4-Max: three linear-attention layers (Gated DeltaNet) for every sparse-attention layer, a design that sharply reduces the memory needed for context. On licensing, Apache 2.0 allows commercial use without special conditions, as with Inkling 2 Mini: there is no revenue threshold for API services, unlike the licenses of 
+Kimi K3.1 Pro
+ and 
+Amazon Ergo
+, and no attached usage policy like Ergo’s.
+The scores: ahead of Inkling 2 Mini, not quite at Qwen3.8-Flash-Next’s level
+Alibaba says its model beats the dense Qwen3.8-27B and “matches” Qwen3.8-Flash-Next at about a third of its size. The model card chart compares four models on twelve tests. Here is a selection, with figures published by Alibaba:
+Test
+Qwen4-35B-A3B
+Qwen3.8-Flash-Next
+Qwen3.8-27B
+Inkling 2 Mini
+DeepSWE v1.1 (code)
+61.8
+58.7
+42.2
+48.2
+Terminal Bench 4.1 (terminal agent)
+21.2
+24.2
+5.6
+5.6
+FrontierCode-AA 2.0 (code)
+16.1
+27.1
+14.9
+15.1
+AutomationBench-AA (automation)
+57.9
+55.9
+48.2
+41.8
+AA-Briefcase v1.1 (office work, Elo)
+1486
+1567
+1391
+1263
+GPQA (scientific reasoning)
+86.9
+91.7
+89.2
+86.9
+VideoIndex (video)
+52.9
+51.4
+51.9
+44.0
+Our count across the twelve tests: against Qwen3.8-Flash-Next, Qwen4-35B-A3B wins six times and loses six times, with an 11-point gap on FrontierCode-AA 2.0. “Matching” is therefore an average, not a uniform result. Against Qwen3.8-27B, it wins on ten tests, ties on one (Chartography) and only falls behind on GPQA. Against 
+Inkling 2 Mini
+, the small coding model Thinking Machines released on November 20, it wins on eleven tests and ties on GPQA.
+The independent measurement points the same way. 
+Artificial Analysis
+ gives the model 
+25 points
+ on its Intelligence Index (xhigh reasoning): the best score under 150 billion parameters according to the organization, 5 points ahead of Inkling 2 Mini, at a comparable cost per task ($0.55 versus $0.59). Qwen3.8-Flash-Next, with 176 billion parameters of which 6 billion are active, stays ahead with 28 points. Qwen3.8-27B costs about six times more per task ($3.53). Two caveats from the organization: the model is very verbose (175 million tokens generated for the Index, versus a median of 95.9 million) and slow per task (14.3 minutes, versus a median of 5.3).
+Compared with Qwen4-Max, the gap remains clear: 25 points versus 43 on the Intelligence Index. But the price is in a different league. On QwenCloud, Qwen4-35B-A3B costs $0.06 per million input tokens and $0.48 for output, versus $1.50 and $4.50 for Qwen4-Max: 25 times cheaper for input, about 9 times cheaper for output. Artificial Analysis uses $0.36 for output; we could not find the origin of this gap.
+Running it locally: plan for 48 GB rather than 32
+This is where the “35B” name is misleading. The reference 4-bit version (Q4_K_M) published by ggml-org weighs 
+36.0 GB
+, and Ollama lists 36 to 37 GB for its default version. The 6- and 8-bit versions weigh 51.0 and 59.4 GB, the BF16 version 111.1 GB. The n-gram embedding table explains the gap: it accounts for more than a third of the stored parameters.
+Our calculation: with the 4-bit file, the vision module (0.9 GB) and the context cache, a Mac or PC with 
+48 GB of unified or video memory
+ is the comfortable minimum; a 24 GB GPU is not enough without offloading to system memory. For comparison, 
+Inkling 2 Mini
+ fits in about 20 GB and runs on a 32 GB Mac. In the data center, the FP8 version (about 60 GB) fits on a single 80 GB GPU while leaving room for the cache.
+Long context has a cost too. Our estimate, based on the dimensions in the model card: the 10 sparse-attention layers keep a cache of about 20 KB per token in BF16 (2 key-value heads of dimension 256), or around 20 GB for one million tokens. The linear-attention layers, for their part, keep a fixed-size memory. On a 48 GB machine, the full context is therefore out of reach with the 4-bit version.
+There is a nuance: according to the Hugging Face blog, each token reads only 16 rows of the n-gram table. These parameters weigh heavily in storage but little in compute, and the oMLX tool can already offload them to a Mac’s SSD. Unsloth, for its part, says the model can run with 18 GB of memory thanks to automatic offloading; we have not measured it, and the speed in that setup remains to be verified. Hugging Face did measure a 22% generation speed gain with MTP speculative decoding on an Apple M5.
+What remains to be verified
+The chart’s scores are Alibaba’s, even when they reuse tests from Artificial Analysis or Mercor; Work360 is an internal test. Only Artificial Analysis’s measurements (Index, cost, tokens, task duration) are independent. Actual memory needs depend on the software and on the context length used. Finally, Alibaba announces other open Qwen4 models without specifying sizes or dates.
+Our take
+Qwen4-35B-A3B is the first open model of the Qwen4 generation, and it is a good compromise rather than a breakthrough: it catches up neither with Qwen4-Max (25 points versus 43 at Artificial Analysis) nor quite with Qwen3.8-Flash-Next, but it takes the lead in its class with an unconditional Apache 2.0 license and a very low API price. For local use, the real size is the size of the files: 36 GB at 4 bits, almost twice Inkling 2 Mini, which remains the option for a 32 GB Mac. For anyone with 48 GB or more, Qwen4-35B-A3B becomes the strongest choice among the models of this size measured by Artificial Analysis, with image and video understanding on top. Two things to watch: verbosity, which lengthens tasks and weighs on the bill despite the per-token price, and the first feedback on the reduced-memory setups promised by Unsloth and oMLX.
+Sources
+Qwen (X) — Qwen4-35B-A3B is open-weight under Apache 2.0 (announcement, December 4, 2026)
+Primary source
+Hugging Face — Qwen/Qwen4-35B-A3B (model card: architecture, context, score chart, settings)
+Primary source
+Hugging Face — Qwen/Qwen4-35B-A3B, license text (Apache 2.0)
+Primary source
+Hugging Face — Qwen/Qwen4-35B-A3B-FP8 (FP8 version)
+Primary source
+Hugging Face (blog) — Welcome Qwen 4: Cutting-edge intelligence on-device (parameters, support, MTP)
+Primary source
+Hugging Face — ggml-org/Qwen4-35B-A3B-GGUF (quantized file sizes)
+Primary source
+Ollama — qwen4 (versions and sizes)
+Primary source
+QwenCloud — Qwen4-35B-A3B (API pricing and limits)
+Primary source
+Artificial Analysis — Qwen4 35B A3B (Intelligence Index, cost, speed, tokens)
+Primary source
+Artificial Analysis (X) — analysis thread on Qwen4 35B A3B (comparisons, cost per task)
+Primary source
+Unsloth (X) — Qwen4 35B-A3B running locally, dynamic GGUF versions
+Secondary source
+ — 
+Claim by the tool maker, not measured by us.
+A 
+primary
+ source comes directly from the company, lab or organization concerned. A 
+secondary
+ source reports the information without being its author: we flag it as such. Spotted an error? See our 
+corrections policy
+.
+How we work: 
+editorial charter and methodology
+ · 
+our verification process
+ · 
+corrections log
+. Spotted an error? Write to 
+contact@neuralbrew.ai
+.
+
+===== https://timesof.ai/2026/12/alibaba-qwen4-35b-a3b-open-weights-apache-2-0-1m-token-context
+(status 200)
+Alibaba has put its newest architecture in developers' hands under a permissive licence. 
+Qwen4-35B-A3B
+, released on Hugging Face on 
+December 4
+, is the first open-weight model in the Qwen4 series and ships under 
+Apache 2.0
+, following 
+Alibaba's hosted flagship, Qwen4-Max
+. The pitch is local use: a model small enough in active compute to run on modest hardware, with a context window of 1 million tokens.
+What shipped
+#
+Size.
+ The model card lists 35 billion parameters with 3 billion activated per token, plus a 20-billion-parameter n-gram embedding table and a 2-billion-parameter multi-token-prediction module. Hugging Face's launch post puts active parameters at about 3.8 billion and the total at about 56 billion.
+Inputs.
+ Text, images and video in; text out. The context window is 1,048,576 tokens natively.
+Design.
+ The decoder repeats a block of three Gated DeltaNet linear-attention layers and one Qwen Sparse Attention layer, ten times, over 256 experts with eight routed and one shared active. Qwen says the hybrid cuts cache size and speeds long-sequence inference.
+Running it.
+ Hugging Face says it shipped day-one support in transformers, llama.cpp, vLLM, SGLang and MLX, with BF16, FP8 and GGUF checkpoints, and four reasoning-effort settings from "off" to "xhigh."
+Claims and checks
+#
+Qwen's model card publishes benchmark results and says several, including Terminal-Bench 4.1 and FrontierCode-AA 2.0, are cited from Artificial Analysis. We could not read the results table as text, so this article reports no scores. Hugging Face, which co-launched the model, writes that it is comparable to the much larger Qwen3.8-Flash-Next, or better on some tasks; that is the launch partner's description, not an independent test.
+The architecture itself was previewed in August, when 
+Qwen3.8-Flash-Next released open weights for a Qwen4 preview
+. Qwen says more open Qwen4 models are on the way.
+Our read: the licence is the news. Apache 2.0 lets companies modify and ship the model commercially under a standard, widely understood licence, which makes a 1M-token multimodal model with roughly 3 billion active parameters a practical default for teams running models on their own hardware.
+Limits
+#
+All benchmark and efficiency claims are Qwen's or its launch partner's; no independent evaluation was available at publication, and we did not check a leaderboard.
+The model card and Hugging Face's post give different active and total parameter counts (3 billion against about 3.8 billion active); we report both.
+The Qwen Cloud API for the model is listed as coming soon, not yet live.
+Sources
+#
+Qwen on Hugging Face: Qwen4-35B-A3B model card (December 2026)
+Hugging Face: Welcome Qwen 4: Cutting-edge intelligence on-device (December 4, 2026)
+
+===== https://huggingface.co/Qwen/Qwen4-35B-A3B
+(status 200)
+2 items
+•
+Updated 
+about 17 hours ago
+•
+ 272

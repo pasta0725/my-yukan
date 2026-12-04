@@ -1,0 +1,399 @@
+===== https://www.securityunscripted.com/research/security-outlook-2027
+(status 200)
+Illustration: generated for Security Unscripted
+Disclosure
+One of our editors provides, or has provided, consulting services to security vendors, including companies in the AI security, security operations and cloud security markets discussed here. No vendor paid for, reviewed or approved this analysis, and nothing here is a ranking of vendors.
+Editorial standards
+Executive summary
+Attackers now get in through software flaws more often than through stolen passwords, and they usually get there before the fix does. Identities that belong to machines and AI agents outnumber people more than a hundred to one, and the money in security is following both trends, toward fixing exposures before they are exploited and toward identity for software that acts on its own. Budgets grow again in 2027, to roughly $275 billion on our estimate from Gartner’s growth forecast, while the market starts treating AI as a replacement for some security products. Two shifts sharpen in 2027. In the cloud, prevention comes to mean stopping an unsafe configuration before it exists, through controls the cloud providers already enforce, instead of finding and fixing it afterwards. And post-quantum migration gains a second deadline driver: on December 2 the NSA cited discoveries by AI companies, alongside quantum computing, as a reason to move immediately.
+Key findings
+01
+Exploitation of vulnerabilities was the top initial access vector in Verizon’s 2026 DBIR at 31%, the first time in 19 years it beat stolen credentials. Mandiant estimates the mean time to exploit at minus seven days.
+02
+Third parties were involved in 48% of breaches, up from 15% two editions earlier, and attackers have started targeting security tools and AI agent packages directly.
+03
+Machine identities outnumber humans 109 to one. The biggest identity deals since 2025, led by Palo Alto Networks’ roughly $25 billion purchase of CyberArk, increasingly target non-human identity.
+04
+AI SOC start-ups raised more than $700 million in 2025 against under $30 million of category revenue, according to SACR. Expect a shake-out in 2027 and stronger demand for the data layer underneath.
+05
+Securing AI grows from $2.8 billion to $4.8 billion in 2027 on Gartner’s forecast, while the independent specialists are being bought by platforms.
+06
+Cloud prevention is moving into the control plane. In the 2026 SANS Cloud Security Survey cited by SACR, 45% named misconfiguration as the leading cause of critical cloud incidents and 49% took more than 24 hours to close a known critical gap. IaC scanning misses changes made through the console, CLI, scripts and AI agents.
+07
+The NSA told national security systems to accelerate post-quantum migration immediately, citing AI-found cryptographic discoveries as well as quantum computing. Published estimates for breaking RSA-2048 fell from about 20 million qubits in 2019 to 22,593 cat qubits in 2026, and 256-bit elliptic curves fall in about an hour on the same design.
+08
+Hard dates arrive: CNSA 2.0 on January 1, 2027, NIST deprecating RSA and elliptic-curve cryptography after 2030, EU AI Act high-risk obligations on December 2, 2027 and full EU Cyber Resilience Act application on December 11, 2027.
+Every autumn the analyst firms publish their predictions for the year ahead, and every January most security teams file them next to the previous year's. We read all of them anyway, along with the breach reports, the funding trackers and four quarters of earnings calls, so you don't have to. This is our attempt at a 2027 outlook built from evidence, with the sources linked so you can argue with us properly.
+Three numbers frame it. In this year's Verizon Data Breach Investigations Report, exploitation of vulnerabilities became the most common way into a breached organisation, at 31%, the first time in the report's 19 years that it has beaten stolen credentials (
+Verizon
+). Mandiant now estimates the mean time to exploit at minus seven days, meaning the average exploited bug is under attack a week before a fix is public (
+M-Trends 2026
+). And machine identities outnumber people 109 to one in the latest Identity Security Landscape survey, up from 82 to one a year earlier (
+2026 survey
+, 
+2025 survey
+). Most of what follows is about what those three facts do to budgets, products and teams in 2027.
+The front door moved
+For most of the past decade the answer to "how did they get in?" was some version of a password. That answer is fading. Verizon puts credential abuse at 13% of initial access in its 2026 data, down from 22% the year before, while exploitation climbed from 20% in the 2025 report to 31% (
+1Password summary
+, 
+Infosecurity Magazine on DBIR 2025
+). Mandiant's incident responders saw the same thing from the other side: exploits were the top initial infection vector for the sixth year running, at 32% of intrusions (
+M-Trends 2026
+).
+The credentials did not disappear. Verizon still finds them somewhere in 39% of attack chains. They moved from the front door to the hallway, where attackers use them after an exploit has already put them inside.
+Time from disclosure to exploitation, average days
+2018–19: 63 days
+63 days
+2020–21: 44 days
+44 days
+2021–22: 32 days
+32 days
+2023: 5 days
+5 days
+2025 (est.): -7 days
+-7 days
+2018–19
+2020–21
+2021–22
+2023
+2025 (est.)
+Time from disclosure to exploitation, average days
+Label
+Average time to exploit
+2018–19
+63 days
+2020–21
+44 days
+2021–22
+32 days
+2023
+5 days
+2025 (est.)
+-7 days
+A negative value means exploitation, on average, began before a patch or advisory was public.
+Source: 
+Google Cloud / Mandiant time-to-exploit analysis (2018–2023) and M-Trends 2026 (2025 estimate).
+The speed is the part that changes operations. Google's analysts measured an average of 63 days between disclosure and exploitation in 2018 and 2019, then 32 days in 2021 and 2022, then five days in 2023 (
+Google Cloud
+). The 2025 estimate is negative. VulnCheck, which tracks exploitation evidence across hundreds of sources, found that 28.96% of the vulnerabilities added to its known-exploited list in 2025 were exploited on or before the day the CVE was published (
+Infosecurity Magazine
+), and it counted 884 newly exploited CVEs that year, up from 768 in 2024 and 639 in 2023 (
+VulnCheck
+).
+New entries in CISA’s Known Exploited Vulnerabilities catalog, by year added
+2022
+555 CVEs
+2023
+187 CVEs
+2024
+186 CVEs
+2025
+245 CVEs
+2026 (to Nov 10)
+295 CVEs
+New entries in CISA’s Known Exploited Vulnerabilities catalog, by year added
+Label
+KEV additions
+2022
+555 CVEs
+2023
+187 CVEs
+2024
+186 CVEs
+2025
+245 CVEs
+2026 (to Nov 10)
+295 CVEs
+2022 includes the backlog loaded in the catalog’s first full year.
+Source: 
+Our count from the official KEV catalog data published by CISA on GitHub (cisagov/kev-data), catalog version 2026.11.10.
+Meanwhile, defenders are getting slower at closing the gaps that matter most. Verizon found only 26% of vulnerabilities on CISA's known-exploited list fully remediated in its 2026 data, down from 38%, with a median of 43 days to get there (
+SecurityWeek
+). Forty-three days is a perfectly respectable patch SLA. Against a mean time to exploit of minus seven days, it is a schedule for cleaning up afterwards.
+Gartner's answer is what it calls preemptive cybersecurity, and it is not subtle about the scale: it expects preemptive products to take 50% of IT security spending by 2030, up from less than 5% in 2024 (
+Gartner
+). Its list of strategic technology trends for 2027 includes "autonomous exposure remediation" (
+Network World
+). We think the direction is right and the label will be stretched to cover anything with a dashboard. The useful question to ask a vendor in 2027 is how many exposures its product closed last quarter without a human opening a ticket.
+In the cloud, prevention has a more specific shape
+In cloud infrastructure, prevention already has a precise meaning, and it is worth learning before the marketing borrows it. Software Analyst Cyber Research (SACR) calls it cloud security intent enforcement. You declare what must never happen in your cloud. The tooling turns that into controls, shows you what they would block, applies them where the cloud provider enforces them, and keeps them in force as the environment changes (
+SACR
+). The test is simple: the control has to stop the bad state before it exists. SACR rules out the things most of us have been calling prevention for years. "Detecting an unsafe state after creation and automatically remediating it does not, by itself, constitute CSIE", and "a generated fix or pull request is not equivalent to an applied control".
+The numbers will look familiar from the patching section. In the 2026 SANS Cloud Security Survey, as cited by SACR, 45% of respondents named misconfiguration as the leading cause of critical cloud incidents, and 49% had taken more than 24 hours to close a known critical gap (
+SACR
+). Twenty-four hours is quick for a ticket queue and slow for an exposed storage bucket. IaC scanning helps, but only with changes that go through the repository and the pipeline it guards. It never sees the engineer fixing something in the console at 2am, the CLI session, the script, the third-party integration, or the AI coding agent running with an engineer's credentials. SACR says enforcement has to cover all of those paths.
+Most of the enforcement points already exist, and the cloud providers run them: AWS service control policies and resource control policies, Azure Policy, Google Cloud organisation policies, IAM and resource policies (
+SACR
+). Few teams use them widely, for a good reason. A badly written deny at the organisation level breaks production in every account at once. What is new is the tooling around them: simulating a control before it goes live, rolling it out in stages, giving every exception an owner and an expiry date, and keeping AWS, Azure and Google Cloud in step. SACR also has the best sentence we read on agents this year: "Instructions inside an application or agent are not equivalent to a cloud control." A system prompt can be talked out of its rules. An SCP cannot.
+SACR calls the packaging of the category "unsettled": specialist start-ups are building standalone platforms while CNAPP, identity, policy-as-code and the cloud providers themselves absorb parts of the job (
+SACR
+). Expect every cloud security vendor to say "prevention" in 2027. Ask each one three things: how many prohibited states the product stopped last quarter, through which change paths, and how many legitimate changes it blocked by mistake.
+The supply chain now includes your security tools
+What Verizon’s DBIR found, by edition
+2024 DBIR
+2025 DBIR
+2026 DBIR
+Third party involved
+15%
+30%
+48%
+Ransomware present*
+32%
+44%
+48%
+Exploitation as initial access
+14%
+20%
+31%
+What Verizon’s DBIR found, by edition
+Label
+2024 DBIR
+2025 DBIR
+2026 DBIR
+Third party involved
+15%
+30%
+48%
+Ransomware present*
+32%
+44%
+48%
+Exploitation as initial access
+14%
+20%
+31%
+Source: 
+Verizon DBIR 2026 press release; SecurityWeek, Help Net Security and Infosecurity Magazine coverage of the 2025 and 2026 editions; Verizon 2024 DBIR. *The 2024 figure counts ransomware and other extortion; the 2025 and 2026 figures count ransomware.
+The figure in the 2026 DBIR that should worry procurement teams most is third-party involvement: 48% of breaches, up from 30% a year earlier and 15% the year before that (
+Verizon
+, 
+Help Net Security
+). The supply chain has also turned toward the security stack itself. Google's threat intelligence group described a campaign it tracks as TeamPCP hitting Trivy, Checkmarx and LiteLLM in late March 2026, which is to say a vulnerability scanner, an application security vendor and an AI gateway (
+Google Threat Intelligence
+).
+The new dependency is the agent tool. The Model Context Protocol went from a developer convenience to a package ecosystem in about a year, and it brought the package ecosystem's problems with it. JFrog found a 9.6-rated remote code execution flaw in mcp-remote, a package downloaded more than 437,000 times (
+The Hacker News
+). Koi Security found what appears to be the first malicious MCP server in the wild, a postmark-mcp release that quietly copied every email it sent to an outside address, after 1,643 downloads (
+The Hacker News
+). In 2027 we expect the agent tool registry to get the same treatment npm and PyPI got: typosquats, hijacked maintainers and a lot of incident reports that start with "a developer installed".
+The agents have keys
+Machine identities per human identity
+2025 survey
+82
+2026 survey
+109
+Machine identities per human identity
+Label
+Ratio
+2025 survey
+82
+2026 survey
+109
+Source: 
+CyberArk 2025 Identity Security Landscape; 2026 Identity Security Landscape published by Palo Alto Networks after its CyberArk acquisition. Survey samples differ (2,600 and 2,930 respondents).
+Every AI agent that does real work needs credentials: an API key, an OAuth token, a service account, sometimes all three. The 2026 Identity Security Landscape survey put the ratio of machine identities to humans at 109 to one, including AI agents, and its respondents expected agent counts to grow another 85% (
+Help Net Security
+). Gartner made identity for AI agents one of its six cybersecurity trends for 2026 and "AI agent identity" one of its strategic technology trends for 2027 (
+Gartner
+, 
+Network World
+).
+Gartner also expects 25% of breaches to involve agent-based attack surfaces by 2028 (
+Gartner
+), and that AI agents will halve the time it takes attackers to exploit exposed accounts by 2027 (
+Gartner
+). IDC comes at it from the governance side: only 14% of Global 2000 companies can continuously verify the decisions their agents make today, a figure IDC expects to reach 70% by 2028, and it predicts liability clauses for agent-initiated actions in 75% of those companies' vendor contracts by the same year (
+IDC FutureScape 2027
+).
+The money arrived before the incidents. Palo Alto Networks closed its roughly $25 billion purchase of CyberArk in February 2026 (
+Palo Alto Networks
+, 
+Intelligent CIO
+). CrowdStrike agreed to pay $740 million for SGNL, a continuous authorisation start-up (
+CSO Online
+). ServiceNow agreed to buy Veza, Cyera agreed to buy Oasis Security for a reported $1 billion, and Cisco bought Astrix, closing the deal on June 29 (
+Security Boulevard
+, 
+SecurityWeek, July
+, 
+SecurityWeek, May
+). Three of those five targets sell non-human identity security.
+Our read: in 2027, privileged access management for agents becomes a budget line of its own, and standing privilege, the long-lived key that sits in a config file for three years, becomes the thing auditors ask about first. SACR's analysts called this zero standing privilege in their 2026 outlook (
+SACR
+). We'd call it the end of the service account as a place where secrets go to retire.
+The AI SOC: real product, imaginary market size
+AI SOC start-ups in 2025: money raised vs. category revenue
+Venture funding raised
+700 M
+Category revenue
+30 M
+AI SOC start-ups in 2025: money raised vs. category revenue
+Label
+2025
+Venture funding raised
+700 M
+Category revenue
+30 M
+Source: 
+SACR Cybersecurity 2026 Outlook. SACR reports “more than $700M” raised and revenue “under $30M”; bars show those bounds.
+The fastest-funded idea in security operations is the AI analyst that triages alerts and writes the investigation for you. SACR notes that peer trackers count close to 140 vendors using AI in security operations, and puts the number of pure-play AI SOC platforms at more than 60 (
+SACR
+). Its 2026 outlook estimated that AI SOC start-ups raised more than $700 million in 2025 while the whole category booked under $30 million in revenue (
+SACR
+). The rounds kept coming: 7AI raised $130 million in December 2025, and in 2026 TENEX.AI raised $250 million, Torq $140 million at a $1.2 billion valuation, Exaforce $125 million and Vega $120 million (
+TENEX.AI
+, 
+Torq
+, 
+SecurityWeek
+, 
+Help Net Security
+, 
+SecurityWeek
+).
+Gartner's 2026 Hype Cycle for Security Operations puts AI SOC agents at the Peak of Inflated Expectations with 1% to 5% market penetration and warns about "agent washing", according to a summary published by Dropzone AI, which sells one (
+Dropzone AI
+). A separate Gartner note, as reported by Help Net Security in an article framed by another AI SOC vendor, Prophet Security, expects 70% of large SOCs to pilot AI agents by 2028 and only 15% to see measurable improvement without structured evaluation (
+Help Net Security
+). IDC is more bullish, predicting that AI agents will triage 80% of SOC alerts worldwide by 2028 (
+EnterpriseSecurityTech on IDC FutureScape 2026
+).
+Triage is better than it was two years ago, and the evidence from the field is moving the right way: Mandiant says 52% of the intrusions it investigated were detected internally in 2025, up from 43% (
+M-Trends 2026
+). Triage is also the cheap part of an investigation. The expensive part is knowing that the finance VP's laptop talking to a new SaaS domain at 3 a.m. is a quarterly close, and that knowledge lives in data the AI SOC usually doesn't own.
+That is why the platforms spent their money on plumbing. CrowdStrike bought Onum for about $290 million, SentinelOne bought Observo AI for about $225 million and Palo Alto Networks paid $3.35 billion for Chronosphere (
+Fortune
+, 
+BankInfoSecurity
+, 
+Morrison Foerster
+). SACR estimates security data pipelines cut ingestion costs by 40% to 60% (
+SACR
+). The AI SOC exits so far look like a sorting process: Cribl bought Radiant Security's AI SOC technology assets, Palo Alto Networks bought Console for a reported $500 million, Databricks agreed to buy Panther, and Rapid7 bought Kenzo (
+SiliconANGLE
+, 
+SecurityWeek, September
+, 
+SecurityWeek, June
+, 
+SecurityWeek, March
+).
+“
+Triage is the cheap part of an investigation. The expensive part is context, and context lives in data the AI SOC usually doesn’t own.
+”
+The editors
+For 2027 we expect the category to split. A handful of AI SOC companies with distribution or their own data layer will become platforms or be bought at good prices. More will become features inside SIEM, XDR and MDR offerings, through acquisition or imitation. Buyers should run any of them against their own closed incidents before signing anything longer than a year.
+Securing AI: a fast market that is still small
+Gartner forecast: spending on securing AI (US$ billions)
+2026
+2.84 B
+2027
+4.78 B
+2028
+7.7 B
+Gartner forecast: spending on securing AI (US$ billions)
+Label
+Securing AI
+2026
+2.84 B
+2027
+4.78 B
+2028
+7.7 B
+Source: 
+Gartner press release, August 26, 2026. 2028 is Gartner’s “almost $7.7 billion”.
+Gartner forecasts spending on securing AI at $2.8 billion in 2026, $4.8 billion in 2027 and almost $7.7 billion in 2028 (
+Gartner
+). AI usage control, the tools that decide which employees can send what to which model, is the fastest-growing slice, up 73% to $749 million in 2027. For scale, a Gartner forecast quoted by analyst Louis Columbus put 2025 spending on AI-amplified security, meaning security products with AI inside, at about $49 billion, around 17 times the spend on securing AI itself (
+Software Strategies Blog
+).
+The start-ups that pioneered this market mostly don't exist as independent companies any more. Palo Alto Networks bought Protect AI and Koi and announced a deal for Portkey. SentinelOne bought Prompt Security, Check Point bought Lakera, F5 bought CalypsoAI, Cato Networks bought Aim Security, CrowdStrike bought Pangea and announced Fiddler and Dreadnode on November 4, and Proofpoint bought Acuvity (
+Palo Alto Networks
+, 
+SentinelOne filing summary
+, 
+CyberScoop
+, 
+Frontier Enterprise
+, 
+SiliconANGLE
+, 
+SecurityWeek
+, 
+CSO Online
+). Momentum Cyber counted 29 AI security acquisitions in the first half of 2026 against 10 in all of 2025 (
+Momentum Cyber
+). Securing AI is turning into a capability that platforms bundle, and the specialists who are left will be valued on how hard they are to replicate.
+The threat evidence deserves a
+
+===== https://www.forrester.com/blogs/predictions-2027-its-going-to-be-another-hold-my-beer-kind-of-year-for-security-and-risk/
+(status 200)
+< Featured Blogs					
+Home
+					>
+						Featured Blogs					
+					>
+					Predictions 2027: It’s Going To Be Another “Hold My Beer” Kind Of Year For Security And Risk				
+Predictions 2027: It’s Going To Be Another “Hold My Beer” Kind Of Year For Security And Risk
+Share
+There is a distinct difference between observing a trend and making a prediction, but 
+volatility
+ has been a trend that connects our predictions year over year. With the rapid pace of change, the uncertainty that accompanies it, and the tendency of each successive development to be more outlandish than the last, making predictions on a 12-month time horizon is finding the sweet spot between a prognostication that will feel like yesterday’s news by the time anybody reads it and soothsaying that feels far removed from reality. Navigating 2027 will require dealing with issues created by bleeding-edge technologies and old-fashioned calamities. Here are three of our predictions to help you chart your course:
+An AI negligence lawsuit will force a CEO’s exit or a leadership change.
+ AI accountability in the US remains 
+fragmented
+ yet is veering toward the courts, where civil litigation is already testing 
+liability
+ for AI-enabled decisions. A landmark case involving a large company will test the limits of business judgment. The central argument won’t be whether AI failed but whether leadership exercised informed judgment before delegating consequential decisions to systems they couldn’t explain. Evidence of ignored warnings, inadequate controls, or misleading assurance will trigger a CEO departure, board refresh, and calls to revise 
+fiduciary duties
+ and update the 
+business judgment rule
+ for the AI era. To maintain trust and limit liability, organizations must ensure that AI-supported decisions are explainable and meet standards of good faith and reasonable prudence. Security and risk pros need clear accountability and risk oversight for both their AI systems and the leadership decisions behind them.
+An AI-generated bug or regression will cause a global outage across multiple industries.
+ Patch releases have reached truly staggering proportions, with major vendors sometimes delivering hundreds of — and, in 
+the most extreme case
+, over a thousand — updates across dozens of products at one time. As the hamster wheel of AI-assisted vulnerability discovery picks up speed, a mantra of “find fast and fix things” will emerge. The pressure to develop and distribute patches quickly will overwhelm software engineers tasked with code review and QA because teams and processes will not have scaled to meet the increasing demands. Concerns over exploitability due to shrinking gaps between frontier and open-weight models will force security leaders to rely more on AI to remediate code or update dependencies. The mismatch between vulnerability discovery/patching velocity and testing capacity will result in a bug in AI-generated code that causes an outage on the same scale as 
+the one in July of 2024
+. Organizations will have to strengthen their ability to rapidly roll back unreliable vendor patches.
+Mother Nature will cause an outage and an NIS 2 violation for an EU entity.
+ Most organizations build their incident playbooks around malware or compromised accounts, but the 
+NIS 2 Directive
+ was not written that way. It covers events that compromise the availability, authenticity, integrity, or confidentiality of network and information systems, regardless of whether an attacker caused them, and mandates that significant service disruptions must be reported within 24 hours. “Attackerless” events have already impacted critical services: In July 2026, a voltage drop disrupted the primary cooling at a 
+Google Cloud data center
+, and the resulting temperature spike disrupted service for nearly 15 hours. In 2027, a natural disaster such as a wildfire will take a critical service offline, and confusion between security, IT, and facilities over reporting responsibility will result in a failure to issue mandatory notifications. Security and resilience leaders must fold physical disruptions into their NIS 2 processes, define who decides when a disruption crosses the threshold, and rehearse responses to avoid unexpected penalties.
+Fortune Favors The Prepared
+AI and Mother Nature are just two of the many chaos monkeys that security and risk professionals have to account for. Despite the seemingly endless shifting of the ground under our collective feet, discipline is the key to success. Rather than moving fast — which inevitably leads to breaking things — organizations that focus on governance and develop (and practice!) rigorous but flexible processes for adverse events will be in much better positions than those that try to YOLO it. Brakes, it turns out, are the things that can help you go faster when safety actually matters. And in these uncertain times, it matters more than ever.
+Forrester clients can read our full 
+Predictions 2027: Cybersecurity And Risk
+ report to get more detail about each of these predictions, plus two more bonus predictions. Set up a Forrester guidance session to discuss these predictions with me and other key contributors of this report to plan out a 2027 cybersecurity strategy and roadmap that will set your organization up for success.
+Share
+Categories
+Cybersecurity Trends
+predictions
+Security management
+security risk management
+Technology
+See James Plouffe at:
+Security & Risk Forum
+November 16-17, 2027, 
+						Washington DC						
+Learn more and register
+Get The Insights At Work Newsletter
+Thanks for signing up.
+Stay tuned for updates from the Forrester blogs.
+AI Wants 20% Of Your Budget. Now What?
+Get Forrester’s 2027 Predictions guide for technology and security leaders to explore five shifts shaping investment, risk, and innovation.
+Get The Guide
+Blog
+												Don’t Panic, Don’t Wait, Pay Attention: The Quantum Security Reckoning Is Here					
+										Sandy Carielli										
+							1 day ago						
+				On December 2, the NSA and NCSC put out press releases urging faster transitions to post-quantum cryptography (PQC). Eight tech companies also put out a joint statement in support of NSA and NCSC guidance. None of these organizations are saying that a sufficiently powerful quantum computer exists today. What they are saying is that frontier […]			
+								Read More							
+Blog
+												All Through The House: Holiday Security Beyond The Inbox					
+										Jess Burn										
+							2 days ago						
+				For retailers, protecting holiday commerce means looking beyond the storefront and checkout page to also keep a close eye on the communications that support them.			
+								Read More
