@@ -223,8 +223,8 @@ const S={
       const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1640);g.scale(sc,sc);g.translate(-CX,-1640);bigTelopS(last,1640,112);g.restore();});},
  // Musk's photo + what he wrote (talkBox, tail to his mouth)
  tease(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.7,telHas(L,'今のところ')),d-0.6);
-   withEnter(enter(u,0),()=>{ipic('musk',150,370,460,613,28,1.0+0.04*u/Math.max(1,d),0.5,0.5);text('イーロン・',775,560,56,C.brand,'center',900,300);text('マスク氏',775,640,56,C.brand,'center',900,300);});
-   if(u>t1)talkBox('今のところは安全',150,1040,780,170,C.brand,(u-t1)/0.3,380,960);
+   withEnter(enter(u,0),()=>{ipic('musk',150,370,460,613,28,1.3+0.04*u/Math.max(1,d),0.5,0.4);text('イーロン・',775,560,56,C.brand,'center',900,300);text('マスク氏',775,640,56,C.brand,'center',900,300);});
+   if(u>t1)talkBox('今のところは安全',150,1040,780,170,C.brand,clamp((u-t1)/0.3),380,960);
    if(u>t1+0.4)tagI('Xに投稿',775,800,(u-t1-0.4)/0.3,C.card2,'#FFFFFF',50);
    creditAt(CPHOTO,930,1250);},
  // "1分でまとめます" (reused pose clip): the chart behind her, darker
@@ -271,16 +271,16 @@ const S={
    if(u>t1)withEnter(enter(u,t1),()=>{rrect(150,580,780,520,32,C.card);lock(CX,820,1.0,C.brand,false);text('「今のAIでは開けない鍵」',CX,1030,52,C.text,'center',900,720);});},
  // what Musk wrote
  musk(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.2,telHas(L,'今のところ')),d-0.8);
-   withEnter(enter(u,0),()=>{ipic('musk',150,520,320,427,28,1.05,0.5,0.5);text('マスク氏',310,1010,50,C.brand,'center',900,320);});
-   talkBox('君のBTCは安全',510,540,420,170,C.brand,u/0.3,445,680);
-   if(u>t1)tagI('（今のところは）',720,820,(u-t1)/0.3,C.acc,C.onAcc,54);
-   creditAt(CPHOTO,930,1090);},
+   withEnter(enter(u,0),()=>{ipic('musk',150,570,320,427,28,1.5,0.5,0.36);text('マスク氏',310,1050,50,C.brand,'center',900,320);});
+   talkBox('君のBTCは安全',150,370,780,160,C.brand,clamp(u/0.3),310,585);
+   if(u>t1)tagI('（今のところは）',710,780,(u-t1)/0.3,C.acc,C.onAcc,54);
+   creditAt(CPHOTO,930,1120);},
  // but: the statement did not name Bitcoin, and nothing has been broken
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'直ちに'))||0.8,d-1.2),t2=Math.min(Math.max(t1+0.6,telHas(L,'ビットコイン')),d-0.6);
    stamp('ただし',CX,410,u/0.25,C.warn,64);
    withEnter(enter(u,0.3),()=>{card(150,520,780,560,32);text('声明は',CX,590,48,C.sub,'center',800);
-     if(u>t1)withEnter(enter(u,t1),()=>{check(230,720,34,(u-t1)/0.3);text('直ちに広い脅威ではない',570,720,54,C.text,'center',900,620);});
-     if(u>t2)withEnter(enter(u,t2),()=>{check(230,900,34,(u-t2)/0.3);text('ビットコインに触れず',570,900,54,C.text,'center',900,620);});});},
+     if(u>t1)withEnter(enter(u,t1),()=>{check(200,720,34,(u-t1)/0.3);text('直ちに広い脅威ではない',590,720,54,C.text,'center',900,620);});
+     if(u>t2)withEnter(enter(u,t2),()=>{check(200,900,34,(u-t2)/0.3);text('ビットコインに触れず',590,900,54,C.text,'center',900,620);});});},
  // Coinbase's CEO declared an emergency inside the company
  coinbase(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'緊急')),d-0.8);
    withEnter(enter(u,0),()=>{rrect(150,400,780,160,32,C.card2);text('コインベースのCEO',CX,480,58,'#FFFFFF','center',900,700);});
