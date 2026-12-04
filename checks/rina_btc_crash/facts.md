@@ -1,7 +1,7 @@
 RESULT: LOOK
-- LOOK 台本13行目（say）／字幕／概要欄2行目（りなの見方）／英語概要欄｜「直ちに広い脅威ではない」「直ちに広い脅威になるものではない」「there is no immediate, widespread threat」は、声明が何に対する脅威を評価したのかが抜けています。｜米政府3機関は、最近のAIの進展は、現在使われている一部の暗号に対して差し迫った広範な脅威をもたらすものではないと評価しました。｜あたらしい経済（Yahoo!ニュース）「最近の技術進展が、現在使われている一部の暗号技術に差し迫った広範な脅威をもたらすものではないとの評価」
+- LOOK 台本13行目（say）／字幕（SRT）／英語の概要欄。日本語の概要欄2行目では「一部」と明記｜「今の暗号に直ちに広い脅威はない」と「the cryptography in use today」は、声明の評価対象を現行の暗号全般に広げている。｜最近のAIの進展は、声明が取り上げた現行の一部の暗号技術に、差し迫った広範な脅威をもたらすものではない、という評価。｜あたらしい経済（Yahoo!ニュース）「現在使われている一部の暗号技術に差し迫った広範な脅威をもたらすものではない」／OANDAラボ（共同声明の要約）「AIの進歩は、その暗号にとって『直ちに広く脅威となるものではない』とした」
 
-確かめた事実の数：49　/　構成1の規則ファイルは同梱されていなかったため、依頼文の説明に沿って冒頭を確認しました。
+確かめた事実の数：57　/　米政府声明が脅威を評価した対象は、現行の一部の暗号技術です。
 
 事実確認（Codex gpt-6.2-sol・effort high）　対象：rina_btc_crash
 照らした資料：マイ夕刊の記事 data/2026-12-04-pm.json other-cloudflare-pqc-2027（点検済みの記事。出典 ITmedia NEWS）、research/2026-12-04-pm/other-cloudflare-pqc-2027.txt（元記事・参考記事のページ本文）、factcheck/2026-12-04-pm/other-cloudflare-pqc-2027.txt（元記事・参考記事のページ本文）、fetched/btc_crash/1.txt（https://www.oanda.jp/lab-education/market_news/20261204_bitcoin_plunge_gold/）、fetched/btc_crash/2.txt（https://decrypt.co/384526/elon-musk-bitcoin-safe-for-now-what-does-that-mean-exactly）、fetched/btc_crash/3.txt（https://www.fool.com/investing/2026/12/03/bitcoin-crashes-after-u-s-government-and-tech-companies-issue-urgent-encryption-warning-here-s-what-crypto-investors-need-to-know/）、fetched/btc_crash/4.txt（https://www.bloomberg.com/jp/news/articles/2026-12-03/TPGPDDR24U8R00）、fetched/btc_crash/5.txt（https://www.cryptowisser.com/news/musk-says-bitcoin-is-safe-for-now-amid-quantum-warning/）、fetched/btc_crash/6.txt（https://finance.yahoo.com/markets/crypto/articles/elon-musk-says-bitcoin-safe-145800302.html）、fetched/btc_crash/7.txt（https://coinpost.jp/?p=749523）、fetched/btc_crash/8.txt（https://news.yahoo.co.jp/articles/d27877183b2d3849dfc863541e9fd0e0cf03dd10）、fetched/btc_crash/9.txt（https://www.bloomberg.com/jp/news/articles/2026-12-03/TPH30XKJH6V400）
