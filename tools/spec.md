@@ -31,7 +31,7 @@ Before writing, group your candidates by event and write at most one story for e
   Skip only: thin press releases, small companies' routine personnel or partnership news, rumors without a reliable source. Aim for 4 stories per worker.
 - One story goes to exactly one category. Pick the category of its main point.
 - Who writes what (2026-11-11 Issue #8: Claude/Gemini/ChatGPT stories were written by 3-4 workers at once). Several workers read the same sites, so before writing a story check that it belongs to YOUR worker:
-  - A story whose main point is a new AI model or a feature of an AI service (ChatGPT, Claude, Gemini, Copilot, Grok...) is ai, never service or mobile. Among the ai workers: an English-only announcement is ai_D; a Japanese official announcement with no news coverage yet is ai_C; ai_A writes stories found on ITmedia, ai_B those found on Impress/Publickey/日経クロステック. If the same story is on both, ai_A takes it.
+  - 新しいAIモデルや、ChatGPT・Claude・Gemini・Copilot・GrokなどのAIサービスの機能が主題なら、ai が担当する。ITmedia が報じていれば ai_A、ITmedia の報道がなく Impress・Publickey・日経クロステックが報じていれば ai_B。報道がまだない日本語の公式発表は ai_C。英語だけの発表は ai_D が担当するが、同じ出来事を上の日本語の媒体が報じていると分かれば、ai_A・ai_B の担当順に従う。
   - A phone/PC update (Pixel Drop, iOS, Windows) is mobile even if it includes AI features, unless the AI feature is the whole point.
   - service_A writes stories found on news sites; service_B only stories that exist as the service's own announcement and have little news coverage.
   - game_A writes stories found on 4Gamer/GAME Watch; game_B those found on ファミ通/電撃 and the makers' own announcements. Big platform numbers (console sales, total units sold, company results) belong to game_A only (2026-11-12, Issue #12: both wrote the same two stories).
@@ -96,7 +96,7 @@ The user is personally interested in: Apple, Google (Gemini, Android, Pixel, Chr
 - Write everything in Japanese for a non-engineer. Keep product/company names as written officially; translate feature names into plain Japanese with the original in （ ） once.
 - Always say whether it is available in Japan / in Japanese. If the articles do not say, write 「日本での提供や日本語対応は発表されていません」.
 - Keep foreign prices in their currency (style.md section 6). Attribute facts the usual way (「〇〇社は〜と発表しました」「〜と米The Vergeが報じました」).
-- Also read Japanese coverage of the same event if it exists, and include it in refs.
+- 日本語の記事も見つけたら、先に「Who writes what」で担当を確かめる。ai_D の担当なら、読める日本語の記事も読み、使った記事を refs に入れる。
 
 ## Writing
 FIRST read tools/style.md (マイ夕刊 記事執筆ルール 第2版) in the repository and follow it exactly. It decides the structure (keys → lead → h+p sections → stat → gallery → point), paragraph/sentence length, how to sort information, numbers, attribution and the banned "behind-the-scenes" phrases.

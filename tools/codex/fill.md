@@ -30,6 +30,7 @@ Rules (all must be kept):
    Keep everything that is already correct; do not drop necessary information. Update "keys", the lead, "stat" (only
    numbers that the body explains) and "point" only when the new facts change them; keep "summary" ≤ 50 characters and
    "title" 20–28 characters if you touch them (the title must still match the lead).
+   保存前に、見出し・要約・本文（数字や要点の欄を含む）の合計文字数を元の記事と比べる。画像の説明文を除いた合計が減ると、書き足しは採用されない。
 6. The "rina" block (りなの見方) is opinion, last block, 2–3 sentences, ≤ 120 characters, no 「私」, no heading like
    「りなの見方：」. It may only rely on facts that are in the body. Rewrite it only if it would otherwise be wrong or weaker.
 7. refs: keep all existing refs in order (source_url stays first). Append {"name": "<媒体名・会社名>", "url": "<URL exactly
