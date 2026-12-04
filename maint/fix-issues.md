@@ -1,4 +1,7 @@
-RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=0 NONE=0 COMMIT=00d85d8
-#91 一部直した（残りは保留）：AI記事の担当順と書き足しの指示を修正。ニュースの取得は保留。
-実行：https://github.com/pasta0725/my-yukan/actions/runs/47300065170
-run_id: 47300065170
+RESULT: FIXED=0 PARTIAL=2 HOLD=1 KEEP=1 NONE=0 COMMIT=bda77a1
+#54 保留のまま：Colabを借りられない同じ事例が増えたため、保留のまま
+#92 一部直した（残りは保留）：日付の読みの誤検出を直し、事実確認の言い換えの扱いを明記
+#93 一部直した（残りは保留）：事実確認と読み上げの順番を明記し、画面の確認手順を補足
+#94 保留：記事を取れない原因と、担当の重複を防ぐ方法は引き続き確認が必要
+実行：https://github.com/pasta0725/my-yukan/actions/runs/47440745869
+run_id: 47440745869
