@@ -1,10 +1,9 @@
 RESULT: LOOK
-- LOOK 台本13行目（say・show）｜「次の荷物が届いたら」と言い切っており、キャンペーン終了後や対象外の配達でも500円の謝礼を贈れるように聞こえます。｜キャンペーン期間中、過去14日以内の直近1回の配達を担当した対象の配送パートナーへ、お礼1回につきAmazonが500円を支払います。｜About Amazon Japan「今年も『ドライバーさんにありがとうキャンペーン』を実施」『期間中は、新たな商品が配達されるたびに、直近の配達を担当したドライバーへ感謝を伝えることができます。』『お客様の直近1回（過去14日以内のみ）の配達』
-- LOOK サムネイル案2｜「12月31日まで」には、合計50万回に先に達すると終了する条件がありません。｜最長で2026年12月31日まで。今回のお礼が先に合計50万回に達した場合は、その時点で終了します。｜マイ夕刊の記事『Amazonが案内する締め切りは12月31日（木）です。今回のお礼が先に合計50万回に達すると、その時点で受付を終えます。』
-- LOOK 英語タイトル｜「your driver's partner gets 500 yen」では、配達員のパートナーが500円を受け取る意味になります。｜対象の配達を担当した配送パートナーに、Amazonが500円の謝礼を支払います。｜About Amazon Japan「今年も『ドライバーさんにありがとうキャンペーン』を実施」『500円の謝礼が対象となる配送パートナーへ支払われます』
-- LOOK 英語概要欄2文目｜「Search "ドライバーさんにありがとう" on Amazon.co.jp or the Amazon Shopping app, or ask Alexa, and Amazon pays」では、検索だけで謝礼が支払われるように読めます。｜サイトやアプリでは検索後に送信操作が必要です。アプリでは表示されたバナーをタップし、サイトでは「感謝を贈る」などから送ります。｜About Amazon Japan「今年も『ドライバーさんにありがとうキャンペーン』を実施」よくあるご質問Q4『アプリ（スマートフォン）では、バナーをタップするだけで「ありがとう」が贈られます。』『デスクトップ（サイト）では、「感謝を贈る」から直接贈る』
+- LOOK 英語の概要欄（video.txt 56行目）｜「on Amazon.co.jp or the Amazon Shopping app and tap the banner」は、パソコンでもバナーを押すだけで送信できると読めます。｜Amazonショッピングアプリでは検索結果のバナーをタップすると送信できます。パソコンのAmazon.co.jpでは「感謝を贈る」を選ぶか、特設ページの「ドライバーさんにありがとう」ボタンを押します。｜マイ夕刊の記事『パソコンでは、表示された案内から「感謝を贈る」を選びます。』／About Amazon Japanのキャンペーン公式案内Q4『特設ページで「ドライバーさんにありがとう」ボタンをタップすると、「ありがとう」が贈られます。』
+- LOOK 英語のタイトル（video.txt 55行目）／英語の概要欄（video.txt 56行目）｜「Amazon pays 500 yen per thanks」「and Amazon pays a 500-yen thank-you」は、同じ配達でも送信のたびに謝礼が出ると読めます。｜Amazonが支払う謝礼は、対象の配達1回につき500円を1回までです。｜About Amazon Japanのキャンペーン公式案内『お客様からの「ありがとう」1回につき、500円の謝礼が対象となる配送パートナーへ支払われます』／同Q3『その配達を担当したドライバーさんが受け取る「ありがとう」は、1回の配達につき1度までです。』
+- LOOK 英語の概要欄（video.txt 56行目）｜「to the delivery partner of your most recent delivery (within the past 14 days)」は、直近の配達を担当した配送パートナーなら誰でも謝礼の対象になると読めます。｜対象は、過去14日以内の直近の配達を担当したAmazon Flexデリバリーパートナー、デリバリーサービスパートナー、Amazon Hubデリバリーパートナーです。｜About Amazon Japanのキャンペーン公式案内「対象となるのは、お客様の直近1回（過去14日以内のみ）の配達を担当した、Amazon Flexデリバリーパートナー、Amazonが配送を委託するデリバリーサービスパートナー、およびAmazon Hubデリバリーパートナーです。」
 
-確かめた事実の数：32　/　構成1の規則ファイルが見当たらないため、依頼文に示された基準で冒頭を照合しました。
+確かめた事実の数：32　/　冒頭は依頼文の構成1の説明に沿って確認し、英語のタイトル・概要欄に3件の指摘があります。
 
 事実確認（Codex gpt-6.2-sol・effort high）　対象：rina_amazon_thanks
-照らした資料：マイ夕刊の記事 data/2026-12-04-pm.json ec-amazon-thank-driver（点検済みの記事。出典 Amazon（日本））、research/2026-12-04-pm/ec-amazon-thank-driver.txt（元記事・参考記事のページ本文）、factcheck/2026-12-04-pm/ec-amazon-thank-driver.txt（元記事・参考記事のページ本文）、fetched:fetched/amazon_thanks/1.txt、fetched:fetched/amazon_thanks/2.txt
+照らした資料：マイ夕刊の記事 data/2026-12-04-pm.json ec-amazon-thank-driver（点検済みの記事。出典 Amazon（日本））、research/2026-12-04-pm/ec-amazon-thank-driver.txt（元記事・参考記事のページ本文）、factcheck/2026-12-04-pm/ec-amazon-thank-driver.txt（元記事・参考記事のページ本文）、fetched/amazon_thanks/1.txt（https://www.aboutamazon.jp/news/delivery-and-logistics/thank-my-driver-campaign-2026）、fetched/amazon_thanks/2.txt（https://www.aboutamazon.jp/news/delivery-and-logistics/thank-my-driver-interview）
