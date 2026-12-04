@@ -1,0 +1,23 @@
+URL: https://pc.watch.impress.co.jp/docs/news/2162097.html
+TITLE: 古いCD/DVD書き込みソフトのドライバでWindows 11が起動不能に
+SITE: PC Watch
+PUBLISHED: 2026-12-04 16:50 (page: 2026-12-04T16:50:45+09:00)
+OG_IMAGE: https://pc.watch.impress.co.jp/img/pcw/list/2162/097/1.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/pcw/docs/2162/097/1_l.jpg | 
+
+TEXT:
+ニュース
+古いCD/DVD書き込みソフトのドライバでWindows 11が起動不能に
+劉 尭
+2026年12月4日 16:50
+昔のCD/DVD書き込みソフトを入れたままにしているPCは要注意だ。Microsoftは12月2日(米国時間)、10月28日以降に配信されたWindows 11の更新プログラムを適用すると、一部の環境でWindowsが起動しなくなる問題が起きているとして、Windows release healthで告知した。
+影響を受けるのはWindows 11 26H2/26H1/25H2/24H2で、10月28日に配信されたKB5127936以降の更新プログラムを適用した環境。更新後に再起動すると、再起動を繰り返したり、Windowsロゴのまま応答しなくなったり、自動修復やWindows回復環境(WinRE)の画面が表示されたりするという。
+原因は、「Adobe Photoshop Elements 9」以前や、Roxio/Corel/Sonic製の古いディスク書き込みソフトをインストールすると同時に導入される、(バージョン3.1.16以前の)光学ディスク書き込み用ドライバ「PxHlpa64.sys」だ。仮想化ベースのセキュリティ(VBS)が有効になっていると、Windowsが起動時にこのドライバを読み込めず、上記の症状が発生する。なお、バージョン3.1.17以降は影響を受けない。
+Microsoftは現在修正に取り組んでおり、数日中にリリースする予定。更新プログラムをまだ適用していない場合は、C:WindowsSystem32driversにあるPxHlpa64.sysのバージョンを確認し、3.1.16以前なら関連ソフトを更新して互換性のあるドライバに入れ替えるよう案内している。ソフトをすでに使っていない場合は、「設定」→「アプリ」→「インストールされているアプリ」からアンインストールして再起動すればよい。
+すでにアップデートを適用し、起動できなくなっている場合は、WinREで「トラブルシューティング」→「詳細オプション」→「コマンドプロンプト」を開き、以下のコマンドを実行する。このコマンドはファイルを変更せず、PxHlpa64.sysが見つかったドライブごとにリネーム用のコマンドを表示するので、表示されたコマンドを実行してドライバのファイルをリネームする。その後、「exit」で抜けて「続行」を選ぶと起動できるようになる。
+for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\Windows\System32\drivers\PxHlpa64.sys echo ren %d:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+例: Dドライブにあると出た場合
+ren D:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+Windows 11 Home
+Windows 11 Pro

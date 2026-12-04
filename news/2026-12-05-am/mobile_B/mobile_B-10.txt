@@ -1,0 +1,36 @@
+URL: https://pc.watch.impress.co.jp/docs/news/2161928.html
+TITLE: Qwen3.8-27B超え「Qwen4-35B-A3B」無償公開。Qwen3.8-Flash-Nextに匹敵
+SITE: PC Watch
+PUBLISHED: 2026-12-04 12:01 (page: 2026-12-04T12:01:55+09:00)
+OG_IMAGE: https://pc.watch.impress.co.jp/img/pcw/list/2161/928/01.png
+IMAGES:
+- https://asset.watch.impress.co.jp/img/pcw/docs/2161/928/01_l.png | 
+- https://asset.watch.impress.co.jp/img/pcw/docs/2161/928/02_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B0HSQY474L.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+Qwen3.8-27B超え「Qwen4-35B-A3B」無償公開。Qwen3.8-Flash-Nextに匹敵
+竹元 かつみ
+2026年12月4日 12:01
+「Qwen3.8-27B」の性能を上回るQwen4世代の35Bモデルが、手元で動かせるようになった。AlibabaのAI開発チームQwenは12月4日(日本時間)、Qwen4世代で初のオープンウェイト(モデルの重み)となる「Qwen4-35B-A3B」を公開した。重みはHugging FaceやModelScopeからダウンロードできる。ライセンスは改変・再配布・商用利用を広く認める「Apache 2.0」となる。
+Qwen4-35B-A3Bは、テキストのほか画像や動画も入力できるネイティブマルチモーダル設計のMoE(Mixture-of-Experts)型AIモデルである。長い文書の分析や企業内のナレッジベース(社内の知識データベース)、エッジ(手元の機器)での運用など、実務のタスクを想定して開発された。総パラメータ数は35B(350億)で、1トークンあたりのアクティブパラメータ数は3B(30億)にとどまる。MoEは、モデル内部を役割の異なる多数の小さなネットワークに分割し、入力ごとに必要なものだけを動かして計算量を抑える仕組みだ。
+アクティブ3BでQwen3.8-27B超え、Flash-Nextに匹敵
+Qwen4-35B-A3BとQwen3.8世代などのベンチマーク比較。DeepSWE v1.1は61.8でQwen3.8-Flash-Nextの58.7を上回る
+Qwenによれば、性能は全27B(270億)パラメータが動くDense(高密度)型のQwen3.8-27Bを上回る。総パラメータ数125B(1,250億)の「Qwen3.8-Flash-Next」にも、約3分の1の規模で匹敵するという。長期のソフトウェア開発を測る「DeepSWE v1.1」は61.8で、Qwen3.8-27Bの42.2を大きく離し、Qwen3.8-Flash-Nextの58.7も上回った。端末のコマンド操作を伴うコーディングの「Terminal Bench 4.1」も21.2で、Qwen3.8-27Bの5.6に大差をつけたが、Qwen3.8-Flash-Nextの24.2に届かなかった。
+ソフトウェア開発を測る「FrontierCode-AA 2.0」は16.1で、Qwen3.8-27Bの14.9を上回るがQwen3.8-Flash-Nextの27.1には大差で及ばない。科学知識を問う「GPQA」は86.9で、Qwen3.8-27Bの89.2をわずかに下回った。一方、医療の推論を測る「HealthBench Professional」は47.4で、Qwen3.8-27Bの29.8とQwen3.8-Flash-Nextの34.8を大きく上回った。
+Qwen4-Maxと同じ新設計、長文処理の負荷を抑える
+この効率を支えるのは、11月16日に正式発表された最上位「Qwen4-Max」と同じQwen4アーキテクチャである。柱の1つが「GDN+Qwen Sparse Attention(QSA)」だ。文脈を圧縮して覚える方式と、関係の深い箇所だけを読み返す方式を組み合わせたアテンション(文脈のどこに注目するかを決める仕組み)で、長文処理の計算コストを抑える。
+本体とは別に、連続する語のパターンを手がかりに、用意しておいた表現を引き当てる20B(200億)パラメータ分の「N-gram Embedding」も備え、少ない計算でモデルの容量を拡大する。コンテキスト長(一度に扱える文章量)は、拡張なしで100万トークンに達する。
+UnslothのGGUF版も即日公開、APIは入力0.06ドル
+量子化版も、発表当日から入手できる。Unslothは、量子化済みのGGUF版「Qwen4-35B-A3B-GGUF」をHugging Faceで公開した。1bitから8bitまでの量子化が用意され、llama.cppや同社アプリ「Unsloth Desktop」で実行できる。
+ローカルで動かさない場合も、QwenCloudのAPIが即日利用できる。API料金は100万トークンあたり入力0.06ドル(約10円、1ドル=約160円換算)、出力0.48ドル(約77円)で、同じ内容を繰り返し送る際のキャッシュ入力は0.003ドル(約0.5円)である。Apache 2.0は、改変・再配布・商用利用を広く認めるライセンスである。
+Qwen4-35B-A3Bの入手方法と料金
+重みのダウンロード
+: Hugging FaceとModelScopeで公開。ライセンスはApache 2.0で、商用利用にも別途契約は不要
+量子化版
+: UnslothがGGUF版「Qwen4-35B-A3B-GGUF」をHugging Faceで公開。1bit～8bitの量子化があり、llama.cppや「Unsloth Desktop」で実行できる
+API
+: QwenCloudで提供中。100万トークンあたり入力0.06ドル(約10円)、出力0.48ドル(約77円)、キャッシュ入力0.003ドル(約0.5円)
+「バイブコーディング」関連アイテム
+Amazonで購入
