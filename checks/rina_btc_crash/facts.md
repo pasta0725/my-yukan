@@ -1,0 +1,15 @@
+RESULT: LOOK
+- LOOK タイトル／英語タイトル｜「一時14%安」「drops 14% intraday」は、台本・概要欄の「14%近く」や英語概要欄の「nearly 14%」を14%と言い切っている。｜12月3日の始値から安値まで一時13.8%下落。見出しでは「一時14%近く下落」。｜OANDAラボ「3日9時の始値（58,857ドル）から安値までの下げは13.8%です。」
+- LOOK 台本5行目（say・show）｜「最高値のじゅうにまんろくせんドル」「最高値の12万6000ドル」が、日英の概要欄の最高値と一致しない。｜最高値は12万6296ドル。丸めるなら「約12万6000ドル」。｜OANDAラボ「最高値は2025年10月6日に付けた126,296ドル」
+- LOOK 台本6行目（say・show）／概要欄冒頭｜「きっかけは前日、アメリカ政府の3機関が出した声明」「きっかけは、米政府の3機関」で始まる文は、報じられた下落要因を確定した因果関係として述べている。｜米政府3機関の共同声明を受け、ビットコインを支える暗号への不安が売りのきっかけになったと報じられた。｜OANDAラボ「ビットコインの安全性を支える暗号への不安が、売りのきっかけになったと報じられています。」
+- LOOK 台本7行目（say）／概要欄冒頭／英語概要欄｜「AIの進歩を理由に、新しい暗号へ早く移るよう要請」「AIの進歩を理由に新しい暗号（耐量子暗号）への移行を急ぐよう求めた」「because of advances in AI」は、声明が示した現在の脅威評価を省いている。｜声明は、一部の暗号に影響し得るAIの進展を受けて移行を急ぐよう求め、現時点で差し迫った広範な脅威は生じていないと評価した。｜ITmedia NEWS「耐量子暗号への移行を急ぐよう求めたものだ。直ちに広範な脅威が生じるわけではないとしている。」
+- LOOK 台本10行目（say）／概要欄のポイント2項目目｜「お金を借りて買った取引」「借りたお金で買った取引」は、レバレッジをかけた取引を実際に借り入れて買った取引と説明している。｜先物などで、価格上昇を見込んだレバレッジ取引が、値下がりによる証拠金不足で強制決済された。｜OANDAラボ「デリバティブ（先物など）の市場では、値下がりで証拠金が足りなくなった建玉の強制決済が相次ぎ」／CoinPost「レバレッジをかけたロングポジションの強制清算も膨らんだ」
+- LOOK 台本10行目（say）／概要欄のポイント2項目目｜「次々と強制決済され、下げが加速」「強制決済が重なり、下げが加速」は、強制決済が下げを加速させたという見方を断定している。｜強制決済に伴う売りが、下げを大きくした面があるとみられる。｜OANDAラボ「強制決済の売りがさらに価格を押し下げ、下げを大きくした面があるとみられます。」
+- LOOK 台本13行目（say）／概要欄の「りなの見方」｜「破られた証拠もありません」「暗号が実際に破られた証拠もありません」は、公に確認できる証拠の話を、証拠そのものがないという断定に広げている。｜ビットコインを支える暗号に対する実用的な攻撃は、公には実証されていない。｜DigitalToday「ビットコインの暗号方式に対する実用的なAIまたは量子攻撃が、公に実証されたことはない」
+- LOOK 台本14行目（say）／概要欄のポイント3項目目｜「社内に緊急事態を宣言」は、耐量子対応を急ぐ社内の緊急対応を、緊急事態そのものの宣言に変えている。｜コインベースのCEOは、耐量子対応を加速させるため、従業員向けの社内文書で「コードレッド（緊急対応）」を宣言した。｜あたらしい経済（Yahoo!ニュース）「従業員向けの社内文書で」／「コードレッド（緊急対応）」／「同社の耐量子対応を加速させる方針を示した」
+- LOOK 概要欄の出典1件目｜「OANDA 為替・CFDナビ」は、出典本文が示す媒体名と異なる。｜OANDAラボ（OANDA証券）。｜OANDAラボ「OANDA Lab編集部」／「OANDA証券株式会社が運営する」／「OANDAラボ」
+
+確かめた事実の数：56　/　同じ事実は表記や言語をまたいでまとめ、56項目を照合しました。
+
+事実確認（Codex gpt-6.2-sol・effort high）　対象：rina_btc_crash
+照らした資料：マイ夕刊の記事 data/2026-12-04-pm.json other-cloudflare-pqc-2027（点検済みの記事。出典 ITmedia NEWS）、research/2026-12-04-pm/other-cloudflare-pqc-2027.txt（元記事・参考記事のページ本文）、factcheck/2026-12-04-pm/other-cloudflare-pqc-2027.txt（元記事・参考記事のページ本文）、fetched/btc_crash/1.txt（https://www.oanda.jp/lab-education/market_news/20261204_bitcoin_plunge_gold/）、fetched/btc_crash/2.txt（https://decrypt.co/384526/elon-musk-bitcoin-safe-for-now-what-does-that-mean-exactly）、fetched/btc_crash/3.txt（https://www.fool.com/investing/2026/12/03/bitcoin-crashes-after-u-s-government-and-tech-companies-issue-urgent-encryption-warning-here-s-what-crypto-investors-need-to-know/）、fetched/btc_crash/4.txt（https://www.bloomberg.com/jp/news/articles/2026-12-03/TPGPDDR24U8R00）、fetched/btc_crash/5.txt（https://www.cryptowisser.com/news/musk-says-bitcoin-is-safe-for-now-amid-quantum-warning/）、fetched/btc_crash/6.txt（https://finance.yahoo.com/markets/crypto/articles/elon-musk-says-bitcoin-safe-145800302.html）、fetched/btc_crash/7.txt（https://coinpost.jp/?p=749523）、fetched/btc_crash/8.txt（https://news.yahoo.co.jp/articles/d27877183b2d3849dfc863541e9fd0e0cf03dd10）、fetched/btc_crash/9.txt（https://www.bloomberg.com/jp/news/articles/2026-12-03/TPH30XKJH6V400）
