@@ -203,7 +203,7 @@ function priceLine(pts,x,y,w,h,lo,hi,prog,col,lw,fill){const n=pts.length,m=Math
 function openChart(prog,dim=0,nolab=false){g.fillStyle='#0B1222';g.fillRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,0.08)';g.lineWidth=2;
   const x=290,y=330,w=730,h=1050,lo=49500,hi=61000,Y=v=>y+h*(1-(v-lo)/(hi-lo));
   g.font=`800 34px ${FONT}`;g.textAlign='left';g.textBaseline='middle';
-  for(let v=50000;v<=60000;v+=5000){g.beginPath();g.moveTo(x,Y(v));g.lineTo(x+w,Y(v));g.stroke();if(!nolab){g.fillStyle='rgba(255,255,255,0.7)';g.font=`800 38px ${FONT}`;g.textAlign='right';g.fillText((v/10000).toFixed(1).replace(/\.0$/,'')+'万ドル',x-16,Y(v));g.textAlign='left';}}
+  for(const v of [50000,60000]){g.beginPath();g.moveTo(x,Y(v));g.lineTo(x+w,Y(v));g.stroke();if(!nolab){g.fillStyle='rgba(255,255,255,0.7)';g.font=`800 38px ${FONT}`;g.textAlign='right';g.fillText((v/10000).toFixed(1).replace(/\.0$/,'')+'万ドル',x-16,Y(v));g.textAlign='left';}}
   const ix=HB.findIndex(p=>p[0]>=1796223600),xd=x+w*ix/(HB.length-1);g.save();g.setLineDash([10,12]);g.beginPath();g.moveTo(xd,y);g.lineTo(xd,y+h);g.stroke();g.restore();
   if(!nolab){g.fillStyle='rgba(255,255,255,0.7)';g.textAlign='center';g.fillText('12月3日',xd+90,y+h+34);}
   const e=priceLine(HB.map(p=>p[3]),x,y,w,h,lo,hi,prog,'#FF4B4B',12,true);
@@ -278,7 +278,7 @@ const S={
  // but: the statement did not name Bitcoin, and nothing has been broken
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'直ちに'))||0.8,d-1.2),t2=Math.min(Math.max(t1+0.6,telHas(L,'ビットコイン')),d-0.6);
    stamp('ただし',CX,410,u/0.25,C.warn,64);
-   withEnter(enter(u,0.3),()=>{card(150,520,780,560,32);text('声明は',CX,590,48,C.sub,'center',800);
+   withEnter(enter(u,0.3),()=>{card(150,560,780,480,32);
      if(u>t1)withEnter(enter(u,t1),()=>{check(200,720,34,(u-t1)/0.3);text('直ちに広い脅威ではない',590,720,54,C.text,'center',900,620);});
      if(u>t2)withEnter(enter(u,t2),()=>{check(200,900,34,(u-t2)/0.3);text('ビットコインに触れず',590,900,54,C.text,'center',900,620);});});},
  // Coinbase's CEO declared an emergency inside the company
