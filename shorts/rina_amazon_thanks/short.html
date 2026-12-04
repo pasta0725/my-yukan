@@ -227,10 +227,11 @@ const S={
    if(u>t1)tagI('ドライバーさんにありがとう',CX,1110,(u-t1)/0.3,C.brand,'#FFFFFF',50);},
  // Amazon pays the 500 yen, the customer pays 0
  pay(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'お客')),d-0.6);
+   const fo=u>t1?1-ease((u-t1)/0.25):1;if(fo>0){g.save();g.globalAlpha*=fo;
    withEnter(enter(u,0),()=>pill('Amazon',290,640,60,C.card2,'#FFFFFF'));
    arrowR(440,600,640,(u-0.3)/0.4);
-   withEnter(enter(u,0.5),()=>coin(770,640,130,1));
-   if(u>t1)withEnter(enter(u,t1),()=>{card(220,880,640,200,32,C.card);text('お客の負担',CX,935,40,C.sub,'center',800);text('0円',CX,1020,96,C.acc,'center',900,560);});},
+   withEnter(enter(u,0.5),()=>coin(770,640,130,1));g.restore();}
+   if(u>t1)withEnter(enter(u,t1+0.15),()=>{card(150,520,780,260,32,C.card);text('お客の負担',CX,595,48,C.sub,'center',800);text('0円',CX,700,120,C.acc,'center',900,560);});},
  // who receives: individual drivers and delivery companies
  who(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'会社')),d-0.6);
    withEnter(enter(u,0),()=>{cropPic('deliver',150,430,360,420,560,0,860,1004);text('個人の配達員',330,910,44,C.text,'center',900,340);creditAt(CAM,505,460);});
@@ -241,18 +242,20 @@ const S={
    withEnter(enter(u,0),()=>{phone(240,400,600,700);rrect(290,470,500,90,45,'#EEF2F7',C.bar);
      const s='ドライバーさんにありがとう';const n=Math.min(s.length,Math.floor(cnt(u,0.2,1.2,s.length)));text(s.slice(0,n),320,515,34,C.text,'left',800,450);});
    if(u>t1)withEnter(enter(u,t1),()=>{rrect(290,620,500,260,28,C.acc);heart(540,710,56,'#FFFFFF');text('案内をタップ',540,820,52,'#FFFFFF','center',900,440);
-     const k=(u-t1-0.3)/0.5;if(k>0&&k<1.4){g.save();g.globalAlpha=Math.max(0,1-k/1.4);g.strokeStyle=C.brand;g.lineWidth=10;g.beginPath();g.arc(680,760,40+80*ease(k),0,7);g.stroke();g.restore();}});},
+     const k=(u-t1-0.3)/0.5;if(k>0&&k<1.4){g.save();g.globalAlpha=Math.max(0,1-k/1.4);g.strokeStyle=C.brand;g.lineWidth=10;g.beginPath();g.arc(540,700,46+28*ease(k),0,7);g.stroke();g.restore();}});},
  // within 14 days, the latest delivery, delivery boxes are fine
  target(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'直近')),d-1.0),t2=Math.min(Math.max(t1+0.6,telHas(L,'宅配')),d-0.5);
+   const fo=u>t2?1-ease((u-t2)/0.25):1;if(fo>0){g.save();g.globalAlpha*=fo;
    withEnter(enter(u,0),()=>{card(200,420,680,250,32,C.card);text('受け取りから',CX,480,40,C.sub,'center',800);text('14日以内',CX,580,110,C.acc,'center',900,600);});
-   if(u>t1)tagI('直近1回の配達',CX,760,(u-t1)/0.3,C.card2,'#FFFFFF',56);
-   if(u>t2)withEnter(enter(u,t2),()=>{box(330,960,1);text('宅配ボックスも',660,935,48,C.text,'center',900,340);check(660,1015,34,(u-t2-0.2)/0.3);});},
+   if(u>t1)tagI('直近1回の配達',CX,760,(u-t1)/0.3,C.card2,'#FFFFFF',56);g.restore();}
+   if(u>t2)withEnter(enter(u,t2+0.15),()=>{card(150,420,780,640,32,C.card);box(CX,620,1.6);text('宅配ボックスも',CX,860,64,C.text,'center',900,600);check(CX,960,44,(u-t2-0.4)/0.3);});},
  // but: many thanks for one delivery count once
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'届く')),d-0.6);
    stamp('ただし',CX,400,u/0.25,C.warn,64);
-   for(let j=0;j<3;j++){const k=enter(u,0.4+j*0.25);if(k>0){const m=u>t1?1-ease((u-t1)/0.5):1;g.save();g.globalAlpha*=k*(j==0?1:m);heart(330+j*210,640,60,C.warn);g.restore();}}
-   withEnter(enter(u,0.4),()=>text('何回送っても',CX,780,48,C.text,'center',900,600));
-   if(u>t1)withEnter(enter(u,t1),()=>{card(260,880,560,190,32,C.card);text('届くのは',CX,925,40,C.sub,'center',800);text('1回分',CX,1010,92,C.acc,'center',900,500);});},
+   const fo=u>t1?1-ease((u-t1)/0.25):1;if(fo>0){g.save();g.globalAlpha*=fo;
+   for(let j=0;j<3;j++){const k=enter(u,0.4+j*0.25);if(k>0){g.save();g.globalAlpha*=k;heart(330+j*210,640,60,C.warn);g.restore();}}
+   withEnter(enter(u,0.4),()=>text('何回送っても',CX,780,48,C.text,'center',900,600));g.restore();}
+   if(u>t1)withEnter(enter(u,t1+0.15),()=>{card(150,520,780,260,32,C.card);text('届くのは',CX,595,48,C.sub,'center',800);text('1回分',CX,700,120,C.acc,'center',900,500);});},
  // until Dec 31, or 500,000 thanks in total
  limit(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'合計')),d-1.2);
    if(u<t1+0.25)withEnter(enter(u,0)*(u>t1?1-ease((u-t1)/0.25):1),()=>{card(200,420,680,220,32,C.card);text('期間',CX,475,40,C.sub,'center',800);text('12月31日まで',CX,560,90,C.acc,'center',900,620);});
