@@ -195,17 +195,17 @@ const CDATA='データ：Coinbase',CPHOTO='写真：Debbie Rowe / Wikimedia Comm
 function cropPic(k,x,y,w,h,sx,sy,sw,sh,r=28,z=1){const i=IMG[k];if(!i)return;g.save();noteBox(x,y,w,h);g.beginPath();g.roundRect(x,y,w,h,r);g.clip();g.fillStyle='#FFFFFF';g.fillRect(x,y,w,h);
   const cw=sw/z,chh=sh/z;g.drawImage(i,sx+(sw-cw)/2,sy+(sh-chh)/2,cw,chh,x,y,w,h);g.restore();rrect(x,y,w,h,r,null,C.bar);}
 // the real hourly price line (Coinbase BTC-USD, 12/2 0:00 JST -> 12/4 17:00 JST). prog 0..1 = how much of the line is drawn
-const HB=window.BTC.hourly.filter(x=>x[0]>=1796137200);
+const HB=window.BTC.hourly.filter(x=>x[0]>=1796137200&&x[0]<=1796342400);   // 12/2 0:00 -> 12/4 9:00 JST
 function priceLine(pts,x,y,w,h,lo,hi,prog,col,lw,fill){const n=pts.length,m=Math.max(1,Math.round(n*clamp(prog)));const X=i=>x+w*i/(n-1),Y=v=>y+h*(1-(v-lo)/(hi-lo));
   if(fill){g.beginPath();g.moveTo(X(0),y+h);for(let i=0;i<m;i++)g.lineTo(X(i),Y(pts[i]));g.lineTo(X(m-1),y+h);g.closePath();const gr=g.createLinearGradient(0,y,0,y+h);gr.addColorStop(0,hexA(col,0.35));gr.addColorStop(1,hexA(col,0));g.fillStyle=gr;g.fill();}
   g.beginPath();for(let i=0;i<m;i++){i?g.lineTo(X(i),Y(pts[i])):g.moveTo(X(i),Y(pts[i]));}g.strokeStyle=col;g.lineWidth=lw;g.lineJoin='round';g.lineCap='round';g.stroke();return [X(m-1),Y(pts[m-1]),m-1];}
 // full-screen chart (0 s, the "1分" background and the loop at the end). dark, red line, low marked when the line gets there
 function openChart(prog,dim=0){g.fillStyle='#0B1222';g.fillRect(0,0,W,H);g.strokeStyle='rgba(255,255,255,0.08)';g.lineWidth=2;
-  const x=70,y=330,w=940,h=1050,lo=49000,hi=61000,Y=v=>y+h*(1-(v-lo)/(hi-lo));
+  const x=230,y=330,w=780,h=1050,lo=49500,hi=61000,Y=v=>y+h*(1-(v-lo)/(hi-lo));
   g.font=`800 34px ${FONT}`;g.textAlign='left';g.textBaseline='middle';
-  for(let v=50000;v<=60000;v+=2500){g.beginPath();g.moveTo(x,Y(v));g.lineTo(x+w,Y(v));g.stroke();g.fillStyle='rgba(255,255,255,0.55)';g.fillText((v/10000).toFixed(v%10000?2:0).replace(/\.?0+$/,'')+'万ドル',x+8,Y(v)-24);}
+  for(let v=50000;v<=60000;v+=2500){g.beginPath();g.moveTo(x,Y(v));g.lineTo(x+w,Y(v));g.stroke();g.fillStyle='rgba(255,255,255,0.6)';g.textAlign='right';g.fillText((v/10000).toFixed(v%10000?2:0).replace(/\.?0+$/,'')+'万ドル',x-14,Y(v));g.textAlign='left';}
   const ix=HB.findIndex(p=>p[0]>=1796223600),xd=x+w*ix/(HB.length-1);g.save();g.setLineDash([10,12]);g.beginPath();g.moveTo(xd,y);g.lineTo(xd,y+h);g.stroke();g.restore();
-  g.fillStyle='rgba(255,255,255,0.7)';g.textAlign='center';g.fillText('12月3日',xd+90,y+h+34);g.fillText('12月2日',x+120,y+h+34);
+  g.fillStyle='rgba(255,255,255,0.7)';g.textAlign='center';g.fillText('12月3日',xd+90,y+h+34);g.fillText('12月2日',x+110,y+h+34);
   const e=priceLine(HB.map(p=>p[3]),x,y,w,h,lo,hi,prog,'#FF4B4B',12,true);
   const il=HB.findIndex(p=>p[1]===50730);if(e[2]>=il){const lx=x+w*il/(HB.length-1),ly=Y(50730);const k=back((e[2]-il)/6);g.save();g.translate(lx,ly);g.scale(k,k);g.fillStyle='#FF4B4B';g.beginPath();g.arc(0,0,20,0,7);g.fill();g.restore();}
   g.beginPath();g.arc(e[0],e[1],14,0,7);g.fillStyle='#FFFFFF';g.fill();
@@ -223,10 +223,10 @@ const S={
       const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1640);g.scale(sc,sc);g.translate(-CX,-1640);bigTelopS(last,1640,112);g.restore();});},
  // Musk's photo + what he wrote (talkBox, tail to his mouth)
  tease(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.7,telHas(L,'今のところ')),d-0.6);
-   withEnter(enter(u,0),()=>{ipic('musk',150,560,400,520,28,1.0+0.04*u/Math.max(1,d),0.5,0.3);text('イーロン・マスク氏',350,1130,48,C.brand,'center',900,400);});
-   withEnter(enter(u,0),()=>creditAt(CPHOTO,930,1200));
-   if(u>t1)talkBox('今のところは安全',520,380,410,170,C.brand,(u-t1)/0.3,430,700);
-   if(u>t1+0.4)tagI('Xに投稿',725,640,(u-t1-0.4)/0.3,C.card2,'#FFFFFF',46);},
+   withEnter(enter(u,0),()=>{ipic('musk',150,370,460,613,28,1.0+0.04*u/Math.max(1,d),0.5,0.5);text('イーロン・',775,560,56,C.brand,'center',900,300);text('マスク氏',775,640,56,C.brand,'center',900,300);});
+   if(u>t1)talkBox('今のところは安全',150,1040,780,170,C.brand,(u-t1)/0.3,380,960);
+   if(u>t1+0.4)tagI('Xに投稿',775,800,(u-t1-0.4)/0.3,C.card2,'#FFFFFF',50);
+   creditAt(CPHOTO,930,1250);},
  // "1分でまとめます" (reused pose clip): the chart behind her, darker
  hook(u,d,L){abs(()=>{openChart(1,0.38);bigRina(HOOK_R);});},
  // Dec 3, the $50,000 range, lowest since Aug 2024
@@ -239,14 +239,14 @@ const S={
    const pr=ease(u/Math.max(1.2,d*0.6)),ia=D.indexOf(Math.max(...D));
    withEnter(enter(u,0),()=>{rrect(130,400,820,680,32,C.card);text('2025年9月',x0+70,1050,30,C.sub,'center',800);text('今',x0+w-10,1050,30,C.sub,'center',800);
      const e=priceLine(D,x0,y0,w,h,lo,hi,pr,C.warn,8,true);const X=i=>x0+w*i/(D.length-1),Y=v=>y0+h*(1-(v-lo)/(hi-lo));
-     if(e[2]>=ia){g.fillStyle=C.acc;g.beginPath();g.arc(X(ia),Y(D[ia]),14,0,7);g.fill();tagI('最高値 12万6000ドル',X(ia)+150,Y(D[ia])-50,(e[2]-ia)/20,C.acc,C.onAcc,40);}
+     if(e[2]>=ia){g.fillStyle=C.acc;g.beginPath();g.arc(X(ia),Y(D[ia]),14,0,7);g.fill();tagI('最高値 12.6万ドル',X(ia)+150,Y(D[ia])-50,(e[2]-ia)/20,C.acc,C.onAcc,40);}
      if(pr>=1)tagI('約6割↓',x0+w-120,y0+h-60,(u-d*0.6)/0.3,C.warn,'#FFFFFF',56);});
    creditAt(CDATA,950,370);},
  // the cause: 3 US government agencies, joint statement the day before
- gov(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.6,telHas(L,'3機関')),d-0.8);
+ gov(u,d,L){bg(u);mini(u);const t1=0.2,t3=Math.min(Math.max(0.8,telHas(L,'3機関')),d-0.6);
    tagI('12月2日 共同声明',CX,420,u/0.3,C.card2,'#FFFFFF',50);
    ['NSA','CISA','ONCD'].forEach((s,j)=>withEnter(enter(u,t1+j*0.15),()=>{rrect(150+j*270,560,240,300,32,C.card);g.save();g.translate(270+j*270,660);g.fillStyle=C.brand;g.beginPath();g.moveTo(0,-60);g.lineTo(52,-34);g.lineTo(46,30);g.lineTo(0,64);g.lineTo(-46,30);g.lineTo(-52,-34);g.closePath();g.fill();g.restore();text(s,270+j*270,800,52,C.text,'center',900,210);}));
-   if(u>t1+0.5)tagI('アメリカ政府',CX,960,(u-t1-0.5)/0.3,C.brand,'#FFFFFF',56);},
+   if(u>t3)tagI('アメリカ政府の3機関',CX,960,(u-t3)/0.3,C.brand,'#FFFFFF',56);},
  // what they asked: move to new cryptography quickly (old lock -> new lock)
  ask(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'新しい')),d-0.8);
    tagI('AIの進歩',CX,420,u/0.3,C.acc,C.onAcc,56);
@@ -272,11 +272,12 @@ const S={
    if(u>t1)withEnter(enter(u,t1),()=>{rrect(150,580,780,520,32,C.card);lock(CX,820,1.0,C.brand,false);text('「今のAIでは開けない鍵」',CX,1030,52,C.text,'center',900,720);});},
  // what Musk wrote
  musk(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.2,telHas(L,'今のところ')),d-0.8);
-   withEnter(enter(u,0),()=>{ipic('musk',150,600,360,470,28,1.05,0.5,0.3);text('マスク氏のX',330,1120,44,C.brand,'center',900,360);});
-   talkBox('君のビットコインは安全',150,380,780,170,C.brand,u/0.3,330,640);
-   if(u>t1)tagI('（今のところは）',730,760,(u-t1)/0.3,C.acc,C.onAcc,52);
-   if(u>t1+0.4)withEnter(enter(u,t1+0.4),()=>text('Ur btc is safe (for now)',730,900,38,C.sub,'center',800,400));
-   creditAt(CPHOTO,930,1180);},
+   withEnter(enter(u,0),()=>{ipic('musk',150,570,430,573,28,1.05,0.5,0.5);});
+   talkBox('君のビットコインは安全',150,370,780,160,C.brand,u/0.3,400,640);
+   if(u>t1)tagI('（今のところは）',770,720,(u-t1)/0.3,C.acc,C.onAcc,50);
+   if(u>t1+0.4)withEnter(enter(u,t1+0.4),()=>{text('Ur btc is safe',770,860,44,C.sub,'center',800,330);text('(for now)',770,920,44,C.sub,'center',800,330);});
+   withEnter(enter(u,0),()=>text('マスク氏のXの投稿',770,1060,40,C.brand,'center',900,330));
+   creditAt(CPHOTO,930,1190);},
  // but: the statement did not name Bitcoin, and nothing has been broken
  twist(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'直ちに'))||0.8,d-1.2),t2=Math.min(Math.max(t1+0.6,telHas(L,'ビットコイン')),d-0.6);
    stamp('ただし',CX,410,u/0.25,C.warn,64);
