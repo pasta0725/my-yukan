@@ -255,15 +255,14 @@ const S={
    if(u>t1)withEnter(enter(u,t1),()=>{card(260,880,560,190,32,C.card);text('届くのは',CX,925,40,C.sub,'center',800);text('1回分',CX,1010,92,C.acc,'center',900,500);});},
  // until Dec 31, or 500,000 thanks in total
  limit(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'合計')),d-1.2);
-   withEnter(enter(u,0),()=>{card(200,420,680,220,32,C.card);text('期間',CX,475,40,C.sub,'center',800);text('12月31日まで',CX,560,90,C.acc,'center',900,620);});
-   if(u>t1){const e=ease((u-t1-0.2)/1.0);withEnter(enter(u,t1),()=>{text('合計',260,760,40,C.sub,'left',800);rrect(200,800,680,70,35,C.bar);rrect(200,800,Math.max(70,680*e),70,35,C.brand);
-     text(cnt(u,t1+0.2,1.0,50)+'万回',CX,940,84,C.acc,'center',900,600);});
-     if(e>=0.99)tagI('そこで終了',CX,1070,(u-t1-1.25)/0.3,C.warn,'#FFFFFF',52);}},
+   if(u<t1+0.25)withEnter(enter(u,0)*(u>t1?1-ease((u-t1)/0.25):1),()=>{card(200,420,680,220,32,C.card);text('期間',CX,475,40,C.sub,'center',800);text('12月31日まで',CX,560,90,C.acc,'center',900,620);});
+   if(u>t1){const e=ease((u-t1-0.2)/1.0);withEnter(enter(u,t1+0.2),()=>{text('お礼の合計',CX,560,44,C.sub,'center',800);rrect(200,620,680,70,35,C.bar);rrect(200,620,Math.max(70,680*e),70,35,C.brand);
+     if(e>0.97)text('50万回',CX,790,110,C.acc,'center',900,600);});}},
  // third year in Japan (last year's campaign photo), more than 51 million worldwide
- history(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'世界')),d-1.2);
+ history(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'5100')),d-1.2);
    withEnter(enter(u,0),()=>{card16('hero2025',150,420,780,1.0+0.04*u/Math.max(1,d),0.5,0.4);creditAt(CAM,915,860);});
    tagI('日本は3回目',CX,950,(u-0.3)/0.3,C.card2,'#FFFFFF',56);
-   if(u>t1)withEnter(enter(u,t1),()=>{card(200,1030,680,170,32,C.card);text('世界で',300,1115,40,C.sub,'center',800);text(cnt(u,t1+0.1,1.0,5100)+'万回超',600,1115,76,C.acc,'center',900,440);});},
+   if(u>t1)withEnter(enter(u,t1),()=>{card(200,1030,680,170,32,C.card);text('世界で',300,1115,40,C.sub,'center',800);text('5100万回超',600,1115,76,C.acc,'center',900,440);});},
  // Rina's view: even without meeting at the door, the thanks gets there
  view(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'お礼')),d-0.6);
    withEnter(enter(u,0),()=>{door(380,760,1);box(560,960,0.8);tagI('置き配',380,1110,1,C.card2,'#FFFFFF',46);});
