@@ -33,6 +33,8 @@ the same meaning, and opinions (りなの見方) — but DO check the facts insi
 タグ欄の「AIニュース」「星餓りな」も同じ扱いです。製品名など、話題に関わるタグは確かめます。
 Be strict: when unsure, report it (the maker decides). One item per problem; the same wrong fact in several places = one
 item that names all the places.
+言い換えは、誰や何について、どの範囲や時期を指し、何を否定しているかが元の資料と同じなら指摘しない。
+たとえば「差し迫った広範な脅威ではない」は、対象が同じなら「すぐに広く及ぶ脅威ではない」と言える。「脅威はない」は時期と範囲が抜けるので指摘する。
 
 Write ./result.json (UTF-8, ONE JSON object, nothing else) and check it with
 `python3 -c "import json;json.load(open('result.json'))"`:

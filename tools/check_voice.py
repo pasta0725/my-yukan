@@ -15,6 +15,23 @@ def normalize_body_count(text):
     return re.sub(r"(?<![\d.．])([2２8８])\s*体", lambda m: readings[m[1]], text)
 
 
+MONTHS = ("いち", "に", "さん", "し", "ご", "ろく", "しち", "はち", "く", "じゅう", "じゅういち", "じゅうに")
+IRREGULAR_DAYS = {1: "ついたち", 2: "ふつか", 3: "みっか", 4: "よっか", 5: "いつか", 6: "むいか",
+                  7: "なのか", 8: "ようか", 9: "ここのか", 10: "とおか", 14: "じゅうよっか",
+                  20: "はつか", 24: "にじゅうよっか"}
+
+
+def normalize_calendar_date(text):
+    def reading(match):
+        month, day = map(int, match.groups())
+        if 1 <= month <= 12 and day in IRREGULAR_DAYS:
+            return f"{MONTHS[month - 1]}がつ{IRREGULAR_DAYS[day]}"
+        return match[0]
+
+    # A bare 3日 can be a duration. Only change readings in a month-and-day date.
+    return re.sub(r"(?<![\d.．])([0-9０-９]{1,2})[ \t]*月[ \t]*([0-9０-９]{1,2})[ \t]*日(?![間目])", reading, text)
+
+
 if sys.argv[1:] == ["--selftest"]:
     with open("shorts/rina_dqm4/spec.json", encoding="utf-8") as f:
         script = {line["scene"]: line["say"] for line in json.load(f)["lines"]}
@@ -25,6 +42,16 @@ if sys.argv[1:] == ["--selftest"]:
     assert normalize_body_count("２体・８体") == "にたい・はったい"
     assert normalize_body_count("18体、1.2体、2からだ、体験版") == "18体、1.2体、2からだ、体験版"
     assert normalize_body_count("8体") != normalize_body_count("2体")
+    with open("shorts/rina_btc_crash/spec.json", encoding="utf-8") as f:
+        date_line = next(line for line in json.load(f)["lines"] if line["scene"] == "when")
+    spoken_date = date_line["say"].split("、", 1)[0]
+    written_date = date_line["show"].split("、", 1)[0]
+    assert normalize_calendar_date(written_date) == spoken_date
+    assert normalize_calendar_date("１２月 ４日、4月20日、9月24日") == "じゅうにがつよっか、しがつはつか、くがつにじゅうよっか"
+    assert normalize_calendar_date("12月4日") != spoken_date
+    assert normalize_calendar_date("3日、8日間、12月3日目、12月3日間、12月13日、13月3日、2.12月3日") == (
+        "3日、8日間、12月3日目、12月3日間、12月13日、13月3日、2.12月3日"
+    )
     sys.exit(0)
 
 ap = argparse.ArgumentParser(); ap.add_argument("media"); ap.add_argument("spec"); ap.add_argument("--out", default="voice_report.json")
@@ -35,7 +62,7 @@ import pykakasi
 kks = pykakasi.kakasi()
 def kana(t):
     t = re.sub(r"\{SEC\}", "", t)
-    t = normalize_body_count(t)
+    t = normalize_calendar_date(normalize_body_count(t))
     h = "".join(x["hira"] for x in kks.convert(t))
     return re.sub(r"[\s、。,.!?！？「」『』（）()・…ー〜~\-:：]", "", h).lower()
 
