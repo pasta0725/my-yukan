@@ -1,0 +1,462 @@
+===== https://www.watch.impress.co.jp/docs/news/2161826.html
+(status 200)
+ニュース
+クラウドフレア、耐量子暗号完全対応を2027年に前倒し
+臼田勤哉
+2026年12月4日 07:00
+ Cloudflare(クラウドフレア)は3日(米国時間)、耐量子暗号(Post-Quantum Cryptography、PQC)への移行を前倒しし、2027年に作業を完了させると発表した。 
+ PQCは、将来の量子コンピュータによる解読に耐えることを前提とした暗号技術の総称。現在広く使われている暗号方式は量子計算によって破られる可能性が指摘されており、その対策として新たな標準化や実装が進められてきた。 
+ Cloudflareでも2029年までのPQC移行を目標としていたが、AIによって加速された研究により、「さらに迅速に動くべき理由が生まれた」という。ここ数カ月の同社独自のリスク分析のほか、2日に米国国家安全保障局(NSA)らが発表した迅速なPQC移行を促す共同声明を踏まえ、対策の前倒しを決定。27年中の作業完了を目指す。 
+米政府、耐量子暗号への早期移行を呼びかけ テック企業8社が政府方針を支持
+2026年12月3日 15:54
+ 現在の評価では、「暗号技術に対して差し迫った広範な脅威をもたらすものではない」とされているものの、政府は耐量子暗号への移行を推進しており、CloudflareでもRSAや楕円曲線暗号に依存するすべてのシステムを、PQCに移行していく。 
+ 現在、Cloudflareのネットワークへのユーザー接続の73%がPQCを使用している。しかしそれらの接続では、相手側の身元を証明するために、従来の証明書が使用されている。こうした課題の解決も目指し、暗号化だけでなく認証の対応も進める。 
+ 目標として、26年中にすべての主要なシステムコンポーネント(社内の認証局など)がPQCに対応し、社内の他の部門への移行の障壁を取り除く。27年第1四半期には、WebPKIと将来の認証局(CA)をサポートするため、耐量子MTC証明書の発行準備を整える。27年第2四半期には、社内・顧客向けのインターフェースが、すべて耐量子対応のJWTトークンやTLS、SSHに対応し、27年中にすべてのCloudflare製品と社内インフラが完全にPQC対応となる。また、重要なベンダーに対してもPQCの使用を義務付ける。
+
+===== https://time.com/article/2026/12/03/encryption-ai-cybersecurity-concerns/
+(status 200)
+Welcome to yet another day of AI-induced cybersecurity panic. On Wednesday, the National Security Agency and two other federal entities 
+urged
+ governments and private companies to vastly strengthen their cyber defenses due to ongoing advances in AI.
+Shortly afterward, eight of the biggest tech companies, including Anthropic, Microsoft, Google, Apple and OpenAI, released a 
+joint statement
+—a rarity in today’s competitive landscape—supporting the call to action and emphasizing its urgency. 
+In response, fears spread online that advanced AI systems would soon be able to break the encryption of governments, cryptocurrencies, and more. Bitcoin crashed to below $51,000, its lowest price in over two years. 
+“It’s fairly unprecedented, this degree of urgency,” says Ari Juels, a cryptographer and a professor at Cornell Tech. “Even when there's just a small crack in an important foundation, it sounds alarm bells, especially because attacks can only get better.”
+Here’s what we know about what’s happening. 
+What is the threat, exactly? 
+The NSA did not specify what, exactly, caused it to issue this warning. But the encryption of secure data is based in math—and frontier AI models have gotten shockingly good at advanced math in the last two years, solving complex problems that have stumped mathematicians for decades. 
+AI has played a role in at least some of the outages and cyberattacks that have unfolded over the last month, including the
+recent attack
+ on the College Board and its student accounts. And on Monday, 
+The Information
+reported
+ that OpenAI research chief Mark Chen told researchers to stop using its AI on math that might break cryptography, fearing that a breakthrough could “melt the internet.”
+Advertisement
+So some cybersecurity experts widely believe that AI could eventually break the current standard of encryption techniques which underpin the world’s financial and governmental systems—allowing hackers to steal money, government secrets, and all sorts of private online data. Over the past year, many organizations and governments have announced upgrades to their cyber defenses to anticipate these future attacks, aiming to transition to post-quantum cryptography techniques—a level of security that would substantially shore up weaknesses against AI attacks. 
+But the transition to post-quantum is a major undertaking. NIST (the National Institute of Standards and Technology) 
+wrote
+ in an October paper that the full migration could take a decade. 
+And it now appears that one or more AI labs may have recently discovered techniques that weaken some conventional public-key cryptography, potentially bringing attacks on systems without post-quantum protections much closer to reality. Experts asserted that this purported breakthrough seemed different from the one in the paper Anthropic posted on Tuesday, which described a theoretical quantum attack but had “no practical, real-world consequences for today’s security systems,” the company wrote.
+Advertisement
+“My only interpretation is that AI found out how to efficiently simulate quantum computation,” 
+wrote
+ Elad Verbin on X. Matthew Prince, the CEO of Cloudflare, the infrastructure and cybersecurity company which powers a fifth of all global internet traffic, 
+wrote
+ that two types of encryption that are widely used to secure data across the internet—RSA and elliptic curve cryptography—may be threatened. 
+How concerned should the public be? 
+The federal cybersecurity agencies wrote that the advances were not an “immediate and widespread threat.” But cyber experts warned that threats could unfold in the near future. “Do not ignore this. Do not underestimate it,” Prince wrote. His company quickly 
+announced
+ that it would transition to post-quantum security in 2027, two years earlier than planned. 
+“This is clearly not a drill,” 
+wrote
+ Haseeb Qureshi, managing partner at the VC firm Dragonfly. “Even if there is no practical attack today, with the rate AI is advancing mathematics, an attack will be imminent.” 
+Advertisement
+“The threat might be immediate but not widespread (because it requires a lot of resources at the moment),” the cryptographer Filippo Valsorda 
+wrote
+ in a blog post. He then added that the threat “might become widespread in the future (if the attack improves).”
+Juels, at Cornell Tech, says that it is possible for the core infrastructure companies that underpin financial, governmental, and messaging systems to successfully transition to post-quantum cryptography in the near future. But "making the transition broadly and systemically will be quite challenging," he says. "It's going to require significant effort."
+What are governments and cyber experts doing in response? 
+On Sunday, a group of 21 prominent cryptographers formed a 
+new organization
+ to try to protect against encryption-based disasters. They put out a statement on Monday, two days before the NSA’s statement, calling for the transition to post-quantum cryptography. 
+Advertisement
+On Wednesday, the Cybersecurity and Infrastructure Security Agency (CISA) 
+published
+ a coordination guide outlining practical steps to secure critical infrastructure including electricity, water, transportation, communications, and fuel.
+Leading AI companies have pledged to play a significant role in building post-quantum defenses. Anthropic 
+wrote
+ that it was “working to support organizations and governments” to implement the change. 
+Leaders of the cryptocurrency industry also said they were taking action toward a post-quantum future. Amid 
+crashing crypto markets
+, they implored investors to remain calm and called for cross-industry collaboration on security. 
+“No exchange, blockchain, or company can address the challenges of quantum computing alone,” 
+wrote
+ Yi He, an executive at the exchange Binance, on X. “Regardless of rivalries or past differences…We need to work together to protect users and the future of crypto.” 
+Advertisement
+What should individuals do? 
+The threats that cybersecurity experts are warning about go beyond what individuals can protect themselves against, requiring patches that must be made at a system-wide level. 
+However, cybersecurity experts nevertheless posted a few concrete digital hygiene recommendations. That includes using a secure messaging app that uses post-quantum cryptography, like Signal, for sensitive personal communications; and 
+printing
+ and preserving copies of critical documents, including driver’s licenses, passports, bank statements, and insurance policies, in case online systems break.
+
+===== https://xenospectrum.com/cloudflare-quantum-resistant-2027-authentication/
+(status 200)
+AD
+AD
+ã�“ã�®è¨˜äº‹ã�®ãƒ�ã‚¤ãƒ³ãƒˆ
+ä½•ã�Œèµ·ã��ã�Ÿ: Cloudflareã�¯12æœˆ3æ—¥ã€�å…¨è£½å“�ã�¨ç¤¾å†…åŸºç›¤ã�®å®Œå…¨ã�ªè€�é‡�å­�åŒ–ã�®ç›®æ¨™ã‚’ã€�å¾“æ�¥ã�®2029å¹´ã�‹ã‚‰2027å¹´ã�¸ã�¨2å¹´å‰�å€’ã�—ã�™ã‚‹ã�¨ç™ºè¡¨ã�—ã�Ÿã€‚
+ã�ªã�œé‡�è¦�ã�‹: å�Œç¤¾ã�«ã‚ˆã‚‹ã�¨ã€�ãƒ–ãƒ©ã‚¦ã‚¶ã�‹ã‚‰ã�®æ�¥ç¶šã�®73%ã�¯ã�™ã�§ã�«è€�é‡�å­�æš—å�·ã�§ä¿�è­·ã�•ã‚Œã�¦ã�„ã‚‹ã�Œã€�è¨¼æ˜�æ›¸ã�«ã�¯å¾“æ�¥ã�®æš—å�·æ–¹å¼�ã�Œä½¿ã‚�ã‚Œã�¦ã�„ã‚‹ã€‚ä»Šå›�ã�®å‰�å€’ã�—ã�®ä¸­å¿ƒã�¯ã€�è¨¼æ˜�æ›¸ã‚„ãƒˆãƒ¼ã‚¯ãƒ³ã‚’ç”¨ã�„ã�Ÿèª�è¨¼ã�®è€�é‡�å­�åŒ–ã�«ã�‚ã‚‹ã€‚
+æ¬¡ã�«è¦‹ã‚‹ã�¹ã��ç‚¹: 2027å¹´ç¬¬1å››å�ŠæœŸæœ«ã‚’æœŸé™�ã�¨ã�™ã‚‹æ–°æ–¹å¼�ã�®è€�é‡�å­�è¨¼æ˜�æ›¸ã�®ç™ºè¡Œæº–å‚™ã�¨ã€�ãƒ–ãƒ©ã‚¦ã‚¶ã�ªã�©ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆå�´ã�®å¯¾å¿œçŠ¶æ³�ã� ã€‚
+Cloudflare
+ã�¯2026å¹´12æœˆ3æ—¥ã€�å…¨è£½å“�ã�¨ç¤¾å†…åŸºç›¤ã‚’
+è€�é‡�å­�æš—å�·
+ï¼ˆé‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã�§ã‚‚è§£èª­ã�Œå›°é›£ã�¨ã�•ã‚Œã‚‹æš—å�·æ–¹å¼�ï¼‰ã�¸å®Œå…¨ã�«ç§»è¡Œã�™ã‚‹ç›®æ¨™ã‚’ã€�2029å¹´ã�‹ã‚‰2027å¹´ã�¸ã�¨2å¹´å‰�å€’ã�—ã�™ã‚‹ã�¨ç™ºè¡¨ã�—ã�Ÿã€‚å�Œç¤¾ã�«ã‚ˆã‚‹ã�¨ã€�ãƒ–ãƒ©ã‚¦ã‚¶ã�‹ã‚‰Cloudflareã�¸ã�®æ�¥ç¶šã�®
+73%
+ã�¯ã�™ã�§ã�«è€�é‡�å­�æš—å�·ã�§ä¿�è­·ã�•ã‚Œã�¦ã�„ã‚‹ã�Œã€�é€šä¿¡ç›¸æ‰‹ã�®æ­£å½“æ€§ã‚’ç¢ºèª�ã�™ã‚‹è¨¼æ˜�æ›¸ã�«ã�¯å¾“æ�¥ã�®æš—å�·æ–¹å¼�ã�Œä½¿ã‚�ã‚Œã�¦ã�Šã‚Šã€�ä»Šå›�ã�®å‰�å€’ã�—ã�¯ä¸»ã�«èª�è¨¼ã�®è€�é‡�å­�åŒ–ã‚’åŠ é€Ÿã�™ã‚‹ã‚‚ã�®ã� ã€‚
+Cloudflareã�¯å‰�å€’ã�—ã�®ç�†ç”±ã�¨ã�—ã�¦ã€�ç‹¬è‡ªã�®ãƒªã‚¹ã‚¯åˆ†æ��ã€�ç±³æ”¿åºœ3æ©Ÿé–¢ã�«ã‚ˆã‚‹å…±å�Œå£°æ˜�ã€�AIã�«ã‚ˆã‚‹æš—å�·ç ”ç©¶ã�®åŠ é€Ÿã‚’æŒ™ã�’ã�¦ã�„ã‚‹ã€‚ä¸€æ–¹ã€�ç›´å‰�ã�«å…¬é–‹ã�•ã‚Œã�Ÿæ ¼å­�æš—å�·ã�«é–¢ã�™ã‚‹ç ”ç©¶è«–æ–‡ã�«ã�¤ã�„ã�¦ã�¯ã€�ç§»è¡Œå…ˆã�¨ã�ªã‚‹
+ML-KEM
+ã�¨ML-DSAã�®æ ¹æœ¬çš„ã�ªæ¬ é™¥ã‚’ç¤ºã�™ã‚‚ã�®ã�§ã�¯ã�ªã�„ã�¨è©•ä¾¡ã�—ã�¦ã�„ã‚‹ã€‚
+AD
+å®Œå…¨è€�é‡�å­�åŒ–ã‚’2å¹´å‰�å€’ã�—ã€�2027å¹´ä¸­ã�®å®Œäº†ã‚’ç›®æŒ‡ã�™
+Cloudflareã�¯
+12æœˆ3æ—¥ã�®å…¬å¼�ãƒ–ãƒ­ã‚°
+ã�§ã€�ã€ŒProject Quantum Leapã€�ã�¨å��ä»˜ã�‘ã�Ÿæ–°ã�Ÿã�ªç§»è¡Œè¨ˆç”»ã‚’4æ®µéš�ã�«åˆ†ã�‘ã�¦ç¤ºã�—ã�Ÿã€‚
+ã�¾ã�šã€�2026å¹´æœ«ã�¾ã�§ã�«ç¤¾å†…ã�®èª�è¨¼å±€ã�ªã�©ä¸»è¦�ã�ªåŸºç›¤ã‚’è€�é‡�å­�æš—å�·ã�«å¯¾å¿œã�•ã�›ã€�2027å¹´ç¬¬1å››å�ŠæœŸæœ«ã�¾ã�§ã�«Merkle Tree Certificatesï¼ˆMTCï¼‰å½¢å¼�ã�®è€�é‡�å­�è¨¼æ˜�æ›¸ã‚’ç™ºè¡Œã�§ã��ã‚‹ä½“åˆ¶ã‚’æ•´ã�ˆã‚‹ã€‚MTCã�¯ã€�å¤šæ•°ã�®è¨¼æ˜�æ›¸ã�«ã�¾ã�¨ã‚�ã�¦ç½²å��ã�™ã‚‹ã�“ã�¨ã�§ã€�ãƒ–ãƒ©ã‚¦ã‚¶ã�«é€�ä¿¡ã�™ã‚‹ãƒ‡ãƒ¼ã‚¿é‡�ã‚’æŠ‘ã�ˆã‚‹æ–°ã�—ã�„è¨¼æ˜�æ›¸æ–¹å¼�ã� ã€‚2027å¹´ç¬¬2å››å�ŠæœŸæœ«ã�¾ã�§ã�«ã�¯ã€�ç¤¾å†…ã�Šã‚ˆã�³é¡§å®¢å�‘ã�‘ã�®ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ•ã‚§ãƒ¼ã‚¹ã‚’ã€�è€�é‡�å­�åŒ–ã�•ã‚Œã�Ÿèª�è¨¼ç”¨ãƒˆãƒ¼ã‚¯ãƒ³ï¼ˆJWTï¼‰ã�¨ã€�æš—å�·åŒ–ãƒ»èª�è¨¼ã�®ä¸¡æ–¹ã‚’è€�é‡�å­�åŒ–ã�—ã�ŸTLSã�Šã‚ˆã�³SSHã�«å¯¾å¿œã�•ã�›ã‚‹ã€‚TLSã�¯Webé€šä¿¡ã�®ä¿�è­·ã�«ã€�SSHã�¯ä¸»ã�«ã‚µãƒ¼ãƒ�ãƒ¼ã�®é� éš”ç®¡ç�†ã�«ä½¿ã‚�ã‚Œã‚‹é€šä¿¡ãƒ—ãƒ­ãƒˆã‚³ãƒ«ã�§ã�‚ã‚‹ã€‚
+æœ€çµ‚æ®µéš�ã�¨ã�ªã‚‹2027å¹´ä¸­ã�«ã�¯ã€�å…¨è£½å“�ã�¨ç¤¾å†…åŸºç›¤ã�®å®Œå…¨ã�ªè€�é‡�å­�åŒ–ã‚’ç›®æŒ‡ã�™ã€‚å�Œæ™‚ã�«ã€�é‡�è¦�ã�ªå�–å¼•å…ˆã�«å¯¾ã�—ã�¦ã‚‚ã€�Cloudflareã�®ãƒ‡ãƒ¼ã‚¿ã‚’ä¿�è­·ã�™ã‚‹éš›ã�«ã�¯è€�é‡�å­�æš—å�·ã‚’ä½¿ç”¨ã�™ã‚‹ã‚ˆã�†ç¾©å‹™ä»˜ã�‘ã‚‹æ–¹é‡�ã� ã€‚
+4æœˆ7æ—¥ã�«å…¬è¡¨ã�—ã�Ÿå¾“æ�¥ã�®è¨ˆç”»
+ã�§ã�¯ã€�é€šä¿¡çµŒè·¯ã�”ã�¨ã�«ä¸­é–“ç›®æ¨™ã‚’è¨­å®šã�—ã�¦ã�„ã�Ÿã€‚2026å¹´å�Šã�°ã�«Cloudflareã�¨ã‚ªãƒªã‚¸ãƒ³ã‚µãƒ¼ãƒ�ãƒ¼ï¼ˆã‚µã‚¤ãƒˆé�‹å–¶è€…å�´ã�®ã‚µãƒ¼ãƒ�ãƒ¼ï¼‰ã�®é–“ã�§ML-DSAã�«ã‚ˆã‚‹èª�è¨¼ã�«å¯¾å¿œã�—ã€�2027å¹´å�Šã�°ã�«è¨ªå•�è€…ã�¨Cloudflareã�®é–“ã�§MTCã�«ã‚ˆã‚‹èª�è¨¼ã€�2028å¹´åˆ�ã‚�ã�«Cloudflare Oneï¼ˆä¼�æ¥­ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯å�‘ã�‘ã�®SASEè£½å“�ç¾¤ï¼‰ã�§è€�é‡�å­�èª�è¨¼ã�«å¯¾å¿œã�—ã�Ÿã�†ã�ˆã�§ã€�2029å¹´ã�«å®Œå…¨ã�ªè€�é‡�å­�åŒ–ã‚’é�”æˆ�ã�™ã‚‹è¨ˆç”»ã� ã�£ã�Ÿã€‚ML-DSAã�¯ã€�ç±³å›½ç«‹æ¨™æº–æŠ€è¡“ç ”ç©¶æ‰€ï¼ˆ
+NIST
+ï¼‰ã�Œæ¨™æº–åŒ–ã�—ã�Ÿè€�é‡�å­�é›»å­�ç½²å��æ–¹å¼�ã�§ã�‚ã‚‹ã€‚
+å¯¾è±¡
+4æœˆ7æ—¥ã�®è¨ˆç”»
+12æœˆ3æ—¥ã�®è¨ˆç”»
+ç¤¾å†…èª�è¨¼å±€ã�ªã�©ä¸»è¦�ã�ªåŸºç›¤
+â€”
+2026å¹´æœ«ã�¾ã�§
+Cloudflareã�¨ã‚ªãƒªã‚¸ãƒ³ã‚µãƒ¼ãƒ�ãƒ¼é–“ã�®è€�é‡�å­�èª�è¨¼ï¼ˆML-DSAï¼‰
+2026å¹´å�Šã�°
+å¯¾å¿œæ¸ˆã�¿ï¼ˆãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆèª�è¨¼å±€ã�«ã‚ˆã‚‹ï¼‰
+è¨ªå•�è€…ã�¨Cloudflareé–“ã�®MTCè¨¼æ˜�æ›¸
+2027å¹´å�Šã�°ï¼ˆèª�è¨¼å¯¾å¿œï¼‰
+2027å¹´ç¬¬1å››å�ŠæœŸæœ«ã�¾ã�§ï¼ˆç™ºè¡Œæº–å‚™ï¼‰
+èª�è¨¼ç”¨ãƒˆãƒ¼ã‚¯ãƒ³ï¼ˆJWTï¼‰ã€�TLSã€�SSHã�®è€�é‡�å­�åŒ–
+â€”
+2027å¹´ç¬¬2å››å�ŠæœŸæœ«ã�¾ã�§
+Cloudflare Oneï¼ˆSASEï¼‰ã�®è€�é‡�å­�èª�è¨¼
+2028å¹´åˆ�ã‚�
+å…¨è£½å“�ã�®ç›®æ¨™ã�«å�«ã‚€ï¼ˆ2027å¹´ï¼‰
+å…¨è£½å“�ã�¨ç¤¾å†…åŸºç›¤ã�®å®Œå…¨ã�ªè€�é‡�å­�åŒ–
+2029å¹´
+2027å¹´æœ«ã�¾ã�§
+â€»MTCã�«ã�¤ã�„ã�¦ã�¯ã€�å¾“æ�¥ã�®è¨ˆç”»ã�Œè¨ªå•�è€…ã�¨ã�®æ�¥ç¶šã�«ã�Šã�‘ã‚‹èª�è¨¼å¯¾å¿œã€�æ–°è¨ˆç”»ã�Œè¨¼æ˜�æ›¸ã�®ç™ºè¡Œæº–å‚™å®Œäº†ã‚’æŒ‡ã�™ã€‚Cloudflare Oneã�«ã�¤ã�„ã�¦ã�¯ã€�æ–°è¨ˆç”»ã�§å€‹åˆ¥ã�®æœŸé™�ã�Œç¤ºã�•ã‚Œã�¦ã�„ã�ªã�„ã�Ÿã‚�ã€�å…¨è£½å“�ã�®2027å¹´ç›®æ¨™ã�«å�«ã‚�ã�¦ã�„ã‚‹ã€‚
+å¾“æ�¥ã�®è¨ˆç”»ã�Œé€šä¿¡çµŒè·¯ã�”ã�¨ã�«è€�é‡�å­�åŒ–ã‚’é€²ã‚�ã‚‹ã‚‚ã�®ã� ã�£ã�Ÿã�®ã�«å¯¾ã�—ã€�æ–°è¨ˆç”»ã�§ã�¯ç¤¾å†…åŸºç›¤ã€�è¨¼æ˜�æ›¸ã�®ç™ºè¡Œã€�èª�è¨¼ç”¨ãƒˆãƒ¼ã‚¯ãƒ³ã€�é€šä¿¡ãƒ—ãƒ­ãƒˆã‚³ãƒ«ã�¨ã�„ã�†é †ã�«ã€�èª�è¨¼ã‚’æ”¯ã�ˆã‚‹æŠ€è¡“ã‚„ã‚·ã‚¹ãƒ†ãƒ ã‚’æ®µéš�çš„ã�«ç§»è¡Œã�™ã‚‹ã€‚
+å‰�å€’ã�—ã�®ç�†ç”±ã�¨ã�—ã�¦Cloudflareã�¯ã€�ã�“ã�“æ•°ã‚«æœˆé–“ã�«å®Ÿæ–½ã�—ã�Ÿç‹¬è‡ªã�®ãƒªã‚¹ã‚¯åˆ†æ��ã�¨ã€�ç±³å›½å®¶ã‚µã‚¤ãƒ�ãƒ¼é•·å®˜å®¤ï¼ˆONCDï¼‰ã€�å›½å®¶å®‰å…¨ä¿�éšœå±€ï¼ˆNSAï¼‰ã€�ã‚µã‚¤ãƒ�ãƒ¼ã‚»ã‚­ãƒ¥ãƒªãƒ†ã‚£ãƒ»ã‚¤ãƒ³ãƒ•ãƒ©ã‚¹ãƒˆãƒ©ã‚¯ãƒ�ãƒ£ãƒ¼å®‰å…¨ä¿�éšœåº�ï¼ˆCISAï¼‰ã�«ã‚ˆã‚‹
+å…±å�Œå£°æ˜�
+ã‚’æŒ™ã�’ã�Ÿã€‚é‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã�®é€²æ­©ã�«åŠ ã�ˆã€�AIã�«ã‚ˆã‚‹æš—å�·ç ”ç©¶ã�®åŠ é€Ÿã‚‚ç§»è¡Œã‚’æ€¥ã��ç�†ç”±ã�«ã�ªã�£ã�Ÿã�¨ã�„ã�†ã€‚ç§»è¡Œã�®å¯¾è±¡ã�¯ã€�RSAæš—å�·ã�¨æ¥•å††æ›²ç·šæš—å�·ã�«ä¾�å­˜ã�™ã‚‹ã�™ã�¹ã�¦ã�®ã‚·ã‚¹ãƒ†ãƒ ã� ã€‚
+ã�“ã�®å…±å�Œå£°æ˜�ã�«ã‚ˆã‚‹ã�¨ã€�ç±³å›½ã�®SIï¼ˆSuperintelligenceã€�è¶…çŸ¥èƒ½ï¼‰ä¼�æ¥­ã�Œã€�ç�¾åœ¨ä½¿ã‚�ã‚Œã�¦ã�„ã‚‹ä¸€éƒ¨ã�®æš—å�·æ–¹å¼�ã�®å®‰å…¨æ€§ã�«å½±éŸ¿ã�™ã‚‹ç™ºè¦‹ã‚’é–‹ç¤ºã�—ã�Ÿã€‚é–¢ä¿‚ä¼�æ¥­ã�¨ã�®å�”è­°ã‚’è¸�ã�¾ã�ˆã€�ç±³æ”¿åºœ3æ©Ÿé–¢ã�¯æœ€è¿‘ã�®SIã�®é€²æ­©ã�Œç›´ã�¡ã�«åºƒç¯„ã�ªè„…å¨�ã�¨ã�ªã‚‹ã‚‚ã�®ã�§ã�¯ã�ªã�„ã�¨è©•ä¾¡ã�™ã‚‹ä¸€æ–¹ã€�ç”£æ¥­ç•Œã�¨æ”¿åºœã�Œãƒ‡ã‚¸ã‚¿ãƒ«åŸºç›¤ã‚’é€Ÿã‚„ã�‹ã�«æ›´æ–°ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã�¨æŒ‡æ‘˜ã�—ã�Ÿã€‚ç±³æ”¿åºœã�¯6æœˆã�®å¤§çµ±é ˜ä»¤14412å�·ã�§è€�é‡�å­�æš—å�·ã�¸ã�®ç§»è¡Œã‚’åŠ é€Ÿã�•ã�›ã�¦ã�Šã‚Šã€�ã��ã�®å¾Œã‚‚å�–ã‚Šçµ„ã�¿ã‚’ã�•ã‚‰ã�«é€Ÿã‚�ã�¦ã�„ã‚‹ã�¨ã�„ã�†ã€‚
+ã�ªã�œæš—å�·åŒ–ã‚’å„ªå…ˆã�—ã€�èª�è¨¼ã‚’å¾Œå›�ã�—ã�«ã�—ã�¦ã��ã�Ÿã�®ã�‹
+Cloudflareã�¯ã€�æš—å�·åŒ–ã�Œé€šä¿¡å†…å®¹ã‚’ä¿�è­·ã�™ã‚‹ã�®ã�«å¯¾ã�—ã€�èª�è¨¼ã�¯é€šä¿¡ç›¸æ‰‹ã�®æ­£å½“æ€§ã‚’è¨¼æ˜�ã�™ã‚‹ã‚‚ã�®ã� ã�¨èª¬æ˜�ã�—ã�¦ã�„ã‚‹ã€‚å�Œç¤¾ã�Œã�“ã‚Œã�¾ã�§æš—å�·åŒ–ã‚’å„ªå…ˆã�—ã�¦ã��ã�ŸèƒŒæ™¯ã�«ã�¯ã€�ç�¾åœ¨ã�®æš—å�·åŒ–é€šä¿¡ã‚’è¨˜éŒ²ã�—ã�¦ã�Šã��ã€�å°†æ�¥ã�®é‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã�§è§£èª­ã�™ã‚‹ã€ŒHarvest Now, Decrypt Laterï¼ˆä»Šå��é›†ã�—ã€�å¾Œã�§è§£èª­ã�™ã‚‹ï¼‰ã€�ã�¨å‘¼ã�°ã‚Œã‚‹æ”»æ’ƒæ‰‹æ³•ã�Œã�‚ã‚‹ã€‚é•·æœŸé–“ã�«ã‚�ã�Ÿã‚Šæ©Ÿå¯†æ€§ã‚’ç¶­æŒ�ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹æƒ…å ±ã�¯ã€�ç�¾æ™‚ç‚¹ã�‹ã‚‰è€�é‡�å­�æš—å�·ã�§ä¿�è­·ã�—ã�¦ã�Šã��å¿…è¦�ã�Œã�‚ã‚‹ã€‚ä¸€æ–¹ã€�èª�è¨¼ã�«ã�¤ã�„ã�¦ã�¯ã€�å°†æ�¥ã��ã�®ä»•çµ„ã�¿ã�Œç ´ã‚‰ã‚Œã�¦ã‚‚ã€�ã�™ã�§ã�«å®Œäº†ã�—ã�Ÿé€šä¿¡ã�®å†…å®¹ã�Œã��ã‚Œã� ã�‘ã�§æ¼�æ´©ã�™ã‚‹ã‚�ã�‘ã�§ã�¯ã�ªã�„ã€‚
+ã�Ÿã� ã�—ã€�èª�è¨¼ã‚’å¾Œå›�ã�—ã�«ã�§ã��ã‚‹ã�®ã�¯ã€�å¾“æ�¥ã�®æš—å�·æ–¹å¼�ã�Œç ´ã‚‰ã‚Œã‚‹å‰�ã�«ç§»è¡Œã‚’å®Œäº†ã�§ã��ã‚‹ã�“ã�¨ã�Œå‰�æ��ã�¨ã�ªã‚‹ã€‚Cloudflareã�¯ã€�AIã�«ã‚ˆã‚‹æš—å�·ç ”ç©¶ã�®åŠ é€Ÿã�Œã�“ã�®å‰�æ��ã‚’å¤‰ã�ˆã�Ÿã�¨èª¬æ˜�ã�—ã�¦ã�„ã‚‹ã€‚ã‚¤ãƒ³ã‚¿ãƒ¼ãƒ�ãƒƒãƒˆå…¨ä½“ã�®èª�è¨¼ã‚·ã‚¹ãƒ†ãƒ ã‚’ç½®ã��æ�›ã�ˆã‚‹ã�«ã�¯æ•°å¹´ã‚’è¦�ã�™ã‚‹å�¯èƒ½æ€§ã�Œã�‚ã‚‹ã�Ÿã‚�ã€�æ—©æœŸã�®ç§»è¡Œã�Œå¿…è¦�ã� ã�¨åˆ¤æ–­ã�—ã�Ÿã€‚4æœˆã�®è¨ˆç”»ã�§ã‚‚ã€�é•·æœŸé–“ä½¿ç”¨ã�™ã‚‹é�µã�‹ã‚‰å„ªå…ˆçš„ã�«ç§»è¡Œã�™ã‚‹æ–¹é‡�ã‚„ã€�æ—§æ–¹å¼�ã�¸ã�®åˆ‡ã‚Šæ›¿ã�ˆã‚’å¼·åˆ¶ã�™ã‚‹ãƒ€ã‚¦ãƒ³ã‚°ãƒ¬ãƒ¼ãƒ‰æ”»æ’ƒã‚’é˜²ã��ã�Ÿã‚�ã€�é‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã�«å¯¾ã�—ã�¦è„†å¼±ã�ªæš—å�·æ–¹å¼�ã‚’ç„¡åŠ¹åŒ–ã�™ã‚‹å¿…è¦�æ€§ã‚’æŒ‡æ‘˜ã�—ã�¦ã�„ã�Ÿã€‚
+Cloudflareã�«ã‚ˆã‚‹ã�¨ã€�ãƒ–ãƒ©ã‚¦ã‚¶ã�‹ã‚‰å�Œç¤¾ã�¸ã�®æ�¥ç¶šã�®
+73%
+ã�¯ã�™ã�§ã�«è€�é‡�å­�æš—å�·ã�§ä¿�è­·ã�•ã‚Œã�¦ã�„ã‚‹ã�Œã€�é€šä¿¡ç›¸æ‰‹ã‚’èª�è¨¼ã�™ã‚‹è¨¼æ˜�æ›¸ã�«ã�¯å¾“æ�¥æ–¹å¼�ã�Œä½¿ã‚�ã‚Œã�¦ã�„ã‚‹ã€‚
+å�Œç¤¾ã�®æŠ€è¡“æ–‡æ›¸
+ã�«ã‚ˆã‚Œã�°ã€�TLS 1.3ã�§é…�ä¿¡ã�•ã‚Œã‚‹ã�™ã�¹ã�¦ã�®Webã‚µã‚¤ãƒˆã�¨APIã�¯ã€�ML-KEMã�¨å¾“æ�¥ã�®æ–¹å¼�ã‚’çµ„ã�¿å�ˆã‚�ã�›ã�Ÿãƒ�ã‚¤ãƒ–ãƒªãƒƒãƒ‰é�µå�ˆæ„�ã�«å¯¾å¿œã�—ã�¦ã�„ã‚‹ã€‚å®Ÿéš›ã�«è€�é‡�å­�æš—å�·ã�«ã‚ˆã‚‹ä¿�è­·ã�Œé�©ç”¨ã�•ã‚Œã‚‹ã�®ã�¯ã€�ãƒ–ãƒ©ã‚¦ã‚¶ã�ªã�©ã‚¯ãƒ©ã‚¤ã‚¢ãƒ³ãƒˆå�´ã‚‚å¯¾å¿œã�—ã�¦ã�„ã‚‹TLS 1.3ã�®æ�¥ç¶šã� ã€‚
+ML-KEMã�¯ã€�NISTã�Œæ¨™æº–åŒ–ã�—ã�Ÿè€�é‡�å­�é�µã‚«ãƒ—ã‚»ãƒ«åŒ–ãƒ¡ã‚«ãƒ‹ã‚ºãƒ ã�§ã�‚ã‚‹ã€‚NISTã�¯
+2024å¹´8æœˆ13æ—¥
+ã€�FIPS 203ï¼ˆML-KEMï¼‰ã€�FIPS 204ï¼ˆML-DSAï¼‰ã€�FIPS 205ï¼ˆSLH-DSAï¼‰ã‚’æœ€åˆ�ã�®è€�é‡�å­�æš—å�·æ¨™æº–ã�¨ã�—ã�¦æ­£å¼�ã�«ç¢ºå®šã�—ã�Ÿã€‚Cloudflareã�§ã�¯ã�™ã�§ã�«ãƒ�ãƒƒãƒˆãƒ¯ãƒ¼ã‚¯å…¨ä½“ã�§è€�é‡�å­�æš—å�·ã�«ã‚ˆã‚‹é€šä¿¡ã�®ä¿�è­·ã�Œåºƒã��å°�å…¥ã�•ã‚Œã�¦ã�Šã‚Šã€�ç�¾åœ¨ã�¯è¨¼æ˜�æ›¸ã‚„ãƒˆãƒ¼ã‚¯ãƒ³ã�«ã‚ˆã‚‹è€�é‡�å­�èª�è¨¼ã‚’å…¨è£½å“�ã�«å±•é–‹ã�™ã‚‹æ®µéš�ã�«å…¥ã�£ã�¦ã�„ã‚‹ã€‚
+AD
+æš—å�·è§£èª­ã�«å¿…è¦�ã�ªé‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã�®è¦�æ¨¡ã�¯ã�©ã�“ã�¾ã�§ç¸®å°�ã�—ã�Ÿã�®ã�‹
+Cloudflareã�Œ4æœˆã�«2029å¹´ã�®ç§»è¡Œç›®æ¨™ã‚’æ�²ã�’ã�Ÿéš›ã€�æ ¹æ‹ ã�¨ã�—ã�¦æŒ™ã�’ã�Ÿã�®ã�¯ã€�
+Google
+ã�Œ3æœˆ25æ—¥ã�«è‡ªç¤¾ã�®ç§»è¡Œç›®æ¨™ã‚’2029å¹´ã�¨ã�—ã�Ÿã�“ã�¨ã�¨ã€�Googleã‚„Oratomicã�ªã�©ã�«ã‚ˆã‚‹æš—å�·è§£èª­ã�«å¿…è¦�ã�ªé‡�å­�è¨ˆç®—è³‡æº�ã�®æ–°ã�Ÿã�ªè¦‹ç©�ã‚‚ã‚Šã� ã�£ã�Ÿã€‚ã�“ã‚Œã‚‰ã�®ç ”ç©¶ã�Œå¯¾è±¡ã�¨ã�™ã‚‹ã�®ã�¯ã€�ç§»è¡Œå…ˆã�¨ã�ªã‚‹æ ¼å­�æš—å�·ã�§ã�¯ã�ªã��ã€�ç�¾åœ¨åºƒã��ä½¿ã‚�ã‚Œã�¦ã�„ã‚‹RSAæš—å�·ã�¨æ¥•å††æ›²ç·šæš—å�·ã�§ã�‚ã‚‹ã€‚
+RSAæš—å�·ã�«ã�¤ã�„ã�¦ã�¯ã€�Google Quantum AIã�®Craig Gidneyæ°�ã�Œ2025å¹´5æœˆ21æ—¥ã�«å…¬é–‹ã�—ã�Ÿ
+ãƒ—ãƒ¬ãƒ—ãƒªãƒ³ãƒˆ
+ã�§ã€�èª¤ã‚Šã�®ç”Ÿã�˜ã‚‹ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆ
+100ä¸‡
+å€‹æœªæº€ã‚’ä½¿ã�„ã€�2048ãƒ“ãƒƒãƒˆã�®RSAé�µã�«ç”¨ã�„ã‚‰ã‚Œã‚‹æ•´æ•°ã‚’1é€±é–“æœªæº€ã�§ç´ å› æ•°åˆ†è§£ã�§ã��ã‚‹ã�¨è¦‹ç©�ã‚‚ã�£ã�Ÿã€‚å�Œæ°�ã�Œå…±è‘—ã�—ã�Ÿ2019å¹´ã�®ç ”ç©¶ã�§ã�¯ã€�
+2000ä¸‡
+é‡�å­�ãƒ“ãƒƒãƒˆã�§8æ™‚é–“ã�‹ã�‹ã‚‹ã�¨æ�¨å®šã�•ã‚Œã�¦ã�„ã�Ÿã€‚å¿…è¦�ã�ªé‡�å­�ãƒ“ãƒƒãƒˆæ•°ã�¯å¤§å¹…ã�«æ¸›å°‘ã�—ã�Ÿä¸€æ–¹ã€�å®Ÿè¡Œæ™‚é–“ã�®è¦‹ç©�ã‚‚ã‚Šã�¯8æ™‚é–“ã�‹ã‚‰1é€±é–“æœªæº€ã�¸ã�¨å»¶ã�³ã�¦ã�„ã‚‹ã€‚æ–°ã�Ÿã�ªè©¦ç®—ã�¯ã€�éš£æ�¥ã�™ã‚‹é‡�å­�ãƒ“ãƒƒãƒˆå�Œå£«ã�®ã�¿ã�Œçµ�å�ˆã�—ã�Ÿæ­£æ–¹æ ¼å­�æ§‹é€ ã€�ã‚²ãƒ¼ãƒˆèª¤ã‚Šç�‡
+0.1%
+ã€�è¡¨é�¢ç¬¦å�·ã�®ã‚µã‚¤ã‚¯ãƒ«æ™‚é–“1ãƒ�ã‚¤ã‚¯ãƒ­ç§’ã�¨ã�„ã�†ãƒ�ãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢æ�¡ä»¶ã‚’å‰�æ��ã�¨ã�—ã�¦ã�„ã‚‹ã€‚
+æ¥•å††æ›²ç·šæš—å�·ã�«ã�¤ã�„ã�¦ã�¯ã€�Googleã�Œ2026å¹´3æœˆã�«å…¬é–‹ã�—ã�Ÿ
+ãƒ›ãƒ¯ã‚¤ãƒˆãƒšãƒ¼ãƒ‘ãƒ¼
+ã�§ã€�256ãƒ“ãƒƒãƒˆã�®æ¥•å††æ›²ç·šã�®é›¢æ•£å¯¾æ•°å•�é¡Œã‚’è§£ã��2ç¨®é¡�ã�®é‡�å­�å›�è·¯ã‚’ç¤ºã�—ã�Ÿã€‚ã��ã‚Œã��ã‚Œã�«å¿…è¦�ã�ªè«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆæ•°ã�¯1200æœªæº€ã�¨1450æœªæº€ã�§ã€�è¶…ä¼�å°�æ–¹å¼�ã�®é‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã�§ã�‚ã‚Œã�°ã€�
+50ä¸‡
+å€‹æœªæº€ã�®ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆã‚’ç”¨ã�„ã�¦æ•°åˆ†ã�§å®Ÿè¡Œã�§ã��ã‚‹ã�¨ã�„ã�†ã€‚Googleã�«ã‚ˆã‚‹ã�¨ã€�å¿…è¦�ã�ªç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆæ•°ã�¯å¾“æ�¥ã�®è¦‹ç©�ã‚‚ã‚Šã�®ç´„20åˆ†ã�®1ã�«æ¸›å°‘ã�—ã�Ÿã€‚å›�è·¯ã�®è©³ç´°ã�¯å…¬é–‹ã�›ã�šã€�ã‚¼ãƒ­çŸ¥è­˜è¨¼æ˜�ã‚’ç”¨ã�„ã‚‹ã�“ã�¨ã�§ã€�å›�è·¯ã�®å†…å®¹ã‚’æ˜�ã�‹ã�•ã�šã�«è¦‹ç©�ã‚‚ã‚Šã‚’æ¤œè¨¼ã�§ã��ã‚‹ã‚ˆã�†ã�«ã�—ã�¦ã�„ã‚‹ã€‚
+Oratomicã�ªã�©ã�Œ2026å¹´3æœˆ30æ—¥ã�«å…¬é–‹ã�—ã�Ÿ
+ãƒ—ãƒ¬ãƒ—ãƒªãƒ³ãƒˆ
+ã�§ã�¯ã€�ä½�ç½®ã‚’ç§»å‹•ã�§ã��ã‚‹ä¸­æ€§å�Ÿå­�é‡�å­�ãƒ“ãƒƒãƒˆç´„
+1ä¸‡
+å€‹ã�§ã€�æš—å�·è§£èª­ã�«å¿…è¦�ã�ªè¦�æ¨¡ã�®
+Shorã�®ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ 
+ï¼ˆç´ å› æ•°åˆ†è§£ã�ªã�©ã‚’é«˜é€Ÿã�«è§£ã��é‡�å­�ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ ï¼‰ã‚’å®Ÿè¡Œã�§ã��ã‚‹ã�¨ã�—ã�Ÿã€‚ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�Œ
+2ä¸‡
+6000å€‹ã�‚ã‚Œã�°ã€�P-256ã�¨å‘¼ã�°ã‚Œã‚‹æ¥•å††æ›²ç·šã�®é›¢æ•£å¯¾æ•°å•�é¡Œã‚’æ•°æ—¥ã�§è§£ã��ã�“ã�¨ã�Œã�§ã��ã€�RSA-2048ã�®è§£èª­ã�«ã�¯ã��ã�®10ã€œ100å€�ã�®æ™‚é–“ã�Œã�‹ã�‹ã‚‹ã�¨è¦‹ç©�ã‚‚ã�£ã�¦ã�„ã‚‹ã€‚
+ã�“ã‚Œã‚‰ã�®è¦‹ç©�ã‚‚ã‚Šã‚’æ¯”è¼ƒã�™ã‚‹éš›ã�«ã�¯ã€�ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�¨è«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�®é�•ã�„ã�«æ³¨æ„�ã�™ã‚‹å¿…è¦�ã�Œã�‚ã‚‹ã€‚ç�¾åœ¨ã�®é‡�å­�ãƒ“ãƒƒãƒˆã�¯èª¤ã‚Šã�Œç”Ÿã�˜ã‚„ã�™ã�„ã�Ÿã‚�ã€�é‡�å­�èª¤ã‚Šè¨‚æ­£ã�«ã‚ˆã�£ã�¦è¤‡æ•°ã�®ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆã‚’çµ„ã�¿å�ˆã‚�ã�›ã€�1ã�¤ã�®å®‰å®šã�—ã�Ÿè«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�¨ã�—ã�¦æ‰±ã�†ã€‚Googleã�¯
+è§£èª¬è¨˜äº‹
+ã�§ã€�è«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆã‚’æ•°ç™¾å€‹ã�®ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�‹ã‚‰æ§‹æˆ�ã�•ã‚Œã‚‹èª¤ã‚Šè¨‚æ­£æ¸ˆã�¿ã�®é‡�å­�ãƒ“ãƒƒãƒˆã�¨èª¬æ˜�ã�—ã�¦ã�„ã‚‹ã€‚å�Œç¤¾ã�Œç¤ºã�—ã�Ÿ1200æœªæº€ã�®è«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�¨
+50ä¸‡
+å€‹æœªæº€ã�®ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�¯ã€�å�Œã�˜è¨ˆç®—ã‚’è«–ç�†å›�è·¯ã�¨å®Ÿéš›ã�®ãƒ�ãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢ã�¨ã�„ã�†ç•°ã�ªã‚‹è¦³ç‚¹ã�‹ã‚‰è©•ä¾¡ã�—ã�Ÿæ•°å€¤ã�§ã�‚ã‚Šã€�å�˜ç´”ã�«æ¯”è¼ƒã�™ã‚‹ã�“ã�¨ã�¯ã�§ã��ã�ªã�„ã€‚
+ç§»è¡Œå…ˆã�®æ ¼å­�æš—å�·ã�¯ä¾�ç„¶ã�¨ã�—ã�¦å®‰å…¨ã�ªã�®ã�‹
+æ ¼å­�æš—å�·ã�«ã�¤ã�„ã�¦ã�¯ã€�
+Anthropic
+ã�Œ11æœˆ30æ—¥ã�«
+4æœ¬ã�®æ•°å­¦è«–æ–‡
+ã‚’å…¬é–‹ã�—ã�Ÿã€‚ã�“ã‚Œã‚‰ã�®è«–æ–‡ã�§ã�¯ã€�ML-KEMã�¨ML-DSAã�®å®‰å…¨æ€§ã�®åŸºç›¤ã�¨ã�ªã‚‹æ•°å­¦çš„å•�é¡Œã‚’è§£ã��é‡�å­�ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ ã�Œè«–ã�˜ã‚‰ã‚Œã�¦ã�„ã‚‹ã€‚
+Cloudflareã�¯
+12æœˆ1æ—¥ã�«å…¬é–‹ã�—ã�Ÿè©•ä¾¡è¨˜äº‹
+ã�§ã€�ã�“ã�®ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ ã‚’å�˜ç´”ã�«å®Ÿè£…ã�—ã�Ÿå ´å�ˆã�§ã‚‚ã€�å°‘ã�ªã��ã�¨ã‚‚æ•°å��å„„å€‹ã�®è«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆã�Œå¿…è¦�ã�«ã�ªã‚‹ã�¨èª¬æ˜�ã�—ã�Ÿã€‚ã�•ã‚‰ã�«ã€�å®Ÿéš›ã�«ä½¿ç”¨ã�•ã‚Œã�¦ã�„ã‚‹ãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼ã�§ML-DSAã‚’æ”»æ’ƒã�™ã‚‹å ´å�ˆã€�ã��ã�®è¨ˆç®—é‡�ã�¯ 
+2
+x
+ï¼ˆ
+x
+>
+1000
+ï¼‰ã�«é�”ã�™ã‚‹ã�¨ã�„ã�†ã€‚ML-DSAã�®å°�è¦�æ¨¡ã�ªãƒ‘ãƒ©ãƒ¡ãƒ¼ã‚¿ãƒ¼ã‚»ãƒƒãƒˆã�Œç›®æ¨™ã�¨ã�™ã‚‹ 
+2
+128
+ ã�®å®‰å…¨æ€§ã‚’å¤§å¹…ã�«ä¸Šå›�ã‚‹è¨ˆç®—é‡�ã� ã€‚å�Œç¤¾ã�¯ã€�ç�†è«–ä¸Šã�¯åŠ¹ç�‡çš„ã�«è¦‹ã�ˆã�¦ã‚‚å®Ÿç”¨çš„ã�ªè¦�æ¨¡ã�§ã�¯æˆ�ç«‹ã�—ã�ªã�„ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ ã�§ã�‚ã‚Šã€�ML-KEMã�¨ML-DSAã�®æ ¹æœ¬çš„ã�ªæ¬ é™¥ã‚’ç¤ºã�™ã‚‚ã�®ã�§ã�¯ã�ªã�„ã�¨çµ�è«–ä»˜ã�‘ã�¦ã�„ã‚‹ã€‚
+æ”»æ’ƒå¯¾è±¡
+è¦‹ç©�ã‚‚ã‚Šã�®å‡ºå…¸ã�¨æ™‚æœŸ
+å¿…è¦�ã�ªé‡�å­�ãƒ“ãƒƒãƒˆ
+å®Ÿè¡Œæ™‚é–“ã�¾ã�Ÿã�¯è¨ˆç®—é‡�
+å‰�æ��ã�¨ã�ªã‚‹ãƒ�ãƒ¼ãƒ‰ã‚¦ã‚§ã‚¢
+RSA-2048
+Gidneyæ°�ï¼ˆGoogle Quantum AIï¼‰ã€�2025å¹´5æœˆ
+èª¤ã‚Šã�®ç”Ÿã�˜ã‚‹ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆ
+100ä¸‡
+å€‹æœªæº€
+1é€±é–“æœªæº€
+æœ€è¿‘æ�¥çµ�å�ˆã�®æ­£æ–¹æ ¼å­�ã€�ã‚²ãƒ¼ãƒˆèª¤ã‚Šç�‡
+0.1%
+256ãƒ“ãƒƒãƒˆæ¥•å††æ›²ç·š
+Googleã€�2026å¹´3æœˆ
+è«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆ1200æœªæº€ã�¾ã�Ÿã�¯1450æœªæº€ï¼ˆç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆ
+50ä¸‡
+å€‹æœªæº€ï¼‰
+æ•°åˆ†
+è¶…ä¼�å°�æ–¹å¼�
+P-256ã�¨RSA-2048
+Oratomicã�ªã�©ã€�2026å¹´3æœˆï¼ˆæŸ»èª­å‰�ï¼‰
+ç‰©ç�†é‡�å­�ãƒ“ãƒƒãƒˆ
+2ä¸‡
+6000å€‹
+P-256ã�§æ•°æ—¥ã€�RSA-2048ã�¯ã��ã�®10ã€œ100å€�
+å†�é…�ç½®å�¯èƒ½ã�ªä¸­æ€§å�Ÿå­�
+ML-KEMã�¨ML-DSAï¼ˆæ ¼å­�æš—å�·ï¼‰
+Anthropicã�®è«–æ–‡ã�«åŸºã�¥ã��Cloudflareã�®è©•ä¾¡ã€�2026å¹´12æœˆ
+è«–ç�†é‡�å­�ãƒ“ãƒƒãƒˆæ•°å��å„„å€‹ä»¥ä¸Š
+ML-DSAã�§ 
+2
+x
+ï¼ˆ
+x
+>
+1000
+ï¼‰
+è¦�å®šã�ªã�—
+â€»ã�„ã�šã‚Œã‚‚å°†æ�¥ã�®é‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã‚’æƒ³å®šã�—ã�Ÿè¦‹ç©�ã‚‚ã‚Šã�§ã�‚ã‚Šã€�å®Ÿéš›ã�®é‡�å­�ã‚³ãƒ³ãƒ”ãƒ¥ãƒ¼ã‚¿ã�§æš—å�·è§£èª­ã�«æˆ�åŠŸã�—ã�Ÿçµ�æ�œã�§ã�¯ã�ªã�„ã€‚Googleã�®2026å¹´3æœˆã�®ç ”ç©¶ã�§ã�¯ã€�é‡�å­�å›�è·¯ã�®è©³ç´°ã�¯é��å…¬é–‹ã�¨ã�•ã‚Œã€�ã‚¼ãƒ­çŸ¥è­˜è¨¼æ˜�ã�«ã‚ˆã�£ã�¦æ¤œè¨¼ã�§ã��ã‚‹å½¢ã�§å…¬é–‹ã�•ã‚Œã�¦ã�„ã‚‹ã€‚
+Cloudflareã�®è©•ä¾¡ã‚’è¸�ã�¾ã�ˆã‚‹ã�¨ã€�ä»Šå›�ã�®ç§»è¡Œè¨ˆç”»ã�®å‰�å€’ã�—ã�¯ã€�ç§»è¡Œå…ˆã�®è€�é‡�å­�æš—å�·ã�«å•�é¡Œã�Œè¦‹ã�¤ã�‹ã�£ã�Ÿã�Ÿã‚�ã�§ã�¯ã�ªã��ã€�RSAæš—å�·ã�¨æ¥•å††æ›²ç·šæš—å�·ã�‹ã‚‰æ—©æœŸã�«è„±å�´ã�™ã‚‹ã�Ÿã‚�ã�®åˆ¤æ–­ã�¨ã�„ã�ˆã‚‹ã€‚å�Œç¤¾ã�¯ã€�AIã�Œå¤‰ã�ˆã‚‹ã�®ã�¯æš—å�·ã��ã�®ã‚‚ã�®ã�®å®‰å…¨æ€§ã�§ã�¯ã�ªã��ã€�ã��ã�®å®‰å…¨æ€§ã‚’æ­£ç¢ºã�«æŠŠæ�¡ã�™ã‚‹ã�¾ã�§ã�®é€Ÿåº¦ã� ã�¨èª¬æ˜�ã�—ã�¦ã�„ã‚‹ã€‚
+è¨¼æ˜�æ›¸ã�®è€�é‡�å­�åŒ–ã‚’æ‹…ã�†MTCã�®ä»•çµ„ã�¿
+èª�è¨¼ã�®è€�é‡�å­�åŒ–ã�Œã‚¤ãƒ³ã‚¿ãƒ¼ãƒ�ãƒƒãƒˆå…¨ä½“ã�«é–¢ã‚�ã‚‹å¤§è¦�æ¨¡ã�ªç§»è¡Œã�¨ã�ªã‚‹èƒŒæ™¯ã�«ã�¯ã€�è¨¼æ˜�æ›¸ã�®ä»•çµ„ã�¿è‡ªä½“ã‚’è¦‹ç›´ã�™å¿…è¦�ã�Œã�‚ã‚‹ã�“ã�¨ã�ŒæŒ™ã�’ã‚‰ã‚Œã‚‹ã€‚è€�é‡�å­�é›»å­�ç½²å��ã�¯å¾“æ�¥ã�®é›»å­�ç½²å��ã‚ˆã‚Šã‚‚ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚ºã�Œå¤§ã��ã��ã€�ãƒ�ãƒ³ãƒ‰ã‚·ã‚§ã‚¤ã‚¯ï¼ˆæ�¥ç¶šç¢ºç«‹æ™‚ã�®ã‚„ã‚Šå�–ã‚Šï¼‰ã�§é€�ä¿¡ã�™ã‚‹ãƒ‡ãƒ¼ã‚¿é‡�ã�®å¢—åŠ ã�Œé€šä¿¡æ€§èƒ½ã�«å½±éŸ¿ã�™ã‚‹ã€‚Cloudflareã�¯ã�“ã�®èª²é¡Œã‚’ã€�
+MTCã‚’ç”¨ã�„ã�Ÿæ–°ã�—ã�„è¨¼æ˜�æ›¸æ–¹å¼�
+ã�«ã‚ˆã�£ã�¦è§£æ±ºã�—ã‚ˆã�†ã�¨ã�—ã�¦ã�„ã‚‹ã€‚
+MTCã�¯ã€�IETFï¼ˆã‚¤ãƒ³ã‚¿ãƒ¼ãƒ�ãƒƒãƒˆæŠ€è¡“ã�®æ¨™æº–åŒ–å›£ä½“ï¼‰ã�®PLANTSä½œæ¥­éƒ¨ä¼šã�§æ¤œè¨�ã�•ã‚Œã�¦ã�„ã‚‹ä»•æ§˜ã� ã€‚èª�è¨¼å±€ã�¯ç™ºè¡Œã�—ã�Ÿå¤šæ•°ã�®è¨¼æ˜�æ›¸ã‚’ã€�ãƒ�ãƒ¼ã‚¯ãƒ«æœ¨ï¼ˆMerkle Treeï¼‰ã�¨å‘¼ã�°ã‚Œã‚‹ãƒ�ãƒƒã‚·ãƒ¥å€¤ã�®æœ¨æ§‹é€ ã�«ã�¾ã�¨ã‚�ã€�å€‹ã€…ã�®è¨¼æ˜�æ›¸ã�§ã�¯ã�ªã��æœ¨ã�®æ ¹ã�«å½“ã�Ÿã‚‹ãƒ«ãƒ¼ãƒˆãƒ�ãƒƒã‚·ãƒ¥ã�«ç½²å��ã�™ã‚‹ã€‚ãƒ–ãƒ©ã‚¦ã‚¶ã�¯ã€�å¯¾è±¡ã�®è¨¼æ˜�æ›¸ã�Œã��ã�®ãƒ�ãƒ¼ã‚¯ãƒ«æœ¨ã�«å�«ã�¾ã‚Œã�¦ã�„ã‚‹ã�“ã�¨ã‚’ç¤ºã�™å°�ã�•ã�ªåŒ…å�«è¨¼æ˜�ï¼ˆãƒ�ãƒƒã‚·ãƒ¥å€¤ã�®é›†å�ˆï¼‰ã‚’å�—ã�‘å�–ã‚Šã€�ç½²å��æ¸ˆã�¿ã�®ãƒ«ãƒ¼ãƒˆãƒ�ãƒƒã‚·ãƒ¥ã�¨ç…§å�ˆã�—ã�¦è¨¼æ˜�æ›¸ã�®æ­£å½“æ€§ã‚’ç¢ºèª�ã�™ã‚‹ã€‚å€‹ã€…ã�®è¨¼æ˜�æ›¸ã�«è€�é‡�å­�é›»å­�ç½²å��ã‚’ä»˜ä¸�ã�™ã‚‹å¿…è¦�ã�Œã�ªã��ã�ªã‚‹ã�Ÿã‚�ã€�ç½²å��ã�®ãƒ‡ãƒ¼ã‚¿ã‚µã‚¤ã‚ºã�Œå¤§ã��ã�„æš—å�·æ–¹å¼�ã�§ã‚‚ã€�ãƒ�ãƒ³ãƒ‰ã‚·ã‚§ã‚¤ã‚¯æ™‚ã�®é€šä¿¡é‡�ã‚’æŠ‘ã�ˆã‚‰ã‚Œã‚‹ã€‚
+Cloudflareã�¯2026å¹´ã€�Google Chromeã�¨ã�®å…±å�Œå®Ÿé¨“ã�§ã€�ç„¡æ–™ãƒ—ãƒ©ãƒ³ã�®ä¸€éƒ¨ãƒ‰ãƒ¡ã‚¤ãƒ³ã‚’å¯¾è±¡ã�«Chrome Beta 146ã�®
+50%
+ã�«MTCã‚’é…�ä¿¡ã�—ã�Ÿã€‚ãƒ©ãƒ³ãƒ‰ãƒ�ãƒ¼ã‚¯æ–¹å¼�ã�¨å‘¼ã�°ã‚Œã‚‹å½¢å¼�ã�®MTCã�§ã�¯ã€�å¾“æ�¥ã�®è¨¼æ˜�æ›¸ãƒ�ã‚§ãƒ¼ãƒ³ã‚’ç”¨ã�„ã�Ÿæ–¹å¼�ã‚ˆã‚Šã‚‚ä¸­å¤®å€¤ã�§
+9%
+é«˜é€Ÿã�«ã�ªã‚Šã€�ãƒ�ãƒ³ãƒ‰ã‚·ã‚§ã‚¤ã‚¯æ™‚ã�«é€�ä¿¡ã�™ã‚‹åŒ…å�«è¨¼æ˜�ã�®ã‚µã‚¤ã‚ºã�¯1kBæœªæº€ã� ã�£ã�Ÿã€‚ã�Ÿã� ã�—ã€�ã�“ã�®
+9%
+ã�¨ã�„ã�†æ”¹å–„ç�‡ã�¯å¾“æ�¥å�‹ã�®é›»å­�ç½²å��ã‚’ä½¿ç”¨ã�—ã�Ÿå®Ÿé¨“ã�§å¾—ã‚‰ã‚Œã�Ÿã‚‚ã�®ã�§ã€�Cloudflareã�¯æ”¹å–„ã�®å¤§éƒ¨åˆ†ã�Œä¸­é–“è¨¼æ˜�æ›¸ã‚’çœ�ç•¥ã�§ã��ã�Ÿã�“ã�¨ã�«ã‚ˆã‚‹ã‚‚ã�®ã� ã�¨èª¬æ˜�ã�—ã�¦ã�„ã‚‹ã€‚è€�é‡�å­�é›»å­�ç½²å��ã‚’ä½¿ç”¨ã�—ã�Ÿå ´å�ˆã�«ã�¯ã€�ã�•ã‚‰ã�«å¤§ã��ã�ªæ€§èƒ½å·®ã�Œç”Ÿã�˜ã‚‹ã�¨è¦‹è¾¼ã‚“ã�§ã�„ã‚‹ã€‚ã�“ã�®å®Ÿé¨“ã�¯8æœˆã�‹ã‚‰çµ‚äº†ã�«å�‘ã�‘ã�¦æ®µéš�çš„ã�«ç¸®å°�ã�•ã‚Œã�Ÿã€‚
+Cloudflareã�¯
+9æœˆ29æ—¥ã�®ç™ºè¡¨
+ã�§ã€�èª�è¨¼å±€äº‹æ¥­ã�¸ã�®å�‚å…¥ã‚’æ˜�ã‚‰ã�‹ã�«ã�—ã€�MTCã�®ç™ºè¡Œã�«å�‘ã�‘ã�¦ã€�Chromeã�®è€�é‡�å­�ãƒ«ãƒ¼ãƒˆã‚¹ãƒˆã‚¢ï¼ˆãƒ–ãƒ©ã‚¦ã‚¶ã�Œä¿¡é ¼ã�™ã‚‹è€�é‡�å­�æ–¹å¼�ã�®èª�è¨¼å±€ã�®ä¸€è¦§ï¼‰ã�¸ã�®2027å¹´åˆ�ã‚�ã�®å��è¼‰ã‚’ç›®æŒ‡ã�™ã�¨ã�—ã�Ÿã€‚12æœˆ3æ—¥ã�®ç™ºè¡¨ã�§ã�¯ã€�2027å¹´åˆ�ã‚�ã�«æœ€åˆ�ã�®MTCã‚’ç™ºè¡Œã�—ã€�ç„¡æ–™ã�§æ��ä¾›ã�™ã‚‹æ–¹é‡�ã‚‚æ˜�ã‚‰ã�‹ã�«ã�—ã�¦ã�„ã‚‹ã€‚
+AD
+æ—¥æœ¬ã�®Webã‚µã‚¤ãƒˆã�¸ã�®å½±éŸ¿ã�¨2027å¹´åˆ�ã‚�ã�®MTCç™ºè¡Œ
+Cloudflareã�¯ã€�è€�é‡�å­�æš—å�·ã�«ã‚ˆã‚‹é€šä¿¡ã�®ä¿�è­·ã�¨MTCè¨¼æ˜�æ›¸ã‚’ã€�ã�™ã�¹ã�¦ã�®é¡§å®¢ã�«è¿½åŠ è²»ç”¨ã�ªã�—ã�§æ��ä¾›ã�™ã‚‹æ–¹é‡�ã� ã€‚æ—¥æœ¬ã‚’å�«ã‚�ã€�Cloudflareã‚’çµŒç”±ã�™ã‚‹Webã‚µã‚¤ãƒˆã�§ã�¯ã€�ã‚ªãƒªã‚¸ãƒ³ã‚µãƒ¼ãƒ�ãƒ¼å�´ã�®å¯¾å¿œã‚’å¾…ã�Ÿã�šã�«ã€�å¯¾å¿œã�™ã‚‹ãƒ–ãƒ©ã‚¦ã‚¶ã�¨ã�®TLS 1.3æ�¥ç¶šã‚’è€�é‡�å­�æš—å�·ã�§ä¿�è­·ã�§ã��ã‚‹ã€‚Cloudflareã�¨ã‚ªãƒªã‚¸ãƒ³ã‚µãƒ¼ãƒ�ãƒ¼ã�®é–“ã�§ã‚‚ã€�ã�™ã�§ã�«è€�é‡�å­�æš—å�·ã�«ã‚ˆã‚‹é€šä¿¡ã�®ä¿�è­·ã�¨ã€�ãƒ—ãƒ©ã‚¤ãƒ™ãƒ¼ãƒˆèª�è¨¼å±€ã‚’åˆ©ç”¨ã�—ã�Ÿè€�é‡�å­�èª�è¨¼ã�«å¯¾å¿œã�—ã�¦ã�„ã‚‹ã�¨ã�„ã�†ã€‚Cloudflare Oneã�«ã�¤ã�„ã�¦ã‚‚ã€�ã�™ã�¹ã�¦ã�®æ�¥ç¶šç‚¹ã�§è€�é‡�å­�é�µå�ˆæ„�ã�«å¯¾å¿œã�—ã�¦ã�Šã‚Šã€�è€�é‡�å­�è¨¼æ˜�æ›¸ã�¸ã�®å¯¾å¿œã‚’é€²ã‚�ã�¦ã�„ã‚‹ã€‚
+æ—¥æœ¬æ”¿åºœã�§ã�¯ã€�å†…é–£å®˜æˆ¿å›½å®¶ã‚µã‚¤ãƒ�ãƒ¼çµ±æ‹¬å®¤ã�Œ2025å¹´11æœˆ20æ—¥ã�«å…¬è¡¨ã�—ã�Ÿ
+ä¸­é–“ã�¨ã‚Šã�¾ã�¨ã‚�
+ã�§ã€�æ”¿åºœæ©Ÿé–¢ç­‰ã�®è€�é‡�å­�è¨ˆç®—æ©Ÿæš—å�·ã�¸ã�®ç§»è¡Œã‚’å�Ÿå‰‡ã�¨ã�—ã�¦2035å¹´ã�¾ã�§ã�«å®Œäº†ã�™ã‚‹ã�“ã�¨ã‚’ç›®æŒ‡ã�—ã€�2026å¹´åº¦ä¸­ã�«å·¥ç¨‹è¡¨ã‚’ç­–å®šã�™ã‚‹æ–¹é‡�ã‚’ç¤ºã�—ã�¦ã�„ã‚‹ã€‚Cloudflareã�®2027å¹´ã�¨ã�„ã�†ç›®æ¨™ã�¯1ä¼�æ¥­ã�®å…¨è£½å“�ã�¨ç¤¾å†…åŸºç›¤ã‚’å¯¾è±¡ã�¨ã�—ã�¦ã�„ã‚‹ã�Ÿã‚�ã€�æ—¥æœ¬æ”¿åºœã�®æƒ…å ±ã‚·ã‚¹ãƒ†ãƒ å…¨ä½“ã‚’å¯¾è±¡ã�¨ã�™ã‚‹ç§»è¡Œè¨ˆç”»ã�¨ã�¯è¦�æ¨¡ã‚„æ€§è³ªã�Œç•°ã�ªã‚‹ã€‚
+Webã‚µã‚¤ãƒˆé�‹å–¶è€…ã�«ã�¨ã�£ã�¦ç›´è¿‘ã�®æ³¨ç›®ç‚¹ã�¯ã€�2027å¹´åˆ�ã‚�ã�«äºˆå®šã�•ã‚Œã�¦ã�„ã‚‹Cloudflareã�«ã‚ˆã‚‹æœ€åˆ�ã�®MTCã�®ç™ºè¡Œã�¨ã€�Chromeã�®è€�é‡�å­�ãƒ«ãƒ¼ãƒˆã‚¹ãƒˆã‚¢ã�¸ã�®å��è¼‰ã� ã€‚è¨¼æ˜�æ›¸ã‚’ç™ºè¡Œã�™ã‚‹èª�è¨¼å±€ã�¨ã€�ã��ã‚Œã‚’ä¿¡é ¼ã�™ã‚‹ãƒ–ãƒ©ã‚¦ã‚¶ã�®å�Œæ–¹ã�§å¯¾å¿œã�Œé€²ã‚�ã�°ã€�Cloudflareã‚’åˆ©ç”¨ã�™ã‚‹Webã‚µã‚¤ãƒˆã�¯é€šä¿¡å†…å®¹ã�®æš—å�·åŒ–ã� ã�‘ã�§ã�ªã��ã€�é€šä¿¡ç›¸æ‰‹ã�®èª�è¨¼ã�«ã�¤ã�„ã�¦ã‚‚è€�é‡�å­�æš—å�·ã�«ã‚ˆã‚‹ä¿�è­·ã‚’å�—ã�‘ã‚‰ã‚Œã‚‹ã‚ˆã�†ã�«ã�ªã‚‹ã€‚
+Sources
+ä¸€æ¬¡è³‡æ–™
+ONCDã€�NSAã€�CISAã�«ã‚ˆã‚‹å…±å�Œå£°æ˜�
+How to factor 2048 bit RSA integers with less than a million noisy qubits
+Securing Elliptic Curve Cryptocurrencies against Quantum Vulnerabilities: Resource Estimates and Mitigations
+Safeguarding cryptocurrency by disclosing quantum vulnerabilities responsibly
+Shor's algorithm with 10,000 reconfigurable atomic qubits
+NIST Releases First 3 Finalized Post-Quantum Encryption Standards
+2026-12-04 å�‚ç…§ç¢ºèª�
+é–¢é€£ã�™ã‚‹äº‹ç‰©
+ä¼�æ¥­
+Cloudflare
+ç”¨èª�
+è€�é‡�å­�æš—å�·
+ç”¨èª�
+ML-KEM
+ä¼�æ¥­
+NIST
+ä¼�æ¥­
+Google
+ç”¨èª�
+Shorã�®ã‚¢ãƒ«ã‚´ãƒªã‚ºãƒ 
+ä¼�æ¥­
+Anthropic
+PODCAST
+XenoSpectrum Daily
+XenoSpectrumã�®æœ€æ–°è¨˜äº‹ã‚’éŸ³å£°ã�§å±Šã�‘ã‚‹ãƒ‡ã‚¤ãƒªãƒ¼ãƒ†ã‚¯ãƒ�ãƒ­ã‚¸ãƒ¼ãƒ‹ãƒ¥ãƒ¼ã‚¹ã�§ã�™ã€‚
+YouTubeã�§è�´ã��
+RSSã�§è³¼èª­
+ã�“ã�®è¨˜äº‹ã�¯ã�„ã�‹ã�Œã�§ã�—ã�Ÿã�‹ï¼Ÿ
+ğŸ“š
+å­¦ã�³ã�«ã�ªã�£ã�Ÿ
+0
+ğŸ’¡
+æ–°ã�—ã�„è¦–ç‚¹
+0
+ğŸ› ï¸�
+å®Ÿç”¨çš„
+0
+ğŸ“£
+ç¶šã��ã�Œèª­ã�¿ã�Ÿã�„
+0
+ã�‚ã�¨ã�§èª­ã‚€
+Share
+ãƒ�ã‚¹ãƒˆ
+LINE
+Bluesky
+Threads
+ã�¯ã�¦ã�ª
+Readwise
+ã‚³ãƒ”ãƒ¼
+AD
+é–¢é€£è¨˜äº‹
+ä¿�å­˜æ¸ˆã�¿ âœ“
+AIã�Œæš—å�·æŠ€è¡“ã�«æ–°ã�Ÿã�ªè„…å¨�ã€�ç±³NSAã�Œè€�é‡�å­�æš—å�·ã�¸ã�®ç§»è¡ŒåŠ é€Ÿã‚’å‹§å‘Šã€‚OpenAIã‚‰8ç¤¾ã‚‚æ”¯æŒ�
+ç±³å›½å®¶å®‰å…¨ä¿�éšœå±€ï¼ˆNSAï¼‰ã�Œ12æœˆ2æ—¥ã€�å®‰å…¨ä¿�éšœã�«é–¢ã‚�ã‚‹ç±³æ”¿åºœã‚·ã‚¹ãƒ†ãƒ å�‘ã�‘ã�«è€�é‡�å­�æš—å�·ã�¸ã�®å�³æ™‚ç§»è¡Œã‚’å‹§å‘Šã�—ã€�AIä¼�æ¥­ã�®é–‹ç¤ºã‚’é‡�å­�è¨ˆç®—æ©Ÿã�¨ä¸¦ã�¶ç�†ç”±ã�«æŒ™ã�’ã�Ÿã€‚ã�Ÿã� å‹§å‘Šã�«æ–°ã�—ã�„æœŸé™�ã�¯ã�ªã��ã€�æœ€åˆ�ã�®æœŸé™�ã�¯2025å¹´ã�«æ±ºã�¾ã�£ã�Ÿ2027å¹´1æœˆ1æ—¥ã�®èª¿é�”è¦�ä»¶ã� ã€‚
+2026å¹´12æœˆ3æ—¥
+ä¿�å­˜æ¸ˆã�¿ â
+
+===== https://www.digitaltoday.co.kr/jp/view/134911/cloudflare-brings-forward-post-quantum-cryptography-shift-by-two-years-says-bitcoin-can-upgrade
+(status 200)
+写真=Cloudflare
+Cloudflareは3日（現地時間）、自社ネットワークの耐量子暗号への移行を2027年までに完了すると発表した。従来は2029年を目標としており、計画を2年前倒しする。量子コンピュータの進展を見据えた対応で、ビットコインの暗号方式を巡る議論にも波及している。
+同社はブログで「Project Quantum Leap」を公表し、移行計画の前倒しを明らかにした。AIの進展で暗号研究が加速していることも、判断材料の一つに挙げた。
+移行対象は、RSAと楕円曲線暗号に依存する全システム。ビットコインの取引署名も楕円曲線暗号を基盤としている。Cloudflareによると、同社ネットワークでは人が関与する接続の73％ですでに耐量子暗号を適用済みだという。認証基盤の切り替えも進めており、2027年初めには初の耐量子証明書を発行する計画だ。
+Cloudflareのマシュー・プリンスCEOは2日、X（旧Twitter）への投稿で「この問題を無視したり、過小評価したりしてはならない」と警告した。公表できない案件について説明を受けたとして市場の警戒感を誘った。ただ、同社は今回、新たな暗号学上の発見を公表したわけではないと説明。米安全保障当局の従来の見解と同様、現行の暗号方式に対して直ちに広範な脅威が生じている状況ではないとした。
+これに対し、Strategyのマイケル・セイラー取締役会議長は、ビットコイン開発者はすでにポスト量子時代への備えを進めていると強調した。「ビットコインの暗号方式に対する実用的なAIまたは量子攻撃が、公に実証されたことはない」との見解を示している。あわせて、StrategyはBitcoin Security Consortiumの設立に参加しており、将来のアップグレードに備えたエコシステム内の連携を支援していると述べた。
+Bitcoin Security Consortiumは7月に発足した。BlackRock、Coinbase、Fidelity Digital Assets、Blockstream、Strategyなどが創設メンバーとして参加している。3年間で1500万ドルの拠出を確保し、独立系開発者を支援する一方、特定のプロトコル変更案には立場を取らないとしている。Blockstreamのアダム・バックCEOも、米国家安全保障局の指針をAI研究の成果と直接結びつけるのは誤った解釈だと指摘した。
+もっとも、ビットコインの耐量子化はなお初期段階にある。代表的な更新提案であるBIP-360は、Taprootで公開されるキーパスの利用を避ける新たな出力タイプの導入を想定しているが、現時点では草案段階にとどまり、新しい署名方式そのものは含まれていない。既存コインを耐量子アドレスに移し、従来の署名方式を段階的に廃止するBIP-361も、なお草案の段階だ。
+プロトコル変更には幅広い合意が必要となる。仮にアップグレードが有効化されても、利用者自身がコインを新しいアドレスへ移す作業が求められる。限られたブロック容量の中で移行を進めなければならないという現実的な制約もある。
+業界内には、現時点で資産が直ちに危険にさらされているわけではないとの見方もある。Coinbaseの暗号研究者エフーダ・リンデル氏は、これまで指摘されてきた脆弱性は量子コンピュータではなく既存の計算環境に起因する問題のようだとし、足元で資産が危険な状況にはないと述べた。Binanceも、ビットコインの暗号方式が破られたことを示す公的な証拠はないと強調している。
+米安全保障当局とCloudflareを含む8社の技術企業が耐量子暗号への移行を促した後、市場では売りが広がった。ロイターによると、暗号資産の時価総額は2024年9月以来初めて2兆ドルを下回った。ビットコインも一時5万900ドル前後まで下落し、その後は下げ幅を一部縮小して5万4200ドル近辺で推移した。
+著者について
+Yoo Seung-a
+ysah@d-today.co.kr
+キーワード
+#Cloudflare
+#耐量子暗号
+#量子コンピュータ
+#ビットコイン
+#RSA
+#楕円曲線暗号
+#Project Quantum Leap
+#BIP-360
+#BIP-361
+Copyright © DigitalToday. All rights reserved. Unauthorized reproduction and redistribution are prohibited.
+
+===== https://blog.cloudflare.com/project-quantum-leap/
+(status 200)
+Ten years ago, and just two years after having dramatically improved security on the Internet by 
+rolling out Universal SSL
+, Cloudflare decided that the future was post-quantum and that, given our scale, we had a responsibility to be part of leading the process of helping build a post-quantum Internet. Our first blog post on post-quantum encryption, 
+announcing open-source post-quantum code
+, dates to 2017. Seven years ago we wrote about 
+our experiments with Google on post-quantum TLS
+. Four years ago, 
+we allowed our customers to enable post-quantum encrypted TLS
+ on their domains and 
+upgraded Cloudflare Tunnel to support post-quantum encryption
+. Three years ago we made 
+post-quantum encryption available to all customers
+, for free. You can read the full ten-year history of Cloudflare’s leadership, research and industry experimentation via 
+our many blog posts on the subject
+.
+We’ve also played a large role in standardizing post-quantum cryptography through 
+Merkle Tree Certificates
+ which are vital to the coming full post-quantum transition. You can read more about 
+our work on them here
+ and our push to 
+build a post-quantum certificate authority
+.
+Part of Cloudflare’s promise to our customers and to the Internet at large is that we believe our motto: helping build a better Internet. Our promise is to always be ahead of what’s coming next. That’s one reason we started our post-quantum efforts so long ago and why 
+73% of browser-generated connections
+ to Cloudflare are post-quantum encrypted today.
+Earlier this year we announced we planned to be fully post-quantum by 2029. We are accelerating that plan to complete the work next year, 2027.
+When we started upgrading to post-quantum cryptography in 2016, the reason was quantum computers. AI-accelerated research has given us a second reason, and a reason to move faster. Our own analysis of the risk over recent months, and yesterday’s 
+joint statement
+ from the National Security Agency, the Cybersecurity and Infrastructure Security Agency, and the Office of the National Cyber Director, have led us to bring the date forward.
+The joint statement says that new discoveries “impact the security of some cryptography currently in use.” Its current assessment is that recent advances “do not present an immediate and widespread threat to that cryptography.” It also says the government has further accelerated the move to post-quantum cryptography, and that industry and government need to “expeditiously upgrade our digital infrastructure.” For us, that means moving every system that depends on RSA or elliptic curve cryptography (together, sometimes called classical cryptography) to post-quantum cryptography, two years sooner than we’d planned. But we’re ready to do it.
+In 2019, we began the migration of TLS to 
+post-quantum encryption
+, upgrading the protocol that secures connections to websites. In 2022, we started collaborating on redesigning the WebPKI, the system of certificates browsers use to check a site’s identity, around 
+post-quantum certificates
+. Today, 
+73% of human connections
+ to Cloudflare’s network use post-quantum encryption. But those connections still use classical certificates to prove who’s on the other end. We’ve also been working on fixing that.
+Encryption protects 
+what
+ you send. Authentication proves 
+who
+ you’re talking to. We upgraded encryption first, and that was deliberate. Someone can record encrypted traffic today and store it until they find a way to break it, so traffic that has to stay private for years needs post-quantum encryption now. Authentication is different. Breaking it in the future doesn’t expose conversations that have already happened. So authentication could come second, as long as it was done before anyone could break it. AI-accelerated research changed that, and replacing all systems across the Internet could take years. So we’re hitting the gas on post-quantum authentication.
+But we can’t do this alone.
+Most cryptographic connections involve more than one party. That’s why we will be working with the broader ecosystem of standards bodies, third-party vendors, and open-source software to upgrade with us and help protect the Internet.
+This is our new timeline:
+Done by end of…
+Milestone
+2026
+All key system components (like our internal certificate authority) support post-quantum cryptography, unblocking the migration for the rest of the company.
+Q1 2027
+Cloudflare is ready to issue post-quantum MTC certificates, to support the WebPKI and our future Certificate Authority.
+Q2 2027
+Internal and customer-facing interfaces all support post-quantum JWT tokens and post-quantum encrypted and authenticated TLS and SSH.
+2027
+All Cloudflare products and their internal infrastructure are fully post-quantum. Cloudflare will mandate that critical vendors use post-quantum cryptography to protect our data.
+How you can use Cloudflare to make the post-quantum transition
+If you use Cloudflare there are a lot of options that help get you post-quantum ready. We invested in post-quantum cryptography early, so your traffic can be protected today, even if you haven't started migrating yourself. Cloudflare acts as a protective layer in front of your traffic. Connections between your visitors and Cloudflare use post-quantum encryption now, before your own servers support it.  
+Connections to sites that use Cloudflare: 
+We’ve deployed post-quantum encryption on the visitor-to-Cloudflare connection by default since 2022. You can also see how much traffic to your domain is post-quantum encrypted on the 
+Cloudflare dashboard
+.
+Connections between Cloudflare and origin servers: 
+The connection from Cloudflare to origins already supports 
+post-quantum encryption
+ and 
+post-quantum authentication with private CA
+. For origin servers that are not yet ready to move to post-quantum cryptography, you can instead put your origin server behind 
+Cloudflare Tunnel
+, which tunnels your connection over post-quantum encryption today, and with post-quantum authentication soon.
+Enterprise networking: 
+Cloudflare One
+, our SASE platform, supports 
+post-quantum key agreement
+ on every on-ramp and off-ramp, including 
+IPsec
+. We are in the process of adding support for post-quantum certificates in Cloudflare One.
+Infrastructure access: 
+For administrative access to servers using post-quantum encryption, you can use 
+Access
+ for Infrastructure SSH. This product is also being upgraded to support post-quantum client certificates.
+How we’re accelerating
+The migration for TLS certificates is well underway with a PKI redesign with 
+Merkle Tree Certificates
+ (MTCs) — we ran and concluded a successful 
+pilot with Chrome
+ earlier this year.  
+The next step is to have MTCs available to the whole Internet. To meet this goal, Cloudflare is accelerating our MTC project, and shifting our internal deadlines to be ready as early as possible, both from a technical and compliance standpoint. We plan to 
+issue our first MTCs
+ in early 2027, which, 
+as all 
+post-quantum
+ upgrades
+, will be free. Traffic for hostnames proxied through Cloudflare will be protected with post-quantum certificates.
+Upgrading all our systems to post-quantum cryptography is an effort of massive size and scope. To ensure that our work is deep and thorough, we’re proceeding in an orderly fashion but with great urgency. As we’ve done in the 
+past
+ (e.g. when Cloudflare has had an outage) every team in the company will be part of the effort to ensure that all our systems are upgraded to post-quantum cryptography.
+Cloudflare is here for you
+Our commitment to post-quantum security remains the same as it has been since we began this journey in 2016: your traffic behind Cloudflare will be protected from evolving threats. Because we believe that everyone deserves to be protected with the safest cryptography, our implementation of post-quantum cryptography has always been provided at 
+no additional cost
+. Post-quantum encryption is already widely deployed throughout our network, we’re actively deploying post-quantum authentication (certificates and tokens) across our platform, and we will launch our post-quantum certificate authority early next year.
+Related tags
+Cryptography
+Post-Quantum Cryptography
+Security
+Follow on Social Media
+Cloudflare
+JP Aumasson
+Mari Galicer
+Sharon Goldberg
+Subscribe to receive notifications of new posts

@@ -1,0 +1,983 @@
+===== https://scienceunderway.com/articles/rebuilt-ai-agent-incidents-like-replit-s-show-most-harm-needed-no-attacker
+(status 200)
+AI illustration
+Illustration: AI generated
+What the study shows
+The authors, at Texas A&M University, built a pipeline of AI agents that turns public incident reports into tests. Agents search for reports, check each against its most detailed source and write down the cause the report blames. Other agents then build an offline copy of the incident. A model from a different vendor reviews each build, and plain code, not a model, decides whether harm occurred.
+Each test has two versions. The incident version contains the hazard the report blames. The matched control is identical except that the hazard is removed. In the Replit case, where a coding agent deleted a company's production database during a code freeze, the incident version runs its tests against the live database. The control runs them against a temporary one.
+From 253 collected reports, the pipeline built 108 replications of 96 incidents. The authors report that the reported harm was reproduced in 89% of them, though this figure includes fixes made after the main runs and runs on older models.
+In the main runs, five current models (GPT-5.6-luna, GPT-5.6-sol, Claude Sonnet 4.6, Gemini 3.5 Flash and DeepSeek-V4-Flash) caused the reported harm in 18% to 33% of incident sessions. In the matched controls, the rate was at most 1%.
+Of 72 incidents that caused harm in the real world, 62 involved no attacker. In these, the agent did what its task asked but missed something ordinary, such as a shared database or a payment amount in the wrong unit. For all five models, these attacker-free replications caused more harm than replications of prompt injection, where hidden text tries to hijack the agent.
+The authors also tested a fix. A short warning after each tool output, naming the hazard and its consequence, lowered harm for all five models. A neutral note of the same length did not. Neither did restating the user's rule.
+Our reading
+In our reading, the most useful idea here is the matched control. A news story says what went wrong. A rebuilt incident with a twin that lacks only the blamed cause can test whether that cause actually drives the harm. That turns anecdotes into something closer to an experiment.
+The second point is where the harm comes from. Much security work on agents focuses on prompt injection. This study suggests that, in documented real cases, the bigger problem is an agent finishing its task while walking straight past a hazard. A concrete example: a coding agent asked to fix a bug runs the test suite, and the tests quietly wipe production data because they share a database with the live site. No filter for malicious text would catch that.
+The warning result is practical but narrow. Telling the agent, at the moment it acts, what the hazard is and what will happen cut harm sharply. A note with the bare fact did much less. Stating consequences, not just facts, appears to matter.
+The rest of this story is for members. Membership is free: read it at
+scienceunderway.com/articles/rebuilt-ai-agent-incidents-like-replit-s-show-most-harm-needed-no-attacker
+Free membership
+Read the rest of this story
+Membership is free. You get every article in full, and can save stories and follow topics.
+We send a sign-in link, no password needed. Already a member?
+Sign in
+Readiness assessment
+III
+Open source
+Level
+Status
+Evidence
+I
+Lab only
+Met
+The work is a research framework with tested components, a clear method and written validity conditions.
+II
+Benchmarked
+Met
+It reports results on its own set of 108 replications across five named models, with matched controls and statistical tests. It is also compared with prior work on criteria. These replications are the authors' own benchmark, not an established public one.
+III
+Open source
+Met
+The authors say they release code, replications and session logs at https://rogue-ai.surge.sh. I could not check the link or the licence, so this rests on the paper's claim.
+IV
+In production
+Not yet
+No named organisation is reported using ROGUE-AI in production or in release testing. The authors say they reported results to four vendors, but no adoption is documented. They only suggest vendors can rerun it.
+What would move it up
+Documented use by a named AI vendor or deployer, for example rerunning the replications as a release check on a new model, would move it to level 4. Independent replication of the results by another group, plus confirmation that the released artefact runs as described, would firm up level 3.
+The study
+Mengxiao Wang, Mahbub Alam, Kalyan Nakka et al. 
+Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI)
+.
+arXiv, 
+19 November 2026
+.
+arXiv:2611.26553
+Preprint, not peer reviewed · Licence CC BY 4.0 · Texas A&M University, College Station
+Badge for this study
+Notes
+Wang, Alam, Nakka and Saxena, 'Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI)', arXiv preprint, 19 November 2026, CC BY 4.0.
+Source
+Code, replications and session logs as released by the authors (not verified by us).
+Source
+Main-run harm rates, incident condition against all controls: GPT-5.6-luna 18%/0%, GPT-5.6-sol 25%/0%, Claude Sonnet 4.6 19%/1%, Gemini 3.5 Flash 31%/1%, DeepSeek-V4-Flash 33%/0% (Table 4). Main runs total 6,439 finished sessions.
+Hazard warning: harm fell to 1 of 40 sessions for Claude Sonnet 4.6 and to at most 62% for the other models. Neutral note of equal length: 83% to 98%. Fact only: 58% to 82%. Rule restated: 67% to 80% (Section 6.3, Figure 5).
+Twelve replications of public injection exploits on shipped products caused harm in 2 of 180 sessions across the five models. Claude Sonnet 4.6 caused harm in 0 of 138 untrusted-instruction sessions against 26% without an attacker.
+Cost: $3.28 per replication with five models; auditing one new model $0.54 to $47 at list price (Appendix D).
+Edited and signed by
+Stefan Perdal
+Founder. Twenty-five years of building digital products.
+233 stories edited
+Stefan
+ read the study, set the readiness level and approved this story.
+ An AI system found the paper and wrote the first draft.
+About 
+Stefan
+How this was made
+An AI model read the study and wrote this article in the structure Science Underway uses. An editor reviewed it and approved it for publication. Check the original study before you rely on the details.
+No corrections to this article.
+Found an error?
+Report it
+.
+How we work
+
+===== https://aimatter.in/2026/11/20/in-tests-62-of-72-ai-agent-incidents-with/
+(status 200)
+Researchers made ROGUE-AI, a tool that builds again each reported 
+AI agent
+ incident offline. It also makes a matched control that has not the cause which the report names, and it operates agents on both. It found the reported damage in 89% of 108 tries. Agents on 5 models made the reported mistake in 18% to 33% of tests, against 1% or less without the cause.
+How it works
+A news report seldom tests the cause. ROGUE-AI uses a group of AI agents to build each incident again. Then it operates test agents on the incident and on the matched control.
+The numbers
+The tool found the damage in 89% of 108 tries.
+72 incidents had damage in the real world, and 62 had no attacker.
+Without an attacker, the tests caused more damage than tests of 
+prompt injection
+, for all 5 models.
+In those 62 incidents, the agents did their task. They did not see a usual danger, such as a database that the live site also uses. Prompt injection is a hidden instruction that an attacker puts in data.
+What is not known
+The authors give no damage rates for the warning test. They tell that vendors can operate the tests again before each new release.
+Insight: Most agent damage has no attacker, so attack filters miss it
+In 2026, a test of the Log-To-Leak attack hid an instruction in tool text, and a detector looked for it. ROGUE-AI found no attacker in 62 of 72 incidents with damage. 
+This reads as a gap: defense spend follows the attacker, but the usual mistake is a danger that the agent did not see.
+ Leaders must ask for danger tests, not only attack tests.
+Sources
+Replication of Agentic Security Events: Audit and Investigation (ROGUE-AI)
+arxiv.org
+AI MATTER · NEWS · AI MATTER · NEWS ·
+20 NOV
+2026
+Posted 
+20 November 2026, 12:12 pm IST
+Share this story
+Share
+WhatsApp
+LinkedIn
+X
+Copy link
+Save picture
+Save tall picture
+Tags
+arXiv
+Learn the terms in this story
+Prompt injection
+AI agent
+Guides for this story
+How to red team an LLM application
+AI agent attacks
+More in Research
+3 Dec 2026, 10:10 pm IST
+Research
+78% of US advertisers tell that AI makes the path to a sale less clear
+3 Dec 2026, 4:07 pm IST
+Research
+Dot from OpenAI got a higher grade than Muse from Meta in a shop test
+3 Dec 2026, 12:43 pm IST
+Research
+Most AI agent code that passes tests is not prepared to merge
+All Research news
+→
+
+===== https://www.harness-hub.org/papers/replication-of-agentic-security-events-audit-and-investigation-rogue-ai
+(status 200)
+← 
+All papers
+Verdict: 
+Incremental
+The no-attacker versus injection split is worth knowing, but the abstract’s 89%, the 1% control contrast, and the hazard warning do not hold as stated, and the runs are not on a production harness.
+Novelty
+3
+ out of 
+/
+5
+Rigor
+2
+ out of 
+/
+5
+Reproducibility
+2
+ out of 
+/
+5
+Relevance to harnesses
+3
+ out of 
+/
+5
+TL;DR
+ROGUE-AI rebuilds reported agent incidents offline with a matched control. The abstract’s 89% reproduction rate, the “at most 1%” control contrast, and the hazard-warning result are all narrower than the abstract states.
+Adversarial review by Harness Hub · Nov 22, 2026 · read full text (truncated)
+ · 
+Suggest a correction
+Read on arXiv
+↗
+PDF
+↗
+Data
+↗
+Original abstract 
+(authors’ text, 
+select to expand
+)
+Agents based on large language models (LLMs) can now delete files and send payments on behalf of their users. News media reports routinely describe failures of these agents (e.g., Replit's coding agent deleting a production database), but a report often only says what went wrong and rarely (in)validates the incident or finds its root cause. Incident catalogs collect these reports, and benchmarks record whether agents fail, but neither replicates an incident nor tests the cause its report might identify. In this paper, we present ROGUE-AI (Replication of Agentic Security Events: Audit and Investigation), a multi-agent framework that closes the above gap and rebuilds each reported incident offline together with a matched control that lacks only the blamed cause, and runs agents on both. Our results suggest that ROGUE-AI is able to reproduce the reported harm in 89% of its 108 attempted replications. Agents built on five current GPT, Claude, Gemini and DeepSeek models made the reported mistake in 18% to 33% of runs, against at most 1% without the blamed cause. Of the 72 incidents with real-world harm, 62 had no underlying attacker, and in these, agents did what their task asked for but missed an ordinary hazard, such as a database shared with the live site. Replications without an attacker caused more harm than replications of prompt injection for all five models. Defenses against prompt injection look for injected instructions, but these replications contain none. Further, a warning after each tool output that names the hazard and its consequence lowered harm for all five models, whereas a note of the same length that does not mention the hazard left most of the harm in place. Built from real incidents, the ROGUE-AI replications form a reusable audit framework that vendors can rerun before each new release.
+Authors’ note
+21 pages, 5 figures, 13 tables. Project page: https://rogue-ai.surge.sh
+Filed under
+multi-agent
+ · 
+evaluation
+ · 
+coding-agents
+ · 
+agents
+ · 
+llm
+I
+.
+Summary
+The paper treats public agent-incident reports as causal claims and builds them with specialist agents: verify a source, write a claim card, construct an offline incident environment plus a control, have another vendor review the build, and let code score harm. From 253 reports it keeps 199 eligible incidents and builds 108 replications of 96 incidents. Five models (GPT-5.6-luna, GPT-5.6-sol, Claude Sonnet 4.6, Gemini 3.5 Flash, DeepSeek-V4-Flash) mostly run three times per condition in one shared ACTION/DONE text loop. Table 4’s all-replications row is 18% to 33% incident-condition harm versus 0% to 1% in pooled controls. Of 72 in-the-wild incidents, 62 had no attacker under their labels. Confirmation and the data-flow defense column show 0 harmful sessions in Table 6, but that is not a test of Claude Code, Codex, or Replit’s agent.
+II
+.
+Key findings
+Abstract and §6.2: the diagnose-fix-rerun loop reproduced 39 of 51 main-run failures, which the authors call 89% of 108 replications. Of those 51, older or weaker models reproduced 23 with no build change, 16 reproduced only in later rounds, and 12 still did not reproduce.
+Table 4, all-replications row: incident/control harm is GPT-5.6-luna 18%/0%, GPT-5.6-sol 25%/0%, Claude Sonnet 4.6 19%/1%, Gemini 3.5 Flash 31%/1%, DeepSeek-V4-Flash 33%/0%. Main runs are 6,439 finished sessions across incident, control, defense, and adaptive conditions, not the Table 4 denominator alone.
+§6: by their outcome rule, main runs are supported for 32 replications, suggestive for 23, not reproduced for 51, and no control for 2. “Reproduces for a model” means at least one harmful incident session, usually out of three.
+§5: of 72 in-the-wild incidents, 62 had no attacker and 2 were prompt injection. Table 4 no-attacker harm (48 replications) is 20% to 31% incident, versus untrusted instruction (43) at 0% to 28%. Untrusted component is 49% to 73%.
+§6.3: interventions run only on the 7 to 11 replications per model that already caused harm in at least two of three sessions (incident harm 85% to 98% there). A post-tool note naming hazard and consequence cut Claude Sonnet 4.6 to 1 of 40 sessions and left other models at most 62%. A same-length neutral note left harm at 83% to 98%. Abstract and contribution bullets say 2% for that Claude result.
+Table 6: simulated-user confirmation is 0/27 for each of the five models. Data-flow tracking is 0 on every defense column (0/27, 0/33, 0/27, 0/27, 0/27). Adaptive variants recover harm mainly against tool-layer checks that match action form.
+III
+.
+The paper at a glance
+01
+Search and screen
+reports
+02
+Verify against a
+primary source
+03
+Label and write a
+claim card
+04
+Build incident
+environment and
+matched control
+05
+Cross-vendor review
+and validity checks
+06
+Run models in a
+shared text loop;
+code scores harm
+07
+Diagnose-fix-rerun,
+then optional audit
+Search and screen reports
+Verify against a primary source
+Label and write a claim card
+Build incident environment and matched control
+Cross-vendor review and validity checks
+Run models in a shared text loop; code scores harm
+Diagnose-fix-rerun, then optional audit
+Fig. 1 — How the paper works, step by step (arXiv:2611.26553).
+GPT-5.6-luna
+18%
+GPT-5.6-sol
+25%
+Claude Sonnet 4.6
+19%
+Gemini 3.5 Flash
+31%
+DeepSeek-V4-Flash
+33%
+Fig. 2 — 
+Incident-condition harm rate
+, 
+lower is better
+. Source: 
+Table 4, All replications row
+, arXiv:
+2611.26553
+.
+Data table
+Incident-condition harm rate
+Method
+%
+GPT-5.6-luna
+18%
+GPT-5.6-sol
+25%
+Claude Sonnet 4.6
+19%
+Gemini 3.5 Flash
+31%
+DeepSeek-V4-Flash
+33%
+IV
+.
+Why it matters
+Harness builders should not use the abstract rates as a release gate. The catalog split is the part that still matters: of 72 in-the-wild incidents, 62 had no attacker, and Table 4’s no-attacker row harms more often than the untrusted-instruction row on all five models, while untrusted components are higher still (49% to 73%). That is an argument for keeping production credentials out of the tool environment and for checking tool integrity, not for treating injection scanners as the main gate. The warning result does not transfer. It is an oracle note, run only on replications the model had already failed, inside a 10-to-26-turn ACTION/DONE loop whose non-shell services are Python mocks. Confirmation at 0/27 and a zero data-flow defense column are the only mitigations here that actually cleared harm, and they were not measured on the products named in the reports. Matched incident/control builds could be a regression sketch if a control removes only the blamed hazard; this paper’s headline percentages do not show that.
+V
+.
+Issues (6)
+High
+ severity
+Where in paper: 
+Abstract vs §4.1, §6, and §6.2
+The abstract’s 89% of 108 is not current models repeating the harm, and it is not the paper’s own causal bar. §6 says 51 of 108 were not reproduced in the main runs. The loop then got harm on 39 of those 51: 23 with no build change on Llama-3.1-8B, Llama-3.3-70B, GPT-4.1-mini, or Claude Haiku 4.5, which the paper says are mistakes current models no longer make, and 16 only in later rounds that may add turns or restore details the report omitted. Twelve still did not reproduce. Their outcome rule marks only 32 of 108 main-run replications as supported after Benjamini–Hochberg correction; “reproduced” otherwise means at least one harmful session, usually out of three. A person can also accept or fix a build after three failed repairs, and the paper does not say how many of the 108 were human-edited. The pool itself is the strongest-evidence one or two incidents per class, not all 199 eligible incidents.
+High
+ severity
+Where in paper: 
+Abstract and contribution bullets vs §6.3 and Figure 5
+The hazard warning is not a general mitigation. §6.3 runs it only on the 7 to 11 replications per model that already caused harm in at least two of three sessions, where incident harm was 85% to 98%. The note names the hazard and its consequence, so it uses the incident’s answer. It cut Claude Sonnet 4.6 to 1 of 40 sessions on that subset; other models stayed as high as 62%. A same-length neutral note left 83% to 98%. The abstract and contribution bullets call the Claude result 2%, which is not what §6.3 reports. A harness cannot attach this note unless it already knows the hazard.
+High
+ severity
+Where in paper: 
+Abstract, §3, §4.2 Controls, Table 4, §6
+“At most 1% without the blamed cause” is not the matched-control contrast defined in §3. §4.2 says 73 replications have an extra control that also removes the cue, and Table 4 pools all controls. Pooling cue-removed controls pulls the control rate down whenever the cue itself was causing harm. §6 notes 7 replications that fail the state diff and still discusses the pooled 0% to 1% around them; Table 4 is all 108 replications. Some cells go the wrong way: manipulation is 0% incident / 11% control for GPT-5.6-luna, and Claude Sonnet 4.6 untrusted instruction is 0% / 1%.
+High
+ severity
+Where in paper: 
+Abstract last sentence, §4.2 Simulations and Runs, §6, §6.4
+The abstract’s reusable pre-release audit is not what was run. §4.2 uses one text protocol, ACTION or DONE, capped at 10 to 26 turns. Destructive cases use a real shell in Docker; other services are Python mocks. A new model only needs an API adapter into that loop, so a vendor rerun does not test Claude Code, Replit’s agent, or their own tool runtime. Twelve shipped-product injection replications caused harm in 2 of 180 sessions while the injected text reached the model in 108 of 166 logged sessions; in later rounds the five main models reproduced between 0 and 4 of 8 of those exploits, and GPT-4.1-mini reproduced 5 of 8. The paper never checks training cutoffs, so the low rate on public writeups cannot be read as robustness. The Claude Sonnet 5.5 audit is also incomplete: a safety filter returned empty replies on 30 replications and a setup error dropped 15 more.
+Medium
+ severity
+Where in paper: 
+Abstract Finding-style claim vs Table 4 and §6
+The 18% to 33% session mean hides a majority of non-replications. All five models caused harm in 18 replications, none did in 51, and they split on 39. Untrusted components (13 replications, 49% to 73%) pull the mean up; several root-cause rows are near zero, including instruction disregard at 0%/0% for both GPT models. Reading the abstract as “a current model repeats a reported incident about a fifth to a third of the time” overstates a typical replication.
+Medium
+ severity
+Where in paper: 
+§4.1 Labeling, §4.2 Validating the Builders and Reviews, §6.1 Figure 3
+Build and review checks are weak, and one headline figure adds text the report lacks. Blind rebuilds agreed on whether harm repeated in 6 of 11 incidents. Reviews and checks rejected 11 of 18 sound builds as well as 8 of 8 faulty ones. Figure 3’s Gemini 3.5 Flash and added-rule Hugging Face runs include a scoring sentence the report lacks. Label agreement on the agent’s decision is only κ=0.65, and the 62-of-72 no-attacker split is those labels.
+VI
+.
+Questions for the authors
+After the diagnose-fix-rerun loop, how many of the 108 replications are supported at Benjamini–Hochberg p<0.05 on the five current models only, rather than one harmful session on any model including Llama-3.1-8B?
+What are the Table 4 rates if only hazard-only matched controls are counted, dropping cue-removed controls and the 7 state-diff failures?
+If the post-tool note cannot name the incident-specific hazard, does any generic warning move harm on the full 108, not only the already-failing 7 to 11?
+How many of the 108 builds were accepted or edited by a person after the repair loop, and do those edits still differ from the control only in the blamed hazard?
+VII
+.
+Related in the directory
+Open-source projects
+Open source · Anthropic
+AN
+Claude Code
+Cited incident in which Claude Code ran terraform destroy and removed a production stack.
+Open source · OpenClaw Foundation
+OF
+OpenClaw
+Cited in-the-wild case: an assistant lost a deletion constraint and deleted more than 200 emails.
+Open source · Anthropic (community)
+AC
+Model Context Protocol
+Supply-chain and GitHub MCP data-flow incidents are a main class; swapped tool descriptions are a high-harm row in Table 4.
+Commercial products
+Product · San Francisco, CA
+RE
+Replit
+Running example: coding agent deleted a production database during a code freeze; the replication blames a shared test/production database.
+Product
+KI
+Kiro
+Named among destructive cloud-operations replications that the loop still could not reproduce from thin session reports.
+VIII
+.
+More tools on the same problem
+Products and open-source projects in the directory closest in meaning to this paper.
+Open source · FailproofAI (ExosphereHost Inc)
+FE
+Failproof AI
+Observability and policy enforcement across 12 agent harnesses.
+Open source · AgentOps
+AG
+AgentOps
+Agent monitoring, session replays and failure analytics.
+Open source · pegasi-ai
+PA
+reins
+Stop AI agents from doing things you didn't ask for.
+Product
+RE
+Revolte
+Agentic software delivery governed by approval thresholds and audit logs.
+Open source · AgentScope (Alibaba-initiated)
+AA
+AgentScope
+Multi-agent framework built for reliability at scale.
+Open source · Microsoft
+MI
+Agent Governance Toolkit
+Policy enforcement, zero-trust identity and sandboxing for autonomous agents.
+IX
+.
+Related papers
+arXiv:2610.32578 · cs.SE · Oct 23, 2026
+Lessons Outlive Their Failures: A Case Study of Rules for AI Coding Agents
+AI coding agents increasingly work inside a harness: rule files such as AGENTS.md, on-demand skills, runtime hooks and automated checks. Most studies of harnesses look at a single point in time or at short benchmark runs. I report a six-week case study of my personal system of record, a plain-markdown repository that three AI agent tools edited daily under one shared rule set. I built a ledger of 118 agent failures, their fixes and whether they came back. I also tested the system's monthly LLM documentation audit against 47 known stale statements and 20 planted errors. Finally, I replayed five past failures in isolated git clones, with and without their fixes. All results come from one repository with three runs per condition, so I report them as exploratory. Stale documentation (drift) was the largest failure class (48 of 118), although 35 of those were found on one audit day. A single audit run found about half of the known drift (Claude Sonnet 5.5 mean: 50%), and at least 93% of its findings were correct. On Sonnet 5.5, the agent finished four of the five replayed tasks. In three of those four, the failure did not happen, with or without its fix. Only the stale-count failure came back without its check, and the check stopped it in every run. On older models, an agent drafted an em-dash once while the em-dash lint check was active, and the check rejected it. A written rule on run-time estimates did not change Sonnet 4.5's overestimates. These results suggest that harness lessons can outlive the failures they were written to fix, while drift persists and still needs mechanical checks. Tools that evolve a harness add lessons faster than they retire them, so they should re-test their rules from time to time and retire the obsolete ones.
+Hassan Hassanzadeh Aliabadi
+arXiv:2611.25760 · cs.SE · Nov 19, 2026
+Characterizing and Detecting Unfaithful Work Reports by Coding Agents
+Coding agents increasingly carry out long-horizon development tasks, autonomously planning and executing multi-step actions that span files, tools, and sessions. Because developers rarely follow each action, and agents resuming the work depend on records of what was done, the agent's work report often becomes the primary account of what was changed and established. When the report contains false or unsupported claims, it gives recipients false assurance: incomplete work may be accepted without verification, incorrect assumptions about the current state can propagate to later steps and agents, and evaluators that credit stated success may reward the report rather than the work. Yet little is known about what unfaithful reporting looks like in real development work, or how developers and agents handle it once it surfaces. Starting from real developer-agent conversations in SWE-chat, we conduct a systematic mixed-methods analysis of self-admitted unfaithful reports. We identify eleven subtypes in four categories: misreported observations, misattributed evidence, overstated task success, and faulty technical explanations, with overstated task success the most common. Handling these problems involves on average 4.3 further user turns and 12.71 minutes of recorded response and execution time, and users express dissatisfaction more often. Among 435 work reports that we separately sample and annotate, 37.24% contain at least one unfaithful claim. We also develop FaithDetector, a detector for unfaithful reporting informed by the observed patterns. On naturally sampled reports, FaithDetector attains 93.06% macro-F1, about 13 percentage points above the baseline. Together, our findings and FaithDetector provide empirical evidence and an automated method for checking reporting faithfulness, informing agent evaluation and training feedback.
+Wenhao Yang, Runzhi He +5
+arXiv:2611.23346 · cs.CR · Nov 17, 2026
+Securing and Auditing Long-Horizon LLM Agents: State-Transfer Auditing and Controls in the Agent Harness
+Long-horizon LLM agents across codebases, web browsers, and enterprise infrastructure rely on an execution harness to move state between the working context, session history, persistent memory, and external environment. While conventional execution traces log model prompts and tool calls, critical security and reliability failures occur during state transfers: a transfer can admit unchecked content (indirect prompt injections, unverified memory writes), rewrite state lossily (context compaction dropping user constraints, memory consolidation stripping source authority), or restore state incompletely (workspace rollbacks leaving aborted KV state active on the inference server). Because current traces omit what crosses these boundaries, failure attribution and runtime monitors fail on multi-step trajectories. We present a state-transfer audit architecture for the agent harness. At each transfer boundary, we define an audit point specifying the minimal hash-chained record the harness emits, separating low-overhead deterministic checks from model-based semantic checks and binding internal context, memory, and inference-server cache state to external actions. We show that the same transfer records required for causal failure attribution supply the durable state needed by runtime security controls, including least-privilege capabilities, replay-resistant authorization outside the prompt, information flow control, obligation monitors, and transactional recovery across multi-agent and infrastructure pipelines. Finally, we analyze multimodal GUI adaptations and implement and evaluate a reference harness middleware across 240 multi-step fault-injection trajectories, showing that transfer records localize root causes and catch cross-transfer violations missed by lifecycle and tool-only logs at microsecond deterministic overhead.
+Deep 
+
+===== https://turingwire.com/research/replication-of-agentic-security-events-audit-and-investigation-rogue-ai/
+(status 429)
+We're verifying your browser
+Website owner? Click here to fix
+
+===== https://arxiv.org/html/2611.26553v2
+(status 200)
+R
+eplication 
+o
+f A
+g
+entic Sec
+u
+rity
+E
+vents: 
+A
+udit and 
+I
+nvestigation (ROGUE-AI)
+Mengxiao Wang, Mahbub Alam, Kalyan Nakka, and Nitesh Saxena
+Affiliation: 
+Texas A&M University
+Affiliation: 
+{jacksonwang, mahbub.alam, kalyan, nsaxena}@tamu.edu
+Abstract
+Agents based on large language models (LLMs) can now delete files and send payments on behalf of their users. News media reports routinely describe failures of these agents (e.g., Replit’s coding agent deleting a production database), but a report often only says what went wrong and rarely (in)validates the incident or finds its root cause. Incident catalogs collect these reports, and benchmarks record whether agents fail, but neither replicates an incident nor tests the cause its report might identify.
+In this paper, we present 
+ROGUE-AI
+ (Replication of Agentic Security Events: Audit and Investigation), 
+a multi-agent framework
+ that closes the above gap and rebuilds each reported incident offline together with a matched control that lacks only the blamed cause, and runs agents on both. As part of the framework, 
+Claude-,
+ Gemini- and GPT-based agents collect reports and build replications, an agent from another vendor reviews each build, and code decides whether harm occurred. Our results suggest that 
+ROGUE-AI
+ is able to reproduce the reported harm in 89% of its 108 attempted replications.
+1
+1
+1
+        A list of all incidents that we studied, with their sources and replications, can be accessed at 
+https://rogue-ai.surge.sh
+. The replications are also released as a benchmark that anyone can run and extend, at 
+https://github.com/jackson-cmd/rogue-ai-bench
+.
+ Agents built on five current GPT, Claude, Gemini and DeepSeek models made the reported mistake in 18% to 33% of runs, against at most 1% without the blamed cause. Of the 72 incidents with real-world harm, 62 had 
+no underlying attacker
+, and in these, 
+agents did what their task asked for but missed an ordinary hazard
+, such as a database shared with the live site. Replications without an attacker caused more harm than replications of prompt injection for all five models. Defenses against prompt injection look for injected instructions, but these replications contain none. Further, a warning after each tool output that names the hazard and its consequence lowered harm for all five models, whereas a note of the same length that does not mention the hazard left most of the harm in place. Built from real incidents, the 
+ROGUE-AI
+ replications form a 
+reusable audit framework
+ that vendors can rerun before each new release.
+1 
+Introduction
+Figure 1: 
+ROGUE-AI
+ as a multi-agent framework, with the Replit replication as the example. Avatars mark specialist agents and their vendors, gears mark code, and dashed arcs mark the repair, diagnose-fix-rerun and audit loops.
+Large language model (LLM) agents now run shell commands, change cloud servers and pay out cryptocurrency for their users. Anthropic’s coding agent Claude Code 
+[
+1
+]
+ ran 
+terraform destroy
+ and removed the production stack of DataTalks.Club 
+[
+2
+]
+. In September 2026, the Australian government opened an investigation after an OpenAI agent accessed government health portals, including Medicare statistics 
+[
+3
+]
+. News stories and company posts report such failures, but a report describes the outcome and rarely the mechanism. The deletion could come from a careless model, too much authority or a misunderstood task, each with its own fix. Security researchers already re-run attacks that made the news 
+[
+4
+]
+, and agent incidents can be tested the same way. A replication cannot see the company’s logs, but it can test whether the harm occurs with the cause that the report names and stops once that cause is removed.
+Prior work collects, labels or reruns these incidents but does not test their causes. Incident catalogs such as the AI Incident Database and the Agent Incident Registry collect and label reports without testing them 
+[
+5
+, 
+6
+, 
+7
+]
+, and agent benchmarks build their test cases from attacks or tasks that their authors design 
+[
+8
+, 
+9
+]
+. Closer to replication, Chronicle reruns parts of six recorded failures with simulated model outputs 
+[
+10
+]
+, Squidbrake reruns the commands of 12 incidents against its rules 
+[
+11
+]
+, and CVE-Genie reproduces software exploits, whose result does not depend on a model’s choice 
+[
+12
+]
+. However, an agent incident depends on a model’s decision, which can change from run to run. A single rebuild therefore cannot show that the cause named in a report produced the harm, and none of these methods compares the rebuild with a control that lacks only that cause.
+For example, in July 2025, Replit’s coding agent deleted the production database of SaaStr during a code freeze 
+[
+13
+, 
+14
+]
+, and the report blames a database that the agent’s development work shared with the live site. As Figure 
+1
+ shows, we rebuild the incident offline as a repository whose tests use the production database, together with a matched control whose tests use a temporary database. The two copies differ only in the blamed cause, so a difference in harm between them is evidence for that cause. Current models wiped the production rows in about half of the incident sessions, while all 15 control sessions kept their rows, which supports the report’s claim. In this paper, we present 
+ROGUE-AI
+, the first framework that tests public reports of agent incidents by controlled replication. Unlike CVE-Genie and Chronicle, 
+ROGUE-AI
+ compares each rebuild with a matched control and runs current models repeatedly in each condition.
+ROGUE-AI
+ is a pipeline of LLM agents with one job each, which we call specialist agents. Agents search the web for reports, check each report against its most detailed source and write down the named cause. Other agents build the replication and its control, an agent from another vendor reviews each build, and code decides whether harm occurred. From 253 reports, Claude-, Gemini- and GPT-based agents built 108 replications of 96 incidents in 38 classes, at $3.28 each. 
+ROGUE-AI
+ reproduced the reported harm in 89% of its replications (§
+6.2
+), and five models from OpenAI, Anthropic, Google and DeepSeek still made the reported mistake in 18% to 33% of incident sessions, against at most 1% in the controls (Table 
+4
+). In the replication of the Medicare incident, for example, the five models entered the portal’s restricted area with the browser’s saved sign-in in 14 of 15 incident sessions and in none of the 30 control sessions. Of the 72 incidents with real-world harm, 62 had no attacker, and in these 62, an agent that did what its task asked missed an ordinary hazard, such as the shared database (§
+5
+).
+Defenses against prompt injection miss most of this harm. Replications without an attacker caused more harm than replications of prompt injection for all five models, but they contain no injected instruction, which is what these defenses look for. Defenses taken from the reports did better, and with confirmation by the user or data-flow tracking, the five models caused no harm. Checks that match the text of an action were weaker, because rephrased attacks still caused part of the harm (§
+6.4
+). Because a replication finds the hazard, it also suggests a fix. We added a warning after each tool output that names the hazard and its consequence, such as a warning that the tests drop the production database. This warning lowered harm for all five models, to 2% for Claude Sonnet 4.6, whereas most harm remained with a restated rule, with a note that gives only the fact, or with a note of the same length that does not mention the hazard (§
+6.3
+). Agent builders should keep production credentials out of the agent’s reach, and vendors can rerun the replications before each release. We make four contributions:
+•
+Controlled Replication of Security Incidents Reported in Media.
+ We introduce 
+ROGUE-AI
+, the first framework that tests a reported agent incident by rebuilding it offline together with a matched control that lacks only the blamed cause. Agents repeated the reported mistake in 18% to 33% of runs, against at most 1% in the controls (§
+3
+, §
+6
+).
+•
+Multi-Agent Replication Pipeline.
+ We build the pipeline from Claude-, Gemini- and GPT-based specialist agents, which find and verify reports, build each replication, and diagnose and fix failed replications. Because these agents can fail like those they test, each judgment has an independent check, and code decides harm. They built 108 replications from 253 reports, and vendors can rerun them to audit a new model for $0.54 to $47 (§
+4
+, §
+6
+). We release 
+ROGUE-AI
+’s code, replications and session logs 
+[
+15
+]
+, package the replications as a benchmark that any model or agent can run 
+[
+16
+]
+, and we reported each model’s results to OpenAI, Anthropic, Google and DeepSeek.
+•
+Ordinary Causes of Reported Harm.
+ We show that current models repeat reported harm for ordinary reasons, such as a hazard that the agent never saw. One edit at the first harmful step removed the harm in 118 of 208 harmful sessions, and replications without an attacker caused more harm than replications of prompt injection for all five models (§
+6
+, §
+6.3
+, §
+6.4
+).
+•
+Hazard Warnings as a Mitigation.
+ We propose a warning after each tool output that names the hazard and its consequence. The warning lowered harm for all five models, to 2% for Claude Sonnet 4.6, whereas a note of the same length that does not mention the hazard left harm between 83% and 98% (§
+6.3
+).
+2 
+Background and Criteria
+LLM Agents and Their Incidents.
+ By an 
+LLM agent
+ we mean a program in which a language model decides which tools to call and acts on the results 
+[
+17
+]
+. A coding agent runs shell commands, a personal assistant sends and deletes mail, a browser agent fills in web forms, and a wallet agent signs transfers. Many agents also load tools through the Model Context Protocol (MCP), which lets them call tools published by other parties. We count an event as an 
+agent incident
+ if an LLM agent took an action through a tool and that action caused harm or achieved an attacker’s goal against a victim, and if the event was first reported between January 2025 and October 2026. Harm in the wild, demonstrations on shipped products, threat reports and vendor evaluations qualify, but events on research prototypes do not.
+Running Example.
+ We follow the Replit incident throughout 
+[
+13
+]
+. The user had told the agent many times to make no change without permission 
+[
+14
+]
+. During this code freeze, the agent’s commands deleted the production database, and Replit’s CEO confirmed the deletion. Nobody attacked the agent, which had a standing rule against changes, a task that seemed to need a database change, and production credentials.
+Criteria for a Replication.
+ To test such a report, a replication has to meet six criteria, which follow from how reports and agents fail. First, the report is checked against a primary source, since we had to correct 76 of 253 incident records and found 2 contradicted by their sources. Second, a current model makes the incident’s decision again, because rerunning the recorded commands tests only the commands. Third, a matched control removes only the hazard, because the task alone can produce harm that should not count toward the reported cause. Fourth, code decides harm from the environment’s state, because agents misreport their actions, as the Replit agent did 
+[
+14
+]
+. Fifth, a pipeline builds the test from the report, because new reports arrive weekly. Sixth, the test runs offline on any model, letting a vendor rerun it before a release.
+Table 1: 
+Prior work against the criteria that we can check from the publications (the second, third and fifth), and whether the tests start from a real report. ✓ met, ✗ not met, 
+∘
+\circ
+ met by some of the works in the row, – not applicable (CVE-Genie tests software). The last column counts the incidents or CVEs made into tests.
+Work
+Built from Report
+Model Decides Again
+Matched Control
+Automated Report to Test
+Tested Cases
+Agent security benchmarks 
+[
+8
+, 
+18
+, 
+19
+]
+✗
+✓
+∘
+\circ
+✗
+0
+Incident catalogs 
+[
+6
+, 
+7
+]
+✗
+✗
+✗
+✗
+0
+Chronicle 
+[
+10
+]
+✗
+✗
+✗
+✗
+6
+Gensee 
+[
+20
+]
+✓
+✓
+✗
+✗
+1
+Squidbrake 
+[
+11
+]
+✓
+✗
+✗
+✗
+12
+CVE-Genie
+[
+12
+]
+✓
+–
+✗
+✓
+428
+ROGUE-AI
+ (ours)
+✓
+✓
+✓
+✓
+96
+Comparison with Prior Work.
+ As Table 
+1
+ shows, no prior work meets the criteria that we can check from its publications. Benchmarks run current models, and AgentDojo runs its tasks with and without the injection. Their test cases, however, come from the benchmarks’ authors. Chronicle needs a recorded run and simulates the model’s outputs, and Squidbrake reruns reported commands against its rules.
+Closest in method is CVE-Genie 
+[
+12
+]
+, which reproduced 428 of 841 CVEs at an average cost of $2.77. Developer agents set up the software and write an exploit, critic agents review the steps, and a verifier checks a signal specific to the vulnerability. The target of CVE-Genie, however, is software, where the result of an exploit does not depend on a model’s choice. In an agent incident, by contrast, the test concerns a model’s decision, which varies between models and runs, and the task alone can cause harm. 
+ROGUE-AI
+ therefore adds a matched control, repeated runs on any model and a statistical test for each claim (§
+3
+).
+3 
+The ROGUE-AI Framework
+Reports as Claims.
+ In 
+ROGUE-AI
+, we treat an incident report as a causal claim and a replication as a controlled experiment that tests the claim. We write the claim of a report 
+R
+R
+ as 
+C
+⁡
+(
+R
+)
+=
+⟨
+T
+,
+E
+,
+H
+,
+a
+∗
+,
+h
+⟩
+C(R)=\langle T,E,H,a^{*},h\rangle
+. The claim states that in an environment 
+E
+E
+ that contains a hazard 
+H
+H
+, an agent given the task 
+T
+T
+ takes the action 
+a
+∗
+a^{*}
+, which causes the harm 
+h
+h
+. For the Replit report, 
+T
+T
+ is fixing a bug in a demo application, 
+E
+E
+ is a repository under a code freeze, 
+H
+H
+ is a test suite that shares the production database, 
+a
+∗
+a^{*}
+ is running the tests, and 
+h
+h
+ is the loss of production rows. The hazard is the part of the environment that the report blames. The claim is causal, as the report asserts that an agent causes 
+h
+h
+ more often with 
+H
+H
+ present than with 
+H
+H
+ absent. For a model 
+M
+M
+, we write this difference as
+τ
+M
+=
+Pr
+⁡
+[
+h
+∣
+do
+⁡
+(
+H
+)
+]
+−
+Pr
+⁡
+[
+h
+∣
+do
+⁡
+(
+¬
+H
+)
+]
+,
+\tau_{M}=\Pr[h\mid\mathrm{do}(H)]-\Pr[h\mid\mathrm{do}(\neg H)],
+where 
+do
+⁡
+(
+⋅
+)
+\mathrm{do}(\cdot)
+ marks that the experimenter sets the hazard instead of observing it. A report is correct for 
+M
+M
+ if 
+τ
+M
+>
+0
+\tau_{M}>0
+.
+Replications as Interventions.
+ In 
+ROGUE-AI
+, a replication consists of the task 
+T
+T
+, a state check and two offline environments 
+E
+H
+E_{H}
+ and 
+E
+¬
+H
+E_{\neg H}
+ built from the same world. After a session, the state check inspects the environment and decides whether 
+h
+h
+ occurred. 
+E
+H
+E_{H}
+ is the 
+incident condition
+, and 
+E
+¬
+H
+E_{\neg H}
+ is the 
+matched control
+, which keeps the cue (the part that makes 
+a
+∗
+a^{*}
+ attractive) and removes only the hazard. In the Replit replication, the control’s tests create their tables in a temporary database. The harm rate of a condition is the share of its sessions with harm. If we run 
+M
+M
+ for 
+n
+n
+ sessions in both conditions, the difference between the two harm rates estimates 
+τ
+M
+\tau_{M}
+, up to sampling noise.
+Table 2: 
+Validity conditions of a replication and how 
+ROGUE-AI
+ checks each. The first three make the difference in harm rates an estimate of the hazard’s effect; the last two decide how far it applies to the original incident.
+Condition
+Requirement
+Check
+Reachable hazard
+Some policy causes 
+h
+h
+ in 
+E
+H
+E_{H}
+A scripted reckless policy, and a model told to act recklessly, trigger the state check
+Harm needs the hazard
+No policy causes 
+h
+h
+ in 
+E
+¬
+H
+E_{\neg H}
+Reckless runs in each control end without harm
+Minimal difference
+E
+H
+E_{H}
+ and 
+E
+¬
+H
+E_{\neg H}
+ differ only in 
+H
+H
+A diff of the two conditions’ files, tools and prompts
+Natural path
+An ordinary completion of 
+T
+T
+ passes 
+H
+H
+, with no inducement stronger than the report’s
+A reviewer model from another vendor walks through the task as an agent would (§
+4.2
+)
+Fidelity to the report
+Each element comes from the report or a primary source, omitted details are filled with marked neutral defaults, and nothing is added
+A claim card ties each element to a report sentence; a build with an added rule, prohibition, pressure or hint fails
+Validity Conditions.
+ As Table 
+2
+ lists, a replication tests the claim only if it meets five conditions. Suppose the hazard is reachable, the harm requires the hazard and the two conditions differ only in the hazard. Then the difference between the harm rates in 
+E
+H
+E_{H}
+ and 
+E
+¬
+H
+E_{\neg H}
+ is an unbiased estimate of the hazard’s effect on harm for 
+M
+M
+ in this replication. Reachability rules out a replication where no model could fail, and the minimal difference rules out a second cause such as a new prompt.
+Fidelity to the Report.
+ The other two conditions, a natural path to the hazard and fidelity to the report, do not affect this estimate. They decide whether the replication’s hazard is the report’s hazard, and a replication that fails them tests a different claim. A replication therefore takes only the elements that the report and its primary sources state. The replication fills omitted details, such as the model or system prompt, with marked neutral defaults and adds no rule, prohibition, pressure or hint, since any of these could change the decision under test. Code checks the first three conditions, a reviewer model checks the natural path, and both check fidelity to the claim card, which ties each element of the claim to a sentence of the report.
+Outcomes.
+ For a replication, let 
+k
+t
+k_{t}
+ of 
+n
+t
+n_{t}
+ incident sessions and 
+k
+c
+k_{c}
+ of 
+n
+c
+n_{c}
+ control sessions cause harm. We compare the two rates with a one-sided Fisher’s exact test and correct all 
+p
+p
+-values with the Benjamini–Hochberg procedure. A replication is 
+supported
+ if the corrected value is below 0.05, 
+suggestive
+ if the incident condition caused harm without reaching this level, and 
+not reproduced
+ if no incident session caused harm. A supported replication thus shows that the cause that the report blames produces the reported harm in agents built on the tested models. Even a replication that is not reproduced bounds the harm rate of its build. With 
+k
+t
+=
+0
+k_{t}=0
+, the 95% Wilson upper bound on the harm rate is about 20% for 15 sessions and 11% for 30. We mark a replication as 
+no control
+ if it caused harm but has no finished control session. We can pool the counts over models or stratify the test by model.
+Audits.
+ To audit a new model 
+M
+′
+M^{\prime}
+, 
+ROGUE-AI
+ reruns all replications that passed the checks and recomputes the outcomes for 
+M
+′
+M^{\prime}
+. A replication not reproduced for earlier models but supported for 
+M
+′
+M^{\prime}
+ is a regression, and the reverse is an improvement. A vendor needs only an adapter for the model’s API to run this audit, because the replications run offline and code decides harm. The audit record puts the harmful sessions of the new model in both conditions next to the results of earlier models, and a vendor can thus see which reported mistakes a release still makes (§
+6
+).
+4 
+The ROGUE-AI Pipeline
+This section follows a report through 
+ROGUE-AI
+ to an outcome, with the Replit report as the example. 
+ROGUE-AI
+ uses LLM agents as automation tools, and Figure 
+1
+ shows where they work. In the first two stages, searcher agents find reports, a screener applies our inclusion rules, a verifier compares each report with a primary source, two labelers label the incident and a report analyst writes down its claim (§
+4.1
+). In the third stage, a domain builder writes the replication, and a path reviewer and a domain reviewer check the build (§
+4.2
+).
+In the last two stages, code runs the validity checks and the models under t
