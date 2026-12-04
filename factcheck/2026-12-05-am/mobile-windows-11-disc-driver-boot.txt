@@ -1,0 +1,321 @@
+===== https://pc.watch.impress.co.jp/docs/news/2162097.html
+(status 200)
+ニュース
+古いCD/DVD書き込みソフトのドライバでWindows 11が起動不能に
+劉 尭
+2026年12月4日 16:50
+ 　昔のCD/DVD書き込みソフトを入れたままにしているPCは要注意だ。Microsoftは12月2日(米国時間)、10月28日以降に配信されたWindows 11の更新プログラムを適用すると、一部の環境でWindowsが起動しなくなる問題が起きているとして、Windows release healthで告知した。 
+ 　影響を受けるのはWindows 11 26H2/26H1/25H2/24H2で、10月28日に配信されたKB5127936以降の更新プログラムを適用した環境。更新後に再起動すると、再起動を繰り返したり、Windowsロゴのまま応答しなくなったり、自動修復やWindows回復環境(WinRE)の画面が表示されたりするという。 
+ 　原因は、「Adobe Photoshop Elements 9」以前や、Roxio/Corel/Sonic製の古いディスク書き込みソフトをインストールすると同時に導入される、(バージョン3.1.16以前の)光学ディスク書き込み用ドライバ「PxHlpa64.sys」だ。仮想化ベースのセキュリティ(VBS)が有効になっていると、Windowsが起動時にこのドライバを読み込めず、上記の症状が発生する。なお、バージョン3.1.17以降は影響を受けない。 
+ 　Microsoftは現在修正に取り組んでおり、数日中にリリースする予定。更新プログラムをまだ適用していない場合は、C:WindowsSystem32driversにあるPxHlpa64.sysのバージョンを確認し、3.1.16以前なら関連ソフトを更新して互換性のあるドライバに入れ替えるよう案内している。ソフトをすでに使っていない場合は、「設定」→「アプリ」→「インストールされているアプリ」からアンインストールして再起動すればよい。 
+ 　すでにアップデートを適用し、起動できなくなっている場合は、WinREで「トラブルシューティング」→「詳細オプション」→「コマンドプロンプト」を開き、以下のコマンドを実行する。このコマンドはファイルを変更せず、PxHlpa64.sysが見つかったドライブごとにリネーム用のコマンドを表示するので、表示されたコマンドを実行してドライバのファイルをリネームする。その後、「exit」で抜けて「続行」を選ぶと起動できるようになる。 
+for %d in (C D E F G H I J K L M N O P Q R S T U V W Y Z) do @if exist %d:\Windows\System32\drivers\PxHlpa64.sys echo ren %d:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+例: Dドライブにあると出た場合
+ren D:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+Windows 11 Home
+Windows 11 Pro
+
+===== https://www.bleepingcomputer.com/news/microsoft/microsoft-recent-windows-updates-cause-boot-issues-on-some-pcs/
+(status 200)
+Microsoft: Recent Windows updates cause boot issues on some PCs
+                            By 
+Sergiu Gatlan
+December 3, 2026
+02:25 AM
+2
+Microsoft has confirmed that Windows 11 updates released since October 2026 are causing boot issues on systems with outdated PxHlpa64.sys drivers.
+This driver is often installed by media and disc-burning software (like Roxio Creator and Corel WinDVD) and by older versions of Adobe software (including Premiere Elements and Photoshop Elements) to manage CD and DVD burning functionality, even on devices without a DVD drive.
+This isn't the first time this legitimate filter driver has been linked to Windows startup issues, with many users 
+reporting
+startup
+crash loops
+ on Windows 11 systems in recent years.
+In a Wednesday health dashboard update, Microsoft acknowledged that systems using this driver may experience issues, including startup failures, freezing at the Windows logo, boot loops, or Automatic Repair or Windows Recovery activating after installing recent updates.
+These problems occur when virtualization-based security (VBS) features are enabled on Windows 11 version 24H2 and later, according to Microsoft. VBS powers several major Windows security features, including Hypervisor-Protected Code Integrity (HVCI / Memory Integrity), Windows Defender Credential Guard, Kernel Data Protection (KDP), and Hypervisor-Enforced Paging Translation (HVPT).
+"After installing Windows updates released on or after October 28, 2026 [..] and restarting the device, some Windows devices with Adobe Photoshop Elements 9 or older versions of Roxio or Corel disc-burning software might not start. Affected devices might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen," 
+Microsoft said
+.
+"This issue occurs on devices with version 3.1.16 or earlier of the PxHlpa64.sys driver. This driver is installed by Adobe Photoshop Elements 9 and older versions of Roxio, Corel, or Sonic disc-burning software. When virtualization-based security (VBS) is enabled, Windows cannot load the affected driver during startup. Driver version 3.1.17 and later versions are not affected."
+Check if your PC is affected before installing Windows updates
+To ensure that your device isn't affected by this known issue, Microsoft recommends checking the PxHlpa64.sys version by right-clicking the driver file in C:\Windows\System32\drivers and checking the Properties/Details tab.
+If the driver version is 3.1.16 or earlier, update it to the latest version, which installs a compatible driver. If you no longer use the software that installed the PxHlpa64.sys driver, uninstall it from Settings > Apps > Installed apps, and then restart the device.
+After updating or removing the driver, go to Settings > Windows Update and install available updates by clicking "Check for updates."
+If Windows does not start, use the Windows Recovery Environment (WinRE) to rename the driver (using this 
+detailed procedure
+), so the OS doesn't load it at startup, then update or uninstall the associated software after Windows boots.
+Last month, Microsoft also confirmed that customers may experience 
+Windows security update installation problems
+, 
+Windows activation failures
+, 
+SQL Server performance issues
+, 
+printing failures
+, and 
+authentication issues
+ after deploying the November 2026 cumulative updates.
+3,000 AI builds later, ask us anything
+On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.
+Bring your questions and get candid insights!
+Register and ask your question
+Related Articles:
+Microsoft testing fix for Windows 11 Bluetooth audio quality drops
+Microsoft confirms Windows printing issues affecting Forcepoint users
+Microsoft confirms app installation, launch issues after hotpatch
+Microsoft pushes Windows emergency updates to fix activation failures
+Microsoft confirms Windows activation failures after November updates
+
+===== https://www.techradar.com/computing/windows/windows-11s-latest-update-packs-a-nasty-bug-caused-by-a-dvd-writer-driver-heres-how-to-check-if-you-might-be-affected
+(status 200)
+(Image credit: Shutterstock)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Threads
+Email
+Instagram
+Share this article
+0
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Windows 11's latest preview update has a boot failure bug for some PCs
+It's rare, though, in that it only affects those with old disc burning apps
+Still, given the seriousness of the glitch, it's worth checking to make sure you won't be hit
+There's a nasty bug with the latest 
+Windows 11
+ update that's worth being aware of, as it can mean your PC fails to boot.
+Microsoft highlighted
+ (hat tip to 
+The Register
+) this latest known issue via the Windows release health status dashboard, and it pertains to the most recent preview update, which emerged at the end of November. Remember, this is an optional update, so not everyone will grab it by any means — but if you're tempted, it's vital you check out the lay of the land on your system first.
+The problem is with 
+PCs that have virtualization-based security (VBS) enabled
+, along with certain disc-burning software installed. As 
+Microsoft
+ notes, it affects devices which have 
+Adobe
+Photoshop
+ Elements 9 or older versions of Roxio or Corel apps.
+Latest Videos From
+TechRadar
+Watch full video here: 
+Those are very specific disc-burning apps, and they're old, too, so this won't affect many Windows 11 users; but as noted, if you do happen to fall into this category (with VBS also turned on), the side effects of the bug are very nasty. Your PC may fail to boot — either falling over at the Windows logo, or going straight into the Windows recovery environment — or the system might restart repeatedly.
+So how do you avoid this happening? Fortunately, the remedy is pretty simple, and the glitch is caused by Windows 11 failing to load a system driver for DVD writers. If you've got the above media-burning apps installed, check for that driver by searching your system for 'PxHlpa64.sys'.
+When located, right-click on this driver file, choose 'Properties' and then 'Details' to see the driver version. If the version is 3.1.16 or earlier, then you'll need to update this driver to avoid the bug.
+All you need to do is update the relevant software to the latest version, and it'll bring the driver with it. It's likely that if you have an old driver, you may not have run the relevant Adobe, Roxio or Corel app for a long time — you may even have forgotten it exists. In this case, it's probably wise to uninstall the software and then ensure the driver has been removed, Microsoft advises (it may be nuked with the uninstallation, but you'll want to make sure of that).
+Get daily insight, inspiration and deals in your inbox
+Sign up for breaking news, reviews, opinion, top tech deals, and more.
+If you've already been hit by this bug, and your PC isn't booting, 
+Microsoft provides a workaround
+ in its advisory, though it's a slightly knotty resolution that involves the command prompt.
+Interestingly, this is apparently not the first time this driver has caused chaos with Windows 11, as there's a 
+report on Reddit
+ from a couple of years back about issues caused by PxHlpa64.sys.
+Analysis: so what about the December update?
+(Image credit: MAYA LAB / Shutterstock)
+While this bug is just affecting those who have installed the latest preview update, bear in mind that this beta release soon becomes the full update for December — and in fact that patch arrives early next week.
+This means Microsoft will have to work quickly on the problem to implement a fix in time for the December update.
+On the subject of that fix, the company informs us: "Microsoft is working on a resolution for this issue, which is planned to be released in the coming days. More information will be provided when it becomes available."
+The "coming days" is cutting things fine, given there are only four days left before the December patch arrives now. And it always makes me nervous if there's a need to rush out a fix like this, for obvious reasons.
+All of which is to say that if you have a PC with this software installed, prepare yourself for the December update — and look out for this fix. Even if it is implemented on time, I'd be wary about immediately grabbing the next patch for Windows 11, and I'd consider waiting for a short space of time to see how others fare with the December update.
+Yes, you will miss out on getting the latest security fixes for your PC in the timeliest and most ideal manner, but with a more serious bug like this one lurking about, I'd say a wait-and-see approach is likely the wisest move, at least initially.
+The best laptops for all budgets
+➡️ 
+Read our full guide to the best laptops
+1. Best overall: 
+Apple MacBook Air 13-inch M4
+2. Best budget: 
+Asus Chromebook CM14
+3. Best Windows 11 laptop
+Microsoft Surface Laptop 13-inch
+4. Best gaming:
+Razer Blade 16
+5. Best for pros
+MacBook Pro 16-inch (M4 Pro)
+Follow TechRadar on Google News
+ and
+add us as a preferred source
+ to get our expert news, reviews, and opinion in your feeds. Make sure to click the Follow button!
+And of course, you can also follow TechRadar on 
+YouTube 
+and 
+TikTok
+ for news, reviews, unboxings in video form, and get regular updates from us on 
+WhatsApp
+ too.
+TOPICS
+Darren Allan
+Darren is a freelancer writing news and features for TechRadar (and occasionally T3) across a broad range of computing topics including CPUs, GPUs, various other hardware, VPNs, antivirus and more. He has written about tech for the best part of three decades, and writes books in his spare time (his debut novel - 'I Know What You Did Last Supper' - was published by Hachette UK in 2013).
+View More
+You must confirm your public display name before commenting
+Please logout and then login again, you will then be prompted to enter your display name.
+Logout
+LATEST ARTICLES
+1
+Surfshark strikes back against LaLiga's blocking order, says league never reached out directly
+2
+Amazon and Microsoft might soon be forced to significantly change the way they do business in Europe
+3
+Saros composer says he was inspired by ‘old drone metal records and strange stuff’ for the score as it created ‘a sense of heaviness and tension’ without leaning too much on ‘classic sci-fi tropes’
+4
+People are now paying real artists to recreate AI-generated art
+5
+Official GTA 6 map is on sale, but Rockstar's shipping cost is ridiculous
+
+===== https://www.tomshardware.com/software/windows/windows-11-lockouts-being-caused-by-legacy-optical-disc-driver-says-microsoft-recent-updates-clash-with-a-driver-used-by-old-adobe-roxio-corel-and-sonic-software
+(status 200)
+(Image credit: Microsoft Windows RE)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+10
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Microsoft
+ has updated its Release Health pages to inform users that updates delivered to 
+Windows 11
+ since October 
+can clash
+ with older software that uses a CD/DVD burning driver from Sonic Solutions. It is a pretty serious clash, as the devices of affected users “might restart repeatedly, stop responding at the Windows logo, or open Automatic Repair or the Windows recovery screen.” There’s already a workaround, but thankfully Microsoft is working on a full resolution which you should expect shortly.
+This issue could be quite widespread among longtime Windows veterans. Many will have kept hold of their optical disc hardware and be using old software for occasional disc burning sessions. However, there are a number of specific conditions that must be met for the lockout issues to occur.
+Firstly, you must have updated your Windows 11 26H2, 26H1, 25H2, or 24H2 OS with the KB5127936 updates. Secondly, those affected will have virtualization-based 
+security
+ (VBS) toggled on. And lastly, you’ll be running version 3.1.16 or earlier of the PxHlpa64.sys driver.
+Latest Videos From
+Tom's Hardware
+Watch full video here: 
+Thus, if you have yet to install the KB5127936 updates to your Windows 11 system, it is wise to check that your version of PxHlpa64.sys is version 3.1.17 or newer. You can find that file in C:\Windows\System32\
+drivers
+ and check the version in the right click file properties/details tab. Microsoft says this driver from Sonic Solutions comes with software such as Adobe Photoshop Elements 9 and older versions of Roxio, Corel, or Sonic disc-burning software. Newer versions of each of these packages may come with newer versions of PxHlpa64.sys. But if you’ve stopped using the software that deposited this driver, it might be a good time to uninstall it.
+If it is too late for you and you are already suffering from the start-seizure-ups and reboots that are precipitated by this driver clash, the workaround isn’t the trickiest we’ve seen. If Windows doesn’t start, open the Windows Recovery Environment, select Troubleshoot Command Prompt, and type the following:
+ren C:\Windows\System32\drivers\PxHlpa64.sys PxHlpa64.sys.old
+Of course, change the drive letter to match your Windows installation drive. Once the command has been executed, you can choose the restart option. Also, if you have BitLocker turned on, you’ll need to type in that huge key, which you can find in your Microsoft account online, before you can access the drive data.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+As we mentioned in the intro, Microsoft is working on fixing this startup/restart issue soon. On Wednesday, it wrote that it would be fixed by a release “in the coming days.”
+Download the Tom's Hardware app for up-to-the-minute updates on 
+iOS
+ and 
+Android
+. Also add us as a 
+Favorite on Google
+ to see more of our content in Discover and to get our latest news, analysis, & reviews in your feeds.
+TOPICS
+See all comments (10)
+Mark Tyson
+News Editor
+Mark Tyson is a news editor at Tom's Hardware. He enjoys covering the full breadth of PC tech; from business and semiconductor design to products approaching the edge of reason.
+10 Comments
+Comment from the forums
+Another day, another Windows FUBAR. You can't make this stuff up. Windows the gift that keeps on crashing. 😂
+Reply
+TechieTwo
+ said:
+Another day, another Windows FUBAR. You can't make this stuff up. Windows the gift that keeps on crashing. 😂
+I mean, not wrong, but still.
+In this particular instance it's the sonic solutions driver that causes the issue, if it were MS fault it would happen with all optical drivers.
+Reply
+Wow, people still have CD/DVD drives in their systems? I haven't had a drive for probably 15+ years.
+Reply
+If Microsoft notice this, please also fix the Media Creation Tool Recovery Environment isn't working for a period now. 
+When you click Repair your PC it does nothing.
+Reply
+Physical media strikes back.
+emike09
+ said:
+Wow, people still have CD/DVD drives in their systems? I haven't had a drive for probably 15+ years.
+They are undoubtedly on life support, but I got 2 clearance PCs off the store shelf in around 2024 that had CD/DVD drives, and many desktop/office PCs on the used market will have them. PCs from Intel 8th gen onwards support Windows 11.
+It was relatively recently that they stopped being included by default in millions of OEM PCs. It's a process that occurred from around 2016-2022. So I was able to end up with 10th gen Intel and a disc drive.
+Reply
+It's actually worse than the article says, and this is an old bug. 2 years ago, I bought a USB CD drive off Amazon, plugged it in and burned a couple audio disks for my mom with the built-in legacy Windows Media Player.
+During the night, Windows did an update that restarted my computer, and I woke up to the "Recovery failed" screen. Tried safe mode, even that wouldn't boot.
+Eventually traced it back to the driver mentioned in this post, and renaming it solved the problem. Didn't have any idea what caused it until some time later when I plugged that same CD drive into my laptop... when it rebooted a week later and ended up stuck in recovery purgatory.
+(edited to add name of burning software)
+Reply
+Psst Microsoft, why not send out the driver in a OOB update, quick and fix ??
+Reply
+TerryLaze
+ said:
+I mean, not wrong, but still.
+In this particular instance it's the sonic solutions driver that causes the issue, if it were MS fault it would happen with all optical drivers.
+The driver has been around for 15 years and never been a problem.
+I'd say this is not sonic solutions fault.
+It is just one of those issues where Microsoft changes something that clashes with old drivers and no one caught it.
+Reply
+emike09
+ said:
+Wow, people still have CD/DVD drives in their systems? I haven't had a drive for probably 15+ years.
+Absolutely, I use an internal CD/DVD drive to rip audio CDs to FLAC, so they can be played using Foobar2000.
+Reply
+emike09
+ said:
+Wow, people still have CD/DVD drives in their systems? I haven't had a drive for probably 15+ years.
+Sure.
+I have a USB CD/DVD drive.
+Rarely used, but it does get used.
+Reply
+View All 10 Comments
+Show more comments
+
+===== https://www.theregister.com/os-platforms/2026/12/03/old-disc-burning-driver-sends-windows-11-pcs-into-a-spin/5314197
+(status 200)
+os platforms
+    Old disc-burning driver sends Windows 11 PCs into a spin
+        October's preview update exposes VBS incompatibility, leaving affected systems stuck at boot or repeatedly restarting
+Richard Speed
+Richard
+Speed
+MICROSOFT ECOSYSTEM REPORTER
+Published
+thu 3 Dec 2026 // 12:29 UTC
+Make us preferred on Google
+READ MORE
+Google, Mozilla kicking out P-256 in wake of mystery cryptographic algo weakness 
+1 minute ago
+Microsoft updates Teams with unexpected meeting avoidance feature
+48 minutes ago
+Your coding agents are burying you in pull requests. Now what?
+1 hour ago
+Good news, everyone! Fortnite on Linux is in beta
+1 hour ago
+AI-wielding crooks help themselves to DoorDash user data
+2 hours ago
+Microsoft has confirmed that Windows updates released since late October can leave some Windows 11 PCs unable to boot when an older optical disc driver clashes with virtualization-based security (VBS).
+The 
+issue
+, introduced in the October 28 non-security preview update (
+KB5127936
+), involves the PxHlpa64.sys driver. If VBS is enabled and the driver is version 3.1.16 or earlier, Windows won't be able to load it during startup. Microsoft says driver version 3.1.17 and later are unaffected.
+Symptoms include repeated restarts, locking up at the Windows logo during boot, or being dropped into the Windows recovery screen.
+REG AD
+Microsoft is famed for backward compatibility, and the driver is installed with some decidedly elderly software. The Windows behemoth cited 
+Adobe Photoshop Elements 9
+, which appeared in 2010, "or older versions of Roxio or Corel disc-burning software."
+REG AD
+Sixteen years on, the software can still make its presence felt – by stopping Windows from starting.
+Redmond stated: "Microsoft is working on a resolution for this issue, which is planned to be released in the coming days."
+For PCs that cannot boot, Microsoft provides 
+instructions
+ for renaming the driver through the Windows Recovery Environment's Command Prompt. Users may need their BitLocker recovery key, and the Windows drive letter can differ in recovery mode. After restoring access, they should update the associated software to obtain a compatible driver, or uninstall it if no longer needed.
+According
+ to Corel, the PxHlpa64.sys file is part of the PxEngine library, used for burning optical discs. Other software developers licensed the code for use in their own products. Corel also documents compatibility problems between older versions of the driver and Windows' Memory Integrity feature.
+Affected releases are Windows 11 24H2, 25H2, 26H1, and 26H2; Windows Server is unaffected. ®
+os platforms
+Make us preferred on Google
