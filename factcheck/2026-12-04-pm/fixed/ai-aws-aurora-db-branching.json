@@ -1,0 +1,154 @@
+{
+ "id": "ai-aws-aurora-db-branching",
+ "category": "ai",
+ "title": "AWS、AI開発向けデータベースの複製を試験公開",
+ "summary": "本番と同じデータで、AIが作った変更を別の場所で試せます。",
+ "visual": {
+  "icon": "chip",
+  "kicker": "AWS新機能"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "AWSが、データベースを試験用に枝分かれさせる機能を先行公開しました。",
+    "機能自体の追加料金はなく、処理に使った分と変更したデータの分だけ料金がかかります。",
+    "開発者はAIの作業ごとにコピーを用意でき、ほかの人の試験を待たずに済みます。"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "AWSは12月2日、Amazon Aurora PostgreSQLの複製機能を試験公開しました。開発者は本番を変えずにAIが作った変更を試せます。"
+  },
+  {
+   "type": "h",
+   "text": "本番データで試せる仕組み"
+  },
+  {
+   "type": "p",
+   "text": "ブランチとは、元のデータベースから枝分かれさせた試験用のコピーです。作った直後は、本番と同じデータを読めます。コピーには専用の接続先があり、そこでの変更は本番やほかのコピーに及びません。AWSが管理するサーバーレス方式で、使う分に応じて処理能力が変わります。"
+  },
+  {
+   "type": "p",
+   "text": "コピーを作るときは元のデータを共有し、書き換えた分だけ別に保存します。全データを複製する手間が省ける仕組みです。DevelopersIOの検証では、約100秒で使える状態になりました。"
+  },
+  {
+   "type": "p",
+   "text": "元のデータベースで決めた利用者の権限は、コピーにも引き継がれます。AWSは、暗号でデータを守る設定も引き継ぐと案内しました。個人情報を伏せたい場合は、元のデータベースで設定します。"
+  },
+  {
+   "type": "h",
+   "text": "AIと開発者が並行して試す"
+  },
+  {
+   "type": "p",
+   "text": "プログラムを書くAIエージェントが増えると、試験用データベースの準備が負担になります。コピーは開発者やAIエージェントごとに用意できます。アプリの変更案単位でも使える仕組みです。AWSの開発者向け公式Xは、データベースの変更手順を実データで試す例を紹介しました。"
+  },
+  {
+   "type": "p",
+   "text": "AWSの開発者Athenaは、コピーの変更を本番に取り込む機能はないと説明しました。必要な変更は、いつもと同じ手順で本番に反映します。コピーと本番で処理能力が異なる場合もあります。混雑時の性能を測る試験には向きません。"
+  },
+  {
+   "type": "p",
+   "text": "AWSのデータベース部門の責任者はTechTargetの取材に、以前から利用者の要望が多かったと答えました。同じような機能はDatabricksのLakebaseにもあります。調査会社IDCの担当者はThe Registerに、AWSなら既存のデータベースを移さず使えると話しました。"
+  },
+  {
+   "type": "h",
+   "text": "コピーの期限と主な制限"
+  },
+  {
+   "type": "p",
+   "text": "AWSは期限が来たコピーを自動で消します。DevelopersIOによると、期限は1時間〜90日で設定できます。コピーから枝分かれできるのは1段までです。新しいコピーの期限は、元のコピーの期限を超えられません。"
+  },
+  {
+   "type": "p",
+   "text": "DevelopersIOが示す上限は、クラスター（データベースを動かす仕組みのまとまり）ごとに50個です。AWSの無料利用枠では、その単位で10個までです。AWSの開発者は、データベースごとに50個までと案内しました。"
+  },
+  {
+   "type": "p",
+   "text": "処理能力はACUという単位で表します。AWS Builder Communityの解説には0〜16 ACUとあります。DevelopersIOは初期設定の上限を16 ACU、設定できる上限を64 ACUと説明しました。"
+  },
+  {
+   "type": "h",
+   "text": "対応する地域と利用方法"
+  },
+  {
+   "type": "p",
+   "text": "対象はAurora PostgreSQLのバージョン17以上です。日本国内の提供拠点は対象外です。AWSは次の地域で提供しています。\n・米国東部（オハイオ）\n・欧州（フランクフルト）\n・アジア太平洋（ムンバイ）"
+  },
+  {
+   "type": "p",
+   "text": "AWSの管理画面で元のデータベースを開き、「Create branch」を選びます。コピーに付ける名前や、自動で消えるまでの期限を指定します。作成後は設定を変えられません。開発用の操作ツールやAIからも作れます。"
+  },
+  {
+   "type": "h",
+   "text": "利用料金と正式版の時期"
+  },
+  {
+   "type": "p",
+   "text": "AWSの発表では、コピー機能自体に追加料金はありません。支払うのはコピーの処理に使った分と、書き換えたデータの分です。料金の計算には従来のAuroraサーバーレスの単価を使います。コピーを使わない間は、専用の処理能力が0まで下がります。"
+  },
+  {
+   "type": "p",
+   "text": "発表は、イベント「AWS re:Invent 2026」に合わせたものです。AWSは正式版の時期をまだ発表していません。この機能の日本語表示についても、案内は出ていません。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "17以上",
+     "label": "対応するAurora PostgreSQLのバージョン"
+    },
+    {
+     "value": "約100秒",
+     "label": "検証でコピーが使えるまで"
+    },
+    {
+     "value": "90日",
+     "label": "コピーの期限の上限"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "使いたい開発者は、試験前に提供地域とバージョンを確かめてください。",
+    "本番のデータで試す開発者は、コピーを作る前に個人情報を伏せる設定を確かめてください。",
+    "普段のAIサービスの利用者は、今のところ特にすることはありません。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "変更のたびに短く試す使い方なら、期限が来ると自動で片づく仕組みが役立ちそうです。AIが作った変更を、人が公開前に確認する場にも使えそうです。"
+  }
+ ],
+ "source_name": "Publickey",
+ "source_url": "https://www.publickey1.jp/blog/26/awspostgresql.html",
+ "published": "2026-12-04",
+ "refs": [
+  {
+   "name": "Publickey",
+   "url": "https://www.publickey1.jp/blog/26/awspostgresql.html"
+  },
+  {
+   "name": "AWS",
+   "url": "https://aws.amazon.com/jp/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/"
+  },
+  {
+   "name": "The Register",
+   "url": "https://www.theregister.com/databases/2026/12/03/aws-gives-ai-coding-agents-their-own-postgresql-playgrounds/5314246"
+  },
+  {
+   "name": "TechTarget",
+   "url": "https://www.techtarget.com/news/aws-intros-aurora-database-features-to-boost-ai-development/876100/"
+  },
+  {
+   "name": "DevelopersIO",
+   "url": "https://dev.classmethod.jp/articles/aurora-postgresql-database-branching-preview/"
+  },
+  {
+   "name": "AWS Builder Community",
+   "url": "https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql"
+  }
+ ]
+}
