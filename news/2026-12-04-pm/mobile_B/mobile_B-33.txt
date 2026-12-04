@@ -1,0 +1,37 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2161830.html
+TITLE: 「Docker Desktop」の仮想化基盤「Docker VMM」が一般提供、メモリを自動回収しファイル操作を高速化／新規インストールの既定へ段階的に移行、従来のバックエンドも引き続きサポート
+SITE: 窓の杜
+PUBLISHED: 2026-12-04 09:35 (page: 2026-12-04T09:35:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2161/830/docker2026.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/830/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/830/image2_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2161/830/image3_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B0BV8VCCYX.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+「Docker Desktop」の仮想化基盤「Docker VMM」が一般提供、メモリを自動回収しファイル操作を高速化
+新規インストールの既定へ段階的に移行、従来のバックエンドも引き続きサポート
+樽井 秀人
+2026年12月4日 09:35
+「Docker VMM」が正式版に
+米Dockerは12月1日（現地時間）、独自の仮想化基盤「Docker VMM」を一般提供（GA）すると発表した。Windows（x86）、macOS、Linuxの「Docker Desktop 4.101」以降で利用できる。
+「Docker Desktop」は、コンテナー仮想化プラットフォーム「Docker」をデスクトップ環境で手軽に使えるようにしたGUIフロントエンド。コンテナーを動かすためのバックエンドは、それぞれのプラットフォームの仮想化基盤を活用している。
+Windows：「WSL 2」「Hyper-V」
+macOS：「Apple Virtualization framework」
+Linux：「QEMU」
+今回導入された「Docker VMM」は、これらを代替するものだ。同社が一から開発し、コンテナーのワークロードに最適化されているとのことで、以下の3つの特徴をもつ。
+メモリを自動で返却
+：コンテナー実行中に増えたメモリを、ジョブ終了後にホストOSへ返す仕組みを実装。Windowsの場合、「Hyper-V」は隔離性に優れるが、確保したメモリを保持し続ける。「WSL 2」はメモリが回収可能だが、「Hyper-V」ほどの隔離性がない。「Docker VMM」ならそれらを両立できる
+ホストのプロジェクトフォルダーをコンテナーと共有する「バインドマウント」作業の高速化
+：大規模なリポジトリ「PostHog」を使った同社の計測によると、プロジェクトを開いた直後のコード検索は、Windowsで「WSL 2」比19.5倍、「Hyper-V」比7.0倍高速に。依存関係のインストールにあたる多数の小さなファイルの作成・読み込み・削除も「WSL 2」比4.6倍、「Hyper-V」比6.4倍の高速化を実現
+コンテナー内部ディスクも高速化
+：コンテナー内で使われるディスクI/Oも改善。データベースや検索、イメージビルドなどで性能向上が期待できる
+処理終了後にVMのメモリがホストへ返されるまでの推移。左がMac、右がWindows（Docker公式ブログより、以下同）
+共有フォルダー上でのコード検索や小さなファイルの処理にかかった時間。WindowsではソースをWindows側のドライブに置いて計測
+「Docker VMM」は今後、「Docker Desktop」の新規インストール時の既定へ段階的に切り替わる。既存のユーザーはバックエンドがそのまま維持され、「WSL 2」や「Hyper-V」、「Apple Virtualization framework」、「QEMU」も引き続きサポートされる。
+なお、「Docker VMM」を利用するには、Windowsの場合、x64環境で「Windows ハイパーバイザー プラットフォーム」と「仮想マシン プラットフォーム」が有効になっている必要がある。MacではAppleシリコン、Linuxでは「Docker Desktop 4.98」以降とKVMへのアクセスが必要。
+Amazonで購入
+「Docker」関連商品
+Amazonで購入

@@ -1,0 +1,150 @@
+URL: https://www.publickey1.jp/blog/26/awspostgresql.html
+TITLE: AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能
+SITE: Publickey
+PUBLISHED: 2026-12-04 00:34 (page: )
+OG_IMAGE: https://www.publickey1.jp/2026/QrNbZKkH.jpg
+IMAGES:
+- https://www.publickey1.jp/2026/google_preferred_source202608.png | Googleで優先する情報源としてこのWebサイトを追加する
+- https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png | このエントリーをはてなブックマークに追加
+- https://www.publickey1.jp/2024/fbshare_btn.png | fbシェア
+- https://www.publickey1.jp/2024/xpost_btn.png | Xポスト
+- https://www.publickey1.jp/2024/feedly_btn.png | Feedly
+- https://www.publickey1.jp/images/profile.jpg | photo of jniino
+
+TEXT:
+×
+AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能
+2026年12月4日
+Amazon Web Servicesは、マネージドサービスとして提供しているAmazon Aurora PostgreSQLの新機能としてデータベースの
+ブランチ作成機能をプレビュー公開しました
+。
+Aurora PostgreSQL now supports database branching. 
+
+You and your agents can test migrations on real data without touching prod https://t.co/tnv0ujOdFR
+— AWS Developers (@awsdevelopers)
+December 2, 2026
+開発中のアプリケーションの動作テストなどを行う場合、一般にアプリケーションが利用しているテスト環境用のデータベースを用意することになります。
+テスト環境が複数の場合には、データベースも同じ数だけ用意することになります。特に最近では多数のAIエージェントが稼働するようになったことで、AIエージェントごとにテスト用データベースを用意することになり、これは非常に手間がかかる作業となっていました。
+データベースのブランチを簡単に作成できる
+今回発表されたAmazon Aurora PostgreSQLのブランチ作成機能は、Gitでコードのブランチを作成するように、あるデータベースを元にしたブランチを簡単に作成できる機能です。
+ブランチが作成されると、見かけ上はオリジナルのデータベースと全く同じデータを保持したブランチデータベースが新たに作成されます。
+ブランチデータベースは新たに独立したサーバレスデータベースとして利用でき、独立したエンドポイントを持ちます。
+ブランチデータベースは「Copy-on-Write」方式で作成されます。これはブランチデータベースが作成された時点では実際にはデータのコピーは行われず、ブランチデータベースへの書き込みが行われた時点で初めてデータのコピーが作成される仕組みです。
+これによりブランチデータベースの作成は非常に迅速に行われる一方で、ブランチデータベースへの読み書きはブランチデータベースにのみ反映されるため、オリジナルとなったデータベースには影響しないという特徴を持ちます。
+またブランチデータベースにはTTL（Time-to-Live）による寿命を設定でき、寿命が来たブランチは自動的に削除されます。
+このように簡単かつ迅速にブランチデータベースを作成し、自動的に削除まで行えるブランチ作成機能は、多数のAIエージェントが並列にアプリケーションの開発やテストを行うユースケースで非常に便利に使えるものとなるでしょう。
+AWS re:Invent 2026関連記事
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+［速報］AWS、多数のDuckDBによる大規模分散処理を可能にする「DuckDB Scales」発表
+［速報］AWS、「DuckDB SQL」をAWS共通の分析用言語に採用。Amazon Athena、Amazon EMR、Amazon Redshiftが同じクエリ言語に
+［速報］AWS、独自開発のオープンウェイトモデル「Amazon Ergo」公開。ソフトウェア開発やAIエージェント向けに最適化された推論モデル
+野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開
+AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ
+「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ
+AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能
+あわせて読みたい
+AWS
+PostgreSQL
+RDB
+クラウド
+データベース
+≪前の記事
+「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ
+タグクラウド
+クラウド
+AWS
+/
+Azure
+/
+Google Cloud
+クラウドネイティブ
+/
+サーバレス
+クラウドのシェア
+/
+クラウドの障害
+コンテナ型仮想化
+プログラミング言語
+JavaScript
+/
+Java
+/
+.NET
+WebAssembly
+/
+Web標準
+開発ツール
+/
+テスト・品質
+アジャイル開発
+/
+スクラム
+/
+DevOps
+データベース
+/
+機械学習・AI
+RDB
+/
+NoSQL
+ネットワーク
+/
+セキュリティ
+HTTP
+/
+QUIC
+OS
+/
+Windows
+/
+Linux
+/
+仮想化
+サーバ
+/
+ストレージ
+/
+ハードウェア
+ITエンジニアの給与・年収
+/
+働き方
+殿堂入り
+/
+おもしろ
+/
+編集後記
+全てのタグを見る
+Blogger in Chief
+Junichi Niino（jniino）
+IT系の雑誌編集者、オンラインメディア発行人を経て独立。2009年にPublickeyを開始しました。
+（
+詳しいプロフィール
+）
+Publickeyの新着情報をチェックしませんか？
+Twitterで ：
+@Publickey
+Facebookで ：
+Publickeyのページ
+RSSリーダーで ：
+Feed
+最新記事10本
+AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能
+「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ
+AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ
+野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開
+［速報］AWS、独自開発のオープンウェイトモデル「Amazon Ergo」公開。ソフトウェア開発やAIエージェント向けに最適化された推論モデル
+［速報］AWS、「DuckDB SQL」をAWS共通のデータ分析言語に採用。Amazon Athena、Amazon EMR、Amazon Redshiftが同じクエリ言語に
+［速報］AWS、多数のDuckDBによる大規模分散処理を可能にする「DuckDB Scales」発表
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+MCP仕様、今後のアップデートは3月と9月の半年ごとに定期的に行うと発表
+Feed / RSS
+X/Twitter
+Facebook
+About us
+Publickeyについて／運営者について
+お問い合わせ
+広告について
+プライバシーポリシー
+読者が安心して記事を読めるようにするための取り組みについて
