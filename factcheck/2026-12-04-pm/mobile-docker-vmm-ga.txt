@@ -1,0 +1,868 @@
+===== https://forest.watch.impress.co.jp/docs/news/2161830.html
+(status 200)
+ニュース
+「Docker Desktop」の仮想化基盤「Docker VMM」が一般提供、メモリを自動回収しファイル操作を高速化
+ 新規インストールの既定へ段階的に移行、従来のバックエンドも引き続きサポート 
+樽井 秀人
+2026年12月4日 09:35
+「Docker VMM」が正式版に
+ 　米Dockerは12月1日（現地時間）、独自の仮想化基盤「Docker VMM」を一般提供（GA）すると発表した。Windows（x86）、macOS、Linuxの「Docker Desktop 4.101」以降で利用できる。 
+ 　「Docker Desktop」は、コンテナー仮想化プラットフォーム「Docker」をデスクトップ環境で手軽に使えるようにしたGUIフロントエンド。コンテナーを動かすためのバックエンドは、それぞれのプラットフォームの仮想化基盤を活用している。 
+Windows：「WSL 2」「Hyper-V」
+macOS：「Apple Virtualization framework」
+Linux：「QEMU」
+ 　今回導入された「Docker VMM」は、これらを代替するものだ。同社が一から開発し、コンテナーのワークロードに最適化されているとのことで、以下の3つの特徴をもつ。 
+メモリを自動で返却
+：コンテナー実行中に増えたメモリを、ジョブ終了後にホストOSへ返す仕組みを実装。Windowsの場合、「Hyper-V」は隔離性に優れるが、確保したメモリを保持し続ける。「WSL 2」はメモリが回収可能だが、「Hyper-V」ほどの隔離性がない。「Docker VMM」ならそれらを両立できる
+ホストのプロジェクトフォルダーをコンテナーと共有する「バインドマウント」作業の高速化
+：大規模なリポジトリ「PostHog」を使った同社の計測によると、プロジェクトを開いた直後のコード検索は、Windowsで「WSL 2」比19.5倍、「Hyper-V」比7.0倍高速に。依存関係のインストールにあたる多数の小さなファイルの作成・読み込み・削除も「WSL 2」比4.6倍、「Hyper-V」比6.4倍の高速化を実現
+コンテナー内部ディスクも高速化
+：コンテナー内で使われるディスクI/Oも改善。データベースや検索、イメージビルドなどで性能向上が期待できる
+処理終了後にVMのメモリがホストへ返されるまでの推移。左がMac、右がWindows（Docker公式ブログより、以下同）
+共有フォルダー上でのコード検索や小さなファイルの処理にかかった時間。WindowsではソースをWindows側のドライブに置いて計測
+ 　「Docker VMM」は今後、「Docker Desktop」の新規インストール時の既定へ段階的に切り替わる。既存のユーザーはバックエンドがそのまま維持され、「WSL 2」や「Hyper-V」、「Apple Virtualization framework」、「QEMU」も引き続きサポートされる。 
+ 　なお、「Docker VMM」を利用するには、Windowsの場合、x64環境で「Windows ハイパーバイザー プラットフォーム」と「仮想マシン プラットフォーム」が有効になっている必要がある。MacではAppleシリコン、Linuxでは「Docker Desktop 4.98」以降とKVMへのアクセスが必要。 
+Amazonで購入
+「Docker」関連商品
+Amazonで購入
+
+===== https://www.docker.com/blog/announcing-docker-vmm-ga/
+(status 200)
+Announcing Docker VMM GA
+        Posted Dec 1, 2026
+Today we are announcing general availability (GA) of Docker VMM: our new virtualization layer under Docker Desktop, optimized for container workloads. Common real-world tasks are about twice as fast, and memory is automatically reclaimed when your containers finish. Available on macOS, Windows (x86), and Linux with Docker Desktop v4.101.
+Docker VMM has been in beta for several months while we hardened it and iterated on performance. We will gradually transition to it as the default for new installs. If you already use Docker Desktop, nothing changes: you stay on your current backend, but you can switch if you want. The other backend solutions are still supported, so new installs can select the option that is best for you.
+Why we built our own VMM
+Docker Desktop makes it easy to run Linux containers on Mac and Windows. To support this, it creates and manages a Linux VM for you and handles the complex integration of host networking and file sharing, so containers run fast and stay isolated from your machine. The virtual machine monitor (VMM) creates that VM using the native host OS virtualization tools.
+Docker Desktop has previously relied on third-party VMM technologies. Now it runs on Docker VMM, built by us from the ground up. That means we own the full stack, can tune every part of the engine for container workloads, and keep improving it on our own schedule. That gives you:
+Performance.
+ The VMM is built for running containers, so we can optimize the paths you feel: file sharing, disk, and memory.
+Isolation.
+ Docker VMM runs a fully isolated VM on every platform. That boundary matters more now that developers run AI agents and generate code on their laptops. On Windows, you no longer have to choose between isolation and performance: Docker VMM runs a VM as isolated as Hyper-V’s, searches a large codebase about seven times faster, and returns memory to Windows when your containers finish, whereas Hyper-V holds its full allocation the whole time.
+Stability.
+ Docker creates and manages the VM, so Docker Desktop no longer depends on an environment it doesn’t control. When something goes wrong in the layer underneath, we can now fix it directly.
+Room to innovate.
+ With one virtualization layer across macOS, Windows, and Linux, improvements reach every platform at once, and we can build features that depend on controlling the VM rather than waiting for someone else’s roadmap.
+One technology across Docker.
+ Docker Desktop and Docker Sandboxes run on the same underlying virtualization technology on macOS, Windows, and Linux. Developers get the same behavior across their tools and machines, and organizations have one virtualization layer to evaluate, secure, and manage instead of one per product and platform.
+Memory released back to your machine
+Docker Desktop usually runs in the background while you work, so memory held by its VM is memory your browser, IDE, and other tools can’t use.
+Until now, how much memory the VM held depended on the backend. Some reserve a fixed amount up front and hold all of it, whether your containers use it or not. Others start small and grow as your containers need more, but keep that memory after the work is done.
+With Docker VMM, your containers are still allocated more memory when they need it. However, now when those containers finish, that memory is returned to your machine, so Docker Desktop holds only what your containers are using, and the rest is free for everything else you run.
+On Windows, Docker Desktop’s Hyper-V backend reserves the VM’s full memory allocation up front and holds it the whole time. The WSL 2 backend already reclaims memory. Docker VMM gives you WSL 2’s memory behavior with Hyper-V’s isolation, in a standalone VM that Docker creates and manages.
+Figure 1: Memory Docker Desktop holds on the host while a job fills and frees the VM’s memory. What each check runs is in Benchmark details
+So you can run memory-heavy work, such as a large image build, a test suite with its databases, or a local Kubernetes cluster, and give it the memory it needs. When the job finishes, that memory is reclaimed by your machine.
+Faster work in your project folder
+Bind mounts share your project folder from the host into a container. They’re how a Compose service 
+(volumes: - .:/app)
+ or a dev container sees your code, so anything that runs in the container goes through them: the service reading your source, and the installs, builds, and test runs you start there. In a dev container, that’s nearly everything, because your terminal, editor tooling, and tests all run inside it. With Docker VMM, everyday work in a large repository finishes faster. Using the 
+PostHog repository
+, a large open-source monorepo, as the example project:
+Searching a large codebase for the first time: 2.6x on Mac; on Windows, 19.5x against WSL 2 and 7.0x against Hyper-V.
+ Running a search across the whole repository, as grep or your editor does right after you open a project.
+Checking out a second working copy: 2.2x on Mac; on Windows, 6.8x against WSL 2 and 3.7x against Hyper-V.
+ Creating a second working copy of a large git repository with 
+git worktree add
+, so you can work on two branches side by side.
+Underneath, three kinds of file access got faster, and each maps to work you do in a Compose stack or dev container:
+Many small files and their metadata: 2.3x on Mac; on Windows, 4.6x against WSL 2 and 6.4x against Hyper-V.
+ Creating, reading, and deleting thousands of tiny files. That’s what installing dependencies into the project looks like to the file system: 
+npm install
+ into 
+node_modules
+, 
+composer install
+ into 
+vendor/
+, or unpacking a source tree.
+Mixed random reads and writes: 1.7x on Mac; on Windows, 2.1x against WSL 2 and 1.2x against Hyper-V.
+ Builds and test runs that read the source tree and write their output back into it, such as 
+tsc
+, 
+jest
+, 
+pytest
+, or 
+go test
+, work this way.
+Random reads from a large file: 1.4x on Mac; on Windows, 3.2x against WSL 2 and 4.6x against Hyper-V.
+ Reading small pieces of a large file in random order. That’s how stateful dev services read data kept in your project folder: a SQLite development database, a local search index, or a dataset loaded by a notebook.
+Figure 2: Time to complete each check through a bind mount, median of repeated runs. On Windows, the project folder is on the Windows drive. Search and worktree use a fresh PostHog checkout. What each check runs is in Benchmark Details. 
+Faster disk inside your containers
+Not everything goes through your project folder. Each container also has its own file system, a writable layer stored on the VM’s disk for state that’s only needed by processes inside the container: database files, caches, logs, temp files, and the layers of the images you build. That disk is faster with Docker VMM, which impacts the following types of workloads:
+Throwaway test databases.
+ Integration tests often need a real database. Testcontainers and Compose test stacks start a fresh Postgres, MySQL, Redis, or MongoDB for each run, so the data lives inside the container. Every test that inserts rows, runs a query, or resets state reads and writes to disk, so a faster disk means a faster test suite. Dev services that keep their data and logs inside the container, such as Elasticsearch, OpenSearch, or Kafka, work the same way.
+Random reads from a large file: 1.4x on Mac; on Windows, 2.1x against WSL 2 and 1.7x against Hyper-V.
+ Reading small pieces of a large file in random order, as a database lookup or index scan does.
+Random writes to a large file: 1.5x on Mac; on Windows, 1.3x against both WSL 2 and Hyper-V.
+ Updating small pieces of a large file in random order, as a cache or a test database running with fsync off does.
+Image builds.
+ Every build step writes to the same disk. 
+COPY
+ brings your source tree into a layer, and 
+RUN npm install
+, 
+pip install
+, or 
+apt-get
+ unpacks thousands of files into the next one.
+Building an image that copies in a large source tree: 1.2x on Mac and against WSL 2 on Windows; about the same as Hyper-V.
+ Copying a fresh PostHog checkout into an image and exporting it.
+Figure 3: Time to complete each check on the container’s own file system, median of repeated runs. What each check runs is in Benchmark details
+How we measured, and how to check it yourself
+The figures in this post come from a MacBook Pro with M5 Max and a Dell XPS 15 with an Intel Core i9-13900H, with the VM given 18 CPUs and 16 GiB of memory, and each is the median of repeated runs. We ran the same suite across multiple iterations in differing order to get a fair benchmark. Benchmark details at the end of this post lists what each check runs and the measured times.
+You can check the comparison on your own machine; we’ve written a 
+reproduction guide
+: step-by-step instructions for running representative checks yourself, including searching and checking out a large repository through a shared folder.
+How to enable it
+With GA, Docker VMM will be the default for new Docker Desktop installs. You can switch to it yourself at any time, and switch back the same way: open Docker Desktop, go to 
+Settings
+ > 
+General
+ > 
+Virtual Machine Options
+, and choose 
+Docker VMM
+.
+If your organization manages Docker Desktop with 
+Settings Management
+, you can specify your VMM there.
+What’s next
+We will continue working on real-world container performance and sharing updates as we go. Apple’s Virtualization framework, WSL 2, Hyper-V, and QEMU on Linux continue to be supported.
+Our aim is to build on top of this with new capabilities including governance over the VM boundary and visibility of the process activity in the VM.
+Try it today
+Update to 
+Docker Desktop 4.101
+ to get started.
+Noticing a difference? Have ideas for where you’d want us to go next? We’re collecting feedback through 
+in-product
+ responses, our 
+community Slack
+, and 
+support
+ channels.
+Benchmark details
+Each check ran inside a container against Docker VMM and the platform’s existing backend, on the same machine with the same VM allocation. Figures are the median of repeated runs. Lower is better, except for operations per second.
+Mac: MacBook Pro with M5 Max, VM given 18 CPUs and 16 GiB. Apple Virtualization framework compared with Docker VMM.
+Windows: Dell XPS 15, Intel Core i9-13900H, VM given 18 CPUs and 16 GiB. WSL 2 and Hyper-V compared with Docker VMM.
+On Windows, the project folder sits on the Windows drive, where Windows editors and tools see it, and is shared into the VM. For WSL 2, Docker recommends keeping code inside the WSL file system, which is faster on that backend.
+Table of contents
+        Related Posts
+Nov 19, 2026
+        Meet the New Docker: Built to Run on Trust
+Docker launches a new brand built on trust. Learn why Docker is evolving for AI agents, what stays the same, and how to run agents securely with Docker.
+Terri Avnaim
+Read now
+Dec 1, 2026
+        Announcing Docker VMM GA
+Docker VMM is now generally available in Docker Desktop 4.101 for macOS, Windows (x86), and Linux, with faster file access and memory returned after jobs.
+Read now
+Docker Captains
+Nov 25, 2026
+        Prove your AI agent guardrails work
+Coding agents can reach more than their task needs. See how Docker AI Governance controls network, filesystem, credential, and MCP access, then test it.
+Hrittik Roy
+                                                                         and
+Saloni Narang
+Read now
+Trusted Foundation
+Nov 19, 2026
+        Docker patches Java4Shell and the NGINX HTTP/2 with Docker Hardened Images
+Docker publishes fixed images for both Java4Shell and the NGINX HTTP/2 in the Docker Hardened Images (DHI) catalog. 
+Enin Kaduk
+                                                                         and
+Vishrut Iyengar
+Read now
+
+===== https://tecadmin.net/docker-vmm-generally-available/
+(status 200)
+On this page
+Docker VMM GA at a Glance
+What Is Docker VMM?
+What’s New in Docker VMM
+Docker VMM Benchmarks
+How to Switch to Docker VMM
+Limitations and Known Issues
+Should You Switch?
+FAQ
+Sources
+Related Articles
+Docker has announced that 
+Docker VMM
+, its own virtual machine manager for Docker Desktop, is now 
+generally available
+. It ships in 
+Docker Desktop 4.101
+ (release notes dated 30 November 2026; the announcement came on 1 December) and runs on 
+macOS (Apple silicon), Windows (x86_64) and Linux
+. Until now Docker Desktop ran its Linux VM on someone else’s hypervisor: Apple’s Virtualization framework on a Mac, WSL 2 or Hyper-V on Windows and QEMU on Linux. Docker VMM is a hypervisor that Docker built and maintains, made for running containers.
+Docker says common day-to-day tasks are 
+about twice as fast
+, and that memory is 
+returned to the host
+ when your containers finish. On Windows it reports far bigger gains on bind-mounted project folders compared with WSL 2. This post covers what Docker VMM is, the benchmark numbers Docker published, how to switch, and the limitations to check first.
+Docker VMM GA at a Glance
+Status
+Generally available (out of beta)
+Docker Desktop version
+4.101.0 (release notes dated 30 November 2026)
+Announced
+1 December 2026, on the Docker blog
+macOS
+Apple silicon only (Intel Macs aren’t supported)
+Windows
+x86_64 with Windows Hypervisor Platform and Virtual Machine Platform turned on (Arm isn’t supported)
+Linux
+Docker Desktop 4.98 or later with KVM access
+Minimum VM memory
+4 GB allocated to the Docker Desktop VM
+Existing users
+Stay on their current backend; switching is optional
+New installs
+Docker VMM is becoming the default
+Still supported
+Apple Virtualization framework, WSL 2, Hyper-V and QEMU
+What Is Docker VMM?
+Docker Desktop doesn’t run containers directly on macOS or Windows. Containers need a Linux kernel, so Docker Desktop starts a small Linux virtual machine and runs Docker Engine inside it. The part that creates and runs that VM is the 
+virtual machine manager
+ (VMM, sometimes also called a virtual machine monitor or hypervisor).
+Until now Docker relied on third-party VMMs for this. In Docker’s words: “Docker Desktop has previously relied on third-party VMM technologies. Now it runs on Docker VMM, built by us from the ground up.” Because Docker controls the whole stack, it can tune the VM for container work: file sharing with the host, networking, start-up time and memory use.
+The name isn’t new. A “Docker VMM” beta option first appeared on Apple silicon Macs in Docker Desktop 4.35, but versions 4.35 to 4.85 were built on the open source 
+libkrun
+ library. From Docker Desktop 4.86 (August 2026) the option uses Docker’s 
+own VMM implementation
+, and that is the version that is now GA.
+The road to GA
+Docker Desktop
+Date
+Change
+4.35 to 4.85
+2024 to 2026
+Docker VMM beta on Apple silicon, based on libkrun
+4.86
+10 August 2026
+Public beta of Docker’s own hypervisor, for Mac and Windows
+4.88
+24 August 2026
+Docker VMM can use more than 28 GiB of host memory on Mac
+4.97
+26 October 2026
+Docker VMM (Beta) backend option added to the Windows installer
+4.98
+3 November 2026
+Docker VMM added as an option on Linux
+4.100
+19 November 2026
+New Windows installs use a sparse raw disk (
+DockerDesktop.raw
+) instead of VHDX
+4.101
+30 November 2026
+Docker VMM is generally available
+The public beta post in August aimed for GA at the end of October, so the final release came about a month later than planned.
+What’s New in Docker VMM
+Faster file access.
+ Bind mounts (your project folder mounted into a container) are the main target. On a Mac, Docker VMM shares files with virtiofs.
+Memory goes back to the host.
+ Docker VMM “returns idle memory to the host when containers aren’t active”. Docker sums it up as “WSL 2’s memory behavior with Hyper-V’s isolation”: Hyper-V reserves the VM’s full memory allocation up front and keeps it, while Docker VMM gives it back when your jobs finish.
+A real VM boundary on Windows.
+ Docker VMM runs its own standalone VM, isolated like a Hyper-V VM, instead of sharing the WSL 2 utility VM with your other Linux distributions.
+Faster start-up and networking.
+ The docs list faster Docker Engine and container start-up and faster network connections between containers and the host. Docker didn’t publish numbers for these.
+No admin rights needed on Windows.
+ Docker VMM works with per-user installs. It doesn’t need administrator privileges, the privileged helper service or 
+docker-users
+ group membership. Windows Home is supported in per-user mode.
+Same base as Docker Sandboxes.
+ Docker Desktop and Docker Sandboxes now run on the same virtualization technology on all three platforms. Docker says the next steps are governance over the VM boundary and visibility of process activity inside the VM.
+Docker VMM Benchmarks
+Docker ran its tests on the 
+PostHog monorepo
+, a large open source codebase, and reported the median of repeated runs. The Mac was a MacBook Pro M5 Max, compared with the Apple Virtualization framework. The Windows machine was a Dell XPS 15 with an Intel Core i9-13900H, compared with WSL 2 and Hyper-V. Both VMs had 18 CPUs and 16 GiB of memory. The numbers show how many times faster Docker VMM was:
+Task (bind-mounted project folder)
+Mac vs Apple VZ
+Windows vs WSL 2
+Windows vs Hyper-V
+First-time search of a large codebase (grep-like)
+2.6x
+19.5x
+7.0x
+Second working copy (
+git worktree add
+)
+2.2x
+6.8x
+3.7x
+Many small files and metadata
+2.3x
+4.6x
+6.4x
+Mixed random reads and writes
+1.7x
+2.1x
+1.2x
+Random reads from a large file
+1.4x
+3.2x
+4.6x
+Disk work inside the container (the writable layer) gains less:
+Task (container disk)
+Mac vs Apple VZ
+Windows vs WSL 2
+Windows vs Hyper-V
+Random reads from a large file
+1.4x
+2.1x
+1.7x
+Random writes to a large file
+1.5x
+1.3x
+1.3x
+Image build (copy a large source tree and export)
+1.2x
+1.2x
+About the same
+These are Docker’s own numbers, and we haven’t reproduced them. The biggest gains are for work on bind-mounted folders, which is where WSL 2 users mounting Windows paths (
+C:\...
+) have always been slow. If your code already lives inside a WSL distribution, the gap will be smaller. Docker has published a 
+performance checks guide
+ so you can run the same tests on your own machine.
+How to Switch to Docker VMM
+First update Docker Desktop to 
+4.101 or later
+. Then, on any platform:
+Open Docker Desktop and go to 
+Settings > General
+.
+Under 
+Virtual Machine Manager
+, select 
+Docker VMM
+. (Docker’s blog calls this section “Virtual Machine Options”.)
+Click 
+Apply & restart
+.
+On a 
+Windows per-user install
+, an administrator first has to turn on the Windows Hypervisor Platform feature and restart the PC. The all-users installer turns on the features for you.
+Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All
+On 
+Linux
+, your user needs access to KVM. You can check that 
+/dev/kvm
+ exists and that you can open it:
+ls -l /dev/kvm
+groups | grep -w kvm
+If you don’t see the 
+kvm
+ group, add yourself with 
+sudo usermod -aG kvm $USER
+ and sign in again.
+To go back, select the old option on the same screen: 
+Apple Virtualization framework
+ on a Mac, 
+WSL 2
+ (or 
+Hyper-V
+ on all-users installs) on Windows, or 
+QEMU
+ on Linux. Companies that manage Docker Desktop centrally can set the VMM through 
+Settings Management
+.
+Your images and containers don’t move with you
+This is the part to know before you switch. 
+Each VMM has its own disk image
+, so images, containers and volumes you created under WSL 2 or the Apple Virtualization framework aren’t available in Docker VMM, and the reverse. Your old data isn’t deleted, and it comes back if you switch back, but in Docker VMM you start with an empty engine. Push the images you need to a registry, and back up important volumes first:
+docker run --rm -v mydata:/data -v "$PWD":/backup alpine tar czf /backup/mydata.tgz -C /data .
+On Windows the Docker VMM disk is stored in 
+%LOCALAPPDATA%\Docker\vm-data
+ by default. You can move it under 
+Settings > Resources > Advanced > Disk image location
+. Docker VMM needs at least 
+4 GB
+ of memory for the VM; if you’ve set less, Docker Desktop asks you and raises it to 4 GB.
+If you upgraded from a Docker Desktop version that already had the old Docker VMM beta selected (4.35 or later), your setting is kept and Docker Desktop moves to the new Docker VMM automatically on restart.
+Limitations and Known Issues
+Docker VMM isn’t a drop-in replacement for every workflow yet. Check this list against how you use Docker Desktop:
+Area
+What to expect with Docker VMM
+amd64 images on Apple silicon
+Rosetta isn’t supported, so emulating 
+linux/amd64
+ images is slow. Keep Apple Virtualization framework if you run many x86 images.
+Databases on Mac
+Some databases, such as MongoDB and Cassandra, may fail with virtiofs. Docker expects to fix this in a future release.
+GPU
+GPU passthrough with 
+--gpus
+ works only with the WSL 2 engine.
+Windows on Arm
+Not supported; the option is shown disabled and Docker Desktop uses WSL 2.
+Intel Macs
+Not supported.
+Windows file sharing
+Containers can only bind-mount folders listed in 
+Settings > Resources > File sharing
+ (empty at first). Other paths fail with a “not shared from the host” error. A drive connected while Docker runs must be added there too.
+Files inside WSL
+You can’t bind-mount files stored in a WSL distribution (
+\\wsl.localhost\...
+).
+Docker in WSL distros
+CLI only: there’s no Docker socket inside the distribution, and you can only bind-mount files stored on Windows drives.
+Unix sockets on Windows
+A Unix domain socket in a bind mount fails with 
+EINVAL
+ if the full Windows path is longer than 107 bytes.
+Resources on Windows
+CPU, memory and swap are set in 
+Settings > Resources > Advanced
+, not 
+.wslconfig
+. If you also use WSL distributions, two Linux VMs run side by side.
+hosts file
+The option to add 
+*.docker.internal
+ names to the host’s hosts file exists only in the WSL 2 engine.
+Should You Switch?
+Windows developers who bind-mount code from 
+C:\
+ should try it first. That’s where Docker’s numbers show the biggest wins, and you also get memory back without tuning 
+.wslconfig
+. Stay on WSL 2 if you need GPU containers or keep your projects inside a WSL distribution.
+Apple silicon Mac users
+ working with native 
+arm64
+ images should see faster file access. If you rely on Rosetta for 
+amd64
+ images, or run MongoDB or Cassandra on virtiofs mounts, wait or test carefully.
+Linux desktop users
+ already run Docker Desktop on KVM through QEMU, so Docker VMM is a lighter, container-focused alternative on the same KVM base.
+Teams
+ can roll it out through Settings Management once a few people have tested their real projects on it.
+Remember that switching gives you an empty engine, so push or back up what you need first. Docker Desktop isn’t required for Docker on a Linux server: there you install Docker Engine directly, as in our guides for 
+Ubuntu 26.04
+ and 
+Ubuntu 24.04
+.
+FAQ
+What does VMM stand for in Docker VMM?
+VMM means virtual machine manager (also called a virtual machine monitor). It’s the software that creates and runs the Linux VM that Docker Desktop needs to run containers on macOS and Windows.
+Which Docker Desktop version has Docker VMM GA?
+Docker Desktop 4.101.0, with release notes dated 30 November 2026. Earlier versions offered it as a beta.
+Does Docker VMM replace WSL 2?
+No. WSL 2 is still supported and is still the default Windows backend for existing users. Docker VMM is an extra option you can choose in Settings, and Hyper-V remains available on all-users installs.
+Is Docker VMM on by default?
+Not for existing users: nothing changes unless you switch. Docker says Docker VMM is becoming the default for new Docker Desktop installs.
+Will I lose my containers if I switch?
+They aren’t deleted, but they aren’t visible in Docker VMM either, because each VMM uses its own disk image. Switch back and they’re there again. Push images to a registry and back up volumes if you want them in Docker VMM.
+Does Docker VMM work on Intel Macs or Windows on Arm?
+No. On macOS it needs Apple silicon, and on Windows it needs an x86_64 PC.
+Do I need Docker VMM on a Linux server?
+No. Docker VMM is part of Docker Desktop. On a Linux server, Docker Engine runs containers directly on the host kernel without any VM.
+Sources
+Docker blog: Docker VMM GA: Faster Docker Desktop, Less Memory
+Docker docs: Virtual Machine Manager
+Docker Desktop release notes
+Related Articles
+How to Install Docker on Ubuntu 26.04
+5 Docker Commands You’re Probably Using Wrong
+How to Optimize Dockerfile for a Lean, Secure Production
+How to Automatically Rotate Docker Logs
+How did it make you feel?
+👍
+0
+Like
+❤️
+0
+Love
+💡
+0
+Insight
+😮
+0
+Shock
+😢
+0
+Sad
+😠
+0
+Angry
+Rahul
+Rahul Kumar is the founder and chief editor of TecAdmin.net. A Red Hat Certified Engineer (RHCE), he has worked in IT since 2009, with hands-on experience in Linux system administration, DevOps, web hosting, cloud platforms and automation. He started TecAdmin in 2013 to share practical, step-by-step guides, and leads its editorial work with one aim: making technical learning clear and useful for sysadmins, developers and beginners alike.
+Leave a Reply 
+Cancel reply
+
+===== https://news.sulat.com/2026/12/02/docker-vmm/
+(status 200)
+Illustration: Sulat, featuring the Docker logo
+At a glance
+Docker VMM, Docker's own virtual machine layer for Docker Desktop, is generally available in 4.101 on Apple silicon Macs, Windows on x86 and Linux.
+Docker's headline is about twice as fast, but its own Mac table runs from 1.2x to 2.6x, and the biggest gains come from bind-mounted project folders.
+After a memory-heavy job, Docker's chart shows Docker VMM handing memory back to about 2 GiB, while Apple Virtualization on a Mac and Hyper-V on Windows keep theirs.
+Images, containers and volumes don't move between backends, and Rosetta isn't available on the Mac.
+Docker's reproduction guide lets you check the numbers on your own machine, and treats differences under about 20 per cent as noise.
+Docker VMM, the virtual machine layer Docker built to run under Docker Desktop, is now generally available. Docker announced it in a 
+launch post
+ on 1 December (US time), with Docker Desktop 4.101 for Apple silicon Macs, Windows on x86 and Linux. The company says common tasks run about twice as fast and that memory goes back to the machine when containers finish.
+Nothing changes for anyone who already uses Docker Desktop. Existing installs stay on their current backend, and Docker says it will make Docker VMM the default for new installs gradually. Apple’s Virtualization framework, WSL 2, Hyper-V and QEMU on Linux all stay supported.
+I read the launch post, the 
+Virtual Machine Manager documentation
+, the 
+4.101 release notes
+ and the benchmark tables behind Docker’s charts. This piece covers what ships, what the numbers show, how it compares with the other ways to run containers on a laptop, and what to check before you switch.
+Docker VMM is now generally available. 
+Built from the ground up for container workloads, it’s about twice as fast on common tasks, and returns memory to your machine when your containers finish. 
+Available now with Docker Desktop 4.101: 
+https://t.co/edQtNUERUR
+pic.twitter.com/pCh4Xmy8Rp
+— Docker (@Docker) 
+December 1, 2026
+Docker’s announcement on X links to the launch post.
+What shipped
+How it got here
+Memory goes back to the machine
+The speed numbers
+Reading the numbers
+Isolation, Sandboxes and agents
+Where it sits among the alternatives
+Before you switch
+Switching, and checking it yourself
+2.6x
+faster first code search on a Mac, against Apple Virtualization
+19.5x
+faster first code search on Windows, against WSL 2 with the code on the Windows drive
+About 2 GiB
+still held by Docker VMM after a memory-heavy job, against about 10.6 GiB on a Mac with Apple Virtualization
+What shipped
+Docker Desktop makes Linux containers run on Mac and Windows by creating a Linux virtual machine and handling the networking and file sharing between it and the host. The virtual machine monitor, or VMM, is the layer that creates that VM using the host’s own virtualisation tools. Docker Desktop has relied on third-party VMMs until now. Docker VMM is Docker’s own, and the company says it can now tune every part of the engine for container workloads.
+Platform
+What Docker VMM needs
+Other backends that stay
+Mac
+Apple silicon
+Apple Virtualization framework (the Mac default), HyperKit on Intel Macs
+Windows
+x86_64, with Windows Hypervisor Platform and Virtual Machine Platform turned on. Arm isn’t supported
+WSL 2 (the default), Hyper-V on all-users installs
+Linux
+Docker Desktop 4.98 or later, and KVM access
+QEMU (the default)
+Requirements and alternatives, from Docker’s Virtual Machine Manager documentation.
+Docker VMM needs at least 4 GB of memory allocated to the Docker VM. If you have less, Docker Desktop asks you to confirm and raises it to 4 GB for you.
+How it got here
+The name has covered two different engines. Docker Desktop 4.35 shipped a beta of Docker VMM for Apple silicon Macs in October 2024, and the docs say that version ran on libkrun through 4.85. From Docker Desktop 4.86 it’s Docker’s own implementation. That rebuilt VMM went to 
+public beta
+ on Mac and Windows in August, and Docker said at the time that GA was targeted for the end of October, when Docker VMM would become the default engine for new installs on Mac, Windows and Linux.
+GA arrived on 1 December, about a month after that target, and the default change is now described as gradual. Docker’s docs list Linux support from 4.98.
+The release notes show some of what happened in between. Docker 4.92 fixed single-file bind mounts on Docker VMM. Docker Desktop 4.100 switched new Docker VMM installs on Windows from a VHDX disk image to a sparse raw one, 
+DockerDesktop.raw
+, to prevent 
+meta.db
+ corruption. Existing installations keep their disk format.
+Memory goes back to the machine
+Memory is where the release is easiest to judge. Docker Desktop usually sits in the background, so memory its VM holds is memory your browser and editor can’t use. Docker says some backends reserve a fixed amount up front and keep all of it, and others start small, grow as containers need more and keep what they grew to. On Windows, the Hyper-V backend reserves the VM’s whole allocation for as long as it runs. WSL 2 already hands memory back.
+With Docker VMM, containers still get more memory when they need it. When they finish, the memory returns to the host. Docker’s own chart runs a job that fills half the VM and then exits. On the Mac, Apple Virtualization keeps about 10.6 GiB held afterwards and Docker VMM drops back to about 2 GiB within seconds. On Windows, Hyper-V holds about 16.8 GiB throughout, while WSL 2 and Docker VMM both fall back to about 2 GiB, with WSL 2’s curve taking longer to settle. The chart doesn’t print those values, so I read them off the axes.
+After the job exits, Docker VMM hands the memory back; the other two backends keep it.
+Docker’s summary for Windows is that Docker VMM gives you “WSL 2’s memory behavior with Hyper-V’s isolation, in a standalone VM that Docker creates and manages.” For anyone who picked Hyper-V for the isolation, that ends the RAM cost.
+The speed numbers
+Docker split its speed checks into two kinds. A bind mount shares your project folder from the host into a container, which is how a Compose service or a dev container sees your code. The container’s own file system is a writable layer on the VM’s disk, where database files, caches and image layers live. Most checks use the PostHog repository, a large open-source monorepo, as the project.
+On the Mac, Docker compared Docker VMM against Apple Virtualization on a MacBook Pro with an M5 Max, with the VM given 18 CPUs and 16 GiB. Each figure is a median of repeated runs.
+Check
+What it runs
+Apple Virtualization
+Docker VMM
+Change
+First code search
+One ripgrep search across a fresh PostHog checkout, through a bind mount
+4.22 s
+1.63 s
+2.6x
+Second working copy
+git worktree add
+ of a fresh PostHog checkout, through a bind mount
+17.29 s
+7.75 s
+2.2x
+Many small files
+Create, stat, read and delete 10,000 tiny files on a bind mount
+6.01 s
+2.58 s
+2.3x
+Mixed random reads and writes
+stress-ng --hdd
+ churn on a bind mount
+39,500 ops/s
+67,900 ops/s
+1.7x
+Random reads, project folder
+fio
+, 25,000 random 4 KiB reads from a 1 GiB file on a bind mount
+814 ms
+569 ms
+1.4x
+Random reads, container file system
+fio
+, 25,000 random 4 KiB reads from a 1 GiB file, including creating it
+1.84 s
+1.34 s
+1.4x
+Random writes, container file system
+fio
+, 25,000 random 4 KiB writes to a 1 GiB file, no fsync after each
+1.70 s
+1.12 s
+1.5x
+Image build with copied source
+Build an image containing a fresh PostHog checkout: context transfer, 
+COPY
+, export and registration
+18.74 s
+15.81 s
+1.2x
+Docker’s Mac results. Lower is better except for operations per second.
+On Windows, Docker used a Dell XPS 15 with an Intel Core i9-13900H and the same 18 CPUs and 16 GiB, and compared Docker VMM with both WSL 2 and Hyper-V.
+Check
+WSL 2
+Hyper-V
+Docker VMM
+Change vs WSL 2
+Change vs Hyper-V
+First code search
+144 s
+51.9 s
+7.39 s
+19.5x
+7.0x
+Second working copy
+408 s
+222 s
+60 s
+6.8x
+3.7x
+Many small files
+78 s
+108 s
+16.9 s
+4.6x
+6.4x
+Mixed random reads and writes
+1,140 ops/s
+2,040 ops/s
+2,390 ops/s
+2.1x
+1.2x
+Random reads, project folder
+4.08 s
+5.82 s
+1.26 s
+3.2x
+4.6x
+Random reads, container file system
+4.47 s
+3.72 s
+2.15 s
+2.1x
+1.7x
+Random writes, container file system
+1.46 s
+1.42 s
+1.10 s
+1.3x
+1.3x
+Image build with copied source
+27.6 s
+24.5 s
+23.7 s
+1.2x
+1.0x
+Docker’s Windows results. Lower is better except for operations per second.
+The gap is biggest on Windows with code on the Windows drive, and smallest on a plain image build.
+Docker links the checks to everyday jobs. Its post maps the many-small-files check to 
+npm install
+ into 
+node_modules
+ or 
+composer install
+ into 
+vendor/
+, and the mixed read-write check to 
+tsc
+, 
+jest
+, 
+pytest
+ and 
+go test
+. It maps the container-disk checks to throwaway test databases started by Testcontainers or Compose, and the image build to the 
+COPY
+ and 
+RUN npm install
+ steps of a Dockerfile.
+Reading the numbers
+The headline says “about twice as fast on common tasks.” Docker’s own Mac table runs from 1.2x to 2.6x, and the Windows image build against Hyper-V comes out at 1.0x. The biggest gains are in work that crosses the host boundary through a bind mount, which is the slow path on every desktop backend. Checks that stay on the container’s own disk improve by 1.3x to 1.5x on the Mac, and the plain image build by 1.2x.
+The Windows baseline needs one condition, and Docker states it under the tables. The project folder sits on the Windows drive, where Windows editors and tools can see it, and is shared into the VM. For WSL 2, Docker recommends keeping code inside the WSL file system instead, which it says is faster on that backend. The 19.5x code search is measured against WSL 2 with the code on the Windows drive, and Docker didn’t publish a WSL 2 number for the recommended layout.
+Docker’s own 
+reproduction guide
+ says to treat differences under about 20 per cent as noise, and notes that one check drifted from 235 ms to 180 ms over 20 minutes as the daemon and file cache settled. Both image-build results sit at or inside that line.
+The results come from one MacBook and one Dell laptop, and Docker says it ran the suite across multiple iterations in differing order. The Mac comparison is against Apple Virtualization, the Mac default, and not against third-party runtimes. The launch post publishes no start-up figures, although the docs list faster engine and container start-up among the benefits. The guide also lists Compose start-up and Kubernetes install checks, and the post doesn’t report results for them.
+Isolation, Sandboxes and agents
+Docker also pitches Docker VMM as isolation. The post says it runs a fully isolated VM on every platform, and adds: “That boundary matters more now that developers run AI agents and generate code on their laptops.” The docs describe it on Windows as “a stable alternative to WSL 2 with a real VM boundary between the container environment and the host.” On Mac and Windows, Docker Desktop’s containers already ran inside a Linux VM. What changes is that Docker now controls that VM instead of renting one from the operating system.
+Docker says Docker Desktop and 
+Docker Sandboxes
+, its microVM environments for coding agents, now run on the same virtualisation technology on macOS, Windows and Linux. My 
+piece on the Docker rebrand
+ covers why the company is putting microVM sandboxes underneath its agent pitch, and the Canadian AI Safety Institute’s 
+containment guidelines
+ are the other side of that argument: they prefer hardware-isolated VMs to plain containers for risky agent work.
+The post also says owning the layer gives organisations visibility into, and governance over, the VM their containers run in, including control over what crosses its boundary. Docker doesn’t name specific controls in the launch post. Teams that manage Docker Desktop with Settings Management can set the VMM there.
+Where it sits among the alternatives
+Handing idle memory back isn’t new on the Mac. OrbStack added dynamic memory in version 1.7.0 in August 2024. In its 
+own words
+, it tracks which parts of the VM’s RAM are in use and releases the rest to other apps. What’s new is that Docker Desktop’s own VMM now does it, and Docker’s comparison is against Apple Virtualization, not OrbStack.
+Apple has its own route. Its 
+container
+ tool runs each Linux container as a lightweight VM on a Mac, takes standard OCI images, needs Apple silicon, and is designed for macOS 26 or later. Colima, Podman Desktop and Rancher Desktop are the other common ways to run containers on a laptop, and Docker’s launch doesn’t compare against any of them.
+Before you switch
+Four things on a Mac or Windows machine can rule Docker VMM out or slow it down.
+Images, containers and volumes don’t move between VMMs.
+ Docker’s docs say so in the Windows switching steps. Export anything you can’t re-pull before you change backend.
+No Rosetta on the Mac.
+ Emulating amd64 images is slow on Docker VMM, and Docker says it’s exploring solutions.
+MongoDB and Cassandra on the Mac.
+ The docs say certain databases may fail on virtiofs with Docker VMM, and that Docker expects to fix it in a future release.
+Windows installs.
+ The all-users installer turns on the required Windows features when you pick Docker VMM. A per-user install can’t, so an administrator has to run 
+Enable-WindowsOptionalFeature -Online -FeatureName HypervisorPlatform -All
+ and restart. Hardware virtualisation must be on in the BIOS or UEFI, and a Docker Desktop that runs inside a VM needs nested virtualisation from its host.
+Shared folders.
+ On Windows, Docker Desktop asks you to share a bind-mounted directory that isn’t shared, and declining gives a 
+not shared from the host
+ error. On Mac and Linux, add directories outside the defaults under Settings, Resources, File sharing.
+Restarts.
+ Docker says a restart of Docker Desktop may be needed after switching.
+Switching, and checking it yourself
+Update to Docker Desktop 4.101.
+Open Settings, then General, then the virtual machine option (the launch post calls it Virtual Machine Options and the docs call it Virtual Machine Manager), choose 
+Docker VMM
+ and select 
+Apply & restart
+. Switching back works the same way.
+Record your environment before you measure: 
+docker version
+, 
+docker info
+ and 
+uname -a
+, plus the VM’s CPU and memory limits, the virtualisation backend and the file-sharing implementation. Docker says any one of those can change a result by more than a factor of two.
+Pick a check from the 
+guide
+. It lists 14, from first 
+git status
+ and code search in a shared repository to image builds, multi-service Compose start-up and a Kubernetes install, and times each with the shell’s 
+time
+ keyword or a clock read inside the container.
+Start each run from a fresh copy of the source, and empty the engine’s file cache between runs with the command below.
+Measure two backends on the same machine. Docker says the difference you see should match its published difference, and that a standard deviation above about 15 per cent of the mean means something on the machine is interfering.
+Code
+Copy
+docker run --rm --privileged alpine:3.24 sh -c 'sync && echo 3 > /proc/sys/vm/drop_caches'
+Docker says it will keep publishing how it measures, and that one virtualisation layer across the three platforms means improvements reach every platform at once. It hasn’t given a date for making Docker VMM the default, for Rosetta support on the Mac or for the MongoDB fix.
+Sources
+Announcing Docker VMM GA, Docker
+Docker Desktop release notes, 4.101.0
+Virtual Machine Manager, Docker Docs
+Performance checks, Docker Docs
+Announcing: Docker VMM Public Beta, Docker
+We fixed container memory usage on macOS, OrbStack
+apple/container, GitHub
+#Docker
+#Docker Desktop
+#Docker VMM
+#Hyper-V
+#OrbStack
+#WSL 2
+
+===== https://snipify.dev/news/docker-desktop-4-101-released/
+(status 200)
+Docker Desktop 4.101 at a glance
+Released
+ 30 November 2026 
+[1]
+Headline change
+ Docker VMM is generally available 
+[1]
+Security fix
+ CVE-2026-133304: overlapping subnets are now rejected 
+[1]
+Bundled Engine and Compose
+ Docker Engine 29.10.1, Docker Compose 5.8.1 
+[1]
+Docker VMM runs on
+ Apple silicon Macs, x86_64 Windows, and Linux with Docker Desktop 4.98 or later and KVM access 
+[2]
+Docker Desktop 4.101.0 was released on 30 November 2026. It is a regular update, but it carries three changes worth knowing about: Docker VMM is now generally available, a security fix changes which networks you are allowed to create, and the bug that hid containers and images after the 4.100 update is fixed.
+Docker VMM is generally available
+Docker VMM is Docker’s own virtual machine manager for the Linux VM that Docker Desktop runs containers in. The documentation calls it “a container-optimized virtual machine manager” and lists three benefits: it returns idle memory to the host when containers aren’t active, it improves file I/O between containers and the host, and it shortens engine and container start-up time. On Windows, the docs describe it as an alternative to WSL 2 with a real VM boundary between the container environment and the host.
+The 4.101.0 notes say “Docker VMM is now generally available”. The Windows installer option added in 4.97.0 was still labelled beta, and the VMM documentation page no longer uses that label.
+Platform
+What the docs require
+Mac
+Apple silicon
+Windows
+x86_64 (Arm isn’t supported), with Windows Hypervisor Platform and Virtual Machine Platform turned on
+Linux
+Docker Desktop 4.98 or later, and KVM access
+All
+At least 4 GB of memory for the Docker VM
+To switch, open Settings, then General, then Virtual Machine Manager, choose Docker VMM and select Apply & restart. On Windows, the all-users installer turns on the required Windows features for you. A per-user install can’t, so an administrator has to enable the Windows Hypervisor Platform feature first and restart Windows.
+The documentation also lists the limits. On Mac, Docker VMM does not support Rosetta, so emulating amd64 images is slow, and MongoDB and Cassandra may fail when used with virtiofs. On Windows, GPU passthrough with 
+--gpus
+ is not supported, and containers can only bind-mount folders listed under Settings, Resources, File sharing. Apple Virtualization framework stays available on Mac, QEMU remains the default on Linux, and WSL 2 remains the default on Windows.
+The security fix changes network creation
+4.101.0 fixes CVE-2026-133304. Docker Desktop now rejects new networks whose subnet overlaps its internal network, such as 
+192.168.0.0/16
+, and new containers given a fixed address inside that range.
+This is not labelled a breaking change, but it can break a setup. If a Compose file, test harness or script creates a network or assigns a static IP in a range that overlaps Docker Desktop’s internal network, that step will now fail. The release notes only say new networks and new containers are rejected. Check your custom subnets before rolling the update out to a team.
+Hidden containers and images are back
+Docker Desktop 4.100 switched installations to the containerd image store, and containers and images were hidden after the update. The 4.100.1 notes listed it as a known issue, and 4.101.0 fixes it. If you used the workaround from those notes, clearing “Use containerd for pulling and storing images” under Settings, General, images pulled or built while containerd was enabled stay hidden until that setting is on again.
+Other changes
+Bundled components: Docker Engine 29.10.1, Docker Compose 5.8.1, Docker Buildx 0.39.0, runc 1.5.3, credential helpers 0.9.13, Docker Agent 1.162.0 and Docker Offload 0.7.76.
+Kubernetes 
+kind
+ support for v1.37 and later clusters that use the v1beta4 config format.
+On Windows with an NVIDIA GPU under WSL 2, an 
+nvidia.com/gpu
+ CDI device is added, so 
+docker run --device nvidia.com/gpu=all
+ works.
+On Windows, Docker Desktop no longer disables proactive memory compaction and watermark boosting in the shared WSL 2 kernel, which had broken host-to-guest connections in other distros.
+On Linux, a crash at start-up when unprivileged user namespaces are disabled is fixed.
+Several dashboard crashes are fixed, including one after more than a day of uptime.
+Docker Engine 29.10.1 itself was released on 24 November with fixes for several security vulnerabilities. Its notes are in the Engine 29 release notes.
+Should you update now?
+Yes, if you are on 4.100.0 or 4.100.1 and lost sight of your containers and images, or if you want the CVE fix and the bundled Engine 29.10.1. Before you update shared machines, check any custom subnets or static container addresses against Docker Desktop’s internal network.
+Moving to Docker VMM is a separate decision and is optional. It is worth trying on Apple silicon Macs where memory use or file I/O is a problem, and on Windows where WSL 2 has caused trouble. Keep your current VM manager if you depend on Rosetta for amd64 images on Mac, or on 
+--gpus
+ on Windows.
+Questions
+Is Docker VMM still a beta feature in Docker Desktop?
+No. The Docker Desktop 4.101.0 release notes, dated 30 November 2026, say Docker VMM is now generally available. Earlier releases labelled the Windows option as beta. Docker VMM is Docker's own container-optimized virtual machine manager, which you choose under Settings, General, Virtual Machine Manager, then Apply and restart.
+What does the CVE-2026-133304 fix change in Docker Desktop 4.101?
+Docker Desktop now rejects a new network whose subnet overlaps its internal network, for example 192.168.0.0/16, and a new container given a fixed address inside that range. If a Compose file or script creates such a network or address, it will now fail, so pick a range outside the internal network.
+Why did my images disappear after updating to Docker Desktop 4.100?
+The 4.100 update switched installations to the containerd image store, which hid existing containers and images. Docker listed this as a known issue in the 4.100.1 release notes, for both 4.100.0 and 4.100.1, and fixed it in 4.101.0. Updating to 4.101.0 is the fix the release notes describe for anyone affected.
+Sources
+ Docker Desktop release notes (4.101.0) 
+ docs.docker.com, checked 
+2 Dec 2026
+ Docker VMM (Docker Desktop docs) 
+ docs.docker.com, checked 
+2 Dec 2026
+ Docker Engine 29 release notes 
+ docs.docker.com, checked 
+2 Dec 2026
+ Every fact in this story comes from the official sources above, read on the dates shown. If the project has published something since, those dates tell you how current this is.  
+How we test
+Snipify Weekly
+Seven checked things a week: a release that matters, a package, an MCP resource, a tested snippet and more.

@@ -1,0 +1,594 @@
+===== https://www.publickey1.jp/blog/26/awspostgresql.html
+(status 200)
+×
+AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能
+2026年12月4日
+Amazon Web Servicesは、マネージドサービスとして提供しているAmazon Aurora PostgreSQLの新機能としてデータベースの
+ブランチ作成機能をプレビュー公開しました
+。
+Aurora PostgreSQL now supports database branching. 
+You and your agents can test migrations on real data without touching prod https://t.co/tnv0ujOdFR
+— AWS Developers (@awsdevelopers) 
+December 2, 2026
+開発中のアプリケーションの動作テストなどを行う場合、一般にアプリケーションが利用しているテスト環境用のデータベースを用意することになります。
+テスト環境が複数の場合には、データベースも同じ数だけ用意することになります。特に最近では多数のAIエージェントが稼働するようになったことで、AIエージェントごとにテスト用データベースを用意することになり、これは非常に手間がかかる作業となっていました。
+データベースのブランチを簡単に作成できる
+今回発表されたAmazon Aurora PostgreSQLのブランチ作成機能は、Gitでコードのブランチを作成するように、あるデータベースを元にしたブランチを簡単に作成できる機能です。
+ブランチが作成されると、見かけ上はオリジナルのデータベースと全く同じデータを保持したブランチデータベースが新たに作成されます。
+ブランチデータベースは新たに独立したサーバレスデータベースとして利用でき、独立したエンドポイントを持ちます。
+ブランチデータベースは「Copy-on-Write」方式で作成されます。これはブランチデータベースが作成された時点では実際にはデータのコピーは行われず、ブランチデータベースへの書き込みが行われた時点で初めてデータのコピーが作成される仕組みです。
+これによりブランチデータベースの作成は非常に迅速に行われる一方で、ブランチデータベースへの読み書きはブランチデータベースにのみ反映されるため、オリジナルとなったデータベースには影響しないという特徴を持ちます。
+またブランチデータベースにはTTL（Time-to-Live）による寿命を設定でき、寿命が来たブランチは自動的に削除されます。
+このように簡単かつ迅速にブランチデータベースを作成し、自動的に削除まで行えるブランチ作成機能は、多数のAIエージェントが並列にアプリケーションの開発やテストを行うユースケースで非常に便利に使えるものとなるでしょう。
+AWS re:Invent 2026関連記事
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+［速報］AWS、多数のDuckDBによる大規模分散処理を可能にする「DuckDB Scales」発表
+［速報］AWS、「DuckDB SQL」をAWS共通の分析用言語に採用。Amazon Athena、Amazon EMR、Amazon Redshiftが同じクエリ言語に
+［速報］AWS、独自開発のオープンウェイトモデル「Amazon Ergo」公開。ソフトウェア開発やAIエージェント向けに最適化された推論モデル
+野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開
+AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ
+「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ
+AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能
+あわせて読みたい
+AWS
+PostgreSQL
+RDB
+クラウド
+データベース
+≪前の記事
+「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ
+タグクラウド
+クラウド
+AWS
+ / 
+Azure
+ / 
+Google Cloud
+クラウドネイティブ
+ / 
+サーバレス
+クラウドのシェア
+ / 
+クラウドの障害
+コンテナ型仮想化
+プログラミング言語
+JavaScript
+ / 
+Java
+ / 
+.NET
+WebAssembly
+ / 
+Web標準
+開発ツール
+ / 
+テスト・品質
+アジャイル開発
+ / 
+スクラム
+ / 
+DevOps
+データベース
+ / 
+機械学習・AI
+RDB
+ / 
+NoSQL
+ネットワーク
+ / 
+セキュリティ
+HTTP
+ / 
+QUIC
+OS
+ / 
+Windows
+ / 
+Linux
+ / 
+仮想化
+サーバ
+ / 
+ストレージ
+ / 
+ハードウェア
+ITエンジニアの給与・年収
+ / 
+働き方
+殿堂入り
+ / 
+おもしろ
+ / 
+編集後記
+全てのタグを見る
+Blogger in Chief
+Junichi Niino（jniino）
+IT系の雑誌編集者、オンラインメディア発行人を経て独立。2009年にPublickeyを開始しました。
+（
+詳しいプロフィール
+）
+Publickeyの新着情報をチェックしませんか？
+Twitterで ：
+ @Publickey
+Facebookで ：
+ Publickeyのページ
+RSSリーダーで ： 
+Feed
+最新記事10本
+AWS、PostgreSQLのデータベースブランチ機能をプレビュー公開。オリジナルのデータベースのコピーを簡単に作成可能
+「AWS AI Factories」、顧客のデータセンターでClaudeやOpenAI ChatGPTを提供へ
+AWSとOpenAIが協力してFDE（Forward Deployed Engineering）を展開へ
+野良AIエージェントを許さずAWS、Azure、Google Cloudで稼働するすべてのAIエージェントを自動的に検出、把握する「AWS Continuum for agents」プレビュー公開
+［速報］AWS、独自開発のオープンウェイトモデル「Amazon Ergo」公開。ソフトウェア開発やAIエージェント向けに最適化された推論モデル
+［速報］AWS、「DuckDB SQL」をAWS共通のデータ分析言語に採用。Amazon Athena、Amazon EMR、Amazon Redshiftが同じクエリ言語に
+［速報］AWS、多数のDuckDBによる大規模分散処理を可能にする「DuckDB Scales」発表
+［速報］AWS、数学的に厳密なデバッグを行える「Project C2」発表。AIエージェントに仕様とコードからLeanコードを生成させて論理的に検証
+［速報］AWSがAIネイティブなOffice製品群「Quick Docs」「Quick Sheets」「Quick Slides」発表
+MCP仕様、今後のアップデートは3月と9月の半年ごとに定期的に行うと発表
+Feed / RSS
+X/Twitter
+Facebook
+About us
+Publickeyについて／運営者について
+お問い合わせ
+広告について
+プライバシーポリシー
+読者が安心して記事を読めるようにするための取り組みについて
+
+===== https://aws.amazon.com/jp/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/
+(status 200)
+Announcing database branching for Amazon Aurora PostgreSQL (Preview)
+                 Posted on: 
+Dec 2, 2026
+Today, AWS announces the preview of database branching for Amazon Aurora PostgreSQL, letting developers and AI coding agents safely test database changes against production data before shipping them. With branching, every developer, agent, and pull request can get its own isolated branch of the production database to run and validate migrations in parallel, without coordinating access to a shared staging environment or queuing behind one another. As AI agents increase the pace of application and database schema changes, branching helps you keep database testing moving at the pace of application development.
+Each branch runs on its own serverless compute that scales to zero and uses copy-on-write storage, so changes made during testing do not affect production data. There is no additional charge for branching, and you pay only for the serverless compute your branches consume and the data changed within the branch, billed at existing Aurora serverless rates. Aurora manages each branch's infrastructure and deletes branches when their time-to-live expires, and branches inherit the parent cluster's encryption, IAM controls, database users and roles, and dynamic data masking policies, so sensitive data stays protected.
+Database branching is available in preview for Aurora PostgreSQL versions 17 and higher in the following AWS Regions: US East (Ohio), Europe (Frankfurt), and Asia Pacific (Mumbai). Developers and AI coding agents can create and manage branches through the AWS Management Console, AWS CLI, SDKs, and the AWS MCP Server. To learn more, visit 
+Aurora User Guide.
+
+===== https://www.theregister.com/databases/2026/12/03/aws-gives-ai-coding-agents-their-own-postgresql-playgrounds/5314246
+(status 200)
+databases
+    AWS gives AI coding agents their own PostgreSQL playgrounds
+        Aurora previews add isolated test branches alongside managed replication into Iceberg tables for analytics
+Lindsay Clark
+Lindsay
+Clark
+BUSINESS SOFTWARE AND DATABASE REPORTER
+Published
+thu 3 Dec 2026 // 18:48 UTC
+Make us preferred on Google
+READ MORE
+Chinese open-weight models now about six months behind the leaders
+3 hours ago
+Australian university and ad agency create a font AI can’t read
+5 hours ago
+Upgrading encryption is Y2K without a deadline – but even more painful
+7 hours ago
+Block exec vetted tech fellows by giving them a bunch of AI tokens and telling them to go to town
+7 hours ago
+For my next party trick, I'll prove I, Qwen, read minds
+12 hours ago
+AWS is previewing Aurora PostgreSQL features that give AI coding agents isolated databases for testing and replicate operational data into Apache Iceberg tables for analytics.
+Among them is Aurora PostgreSQL, for which AWS is previewing the ability to create isolated, copy-on-write versions of a database, allowing developers and AI coding agents to test changes against production data on the fly.
+AWS said each branch runs on its own serverless compute with its own endpoint, such that testing in one branch doesn't affect production or other branches.
+REG AD
+Branching is in preview for Aurora PostgreSQL 17 and later in Ohio, Frankfurt, and Mumbai. AWS charges for the serverless compute used and data changed within each branch, rather than branching itself.
+REG AD
+Speaking to 
+The Register
+, G2 Krishnamoorthy, VP of AWS database services, said the feature is designed to help developers iterate safely on their applications faster and more cheaply.
+Krishnamoorthy described the branches as sandboxes for coding agents: "When the agent is trying out changes in the database, it's not impacting the production system. The endpoint is also serverless, so when the agent is not operating on it, it scales down."
+Devin Pratt, AI, automation, data, and analytics research director at IDC, said the feature would benefit developers deploying agents that work at machine speed and need a safe, production-like copy to test against.
+"In IDC's research, nearly eight in ten organizations are investing significantly in agentic AI or already running it, and security and compliance is the top roadblock to scaling it.
+"Agents build and test at machine speed. Aurora branching gives them a safe copy of production with the same security controls, so teams can move faster without adding risk."
+The move puts AWS in a strong position because it is set to offer branching on existing Aurora databases without migration. About two-thirds of organizations are trying to consolidate onto fewer data vendors, according to IDC research.
+"Competition is also heating up, as Databricks, Snowflake, and Google all connect PostgreSQL to analytics and AI, and Databricks Lakebase already offers branching," Pratt said. "Branching is increasingly expected for AI development. AWS's advantage is delivering it on the databases customers already run."
+AWS is also previewing an integration that continuously replicates Aurora PostgreSQL data into 
+S3 Tables
+ as Apache Iceberg tables within minutes. AWS says it handles schema changes and table maintenance, removing the need for customers to build and maintain their own replication pipelines.
+REG AD
+The replicated tables can be queried using Athena, EMR, Redshift, and other compatible engines.
+Krishnamoorthy cited refund processing as one use case: an application could analyze replicated order and customer data to calculate risk scores without a separately maintained data pipeline.
+"We really believe in zero ETL: you can simply configure to make your operational data available in your analytical environment," he said.
+Pratt said that in IDC's research, lakehouse tables are the top data type organizations want to support alongside live operational data: 82 percent rate converged operational and analytical workloads as very or extremely important over the next 12 to 24 months.
+"Removing the pipeline between Aurora and analytics is a real win. Teams get fresh data in an open format without maintaining the plumbing," he said. ®
+aws
+postgresql
+aws reinvent 26
+databases
+ai and ml
+Make us preferred on Google
+
+===== https://www.techtarget.com/news/aws-intros-aurora-database-features-to-boost-ai-development/876100/
+(status 200)
+An article from
+                AWS intros Aurora database features to boost AI development
+The new features are meant to meet increasing demands for combined analytical and transactional data workloads.
+        Published Dec. 2, 2026
+Eric Avidon
+Senior Reporter, Data
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Add us on Google
+            Getty Images
+        Listen to the article
+6 min
+            This audio is auto-generated. Please let us know if you have 
+feedback
+.
+As part of its slew of re:Invent updates, AWS on Wednesday unveiled new features for its Aurora PostgreSQL and MySQL databases, including branching so developers and AI coding agents can test changes against production data, and data groups that make it easy to separate specific data from other data within a cluster to use for AI. 
+Branching enables users to create isolated versions of databases, 
+including governance
+ to 
+protect sensitive data
+, so that testing in one branch within a database does not affect production data in other branches. The feature is in preview for Aurora PostgreSQL version 17 and higher.
+Data groups is designed to help customers isolate 
+relevant context
+ for agents and other AI applications by enabling them to place one or more databases in a group and then separate the group from other databases in multi-tenant clusters without disrupting the other tenants. It is currently in preview for Aurora PostgreSQL version 19.
+In addition, AWS introduced database cluster group in preview for Aurora MySQL 8.4 to simplify operations by enabling administrators to manage multiple Aurora database clusters as a group, and an integration between Aurora and Amazon S3 tables, now in preview, that automatically replicates operational data from Aurora PostgreSQL as 
+Apache Iceberg tables
+ without requiring users to move data.
+"AWS's Aurora announcements take work that development and database teams have historically had to do themselves and move it into the platform," Michael Ni, an analyst at Constellation Research, told TechTarget. "Less time managing test environments, scaling databases and building data pipelines means more time delivering business applications."
+"AWS's Aurora announcements take work that development and database teams have historically had to do themselves and move it into the platform. Less time managing test environments, scaling databases and building data pipelines means more time delivering business applications."
+Michael Ni
+Analyst, Constellation Research
+However, the new capabilities don't distinguish the database from those being provided by AWS competitors, Ni continued. Instead, they are emblematic of 
+increasing competition
+ for combined analytical and transactional data workloads.
+"AWS isn't breaking entirely new capability ground with its latest release," Ni said. "Databricks' Lakebase, PlanetScale and others already offer comparable capabilities. … Even as AWS makes it easier to use operational data for analytics and AI, increasingly, data and analytics vendors are competing for the same application workloads."
+A response to customers' requests
+Ganapathy "G2" Krishnamoorthy, vice president and general manager of AWS' database servicesnoted that, collectively, the new Aurora database capabilities are designed to enable AWS customers to expand the ways they use their databases. For example, branching, while built for both human users and coding agents, is optimized for agents that 
+fork code
+ when executing workflows.
+"Famously, 90% of all the features we build are based on what customers ask from us, and 10% are something that we see that we can … do for them," Krishnamoorthy told TechTarget. "Branching is something we've seen a lot of customers asking for, and it's becoming even more important in the agentic world … because there are guardrails that are applied against production copies."
+While branching was built in response to customer feedback, data groups is perhaps the most significant of the new features, Krishnamoorthy continued.
+"Branching is really important, but data groups is a great bridge between what customers do today and what we anticipate is a clear need going forward," he said. "Data groups is giving you a consolidation capability without [increasing] management challenges. … This notion of data groups is going to be transformational in the agentic world by enabling customers to really go an experiment."
+However, William McKnight, president of McKnight Consulting, singled out branching as the most significant of the new Aurora database features given that it allows developers and coding agents to spin up isolated copies of databases to test features and 
+schema
+ changes against real data. Collectively, like Ni, he noted that the four new capabilities are important because they address problems that can prevent data and AI teams from doing their work. 
+"They are targeted at the heavy administrative headaches that can slow teams down," McKnight told TechTarget.
+From a comparative perspective, he added that the new features don't differentiate Aurora from comparable databases provided by AWS peers, but they do make it more competitive. Google Cloud's 
+AlloyDB
+ delivers higher transactional throughput and 
+EnterpriseDB's Postgres AI
+ outperforms Aurora when running large scale workloads, but Aurora does outperform Databricks and MongoDB when running low-latency agent retrieval loops, according to McKnight.
+"The four new preview features add some operational agility and close critical operational gaps that force manual engineering on some competing platforms, though each rival holds distinct agility strengths of its own," he said.
+Enabling AI a benefit
+While Krishnamoorthy stated that the new Aurora database capabilities are aimed at enabling AWS customers to add new ways they use their databases and not specifically designed to speed and simplify AI development, with enterprise spending on AI 
+rising steadily
+, the new capabilities do provide structure for agentic AI, according to McKnight.
+"AWS explicitly designed Database Branching for AI coding agents, [and] paired with Aurora's retrieval latency, multi-tenant data groups, and zero-ETL S3 Tables, it provides an operational foundation for agentic architectures," he said.
+However, McKnight added that there is more AWS can do to make Aurora an optimal database for AI workloads.
+"To truly lead enterprise AI, AWS must still optimize vector indexing to eliminate steep latency spikes past 10 million vectors and resolve underlying disk input/output, and lock contention during concurrent agent writes," he said.
+Ni similarly noted that the new capabilities improve Aurora as a database for AI, highlighting branching and the integration with 
+S3 tables
+.
+"The capabilities AWS announced for Aurora certainly help developers build AI applications," he said.
+To further make Aurora a foundation for AI, Ni suggested that AWS improve the 
+interoperability
+ of the new capabilities so that users don't have to repeatedly configure their AI workflows.
+"The next opportunity is to make these capabilities work together more seamlessly so enterprises can build and deploy agents without engineering the same business controls for every new application," he said.
+Eric Avidon is a senior reporter for Informa TechTarget and a journalist with more than three decades of experience. He covers analytics and data management.
+Add us on Google
+Share
+Copy link
+Email
+LinkedIn
+X/Twitter
+Facebook
+Print
+Filed Under:
+AI
+, 
+Data
+, 
+AI Infrastructure
+, 
+Data Management
+
+===== https://dev.classmethod.jp/articles/aurora-postgresql-database-branching-preview/
+(status 200)
+はじめに
+2026年12月2日に、Amazon Aurora PostgreSQL のデータベースブランチングがプレビューとして発表されました。
+https://aws.amazon.com/about-aws/whats-new/2026/12/aurora-postgresql-branching-preview/
+https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html
+データベースブランチングは、Aurora クラスターのデータを引き継いで、独立して読み書きできるコピー（ブランチ）を作る機能です。この記事では、Aurora PostgreSQL クラスターで、AWS CLI とコンソールからブランチを操作し、作成にかかる時間やブランチの親子関係などを確認しました。
+ ブランチの仕組み
+ブランチは copy-on-write で作られます。親クラスターのデータページを共有し、ブランチ側で変更したデータだけを保存します。ブランチごとに専用のサーバーレスコンピュートがあり、親クラスターとは独立して読み書きできます。
+各ブランチには TTL があり、期限を過ぎると Aurora が自動で削除します。既存のブランチから子ブランチも作れます。
+ 利用条件と上限
+対象は Aurora PostgreSQL 17 以上です。リージョンは米国東部（オハイオ）の us-east-2、欧州（フランクフルト）の eu-central-1、アジアパシフィック（ムンバイ）の ap-south-1 です。
+項目
+内容
+TTL
+1時間〜90日。子ブランチの TTL は、元のブランチの残り TTL を超えられない
+ブランチ数
+クラスターあたり 50（AWS Free Tier は 10）、アカウントあたり 2,000
+子ブランチ
+1階層まで
+コンピュート
+最小 0 ACU。最大 ACU は 0.5 ACU 刻みで 64 ACU まで指定でき、既定は 16 ACU。AWS Free Tier の最大は 4 ACU
+ブランチの設定
+プレビュー中は、作成後に変更できない
+エンジンバージョン
+Aurora が管理する
+パラメータ
+親クラスターから継承し、親クラスターで後から更新した内容も反映される
+インスタンスタイプとリードレプリカ
+インスタンスタイプは選べず、リードレプリカは追加できない
+可用性
+単一のコンピュートインスタンス。Multi-AZ フェイルオーバーと自動バックアップはなく、SLA の対象外
+ 検証環境
+リージョン：米国東部（オハイオ）us-east-2（環境変数 AWS_REGION で指定）
+AWS CLI：2.43.2
+親クラスター：Aurora PostgreSQL 17.9、Express 構成（最大 16 ACU、5 分でアイドル停止）
+親のデータ：orders テーブル 10 万行（約 9400 kB）
+コンソールの確認用クラスター：database-1（Aurora PostgreSQL 17.9、0〜16 ACU）
+ コンソールでブランチを作成する
+クラスターの詳細画面を開くと、Branches - Preview タブが表示されました。Actions メニューにも Create branch - Preview がありました。
+Create branch ダイアログでは、ブランチ名、最小・最大 ACU、TTL を指定します。
+最小 0 ACU、最大 16 ACU、TTL 24 時間でブランチを作成すると、Status は Available になりました。
+ 稼働経過
+作成したブランチ branch-087279 は、接続がないまま（DatabaseConnections は 0）、次のように推移しました。
+時刻（UTC）
+記録
+2026年12月2日 17:55:39（JST の 12月3日 02:55:39）
+CloudTrail に CreateBranch が記録された。scalingConfiguration の secondsUntilAutoPause は 300
+17:56
+EngineUptime の最初のデータポイントが 16 秒。ServerlessDatabaseCapacity は約 4 ACU
+18:01
+EngineUptime の最後のデータポイントが 316 秒
+18:03 以降
+ServerlessDatabaseCapacity が 0
+ AWS CLI でブランチを作成して接続する
+以降の操作には、ブランチに対応した AWS CLI 2.43.2 を使いました。
+親クラスターは、次のコマンドで作成しました。
+aws
+ rds
+ create-db-cluster
+ --db-cluster-identifier
+ devio-brn-exp
+ --engine
+ aurora-postgresql
+ --with-express-configuration
+ --tags
+ Key=purpose,Value=devio-brn-verify
+ --output
+ json
+ブランチは、親クラスターを指定して作成します。次のコマンドで、TTL 7200 秒、最大 2 ACU のブランチ b1 を作りました。
+aws
+ rds
+ create-branch
+ --source-db-cluster-identifier
+ devio-brn-exp
+ --branch-name
+ b1
+ --ttl-seconds
+ 7200
+ --scaling-configuration
+ MaxCapacity=
+2
+ --output
+ json
+ブランチは、作成から約 100 秒後に available となりました。
+接続は IAM データベース認証で行いました。ブランチのエンドポイントを指定してトークンを生成し、psql に渡します。接続に使う DB ユーザーとロールは、親クラスターで定義します。
+export
+ AWS_REGION
+=
+us-east-2
+export
+ PGSSLMODE
+=
+require
+export
+ PGPASSWORD
+=
+$(
+aws
+ rds
+ generate-db-auth-token
+ --hostname
+ <
+branch-endpoin
+t
+>
+ --port
+ 5432
+ --username
+ postgres
+)
+psql
+ "host=<branch-endpoint> port=5432 dbname=postgres user=postgres"
+ 親との独立性と子ブランチ
+b1 を元に、子ブランチ g1 を作成しました。
+aws
+ rds
+ create-branch
+ --source-db-cluster-identifier
+ devio-brn-exp
+ --source-branch-name
+ b1
+ --branch-name
+ g1
+ --scaling-configuration
+ MaxCapacity=
+2
+ --output
+ json
+TTL を指定せずに作成した子ブランチ g1 は、b1 の期限と追加した行を引き継ぎました。g1 を更新しても、b1 には反映されませんでした。
+操作
+親
+b1
+g1
+b1 に 1 行追加
+100000
+100001
+未作成
+b1 から g1 を作成
+未計測
+100001
+100001
+g1 で全行の amount を 0 に更新し、1 行追加
+未計測
+100001
+100002
+親に 1 行追加
+100001
+100001
+未計測
+ まとめ
+Aurora PostgreSQL に、親クラスターのデータを引き継いで、独立して読み書きできるブランチ機能がプレビューとして登場しました。
+従来の Aurora クローンやスナップショットからの復元と比べて、ブランチは短い待ち時間で利用できます。TTL による自動削除で、消し忘れによるコスト増を防げる点も大きなメリットです。
+ブランチは単一インスタンス構成で、SLA の対象外です。本番のコンピュートと異なる場合があるため、負荷テストやベンチマークには向きません。一方で、マイグレーションの事前検証や、PR ごとの一時的な開発・テスト環境用 DB としては、非常に強力な選択肢になります。
+
+===== https://builder.aws.com/content/3MISi36HkFzQjTRWcLL8kPvDAOf/introducing-database-branching-for-amazon-aurora-postgresql
+(status 200)
+Introducing database branching for Amazon Aurora PostgreSQL
+Amazon Aurora PostgreSQL now supports database branching, which lets you test changes on a copy of production without affecting it. You can create up to 50 branches per database, and each one stores only the data you change.
+Athena
+Follow
+AWS Employee
+devex engineer @ aws | new grad goofin | opinions are mine!
+Published Dec 2, 2026
+Last modified Dec 2, 2026
+21
+5
+Introducing database branching for Amazon Aurora PostgreSQL
+Database branching just launched for Amazon Aurora PostgreSQL. You can now make a branch of your production database: your own isolated copy, with real data, that you can read, write to and break. Nothing you do touches production or any other branch. It's available now in preview on Aurora PostgreSQL 17 and up.
+﻿
+﻿
+The problem branches solve
+Developers and their coding agents change app code and database schemas all the time, but testing hasn't kept up. With database branching, every agent, task or pull request gets its own isolated copy of production with real, protected data, so you can test changes in parallel without risking customers, and the branch cleans itself up when you're done.
+﻿
+﻿
+﻿
+Features at a glance
+What you get
+Your own isolated copy with production's real data
+Its own serverless compute (0 to 16 ACUs) and its own endpoint
+Up to 50 branches per database
+Cost and cleanup
+Copy-on-write: you pay only for the data you change and the compute you use
+Scales to zero when idle
+Deletes itself after the time to live you pick, up to 90 days
+Fully managed: no instances, backups or upgrades to handle
+Security
+Copies production's database users, roles, masking and encryption
+IAM controls who can make, use and delete branches, down to tags
+﻿
+﻿
+How you work with it
+Console, CLI, SDKs or the AWS MCP Server for coding agents
+Amazon EventBridge to make and delete branches with your pull requests
+Per-branch metrics in CloudWatch Database Insights
+Aurora PostgreSQL 17 and up
+What a branch isn't
+A branch is made for testing, and it has a few limits:
+You can't merge a branch back into production.
+ You apply the change to production the way you normally do.
+It's not for load testing
+, because its compute can differ from production.
+It doesn't hide private data on its own.
+ It copies whatever security rules production already has. If you want private data hidden, set up masking on production first, and every branch copies it.
+You can't turn off the lifetime.
+ Branches are made to be thrown away.
+﻿
+﻿
+When a change passes on a branch, you ship it the normal way: open it for review, and your pipeline applies it to production with a tool like Flyway or Alembic.
+When to use a branch
+AI-assisted development:
+ each agent or agent task gets its own branch, so agents test migrations on real data without breaking each other.
+CI/CD preview environments:
+ with 
+Amazon EventBridge
+, GitHub Actions or AWS CodePipeline makes a branch when a pull request opens and deletes it when it closes.
+Testing migrations on real data:
+ catch problems, like a column change that rewrites a big table and blocks writes, before they reach production.
+Working safely with private data:
+ developers and agents use production data while inherited masking hides names, emails and card numbers.
+Branches vs clones vs Blue/Green
+Aurora already has other ways to make a separate copy. Branches add a throwaway option for testing.
+Database branch:
+ your own isolated, copy-on-write copy for testing. It has serverless compute managed for you and deletes itself within 90 days. It's best for many short tests, one per agent or pull request. You can't merge it back, and you can't make a clone from a branch.
+Aurora clone:
+ a full, separate database cluster with copy-on-write storage and compute you configure. It lasts until you delete it, and it's best for dev, integration testing and performance testing. You can make a branch from a clone.
+Blue/Green deployment:
+ a staging copy of your whole setup that you switch over to when you roll out changes to production. You can make branches in blue or green, but they don't move over at switchover.
+Why this matters for AI agents
+AI agents work in parallel, and they make mistakes. Branches fit that well. You can give every agent its own branch, so each one tests on real data without waiting for the others.
+To keep agents safe on their branches, pair branches with two things you set once on production:
+Data masking
+ on private columns, plus a database user for the agent with no admin rights. The agent sees stars where names, emails and card numbers would be.
+Tag-based IAM.
+ Each branch gets tagged with the agent that made it. The IAM policy only lets an agent sign in to branches with its own name on them. It also blocks agents from signing in as the admin or getting into production.
+﻿
+﻿
+﻿
+﻿
+How to start
+You can make a branch with the CLI, the console, the SDKs or your own coding agent. If you use a coding agent like 
+Kiro
+, set it up with the 
+Agent Toolkit for AWS
+:
+aws configure agent-toolkit
+It connects your agent to the MCP Server and installs skills, so your agent gets the steps and best practices it didn't learn in training.
+In the console, open your cluster and choose 
+Create branch
+. You pick what to branch from (the cluster or an existing branch), a name, the capacity range and the time to live. During preview, you can't change these settings after the branch is made.
+﻿
+﻿
+After you make a branch, it shows up on your cluster's 
+Branches - Preview
+ tab, with its time to live counting down.
+﻿
+﻿
+Open it to see its details, its own endpoint on the Connection tab and its own CloudWatch metrics.
+﻿
+﻿
+With the AWS CLI
+Make a branch of your cluster that lives for 24 hours and scales up to 16 ACUs:
+aws rds create-branch \
+  --source-db-cluster-identifier my-cluster \
+  --branch-name my-branch \
+  --ttl-seconds 86400 \
+  --scaling-configuration MaxCapacity=16 \
+  --tags Key=owner,Value=my-name
+List your branches, with each one's status, endpoint and expiry time:
+aws rds describe-branches --db-cluster-identifier my-cluster
+Connect to the branch's endpoint like any other database. With IAM sign-in, get a token first:
+TOKEN=$(aws rds generate-db-auth-token \
+  --hostname <branch-endpoint> --port 5432 --username app_dev)
+psql "host=<branch-endpoint> port=5432 user=app_dev dbname=postgres sslmode=require password=$TOKEN"
+Delete it early if you're done before its time to live runs out:
+aws rds delete-branch \
+  --db-cluster-identifier my-cluster \
+  --branch-name my-branch
+Watch the demo
+Youtube: Aurora Databases Now Has Branches, So We Let Agents Try It Out
+All the code from the video is on GitHub: 
+Aurora Branching Repo
+﻿
+﻿
+If you're new to databases or agents, start with one branch and build from there. Learn more on the 
+Aurora features page
+.
+#
+reinvent
+#
+amazon-aurora
+#
+postgresql
+Any opinions in this article are those of the individual author and may not reflect the opinions of AWS.
+21
+5
+Enjoyed reading this content? Let the author know!
+Your likes, comments, shares, and saves help creators reach more builders.
+Loading recommendations
+Loading article
