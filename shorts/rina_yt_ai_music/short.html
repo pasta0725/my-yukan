@@ -225,7 +225,7 @@ const S={
  hook(u,d,L){abs(()=>{fullPic('var',1.15+0.06*u/Math.max(1,d),0.45,0.5);g.fillStyle='rgba(0,0,0,0.36)';g.fillRect(0,0,W,H);bigRina(HOOK_R);});},
  // YouTube's own blog post, Dec 4 (local time)
  when(u,d,L){bg(u);mini(u);
-   withEnter(enter(u,0),()=>{card16('itm',150,430,780,1.0+0.04*u/Math.max(1,d),0.5,0.5);creditAt(CYT,915,870);});
+   withEnter(enter(u,0),()=>{card16('itm',150,430,780,1.0+0.04*u/Math.max(1,d),0.5,0.5);creditAt(CYT,915,458);});
    tagI('12月4日 発表',CX,990,(u-0.4)/0.3,C.acc,C.onAcc,64);},
  // which money: the fees of YouTube Premium and YouTube Music
  what(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.8,telHas(L,'YouTube Music')),d-0.8);
@@ -236,7 +236,7 @@ const S={
  pay(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'投稿者')),d-0.7);
    withEnter(enter(u,0),()=>{card(150,440,320,420,32,C.card);people(1,310,700,1.3,C.brand,1);text('会員',310,830,48,C.text,'center',900,260);});
    withEnter(enter(u,0.3),()=>{card(610,440,320,420,32,C.card);robot(770,660,0.85,C.card2);text('AIだけの曲',770,830,44,C.text,'center',900,280);});
-   if(u>t1){arrowR(480,600,560,(u-t1)/0.4,C.acc);const k=ease((u-t1-0.3)/0.3);if(k>0){g.save();g.globalAlpha*=k;coin(540,1000,90,'会費');g.restore();cross(540,1000,95,(u-t1-0.6)/0.3);}}},
+   if(u>t1){arrowR(480,600,560,(u-t1)/0.4,C.acc);const k=ease((u-t1-0.3)/0.3);if(k>0){g.save();g.globalAlpha*=k;text('会費',540,880,52,C.text,'center',900,300);coin(540,1010,90,null);g.restore();cross(540,1010,95,(u-t1-0.6)/0.3);}}},
  // so more goes to songs made by people
  human(u,d,L){bg(u);mini(u);
    withEnter(enter(u,0),()=>{person(330,760,1.5,C.brand,null);note(520,520,0.8,C.brand);text('人が作った曲',CX,1000,60,C.text,'center',900,620);});
@@ -266,7 +266,7 @@ const S={
  sony(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'26万')),d-1.0);
    withEnter(enter(u,0),()=>{pill('ソニー・ミュージック',CX,470,56,C.card2,'#FFFFFF');});
    for(let j=0;j<6;j++){const k=enter(u,0.3+j*0.12);withEnter(k,()=>{note(250+j*120,700+(j%2)*40,0.45,j%2?C.brand:C.card2);},20);}
-   if(u>t1)withEnter(enter(u,t1),()=>{card(170,850,740,230,32,C.card);text('削除の要請（報道）',CX,905,44,C.sub,'center',800);text(cnt(u,t1,0.8,26)+'万曲超',CX,1000,96,C.acc,'center',900,660);});},
+   if(u>t1)withEnter(enter(u,t1),()=>{card(170,850,740,230,32,C.card);text('削除の要請（報道）',CX,905,44,C.sub,'center',800);text('26万曲超',CX,1000,96,C.acc,'center',900,660);});},
  // Japan: when it starts is not announced yet
  japan(u,d,L){bg(u);mini(u);
    withEnter(enter(u,0),()=>cal(CX,660,1.1,'？'));
