@@ -38,6 +38,7 @@ When in doubt, leave it out.
 For each chosen picture write a caption in Japanese: what is shown, 10–40 characters, plain words, using the same names
 as the article text (e.g. 「Pixel 10の新しい通話画面」). No URL, no 「公式画像」, no guesses about things you cannot see.
 If a number is hard to tell from the picture, leave it out of the caption.
+保存前に、画像に読める製品名・催しの名前・日付があれば、説明文と照らし合わせる。
 
 Output:
 - ./pick.json — a JSON array, best picture first: [{"n": 2, "caption": "…"}, …]  (an empty array [] if none fits).

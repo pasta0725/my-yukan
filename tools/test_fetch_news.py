@@ -40,7 +40,28 @@ class FetchNewsTests(unittest.TestCase):
             {"title": a["title"], "url": a["source_url"].replace("https://", "http://", 1)}
             for a in previous
         ] + [entries[1]]
+        sources = json.loads((script.parent / "news_sites.json").read_text(encoding="utf-8"))["future_A"]
+        future_examples = {
+            "日経クロステック": ("2026-12-05-pm", "ai-physical-ai-kanade"),
+            "TechCrunch（交通）": ("2026-12-04-am", "future-tesla-cybercab-service-centers"),
+            "TechCrunch（宇宙）": ("2026-12-02-pm", "future-spacex-nvidia-kyber"),
+        }
+        future_sites = {s["name"]: s for s in sources["sites"] if s["name"] in future_examples}
+        self.assertEqual(future_sites.keys(), future_examples.keys())
+        future_entries = []
+        future_feeds = {url: [] for s in future_sites.values() for url in s["urls"]}
         article_text = {a["source_url"]: a["summary"] for a in articles[1:]}
+        for name, source in future_sites.items():
+            day, sid = future_examples[name]
+            stories = json.loads((data / f"{day}.json").read_text(encoding="utf-8"))["articles"]
+            story = next(a for a in stories if a["id"] == sid)
+            url = story["source_url"]
+            entry = {"title": story["title"], "url": url}
+            future_entries.append(entry)
+            future_feeds[source["urls"][0]] = [dict(
+                entry, link=url, published_parsed=dt.date.fromisoformat(story["published"]).timetuple(),
+            )]
+            article_text[url] = story["summary"]
         article_text[articles[0]["source_url"]] = ""
         article_text[google_entry["url"]] = google_article["summary"]
         pictured = articles[2]
@@ -69,6 +90,8 @@ class FetchNewsTests(unittest.TestCase):
         }
 
         def respond(url, **kwargs):
+            if url in future_feeds:
+                return Mock(text=url, headers={"content-type": "application/rss+xml"}, encoding="utf-8")
             if url in lists:
                 return Mock(text="", headers={"content-type": "application/json"},
                             encoding="utf-8", **{"json.return_value": lists[url]})
@@ -104,7 +127,9 @@ class FetchNewsTests(unittest.TestCase):
                                 "body.find_all.return_value": images, "body.get_text.return_value": text})
 
         def parse_feed(text):
-            return SimpleNamespace(entries=[Mock(get=entry.get, **entry) for entry in feeds[text]])
+            entries = (feeds | future_feeds)[text]
+            return SimpleNamespace(entries=[MagicMock(get=e.get, **e, **{"__getitem__.side_effect": e.__getitem__})
+                                            for e in entries])
 
         # 取得先の応答と、HTMLからの文字の読み出しを置き換える。
         modules = {"requests": SimpleNamespace(get=respond), "feedparser": SimpleNamespace(parse=parse_feed),
@@ -118,6 +143,8 @@ class FetchNewsTests(unittest.TestCase):
         ]}]}
                   for worker, paths in workers.items()}
         config["service_B"]["sites"].append({"name": "Google Japan Blog", "urls": [google_home]})
+        config["future_A"]["period_h"] = sources["period_h"]
+        config["future_A"]["sites"].extend(future_sites.values())
         with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
             Path("tools").mkdir()
             Path("tools/news_sites.json").write_text(json.dumps(config), encoding="utf-8")
@@ -139,7 +166,8 @@ class FetchNewsTests(unittest.TestCase):
                         self.assertIn(entry["url"], row)
                     self.assertTrue(all("（本文なし）" not in row for row in rows[1:]))
             expected = {"service_A": entries[1:2], "service_B": entries[2:4] + [google_entry], "game_A": entries[3:],
-                        "game_B": [], "future_A": entries[:3], "other_A": entries[1:2], "mobile_A": dated_entries[1:]}
+                        "game_B": [], "future_A": entries[:3] + future_entries, "other_A": entries[1:2],
+                        "mobile_A": dated_entries[1:]}
             for worker, candidates in expected.items():
                 with self.subTest(worker=worker):
                     rows = (Path("out") / worker / "index.md").read_text(encoding="utf-8").splitlines()[2:]
@@ -149,7 +177,7 @@ class FetchNewsTests(unittest.TestCase):
             page_text = (Path("out") / "ai_C" / "ai_C-03.txt").read_text(encoding="utf-8")
             self.assertIn(f"- {picture['src']} | {picture['caption']}\n", page_text)
             report = Path("out/report.md").read_text(encoding="utf-8")
-            self.assertIn("記事ページ 9/10 本の本文を取得", report)
+            self.assertIn("記事ページ 12/13 本の本文を取得", report)
             self.assertIn("mobile_A: 記事ページで公開日が期間外と分かった候補を1本除外", report)
             self.assertIn("404", report)
 
