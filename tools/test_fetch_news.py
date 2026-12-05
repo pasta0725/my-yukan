@@ -1,5 +1,6 @@
 """少ない候補、空の本文、期間外と掲載済みの記事を、実際の号を使って通信なしで確かめる。"""
 import contextlib
+import datetime as dt
 import io
 import json
 from pathlib import Path
@@ -47,6 +48,19 @@ class FetchNewsTests(unittest.TestCase):
         image = Mock(get={"src": picture["src"], "alt": ""}.get)
         caption = Mock(get_text=Mock(return_value=picture["caption"]))
         image.find_parent.return_value = Mock(find_all=Mock(return_value=[image]), find=Mock(return_value=caption))
+        dated_articles = json.loads((data / "2026-12-05-pm.json").read_text(encoding="utf-8"))["articles"][:3]
+        dated_entries = [{"title": a["title"], "url": a["source_url"]} for a in dated_articles]
+        lists[site + "dated-pages"] = dated_entries
+        article_text.update({a["source_url"]: a["summary"] for a in dated_articles})
+        page_dates = {a["summary"]: stamp for a, stamp in zip(dated_articles, (
+            "2026-12-05T13:59:00+09:00", "2026-12-05T05:00:00Z", "2026-12-05",
+        ))}
+
+        class FixedDateTime(dt.datetime):
+            @classmethod
+            def now(cls, tz=None):
+                return cls(2026, 12, 8, 5, tzinfo=dt.timezone.utc).astimezone(tz)
+
         feed_paths = ("old-feed", "short-feed")
         feeds = {
             "old-feed": [dict(entry, link=entry["url"], published_parsed=(2000, 1, 1, 0, 0, 0))
@@ -84,7 +98,9 @@ class FetchNewsTests(unittest.TestCase):
                          for url, title in google_links]
                 return Mock(**{"find_all.side_effect": lambda tag, **kwargs: links if tag == "a" else []})
             images = [image] if text == pictured["summary"] else []
-            return MagicMock(**{"find.return_value": None, "find_all.return_value": [],
+            meta = [{"content": page_dates[text]}] if text in page_dates else []
+            return MagicMock(**{"find.return_value": None,
+                                "find_all.side_effect": lambda tag, **kw: meta if kw.get("attrs") == {"property": "article:published_time"} else [],
                                 "body.find_all.return_value": images, "body.get_text.return_value": text})
 
         def parse_feed(text):
@@ -95,7 +111,8 @@ class FetchNewsTests(unittest.TestCase):
                    "bs4": SimpleNamespace(BeautifulSoup=soup)}
         workers = {"ai_A": ("1", "missing"), "ai_B": ("1", "2", "missing"), "ai_C": ("1", "3"),
                    "service_A": ("old-link", "recent"), "service_B": ("home",), "game_A": ("mostly-old", "newer"),
-                   "game_B": ("old-link", old_home), "future_A": ("published", "3"), "other_A": ("published",)}
+                   "game_B": ("old-link", old_home), "future_A": ("published", "3"), "other_A": ("published",),
+                   "mobile_A": ("dated-pages",)}
         config = {worker: {"period_h": 72, "sites": [{"name": "一覧", "urls": [
             path if path.startswith("https://") else site + path for path in paths
         ]}]}
@@ -109,7 +126,7 @@ class FetchNewsTests(unittest.TestCase):
             Path(f"data/{edition}.json").write_text(current_data, encoding="utf-8")
             Path(f"data/{previous_edition}.json").write_text(previous_data, encoding="utf-8")
             with patch.dict(sys.modules, modules), patch.object(sys, "argv", [str(script), edition, "out"]):
-                with contextlib.redirect_stdout(io.StringIO()):
+                with contextlib.redirect_stdout(io.StringIO()), patch.object(dt, "datetime", FixedDateTime):
                     runpy.run_path(str(script), run_name="__main__")
 
             for worker, count in zip(("ai_A", "ai_B", "ai_C"), (1, 2, 3)):
@@ -122,7 +139,7 @@ class FetchNewsTests(unittest.TestCase):
                         self.assertIn(entry["url"], row)
                     self.assertTrue(all("（本文なし）" not in row for row in rows[1:]))
             expected = {"service_A": entries[1:2], "service_B": entries[2:4] + [google_entry], "game_A": entries[3:],
-                        "game_B": [], "future_A": entries[:3], "other_A": entries[1:2]}
+                        "game_B": [], "future_A": entries[:3], "other_A": entries[1:2], "mobile_A": dated_entries[1:]}
             for worker, candidates in expected.items():
                 with self.subTest(worker=worker):
                     rows = (Path("out") / worker / "index.md").read_text(encoding="utf-8").splitlines()[2:]
@@ -132,7 +149,8 @@ class FetchNewsTests(unittest.TestCase):
             page_text = (Path("out") / "ai_C" / "ai_C-03.txt").read_text(encoding="utf-8")
             self.assertIn(f"- {picture['src']} | {picture['caption']}\n", page_text)
             report = Path("out/report.md").read_text(encoding="utf-8")
-            self.assertIn("記事ページ 6/7 本の本文を取得", report)
+            self.assertIn("記事ページ 9/10 本の本文を取得", report)
+            self.assertIn("mobile_A: 記事ページで公開日が期間外と分かった候補を1本除外", report)
             self.assertIn("404", report)
 
 

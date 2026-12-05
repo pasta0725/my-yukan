@@ -51,17 +51,25 @@ def get(u, timeout=25):
 
 
 def when(s):
-    if not s: return None
+    """公開日時と、時刻まで分かったかを返す。"""
+    if not s:
+        return None, False
+    s = s.strip().replace("Z", "+00:00")
+    try:
+        day = dt.date.fromisoformat(s)
+        return dt.datetime.combine(day, dt.time(), JST), False
+    except ValueError:
+        pass
     for f in (parsedate_to_datetime, dt.datetime.fromisoformat):
         try:
-            d = f(s.strip().replace("Z", "+00:00"))
-            return d if d.tzinfo else d.replace(tzinfo=JST)
+            d = f(s)
+            return (d if d.tzinfo else d.replace(tzinfo=JST)), True
         except Exception: pass
     m = re.search(r"(20\d\d)[-/.年](\d{1,2})[-/.月](\d{1,2})", s)
     if m:
-        try: return dt.datetime(int(m[1]), int(m[2]), int(m[3]), 12, tzinfo=JST)
+        try: return dt.datetime(int(m[1]), int(m[2]), int(m[3]), 12, tzinfo=JST), False
         except ValueError: pass
-    return None
+    return None, False
 
 
 def from_feed(text):
@@ -138,7 +146,7 @@ def listing(site, cut):
                 items, how = from_feed(body), "feed"
             elif "json" in ct:
                 j = r.json(); j = j if isinstance(j, list) else next((v for v in j.values() if isinstance(v, list)), [])
-                items = [{"title": x.get("title", ""), "url": urljoin(u, x.get("url") or x.get("link") or ""), "date": when(x.get("date") or x.get("published") or "")} for x in j if isinstance(x, dict)]
+                items = [{"title": x.get("title", ""), "url": urljoin(u, x.get("url") or x.get("link") or ""), "date": when(x.get("date") or x.get("published") or "")[0]} for x in j if isinstance(x, dict)]
                 how = "json"
             else:
                 items, how = from_page(u, body, cut, dates)
@@ -219,10 +227,13 @@ for w, rows in picked.items():
         p = pages[r["url"]]
         if not r["date"]:
             # 時刻がない公開日もあるので、境目の日は候補に残す。
-            published = when(p.get("pub"))
-            if published and published.astimezone(JST).date() < cut_day:
-                expired += 1
-                continue
+            published, has_time = when(p.get("pub"))
+            if published:
+                too_old = (published < cuts[w] if has_time
+                           else published.astimezone(JST).date() < cut_day)
+                if too_old:
+                    expired += 1
+                    continue
         n += 1
         sid = f"{w}-{n:02d}"
         pub = r["date"].astimezone(JST).strftime("%Y-%m-%d %H:%M") if r["date"] else (p.get("pub") or "?")
