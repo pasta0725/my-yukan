@@ -1,0 +1,453 @@
+===== https://eetimes.itmedia.co.jp/ee/articles/2612/04/news017.html
+(status 200)
+メディア
+テクノロジー
+製品解剖
+先端技術
+電池／エネルギー
+デバイス
+アナログ
+メモリ
+LSI
+マイコン
+FPGA
+プロセス
+パワー
+部品材料
+センシング
+通信
+無線
+テスト/計測
+業界動向
+企業動向
+M&A
+統計
+インタビュー
+コラム
+テーマ特集
+フィジカルAI
+エッジAI
+パワーエレクトロニクス
+半導体後工程
+読者調査（EE Times Research）
+カーボンニュートラル
+IoT
+電源設計（EDN Japan）
+エレクトロニクス入門（EDN Japan）
+5G
+カーボンニュートラル
+展示会
+IoT・エッジコンピューティング EXPO
+SEMICON Japan
+CEATEC
+EdgeTech＋
+TECHNO-FRONTIER
+人とくるま展
+特集
+ニュース
+海外
+国内
+連載
+福田昭のストレージ通信
+福田昭のデバイス通信
+湯之上隆のナノフォーカス
+大山聡の業界スコープ
+大原雄介のエレ・組み込みプレイバック
+リタイア直前エンジニアの社会人大学漂流記
+世界を「数字」で回してみよう
+踊るバズワード 〜Behind the Buzzword
+この10年で起こったこと、次の10年で起こること
+製品分解で探るアジアの新トレンド
+光伝送技術を知る
+“異端児エンジニア”が仕掛けた社内改革、執念の180日
+イノベーションは日本を救うのか
+JASA発IoT通信
+IHSアナリスト「未来展望」
+「英語に愛されないエンジニア」のための新行動論
+電子版
+EE Times Japan×EDN Japan統合電子版
+電子ブックレット
+読者登録
+ホワイトペーパー
+Special
+Microchip情報
+全記事一覧
+EE Times Japan
+ >
+パワー（電源/モーター）
+ >
+GaNかSiか、STが示すヒューマノイドの関節設計
+：
+electronica 2026
+（1/2 ページ）
+STMicroelectronics（以下、ST）が、ヒューマノイドロボット向けのモーター駆動ソリューションの提案を強化している。ドイツ・ミュンヘンで開催されたエレクトロニクス展示会「electronica 2026」では、窒化ガリウム（GaN）モータードライバーを用いた関節駆動基板を、従来のシリコン（Si）ベースの基板と並べて展示し、それぞれの利点などを紹介していた。
+»
+2026年12月04日 11時00分 公開
+[
+永山準
+，
+EE Times Japan
+]
+　STMicroelectronics（以下、ST）が、ヒューマノイドロボット向けのモーター駆動ソリューションの提案を強化している。ドイツ・ミュンヘンで開催されたエレクトロニクス展示会「electronica 2026」（2026年11月10〜13日）では、同年11月に発表したばかりの窒化ガリウム（GaN）モータードライバーを用いた関節駆動基板を、従来のシリコン（Si）ベースの基板と並べて展示し、それぞれの利点などを紹介していた。
+SiとGaN、2つのアプローチ
+　ヒューマノイドロボットの関節部では、限られた実装スペースにモーターやその駆動回路などを収める必要がある。STは会場で、Si MOSFETを用いたモーター駆動基板と、GaNパワー半導体を用いたモーター駆動基板を並べて展示していた。
+ヒューマノイドロボットの関節向けモーター駆動基板。左がGaNベース、右がSiベースのソリューション［クリックで拡大］
+　Siベースの基板では、75Vの電圧に対応するモータードライバー「STSPIN9P」シリーズを使用。Si MOSFETによるハーフブリッジ回路を内蔵したモータードライバーを3個用いて、3相ブラシレスDC（BLDC）モーターを駆動する構成だ。制御用マイコンには、高性能マイコン「STM32H7」シリーズを採用している。
+　STSPIN9Pシリーズは、EMI（電磁妨害）と効率のバランスを調整する機能や高度な電流制御機能を備える他、過電圧や過電流、過熱などに対する保護機能、負荷の断線検出機能などを搭載するとしている。
+　一方、GaNベースの基板では、STが2026年11月9日に発表した100V対応GaNモータードライバー「GANSPIN1100」シリーズを3個使用し、3相BLDCモーターを駆動する。制御用マイコンには、ミックスドシグナルマイコン「STM32G5」シリーズを採用している。
+　GANSPIN1100シリーズは、48Vおよび60Vのバッテリーシステム向けの製品だ。5×6.5mmの小型パッケージに、2個のGaNトランジスタによるハーフブリッジ回路やゲートドライバー回路、電源用コンデンサー、ブートストラップ用コンデンサーなどを集積。部品点数や基板実装面積を削減できる他、ピン配置の最適化によって2層プリント基板での省スペース設計を可能にするとしている。
+「GANSPIN1100」シリーズを用いた関節向けモーター駆動基板［クリックで拡大］
+　STの担当者は、今回展示したSiとGaNのモーター駆動基板を比較し「GaNベースのソリューションはオン抵抗がはるかに低く、同じ実装面積でより大きな電流を扱うことができる。電力密度を大幅に高められる」と説明した。なお、展示していたGaNベースのソリューションの効率は最大99.1％だという。
+　GANSPIN1100シリーズは「GANSPIN1102」「GANSPIN1102E」「GANSPIN1105」の3製品で構成し、品種に応じて最大60Aの連続出力電流に対応する。3製品のフットプリントは共通で、同じ基板レイアウトで異なるモーター出力に対応できる。また、GANSPIN1102Eはパッケージの上面から直接放熱できるタイプで、高電力密度設計における放熱設計の自由度を高められるという。会場では、上面放熱タイプと底面放熱タイプを用いた基板の双方を紹介していた。
+　一方、説明担当者は、今回展示したSiベースのソリューションについて、長年の市場での採用実績や堅ろう性に加え、MOSFETのゲート駆動に必要な電源回路も内蔵するなど、集積度の高さにも強みがあると説明した。STは、用途や設計要件に応じて選択できるよう、SiとGaNの双方のソリューションを提供する方針だ。
+手のひらに収まる、指先用のモーター駆動基板
+1
+|
+2
+次のページへ
+Copyright © ITmedia, Inc. All Rights Reserved.
+Special Contents
+PR
+特別協賛
+PR
+スポンサーからのお知らせ
+PR
+Special Contents
+PR
+Pickup Contents
+PR
+印刷して読む 電子ブックレット
+後工程に商機あり 日本材料メーカーの最新動向
+「PCIM 2026」で見たパワー半導体最前線――電子版2026年10月号
+製造現場にフィジカルAIをどう実装するか――電子版2026年9月号
+フィジカルAIが生み出す新たな「設計思想」――電子版2026年8月号
+記事ランキング
+      キオクシアが3位に返り咲き　NANDメーカー世界ランキング    
+      「半導体氷河期」を招く3つの衝撃――トランプ敗北、NVIDIAの経営混乱、メモリ各社の巨額投資    
+      PCB不足、28年半ばまで改善見込めず　AI需要が急増    
+      世界半導体市場は27年に400兆円超へ わずか2年で3倍超    
+      半導体の対中規制、次の焦点は「歩留まり」か　米MATCH法案の波紋    
+      「SEMICON Japan 2026」 見どころを探る    
+      DRAM価格の上昇鈍化へ、27年後半に横ばいも TrendForce    
+      「ISSCC 2027」採択論文の45％が中国に Huaweiから注目論文も    
+      電圧不要、「針で押すだけ」で半導体の極性構造を書き換え    
+      1本の糸が圧力センサーに　無給電で連続検知    
+≫ 
+11〜30位はこちら
+Special Site
+PR
+あなたにおすすめの記事
+PR
+RSSフィード
+EE Times Japan
+EE Times Japanについて
+メディアガイド
+Media Guide (English)
+よくあるお問い合わせ
+お問い合わせ
+広告について
+EE Times Specialへ
+利用規約
+サイトマップ
+会員メニュー
+読者登録（メルマガ購読）
+登録内容変更
+電子版 バックナンバー
+公式SNS
+Facebook
+X
+EE Times 海外ネットワーク
+EE Times
+EE Times Asia
+EE Times China
+EE Times India
+EE Times Taiwan
+海外提携サイト
+Electronic Supply & Manufacturing China
+All material on this site Copyright © ITmedia, Inc. All Rights Reserved.
+This site contains articles under license from AspenCore LLC.
+ITmediaはアイティメディア株式会社の登録商標です。
+メディア一覧
+ | 
+公式SNS
+ | 
+広告案内
+ | 
+お問い合わせ
+ | 
+プライバシーポリシー
+ | 
+RSS
+ | 
+運営会社
+ | 
+採用情報
+ | 
+推奨環境
+
+===== https://blog.st.com/ganspin1102-ganspin1105/
+(status 200)
+ST is showcasing the 
+GANSPIN1102
+ and 
+GANSPIN1105
+ at 
+electronica 2026
+. They are our first GaN motor drivers with a 100 V input rating, meaning they can support 48 V and 60 V batteries in very tight spaces thanks to a package measuring only 6.5 mm x 5 mm and an RDS(ON) of only 2.4 mΩ.
+ Both devices adopt a traditional half-bridge topology with two GaN power transistors and, as the part numbers imply, we target motor control applications like robotic joints, thanks to their small footprint and ability to function without active cooling and with significantly fewer external components.
+Why are humanoid robot joints an engineering challenge?
+The top of the GANSPIN1102
+Bigger ideas, smaller designs
+Physical AI is bringing a new constraint that is challenging engineering designs: space. Indeed, when creating a robot arm for industrial manufacturing, other issues often get far more attention than PCB size because production lines are typically large and robot arms have more room to maneuver. There are some spatial challenges to navigate, but they are rarely the top priority for designers. 
+Humanoid robots, on the other hand, must look human and work in confined spaces, and, therefore, cannot look like giants coming out of a children’s story book.
+ After all, if 
+physical AI is about sensing the world and interacting with it
+, machines must fit within that world.
+Smaller designs, bigger power requirements
+However, beyond the immediate physical restriction, humanoid robots and other physical AI interfaces are using increasingly more power, which means bigger batteries and higher voltage circuits to cut down on current consumption and wire gauges, among other things. 
+As a result, engineers must conceive custom compact creations to meet these new demands, which can be challenging given the current technological landscape.
+ For instance, in a paper published in the 
+Journal of Electronic Research and Application
+, two researchers from the Jilin University of Chemical Technology in China shared how “[b]oard size constraints make two-layer routing difficult”, forcing them to adopt a four-layer PCB for their STM32G4 embedded system.
+Bigger power requirements, smaller device choices
+The bottom of the GANSPIN1102, GANSPIN1102E, and GANSPIN1105
+This is a sentiment shared across the industry, as custom motor drivers supporting high-voltage inputs while also fitting compact spaces are challenging. 
+Packages are often too big and require active cooling or many passive components, which makes the overall footprint larger and more expensive.
+ Some may place the controller right behind the motor to be able to use shorter wires or find other creative solutions to deal with unique electromagnetic issues that may occur when using digital communication in a small and hot environment with multiple motors operating simultaneously. In fact, we even published an application note to help designers jumpstart their 
+humanoid robot joints
+ by offering design recommendations and other technical requirements to take into consideration.
+What are the GANSPIN1102 and GANSPIN1105 bringing to the industry?
+2.4 mΩ in 6.5 mm x 5 mm
+Nothing will be as effective a solution as a new device that tackles this challenge head-on, which is why we are releasing today the GANSPIN1102 and GANSPIN1105. The former features an RDS(on) of 2.4 mΩ, while the latter registers at 5.5 mΩ. 
+They have a maximum current of 60 A and 29 A, respectively, and both come in one of the smallest packages in the industry, measuring only 6.5 mm x 5 mm.
+ Additionally, the 
+GANSPIN1102E
+ uses a housing that dissipates heat from the top. This model specifically targets systems that use metal housings, like humanoid robots, that will conduct heat away from the top of the device.
+Far less heat dissipation and EMI
+Top-side dissipation for the GANSPIN1102E
+The rated electrical characteristics provide plenty of overhead. 
+Yet, we have multiple customers that chose the GANSPIN1102 or GANSPIN1105 because their size and the features they house enabled them to create designs that would have been impossible otherwise, even if the devices offer way more headroom than they needed.
+ This is largely possible because GaN’s low RDS(on) and low charge enable high-frequency operation with low losses and, in turn, lower heat dissipation. Furthermore, the two devices provide adjustable turn-on speeds, which allow engineers to optimize their behavior to further reduce electromagnetic interference, allowing them to use smaller components and design a smaller PCB.
+Fewer external components without trade-offs
+Despite their size, the GANSPIN1102 and GANSPIN1105 incorporate components like dynamic bootstrap switches and capacitors, along with traditional protection features such as undervoltage and overvoltage protection, meaning they require fewer external devices for a lower bill of materials and a smaller overall footprint. This is possible because of our manufacturing expertise. That’s why it was important for us to show what these new devices can do at electronica. 
+The demand for smaller and more efficient GaN drivers is not only gaining traction thanks to new applications but also because more and more regions are dealing with these engineering challenges.
+ And the GANSPIN1102 and GANSPIN1105 offer a unique solution that will shape the next generation of three-phase motor control applications.
+Simpler PCB layout
+ST optimized the pinout of the GANSPIN1102(E) to enable engineers to get good performances even on two-layers PCBs. Concretely, a three-phase motor requires three half-bridges, which, in this instance, means three 6.5 mm x 5 mm GANSPIN devices. 
+We do acknowledge that a four or more layers PCB is best, but we also did tweak the pinout to ensure that a two-layer PCB offers solid performances.
+ Hence, it’s conceivable that thanks to the pinout of the GANSPIN1102(E), the researchers from Jilin University could have adopted the two-layer layout they were originally looking for instead of being forced into extra layers.
+Discover the GANSPIN1102
+Find out more about the GANSPIN1102E
+Check out the GANSPIN1105
+
+===== https://www.powerelectronicsnews.com/st-expands-ganspin-family-with-100v-gan-drivers/
+(status 200)
+Advertisement
+STMicroelectronics has extended its 
+GANSPIN family
+ with three new 100-V gallium nitride (GaN) motor drivers designed to simplify the development of compact, high-efficiency motor control systems. The new devices target applications including robotics, industrial automation, e-bikes, drones, and power tools, where high power density and precise control are critical.
+The new portfolio includes the 
+GANSPIN1102
+, with a typical RDS(on) of 2.4 mΩ; the 
+GANSPIN1102E
+, which adds top-side cooling for improved thermal management; and the 
+GANSPIN1105
+, with a typical RDS(on) of 5.5 mΩ. All three devices are housed in a compact 5mm × 6.5mm package and integrate two GaN transistors, gate drivers, optimized gate resistance, and supporting power circuitry.
+A key advantage of the GANSPIN1100 series is its high integration, which reduces board complexity, minimizes component count, and lowers overall bill-of-materials costs. The devices support optimized layouts on two-layer PCBs, enabling compact motor-drive designs for space-constrained applications.
+For robotics and servo-control applications, the drivers provide continuous output currents of up to 60 A, enabling engineers to develop lightweight, highly responsive motion-control systems. High dv/dt immunity, precise timing control, and integrated protection features also contribute to long-term reliability in demanding industrial environments.
+Partner Content
+Advanced Packaging and AI Chips Drive Materials Innovation
+12.04.2026
+Hands-free Car Access with 24 GHz Radar 
+12.03.2026
+Jingbei Tongyu: Integrated Supply Chain for the Global Electronics Industry
+12.03.2026
+The devices feature independent gate-driver outputs for both high-side and low-side transistors, enabling designers to optimize switching behavior for maximum efficiency and reduced 
+electromagnetic interference
+ (EMI). A propagation delay of just 20ns and delay-matching accuracy of 1ns enable switching frequencies up to 5 MHz, supporting advanced motor-control architectures.
+Additional features include intelligent shoot-through protection, near-zero dead-time operation to reduce switching losses, dynamic bootstrap control, input interlocking, undervoltage and overvoltage protection, and thermal shutdown. Together, these functions enhance efficiency while protecting the system under a wide range of operating conditions.
+The GANSPIN1102, GANSPIN1102E and GANSPIN1105 operate across a junction temperature range of -40°C to 125°C and are supplied in a low-profile 1.12-mm LGA package. Devices are expected to be available by the end of 2026.
+At 
+electronica 2026
+ in Munich, STMicroelectronics will demonstrate the GANSPIN1102E in a robotic arm application, highlighting the technology’s suitability for compact, efficient motion-control systems.
+Sign up for our weekly Newsletter
+Editorial Staff
+Power electronics is playing an increasingly important role in various markets such as Automotive, Industrial, and Consumer. It is also an enabling technology for a wide range of new and improved functions that enhance automotive and smart grid performance, safety, and functionality. The challenging electric and thermal requests strongly influence the design of power electronic systems. Power Electronics News would be focused on main topics such as Power Converter, Motion Control, Semiconductor and Thermal Management. Power Electronics News eBook is an interactive approach to informing about the latest technologies, trends, and product innovations in specific markets. 
+Share this:
+Share on X (Opens in new window)
+X
+Share on Facebook (Opens in new window)
+Facebook
+Share on LinkedIn (Opens in new window)
+LinkedIn
+Share on WhatsApp (Opens in new window)
+WhatsApp
+Share on Telegram (Opens in new window)
+Telegram
+Tags: 
+Components & Devices
+, 
+GaN
+, 
+Gate Drivers
+, 
+Motor Control
+, 
+Robotics
+Advertisement
+					Related				
+                                 News
+                                 Technical Articles
+										Smart Coils Balance Voltage Stress in SiC-Driven Motors, PCIM India 2026, Rotor Accuracy Drives Motor Performance: Power Electronics Week Insights									
+                    December 4, 2026            
+Editorial Staff
+                                 News
+										TDK Expands i1C DC-DC Converter Series for Physical AI Systems									
+                    December 4, 2026            
+Editorial Staff
+                                 News
+										onsemi Expands Automotive Power Collaboration with Toyota Industries and Nidec Mobility									
+                    December 3, 2026            
+Editorial Staff
+Leave a Reply 
+Cancel reply
+
+===== https://www.inelectronics.co.uk/st-expands-ganspin-motor-drivers-to-100v/
+(status 200)
+ST expands GANSPIN motor drivers to 100V
+—
+November 10, 2026
+STMicroelectronics has expanded its GANSPIN family with 100V motor drivers. Three integrated GaN half-bridge devices combine power switching, gate-drive protection, and compact packaging for robotics, industrial actuators, and other motion-control applications. 
+IN Brief:
+The GANSPIN1102, GANSPIN1102E, and GANSPIN1105 integrate two 100V GaN transistors, gate-drive circuitry, and associated protection functions.
+Typical transistor on-resistance values are 2.4mΩ or 5.5mΩ, with the GANSPIN1102E providing a dedicated top-side-cooling arrangement.
+The devices support current ratings of up to 60A depending on configuration, with commercial availability expected by the end of 2026.
+STMicroelectronics
+ has expanded its GANSPIN motor-driver family with three 100V gallium nitride devices designed for compact, high-current motion-control applications, including industrial actuators, robotic joints, drones, and electrically powered equipment.
+The GANSPIN1102, GANSPIN1102E, and GANSPIN1105 combine two GaN power transistors with integrated gate-drive circuitry and protection functions. All three devices use a 5 × 6.5mm package, with different on-resistance characteristics and a dedicated top-side-cooling arrangement available for applications requiring additional thermal management.
+The GANSPIN1102 provides a typical transistor on-resistance of 2.4mΩ, while the GANSPIN1105 has a typical value of 5.5mΩ. The GANSPIN1102E combines the lower-resistance configuration with a package designed to transfer heat through its upper surface.
+ST specifies continuous output-current capability reaching 60A, depending on the selected device. The maximum current must be assessed against the relevant operating and thermal conditions rather than treated as a rating that can be sustained in every circuit arrangement.
+The devices target motor drives in which the available space for power electronics is limited. Robotic joints, for example, may contain a motor, position-sensing components, control electronics, and mechanical transmission elements within a confined enclosure.
+Integrating the power transistors and their gate-drive circuits can reduce the number of external components and the PCB area required for the switching stage. It can also shorten critical electrical connections, although the resulting layout still requires careful attention to switching behaviour, current distribution, and heat removal.
+Gallium nitride transistors can offer low conduction resistance and rapid switching compared with conventional silicon alternatives under suitable operating conditions. Their use can reduce losses and support compact converter designs, but performance depends on the electrical load, switching frequency, operating voltage, and selected circuit topology.
+Motor inverters regulate electrical power by switching semiconductor devices in a controlled sequence. In a three-phase motor drive, several half-bridge circuits are used to apply the required voltage patterns to the motor windings, with the controller adjusting switching behaviour in response to torque and speed requirements.
+Each half-bridge contains two power transistors connected between the supply rails. Coordinating their switching allows the output node to be driven towards different voltage levels, forming the electrical waveforms required by the motor-control algorithm.
+The two transistors must not conduct simultaneously in a manner that creates a direct low-impedance path across the supply. This condition, known as shoot-through, can produce damaging current and requires appropriate gate-drive timing and protection.
+Conventional control methods introduce a short dead time between switching events to reduce the risk of simultaneous conduction. During this interval, current may continue flowing through alternative paths within the power stage, contributing to losses whose magnitude depends on the semiconductor technology and operating conditions.
+GaN devices have reverse-conduction characteristics that differ from those of conventional silicon MOSFETs. Excessive dead time can therefore increase losses associated with third-quadrant operation, while insufficient separation between switching events can increase the risk of unwanted conduction overlap.
+The new GANSPIN devices incorporate smart shoot-through protection that monitors gate-drive output voltage. ST has designed the function to permit very short dead times while guarding against simultaneous conduction, allowing the switching sequence to be adjusted without relying solely on fixed timing margins.
+The integrated gate drivers provide separate controls for transistor turn-on and turn-off behaviour. This gives designers a means of adjusting switching transitions to balance electrical efficiency, electromagnetic interference, and the requirements of the connected motor-control circuit.
+ST specifies a propagation delay of approximately 20ns and delay matching of 1ns. The devices support switching frequencies up to 5MHz under their stated operating specifications, although this represents a hardware capability rather than a recommended operating frequency for every motor inverter.
+Practical pulse-width modulation frequencies depend on motor inductance, control bandwidth, switching losses, audible noise, electromagnetic compatibility, and thermal performance. Increasing frequency can improve aspects of current control or reduce the size of selected passive components, but it also increases the number of switching events during each operating period.
+Each switching event can dissipate energy as transistor voltage and current change. Consequently, a higher switching frequency does not necessarily produce a more efficient motor drive, even when the semiconductor devices are capable of rapid transitions.
+The GANSPIN1100 devices integrate optimised gate resistance, VCC and bootstrap capacitors, and associated circuitry required to operate the switching stage. A dynamic bootstrap switch is intended to maintain suitable high-side gate-drive conditions while preventing bootstrap capacitor overcharging.
+Additional protection functions include input interlocking, undervoltage and overvoltage lockout on the relevant supplies, and thermal shutdown. These functions address specified fault conditions within the integrated driver, but they do not replace application-level current limiting, supply protection, or the thermal supervision required by a complete motor-control system.
+Thermal management becomes especially important where substantial current passes through a compact semiconductor package. Conduction losses increase with the square of current for a given resistance, while switching losses contribute additional heat that must be transferred away from the active semiconductor junctions.
+The GANSPIN1102E provides a dedicated top-side-cooling arrangement, allowing heat to be conducted towards an appropriate thermal interface or cooling structure above the device. Its effectiveness depends on the package contact, surrounding mechanical design, and the thermal resistance of the completed assembly.
+All three devices use land grid array packages approximately 1.12mm high, with an operating junction temperature range from -40°C to 125°C. ST states that their pinout can support optimised layouts using two-layer PCBs, although high-current routing, electrical clearance, and electromagnetic interference must be assessed for each application.
+The devices extend ST's existing GANSPIN portfolio towards compact 100V motor-control applications. The company separately supplies higher-voltage integrated GaN stages for other power conversion requirements, reflecting the different voltage and power conditions encountered across the motor-drive market.
+Commercial availability is expected by the end of 2026, with indicative pricing starting at $1.65 for quantities of 1,000 pieces. The company has not identified a production customer or disclosed application-specific efficiency measurements for the new devices.
+ST will demonstrate the GANSPIN1102E driving robotic arm joints at electronica 2026 in Munich from 10 to 13 November. The demonstration will provide an example of the integration and cooling approach, while production equipment designs will still require validation of switching behaviour, current capacity, electromagnetic compatibility, and thermal reliability under their intended operating conditions.
+Stories for you
+Guerrilla RF proposes funding for semiconductor product development
+Guerrilla RF plans additional funding to support semiconductor product development. A preliminary public offering of 2.5 million common shares would fund research, commercial expansion and working capital. 
+NAND revenue growth outpaces shipment increases
+Global NAND flash revenue reached record levels during Q3 2026. Counterpoint Research estimates quarterly revenue rose 23% against 6% growth in bit shipments, with pricing and enterprise storage demand supporting the increase. 
+December 4, 2026
+SMART Modular introduces DRAM-less PCIe and SATA boot drives
+December 4, 2026
+SK Siltron secures $609m semiconductor polysilicon supply agreement
+December 4, 2026
+Europe faces further erosion of PCB manufacturing capacity
+December 4, 2026
+Hitachi and Fractilia automate semiconductor pattern metrology
+December 4, 2026
+Analog Devices connects AI tools with embedded engineering resources
+December 4, 2026
+Itera brings physical hardware into automated firmware testing
+December 4, 2026
+OMC invests £500,000 in fibre optic manufacturing
+
+===== https://blog.st.com/physical-ai-electronica-2026/
+(status 200)
+A robot is a chain of sensing, decision-making, and actuation that must close within milliseconds. 
+Physical
+AI is artificial intelligence built into machines that sense, decide, and act in the real world.
+ Unlike a model in a data center, a robot must perceive its surroundings, plan a movement, and execute it safely on a battery. At 
+electronica 2026
+ in Munich, our robotics area showed robots doing exactly that. Each demo was one link of the same chain, and together they answered one question: what does it take to build a robot that works? For the engineering background, read 
+our article on physical AI
+. 
+A humanoid at work
+The centerpiece was 
+a
+RoBee R20, a humanoid robot from 
+Oversonic Robotics
+ running a workflow inspired by semiconductor production. It moved between workstations, handled a circuit board, and operated a lever, a button, and a drawer, the controls found on any factory floor. Then the scenario introduced an unexpected condition. Leveraging cognitive intelligence, the robot recognized the issue, adapted its course of action, and resumed its task. 
+What made the difference was awareness, not speed. Cameras, torque sensors, collision sensors, and a lidar at the base kept the robot informed at every step. Unlike a traditional robot arm moving from A to B, it checked each time whether the cart was in place and where the lever was, and replanned its movement. If the cart was missing, it switched to another task. If a person stepped into its path, it moved around them. 
+Repeating a programmed sequence is automation. Adapting when something changes is autonomy.
+ Factories are designed for people, so a robot that can work in them without redesign, and cope when reality departs from the script, becomes useful on a production line. Oversonic sees it as filling a gap, not replacing people. Manufacturers often struggle to find people for these jobs, the Oversonic team said. Consider a clean room: workers wear protective clothing and repeat the same task for eight hours. 
+Our Robotics demo area at Electronica 2026
+Sense: seeing and following the world
+Every action starts with perception. Our robotic head identified an object and followed it with its gaze as it moved. A 
+stereo camera module from Leopard Imaging
+, built on two of our 5.1 MP 
+VB1940
+ image sensors, captured high-resolution images. Our 
+VL53L9CX
+ time-of-flight lidar, which measures distance by timing reflected light, added depth. A neural network on an 
+NVIDIA Jetson Orin™
+ module tracked the object, and two 
+STSPIN32G4
+ motor controllers moved the head. 
+Perception only becomes useful when it turns into a coordinated physical response
+, fast enough to keep the object in view. And its quality starts in the sensor. A stereo camera compares two images to calculate the depth of every point, so sharper, higher-resolution images produce better depth maps. Our 5.1 MP sensors offer both a global shutter, for blur-free capture of moving objects, and a rolling shutter with on-chip high dynamic range (HDR). They capture color, infrared, or both, which helps robots tell objects apart and recognize shapes and movement in low light. For robotics, the 
+VD1943
+ is the industrial version of the family. Resolution alone is not enough, though: vibration, motion, and heat make stereo cameras drift, so robots also need continuous calibration. 
+Decide: intelligence at the edge
+In the robotic hand demo, visitors showed a gesture to a camera, and the hand copied it. A 5 MP camera captured the visitor’s hand, and an 
+STM32N6
+ tracked each finger. What surprised many visitors is that the STM32N6 is a microcontroller (MCU), not a microprocessor. Hand-tracking models are usually too heavy for an MCU, but the STM32N6 runs them on its Neural-ART neural processing unit (NPU) at up to 30 frames per second. Inside the hand, two STM32 MCUs drive six motors, one per finger and two for the thumb. 
+When a machine responds to a person, latency is the difference between an interaction and a delay.
+ Processing on the device keeps the response immediate, and it matters even more as robots grow. Imagine a robot with several hands, all sending 30 images per second to one central unit: processing locally means less data to move, less energy, and a faster response. It also helps security and safety. Data that never leaves the hand cannot be intercepted, and a touch sensor that stops a finger keeps working even if the central computer fails. 
+Act: precise, efficient movement
+Intelligence is only as good as the movement it produces. Our joints demo compared two ways to drive a humanoid joint, controlled by 
+STM32G5
+ and STM32H7 MCUs. One uses the silicon-based 
+STSPIN9P
+, a well-established solution that integrates the power stage, gate driver, and supplies. The other uses our new 
+GANSPIN1102
+, based on gallium nitride (GaN), a semiconductor that switches faster and with lower losses than silicon. 
+Space is the new constraint in robot design.
+ An industrial arm has room to spare. A humanoid must fit into spaces built for people, while its power needs keep growing. Higher-voltage batteries reduce current, but they make it harder to fit the motor driver inside the joint. 
+The GANSPIN1102 and 
+GANSPIN1105
+ are designed for that challenge. They are our first GaN motor drivers rated for 100 V, so they run from typically a 48 V batteries used in robots. Each packs two GaN transistors into a 6.5 x 5 mm package and needs no active cooling. The GANSPIN1102 handles up to 60 A and the GANSPIN1105 up to 30 A. Low losses mean less heat, adjustable switching speed limits electromagnetic interference, and built-in protection cuts external parts. A top-cooled 
+GANSPIN1102E
+ suits joints with metal housings, and an optimized pinout performs well even on a two-layer board. 
+Energy-efficient actuation, joint by joint, helps decide how long a robot works between charges.
+ In the demo, the GaN drive reached 99.1% efficiency, and with dozens of joints in a humanoid, every fraction of a percent adds up. Silicon remains cheaper today and can reach even lower losses when there is room for it. The choice depends on the robot, and we offer both. 
+The whole system
+Two exhibits took the same building blocks beyond humanoids. 
+STARtrace1
+, an autonomous mobile robot platform developed with Arrow and eInfochips, combines STM32 control, our sensors and motor drivers, and NVIDIA processing, an example of 
+our collaboration on physical AI
+. 
+BionIT
+, a medical robotic hand, showed how the sensing that gives robots touch can also serve healthcare. 
+What it takes to scale
+Moving robots from pilots to production depends on cost, software maturity, safety standards, data security, and human acceptance. Safety already shapes design: the RoBee at our booth moved on wheels, which, according to Oversonic, is what allows a humanoid to be certified for European factory floors today, while 
+standards for bipedal robots are still maturing
+. 
+No single component solves these challenges. What matters is how reliably a robot closes the loop between sensing, deciding, and acting, millions of times a day, in places built for people. For more on how robots are changing the factory, read 
+why factories are now built around people
+, and for the rest of our booth, see our electronica 2026 overview. 
+Learn more
+•  
+Humanoid robots: automation built from the sensors up
+•  
+Physical AI: sensors, robotics platforms, and collaboration
+•  
+STM32N6: our NPU in the most powerful STM32
+•  
+Accelerating physical AI development with NVIDIA
