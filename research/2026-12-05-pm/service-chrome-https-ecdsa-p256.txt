@@ -1,0 +1,212 @@
+===== https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/
+(status 200)
+Text
+        settings
+Story text
+Size
+Small
+Standard
+Large
+Width
+*
+Standard
+Wide
+Links
+Standard
+Orange
+* Subscribers only
+Learn more
+            Minimize to nav
+Google is preparing to shake up online security. The company has 
+announced
+ that its dominant Chrome browser will stop trusting Certification Authority (CA) keys using the popular ECDSA P-256 on March 15, 2027. Any site still using HTTPS certificate chains that include P-256 CA after the cutoff will produce a full-page warning in Chrome to inform users of the risks. The actual risks are still murky, though.
+Google advises certification authorities using the P-256 standard to immediately begin work on issuing new keys. The company recommends moving to one that is compliant with the Commercial National Security Algorithm Suite (CNSA) 1.0 system. This will be a significant undertaking—it is estimated that 27.5 percent of new TLS certificates issued in November 2026 were directly signed by issuing CAs using P-256 keys. Google notes that it has contacted all issuers that rely on P-256 to ensure they are aware of the changes.
+Separately, Google is strongly urging website operators to move their own server keys away from ECDSA P-256. The company also suggests using a hybrid ML-KEM key agreement setup, which will protect the site’s traffic from future attacks. As for the future of certificate chains, Google is still moving toward Merkle Tree Certificates (MTCs). It announced support for this more secure “tree head” model of trust 
+in February
+.
+A brave new web
+Web certificates are vital to the modern Internet, ensuring secure connections to websites with verifiable identities. This warning comes as US federal agencies have publicly pushed for a 
+quick transition to post-quantum cryptography
+. Security experts have long said that advanced quantum computers would one day break the types of encryption that make the web work. Quantum computing isn’t there yet, by all accounts, but there is rampant speculation that AI labs may have discovered methods to bypass classical cryptography.
+Security expert Bruce Schneier 
+wrote on his blog
+ yesterday that a reliable source has told him that P-256 is broken. That can mean a lot of things, though. There probably isn’t a complete exploit waiting in the wings to impersonate websites, but the technology may be aging more rapidly than expected. That could mean a serious attack on P-256 is right around the corner, making the move to more robust forms of encryption for certificates a necessity.
+If P-256 were truly broken, a large portion of the web’s encrypted traffic could be vulnerable. An attacker could generate private P-256 keys from public keys, allowing them to impersonate a website and run invisible man-in-the-middle attacks to steal data.
+Certificate authorities have just over three months to issue new keys, after which website operators will have to update their certificates. It’s likely that many won’t be updated in time (or at all), and you may see the warning page as you browse the web. For most sites, you’ll be able to click through the warning. However, if a site uses HTTP Strict Transport Security and for some reason doesn’t update its certificates, it would not be accessible via Chrome at all after the cutoff.
+                  Ryan Whitwam
+Senior Technology Reporter
+                  Ryan Whitwam
+Senior Technology Reporter
+      Ryan Whitwam is a senior technology reporter at Ars Technica, covering the ways Google, AI, and mobile technology continue to change the world. Over his 20-year career, he's written for Android Police, ExtremeTech, Wirecutter, NY Times, and more. He has reviewed more phones than most people will ever own. You can 
+follow him on Bluesky
+, where you will see photos of his dozens of mechanical keyboards.
+    49 Comments
+
+===== https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/
+(status 200)
+Google Chrome to block ECDSA P-256 CA certs amid cryptography warnings
+                            By 
+Lawrence Abrams
+December 4, 2026
+01:09 PM
+1
+Google has announced that Chrome will stop trusting digital certificates issued by certificate authorities using ECDSA P-256 keys in March 2027, as the company accelerates its transition to post-quantum cryptography.
+The announcement comes amid growing concerns over an undisclosed cryptographic discovery that artificial intelligence companies reported to the U.S. government.
+In an 
+announcement published Thursday
+, Google says it plans to stop trusting certificate authority (CA) keys using ECDSA P-256, also known as secp256r1, starting March 15, 2027.
+P-256 is a widely used form of elliptic curve cryptography (ECC), which helps secure communications and verify digital signatures using smaller cryptographic keys than traditional methods like RSA.
+When visiting a website over HTTPS, browsers use digital certificates to verify the website's identity before establishing an encrypted connection.
+These certificates are digitally signed by trusted organizations known as certificate authorities, allowing browsers to verify their authenticity.
+If an attacker can break the cryptography protecting a certificate authority's private key, they could create certificates that impersonate legitimate websites.
+BleepingComputer's analysis found that numerous prominent websites currently use certificate chains containing P-256 CA keys, including Google, Cloudflare, OpenAI, ChatGPT, xAI, Grok, Anthropic's API, and the FBI.
+The FBI's website uses a P-256 intermediate CA certificate
+Source: BleepingComputer
+Google says it has already contacted certificate authorities using the affected keys and advises website operators to work with their certificate authority or hosting provider to obtain replacement certificates before the March deadline.
+After that date, Chrome will display a full-page security warning to users who visit websites using impacted certificate chains.
+While Google's restrictions specifically target CA keys, the company is also strongly encouraging website operators to replace their own ECDSA P-256 server keys and adopt hybrid ML-KEM key agreement to protect HTTPS traffic against emerging threats.
+Google is also working with certificate authorities to introduce support for Merkle Tree Certificates (MTCs) early next year, enabling websites to authenticate themselves using post-quantum cryptography.
+This announcement comes after a warning issued Wednesday by the 
+U.S. National Security Agency (NSA)
+, urging operators of national security systems to accelerate their migration to post-quantum cryptography.
+The NSA said AI companies had disclosed recent discoveries affecting the security of cryptographic systems currently in use, but did not identify the affected algorithms or provide details.
+While the NSA encourages organizations to speed up their migration to post-quantum cryptography, a joint statement by ONCD, NSA, and CISA published the same day sought to reassure organizations about the security of existing cryptographic systems.
+"Our current assessment, in consultation with these technology companies, is that recent SI advances do not present an immediate and widespread threat to that cryptography," the 
+joint statement reads
+.
+"However, with the rapid evolution of SI and the tremendous capabilities being developed, it is incumbent upon industry and the government to work together to expeditiously upgrade our digital infrastructure and cybersecurity capabilities, with the interests of the American people front of mind."
+Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, Oracle, and SpaceX also issued a joint statement on Wednesday.
+In an X post, Cloudflare CEO Matthew Prince also said the company had been briefed on a discovery and urged organizations to take the warnings seriously.
+"Do not ignore this. Do not underestimate it. Yes, we were briefed on something. Yes, it’s a big deal. No, we can’t give you all the details yet. But it is urgent to move encrypted systems to post-quantum (maybe more appropriately called post-AI) standards," 
+reads Prince's post
+.
+On Thursday, the UK's National Cyber Security Centre (NCSC) also confirmed that a recent discovery affects cryptographic algorithms currently in use and is separate from Anthropic's 
+recently published research
+ into a theoretical quantum attack on next-generation cryptography.
+As 
+reported by The Record
+, NCSC Chief Technology Officer Ollie Whitehouse said the agency learned of the discovery from its U.S. counterpart through classified channels.
+However, Whitehouse declined to identify the affected algorithms and said there was no immediate threat, and that exploitation of the discovery is expected to remain within the domain of national security rather than cybercriminals.
+It is currently unclear whether Google's decision to distrust ECDSA P-256 CA keys is related to the undisclosed cryptographic discovery.
+BleepingComputer contacted Google with additional questions about this change and will update the article if we hear back.
+Update 12/4/26 06:39 PM ET: 
+In an update to a 
+blog post discussing the NSA's warning
+, cryptographer Bruce Schneier said a reliable source had informed him that ECC P-256 had been broken.
+However, Schneier cautioned that cryptographers have a different definition of what constitutes a broken cryptographic algorithm and that he does not know the technical details of the discovery.
+It is currently unclear whether Google's decision to distrust ECDSA P-256 CA keys is related to the undisclosed cryptographic discovery.
+3,000 AI builds later, ask us anything
+On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.
+Bring your questions and get candid insights!
+Register and ask your question
+Related Articles:
+Hackers hijack Google domains after breaching ccTLD registries
+Google patches eighth Chrome zero-day exploited in attacks this year
+Mozilla, Google, Apple block compromised eMudhra CA certificates
+Google Chrome adds Gemini-powered scam detection, warns users of ClickFix attacks
+Google upgrades Android security and scam protection features
+
+===== https://www.androidauthority.com/google-chrome-block-websites-warning-march-2027-3742972/
+(status 200)
+Affiliate links on Android Authority may earn us a commission. 
+Learn more.
+General technology
+Chrome will start showing a full-page warning for some websites in March, and here’s why
+Website operators will need to move fast to ensure they're not blocked in Chrome.
+Hadlee Simons
+•
+Dec 4, 2026
+ — 6:14 AM ET
+•
+•
+Edgar Cervantes / Android Authority
+Add Android Authority on Google: 
+Add to favorites
+Google Discover
+Get more 
+Android Authority
+ in Google
+Add to favorites
+Add to favorites
+See more Android Authority in Google
+TL;DR
+Google has announced that Chrome will stop trusting website certificates chained to a so-called “P-256” key.
+The company will issue a full-page warning screen for websites still using these certificates from March 15.
+This comes shortly after the US government sounded the alarm on a threat to digital security systems.
+Google turned on 
+HTTPS by default
+ in Chrome earlier this year in the name of improved security. Now, the company has announced that it will start blocking some websites with a full-page warning next year if they don’t update a key security measure.
+Google has announced in a 
+blog post
+ that Chrome will stop trusting Certification Authority (CA) keys using ECDSA P-256 from March 15, 2027. CAs issue “signed” certificates to websites, which effectively serve as verification cards. However, Google is essentially saying that it no longer trusts one method of signing them.
+The company elaborated on what websites need to do and how it will deal with sites that don’t make the switch:
+Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome. The new certificate must be issued by a CA that does not use an ECDSA P-256 key, ideally one that is 
+CNSA 1.0 compliant
+. After that date, Chrome will display a full-page interstitial to users visiting sites using TLS certificates that chain to an ECDSA P-256 CA.
+“We’ve communicated with all CAs using impacted keys,” the company continued. “Website operators can check if any certificate in their chain has an ECDSA P-256 CA key. If so, they should work with their CA or hosting provider to acquire and install a replacement certificate before March 15, 2027.”
+The company adds that post-quantum certification will require authentication via so-called Merkle Tree Certificates (MTC). It reiterated that Chrome will support MTCs and that it’s working with certificate authorities to make them available “very early next year.” It adds that many other browsers have also announced support for these new certificates.
+This news also comes just a day after the US government sounded the alarm on a 
+threat to internet security systems
+. AI companies, including Google, also urged organizations to move to post-quantum security standards.
+In any event, we’ve asked Google about the number of affected websites globally as well as whether any of its own websites currently use certificates chained to a P-256 certification authority. We’ve also asked the company whether this announcement is related to the US government’s disclosure earlier this week. We’ll update our article accordingly when Google issues a response.
+News
+Browsers
+Cybersecurity
+Google
+Google Chrome
+Enjoyed this? Get more 
+Android Authority
+ in Google
+Add to favorites
+Google favorites
+Make Android Authority a favorite on Google
+See more Android Authority in Google Search and Discover.
+Add to favorites
++
+Conversation
+Read what readers said or add your take.
+Open conversation
+
+===== https://thehackernews.com/2026/12/google-chrome-to-distrust-p-256-ca-keys.html
+(status 200)
+11 Real Stories: How Identity Exposure Unlocks Active Attack Paths
+Map cross-domain privilege escalation to sever breach routes at key choke points.
+
+===== https://blog.google/security/keeping-https-connections-safe-in-chrome/
+(status 200)
+Chrome
+Keeping HTTPS Connections Safe in Chrome
+Dec 03, 2026
+|
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+Chrome Security Team
+                  Share
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+Chrome has been making substantial progress towards advancing 
+PQC
+ across the web for over a 
+decade
+, and is working to shift the ecosystem at a further accelerated pace to reflect increased urgency.
+As of March 15, 2027, Chrome intends to stop trusting Certification Authority (CA) keys using ECDSA P-256 (secp256r1). Websites whose certificates chain to a P-256 CA will need a new certificate to stay trusted by default in Chrome. The new certificate must be issued by a CA that does not use an ECDSA P-256 key, ideally one that is 
+CNSA 1.0 compliant
+. After that date, Chrome will display a full-page interstitial to users visiting sites using TLS certificates that chain to an ECDSA P-256 CA.
+We’ve communicated with all CAs using impacted keys. Website operators can check if any certificate in their chain has an ECDSA P-256 CA key. If so, they should work with their CA or hosting provider to acquire and install a replacement certificate before March 15, 2027. We strongly encourage website operators to migrate their own server's keys away from ECDSA P-256, and to adopt 
+hybrid ML-KEM key agreement
+ (X25519MLKEM768) to ensure your website's traffic is secure from emerging attacks.
+Full migration to PQC for the web will require support for post-quantum authentication via 
+Merkle Tree Certificates (MTCs)
+. As 
+previously announced
+, Chrome will support MTCs and is working with CAs to ensure availability very early next year, and interop testing is already 
+underway
+. Most other major browsers have also announced support for MTCs.
+This plan reflects Chrome's commitment to keep users safe by default.
+Posted in:
