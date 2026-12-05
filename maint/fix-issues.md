@@ -1,7 +1,5 @@
-RESULT: FIXED=0 PARTIAL=2 HOLD=1 KEEP=1 NONE=0 COMMIT=bda77a1
-#54 保留のまま：Colabを借りられない同じ事例が増えたため、保留のまま
-#92 一部直した（残りは保留）：日付の読みの誤検出を直し、事実確認の言い換えの扱いを明記
-#93 一部直した（残りは保留）：事実確認と読み上げの順番を明記し、画面の確認手順を補足
-#94 保留：記事を取れない原因と、担当の重複を防ぐ方法は引き続き確認が必要
-実行：https://github.com/pasta0725/my-yukan/actions/runs/47440745869
-run_id: 47440745869
+RESULT: FIXED=0 PARTIAL=1 HOLD=1 KEEP=0 NONE=0 COMMIT=ce268fc
+#95 一部直した（残りは保留）：公開時刻が分かる期間外の候補を除外。取得先の問題は保留
+#96 保留：画像選びの途中結果を残すには自動実行の設定変更が必要
+実行：https://github.com/pasta0725/my-yukan/actions/runs/47500579646
+run_id: 47500579646
