@@ -1,0 +1,330 @@
+===== https://www.theverge.com/tech/1050110/what-is-a-video-world-labs-atlas-higgsfield-seedance-the-reids-gaussian-splat
+(status 200)
+Tech
+AI
+Report
+AI video can now reframe reality, making it harder than ever to tell what’s real
+When creators can blend real and imaginary video, how much can you trust what you see?﻿
+by
+Bo Moore
+Dec 4, 2026, 12:00 PM UTC
+Link
+Share
+Gift
+Bo Moore, the author of this story, accurately depicted in his living room — from a camera angle where no real camera exists.
+|  Image by Bo Moore / The Verge
+AI-generated video isn’t real. But how would you feel about a video that started with real footage, showed you real people, but also presented them from fake camera angles?
+In 2026, that’s not a hypothetical idea. The latest video tools can use actual footage shot in the real world to anchor the video they create, resulting in something neither entirely real nor entirely AI fake. One guy with an iPhone can now shoot selfie video from a tripod, toss it into an AI video platform, then generate multiple camera angles and even aerial shots without ever moving a camera.
+For better and for worse, these videos feel a lot more real than something generated from a text prompt alone.
+With more than one phone, new tools can even appear to slow down time, like those famous bullet-dodging, jump-kicking scenes in 
+The Matrix
+ that 
+originally required 120 cameras to film
+. Ever filmed a slow-motion video of some cool, complex movement, like a domino tower falling or a watermelon exploding on the sidewalk? Imagine being able to pause the action and control a fly-through camera filming close up, underneath, to the side, or rotating 360 degrees around, before picking up the action again.
+Is this reality if it captures the moment the way it happened and generative AI was only used to fill in what a single camera couldn’t quite see? The obvious answer is no; it’s no more real than the advanced visual effects that have been part of “Hollywood magic” for decades. But after noodling around with one such reframing technique and investigating two more, I think the nature of these creations is more complicated than that.
+There’s a large opportunity for tech companies to get people hooked on seemingly “magical’ video editing features as these tools become more accessible. AMD just spent $8.2 billion on World Labs, one of the companies behind some of these new tools, and it’s not hard to imagine a future where not-quite-real video floods the internet. If it does, the real faces and real details will make it even harder to tell the difference.
+Soon, the question might not be “is this video real,” but rather “how much was real?” And the answer may depend as much on which tool a creator used as their artistic vision. Some techniques don’t necessarily require gen AI to fill in the gaps.
+A new view, just outside the frame
+The camera opens on a man eating ramen in a Japanese izakaya. It cuts from shot to shot fast: up close with the steaming noodles dangling from his chopsticks, a wide shot from behind the ramen bar, a side shot of the man sitting next to him, then one from behind showing chefs working the kitchen. The video ends with a tight shot looking up from the steaming bowl, almost as if the camera was barely submerged in the broth.
+Only one of these camera angles is real, 
+the AI influencer claims
+. “This was all made from one front-on video. I gave Seedance a single prompt and it created all these other angles.”
+Higgsfield is an entire AI video production platform that contains multiple AI models, including Seedance, and in my early tests, it really can produce a true-to-life result if you provide enough reality up front. Like most generative-AI tools, Higgsfield is controlled with a text prompt where you describe what you’d like the system to generate, but it’s layered with additional controls and input options: You can provide anything from a crude stick-figure drawing to photographs or a short video.
+Here’s the actual camera angle Bo started with.
+Image by Bo Moore / The Verge
+I started with a single video clip shot on my phone and asked the AI editor to refilm the footage from a new angle back and to the right. The first few tries felt very AI. They re-created my hand movements and speech just fine, but any gaps it filled had all the hallmarks of gen AI, like garbled text on the books and posters behind me.
+Ah yes, “Il Rafma Taro,” the long-lost Star Wars film featuring an invisible man.
+Image by Bo Moore / The Verge
+It’s not just small details; Higgsfield has to hallucinate anything it can’t see. Pay close enough attention in the ramen shop video above, and you’ll notice a third customer who only appears in one shot. You might also notice that the kitchen is off to the side of the bar in one angle, and directly behind the bar in another. While the ramen video claims all these angles came from a single prompt, they don’t seem to be consistent with each other.
+Images: 
+Eli Coleman
+If you add another pinch of reality, it won’t need to hallucinate as much: Once I added an additional photo of my living room from a different angle, I was impressed by the model’s ability to reframe my original footage into a “new” scene with mostly accurate background details, even if some fine print still appears garbled if you zoom in and check. I think it could fool people who know me, even if they’ve been to my apartment.
+Bo’s actual reference photo.
+Photo by Bo Moore / The Verge
+The AI camera angle, grounded on Bo’s reference photo.
+Image by Bo Moore / The Verge
+Ultimately, no matter how much reality I fed in as a reference, I still had to press a “Generate” button to create each new camera angle, at which point an AI model took its best guess at what I wanted. Some choices were still wrong, like having me walk in from another room when I was actually standing still, or placing me at an entire desk that doesn’t exist.
+This desk doesn’t exist.
+Photo by Bo Moore / The Verge
+While the final product looked mostly real, it wasn’t, and AI could have manipulated it in all sorts of other ways — it could have just as easily had my digital marionette perform a different set of actions, say something else, or do so in an entirely different setting.
+More cameras, more reality
+What if you had more cameras, and thus fewer gaps to fill? Weeks before AMD bought World Labs, the AI firm announced Atlas, a “next-generation omni model” capable of a variety of “spatial intelligence” tasks. One of them freezes video to create bullet-time-like shots, with a significantly simpler camera setup than the Wachowskis.
+One of World Labs’ example videos starts with a wide shot of a man holding a jar full of a liquid that appears to be strawberry lemonade. As he takes a lunging step forward, forcefully tossing the liquid from the jar in slow motion, the video freezes completely. The camera rotates around and under the gushing arc of liquid and strawberries frozen in midair, flying around the action as if it were strapped to the back of a tiny drone.
+This is the kind of shot that would once have required a complex, precisely calibrated, and undoubtedly expensive multi-camera array. Here, it took four iPhones. (You can see each of them as the camera rotates around the flying liquid.)
+Atlas builds 3D scenes through still images. Starting with a single picture, it can generate views outside what you see in the actual frame, similar to how 
+outpainting
+ works. But Atlas can also estimate the 
+depth
+ of objects in a still 2D photo, imagining how far away they’d be from the camera in 3D, and store it as a “depth map.”
+World Labs’ documentation
+ illustrates how it estimates 3D depth from a 2D image.
+Image: World Labs
+If there’s overlap between reference images, Atlas can use their common geometry and depth information to match and stitch things together, sort of like how a panoramic photo can be built from a handful of smaller photos. But if there are gaps between the reference views, Atlas extrapolates, imagining a “plausible way to fill in the gaps by drawing from its rich world knowledge.” By positioning four iPhones in a circle, each capturing an overlapping angle of the same subject, Atlas can conjure up any additional camera angle between them.
+Many modern video games are using a similar technique to reduce how much “reality” they need to show you convincing motion. Nvidia’s DLSS and AMD’s FSR, among others, can use AI to estimate and generate new frames in between existing ones, making a game seem like it’s running more smoothly than it actually is.
+The difference is that Atlas is capable of extrapolating between significantly larger gaps — entirely different camera angles — instead of the minuscule differences between video game graphics flying at your eyeballs at 60-plus frames per second.
+But while Atlas can 
+create
+ videos, it doesn’t appear that it can “reframe” an entire existing video like Seedance and Higgsfield. 
+The company’s documentation
+ shows that you can freeze a moment in time by uploading still images from each camera, not video, exporting one image from each camera at that synchronized instant. The result is a video that starts with the original footage from one camera up to the chosen moment, pauses the action while the camera flies along your chosen path, then resumes the second camera’s feed.
+World Labs also warns that human faces, articulated subjects, and fine details may change in generated views. The complex shapes of the liquid frozen in midair, or 
+a toppling domino tower
+, look impressively photorealistic as the camera zooms around them. But under close inspection you can notice small errors, such as the item in question shifting slightly as the camera moves or small details appearing garbled. See any problems with these dominoes?
+From 
+another World Labs’ example
+.
+Like with the Higgsfield reframing, these frozen moments give away the trick. But I find myself much more forgiving of this sort of reframing. It’s higher fidelity, and by beginning and ending with truly real video, World Labs keeps the illusion rooted in reality.
+Reality goes splat
+If generative AI is one end of the spectrum when it comes to filling gaps, the other end is volumetric video capture: a complete recording of a three-dimensional space. At a recent Apple event, filmmaker duo Will and Ed Reid, known collectively as The Reids, showed off a new technique for shooting and processing volumetric video.
+A dancer performs a complex series of moves, spinning in place as her hair and clothes flutter with the movement. The camera zooms in and out, adjusting its angle as she moves, while the action speeds up or slows to a crawl. It reminds me of the famous 
+red carpet Glambot camera
+, where a robot arm rapidly moves a camera while recording at ultra high speed for buttery-smooth motion. But instead of a single predefined camera path, The Reids can adjust their camera angle after they shoot, however many times they want.
+The Reids’ workflow, which they developed alongside 3D photographer Harry Nelder and VFX artist Charlie Kemp, uses a rig of nine iPhones that they call “Medusa” to capture a scene from a variety of overlapping angles, then reconstructs the footage in software to produce a “4D” Gaussian splat.
+Gaussian splatting
+ is the technique of reconstructing a 3D scene from a small set of images or videos. Unlike photogrammetry, which renders a scene as a 3D mesh, Gaussian splatting renders as hundreds of thousands of tiny blobs, or “splats,” that each have parameters like position, color, and opacity.
+“We’ve described them internally as a sort of digital pointillism,” Will Reid tells me. “When Georges Seurat was painting, it would be thousands and thousands of tiny dots of paint on a canvas that, when you look at them up close, it looks like dots: pointillism. But when you take a step back and look at it as a wide shot, you see a whole scene, 
+like people by a river
+. Gaussian splatting is kind of the cutting-edge digital version of that. It’s a re-representation of a photographically captured scene as millions and millions of tiny data points and color and blur values that when looked at from a wide shot represent a photo-real image.”
+The Reids’ workflow builds on this idea, but incorporates a fourth dimension: time. By capturing a scene via overlapping camera feeds, all of which are precisely synchronized together 
+with genlock
+, they are able to also give each splat a value for velocity. Everything from the cameras is taken into DaVinci Resolve, exported as image sequences, then fed into a custom piece of software they call “Atlas” — not to be confused with World Labs’ Atlas — that converts each frame to a point cloud and uses machine learning to stitch them all together.
+The result, like other advanced Gaussian splats, is like a photorealistic video game world where you can freely change your perspective as you see fit — so long as you stay within the roughly 120-degree field of view captured by the original nine cameras.
+“If the images don’t overlap, we don’t know what’s in between them,” says Reid. “It’s not generating or filling in the gaps.” In other words, while their custom software uses machine learning in the 3D reconstruction, there’s no generative AI involved. “We’re still limited by the hardware like you would be with any other camera. But if they’re all pointing at the same scene, it gives us that 120-degree viewpoint,” he says.
+The Reids’ workflow is certainly a lot more input data than the generative AI approach — nine cameras shooting at 60 frames per second comes out to 5,400 frames for a 10-second clip — but the result is also the most true to life. And while their Medusa rig is more complex than a handful of phone cameras on simple tripods, it’s significantly more compact, portable, and accessible than something like the Glambot’s huge robot arm or the 120-camera bullet-time rigs of old.
+The Reids have already put their rig and software to use shooting a 
+commercial for Nike
+; they imagine a future where multiple Medusas could shoot a live performance like a concert or sporting event, then build that footage into a 3D scene you could navigate in VR.
+Seeing is not believing
+It’s one thing to go into a cinema and understand that Keanu Reeves can’t actually dodge bullets. But when AI-generated videos that look real (because they incorporate real footage) are both easily produced and widely distributed, it gets a lot harder to trust what you see coming across your feed. As AI models grow more capable of mimicking reality, the easier it will be for AI video to fly under the radar, fake reality, and empower propagandists.
+Not every AI reframing will be used nefariously. Some methods, like The Reids’ workflow, don’t use generative AI at all. These techniques could democratize advanced, cinematic filmmaking — or at least make such videos less objectionable to those who just don’t like the ick feeling elicited by obvious AI slop.
+Still, I think some of these companies are going to be more than happy to let you do the digital marionette thing. The crux is whether or not you trust the person pulling the 
+strings.
+Follow topics and authors
+ from this story to see more like this in your personalized homepage feed and to receive email updates.
+Bo Moore
+AI
+Report
+Tech
+Most Popular
+Most Popular
+The Kindle is finally a great gadget
+Silicon Valley, is this your king?
+AI video can now reframe reality, making it harder than ever to tell what’s real
+Sony is offering preorders for refurbished PS5s — this is where we’re at
+Chamberlain is giving itself a permanent license to your data and may use it to train AI
+Advertiser Content From
+This is the title for the native ad
+
+===== https://econotimes.com/Synthetic-Video-Extends-Scenes-Into-Unfilmed-Angles-1783335
+(status 200)
+Four smartphones surround a suspended water droplet during a camera demonstration in San Francisco. (AI-generated image / EconoTimes)
+Higgsfield and World Labs are using generative video systems to extend real footage beyond recorded camera angles, blending captured scenes with synthetic details that may not match reality.
+Higgsfield’s platform includes Seedance and can turn a single smartphone recording into a view from a different position. Photos, additional video and drawings can also be supplied as references, giving the system more information about the people and spaces shown.
+That added context does not ensure that the resulting imagery matches the scene. Areas outside the camera’s original view may contain garbled lettering, altered room layouts or inconsistent faces. The system may also generate movements that never happened or place objects in the scene that were not there.
+World Labs is using a multi-camera approach with Atlas. The system takes still images captured from different positions, builds a three-dimensional representation and renders viewpoints between the supplied angles.
+In a demonstration, World Labs arranged four iPhones around a droplet suspended in midair and produced a rotating, bullet-time-style sequence. The effect generated camera movement that traditionally required a complex setup of synchronized cameras.
+Atlas infers depth from two-dimensional images and links the reference views through shared geometry. Where the reference images leave gaps, Atlas generates a plausible continuation that was not actually recorded.
+The approach differs from video generated entirely from a text prompt because real people and locations anchor part of the sequence. The result can blur the distinction between genuine footage and generated imagery.
+AI Revolution Series
+AI video
+Atlas
+World Labs
+Higgsfield
+Seedance
+
+===== https://www.neoteo.com/en/ai-video-viewpoint-change-where-new-angles-come-from
+(status 200)
+Key points
+01
+A generated camera angle is an interpretation, not necessarily footage recorded from that position.
+02
+Higgsfield and Seedance can create new views from video and prompts; an added reference photo improved some details in Bo Moore’s test, but errors remained.
+03
+World Labs Atlas builds spatial views from still images and may extrapolate across gaps between them.
+04
+The Reids’ Medusa reconstructs overlapping footage from nine synchronized iPhones and leaves uncovered gaps unknown.
+AI video viewpoint change can produce generated, image-based or reconstructed angles. See how Seedance, Atlas and Medusa handle unseen scene areas.
+An AI-created camera angle can be a generated interpretation, an image-based extrapolation, or a reconstruction from overlapping camera footage. A view beyond the original frame is not automatically footage recorded from that position: the three approaches use different information to create it.
+The comparison below follows the inputs and treatment of unseen areas described in 
+Bo Moore’s comparison for The Verge
+.
+Approach
+Inputs and process
+How it handles unseen areas
+Reported constraint
+Higgsfield / Seedance
+Video, prompts and optional image references
+Generates an interpretation that may add details outside the original view
+In Bo Moore’s test, text and other scene details were sometimes wrong.
+World Labs Atlas
+Still images, estimated depth and overlapping references
+Can extrapolate across gaps between images
+Faces, articulated subjects and fine details may change.
+The Reids’ Medusa
+Nine synchronized iPhones capture overlapping views for reconstruction
+Reconstructs captured coverage; gaps without overlap remain unknown
+The reported camera field is approximately 120 degrees.
+Prompt-led angles can add details that were never filmed
+Rourke’s English-language screencast shows timecoded prompts, Seedance 2.5 generation through Higgsfield, and editing.
+Higgsfield and Seedance use prompts with video, and users can add image references. That makes this approach suited to creating a different-looking angle from an existing clip, but the new view is an interpretation rather than a record of what a camera saw.
+In his reported test, Bo Moore found garbled background text. An additional living-room photo improved some background details, but errors remained: the generated scene included an invented desk and incorrect movement. Those results describe his test, not every clip or generation.
+A creator workflow also illustrates the work involved after the first prompt. Rourke demonstrates Claude-assisted, timecoded prompts, generation with Higgsfield and Seedance 2.5, and editing; the tutorial notes that retries may be needed. For a multi-angle edit, planning the shots and reviewing the generated motion remain part of the job.
+One creator, Kingsley Ken, says Seedance does not retain memory between generations and describes writing a camera plan to keep direction consistent across shots. That is his account, rather than product documentation; a 
+camera-plan post by Kingsley Ken
+ describes the tactic.
+World Labs Atlas builds spatial views from images
+World Labs Atlas starts from still images, estimated depth and overlapping references. The Verge’s account describes a video example using synchronized camera stills from one moment: action pauses during a generated camera move, then resumes from another camera feed. The move creates a spatial view, but the described sequence is not a continuous reshoot of the full video.
+Atlas may extrapolate across gaps between its image references. That can create a view where no reference directly supplies the scene information, and faces, articulated subjects or fine details may change.
+Medusa reconstructs overlapping camera coverage
+The Reids’ Medusa uses nine synchronized iPhones to capture overlapping views, which are reconstructed as a time-varying Gaussian splat. Gaussian splatting represents a scene with many small elements that carry properties such as position, color and opacity; the time-varying reconstruction also represents time and velocity. The reported camera field is about 120 degrees.
+Medusa reconstructs what its cameras captured. In areas where their images do not overlap, the workflow leaves the intervening scene unknown rather than generating content to fill it. The Reids’ custom software called Atlas is separate from World Labs Atlas.
+Choose based on what your footage needs
+Start with one existing clip and create a new angle:
+ Higgsfield and Seedance offer the prompt-led route. Treat added scene details as generated, and inspect them against the original footage.
+Build a spatial view from still images:
+ World Labs Atlas uses image references and can extrapolate across gaps.
+Reconstruct multiple recorded viewpoints:
+ Medusa depends on overlapping multi-camera capture; its coverage follows what those cameras recorded.
+The practical distinction is the source of the scene detail: a model-generated interpretation, an extrapolation from images, or overlapping camera footage.
+Other Languages
+Read this article in another available language.
+Português
+Polski
+Nederlands
+Italiano
+Français
+Deutsch
+Español
+NeoTeo
+Read next
+View all →
+Anthropic IPO: dates, share sales and proceeds
+Anthropic’s IPO began trading Nov. 19 and closed Nov. 20, 2026. The $83 Class A offering and separate Class N placement…
+Dec 4, 2026
+Anthropic author settlement checks: who qualifies and how shares are split
+The first checks were reported in November 2026. See who qualifies for Anthropic’s settlement and how the court plan div…
+Dec 4, 2026
+Balsio announces WhatsApp group chats for EEA users
+Balsio announced mixed WhatsApp group chats for EEA users, capped at 20 people. The United States is outside the stated…
+Dec 4, 2026
+NeoTeo
+Related Posts
+Leaker’s iPhone 18 production claim cites memory prices
+Dec 4, 2026
+TSMC’s Arizona Phase 5 groundbreaking was scheduled for Dec. 4
+Dec 4, 2026
+CellGemma may help prioritize experiments, but predictions need lab validation
+Dec 4, 2026
+Understanding AI Detection: How a Tester AI Can Help Evaluate Digital Content
+Dec 4, 2026
+Google’s reported EEA plan would make CSSs compete for whole Shopping ad carousels
+Dec 4, 2026
+Tesla Cybertruck future: Musk makes no long-term production pledge
+Dec 4, 2026
+
+===== https://cut.pro/en/blog/world-models-3d-world-labs-atlas-ai-video-2026
+(status 200)
+3D world models: AI video can now invent the camera angle you never shot
+3D world models, like World Labs' Atlas, build a three-dimensional scene from a few photos and generate images from points of view that no camera recorded. 
+The Verge's report
+ from this Friday (December 4) shows the practical effect: bullet time, that spin around a frozen moment, now takes four iPhones, and Higgsfield can already redo a phone video from another angle.
+My take: for anyone posting short-form video, the camera is turning into a post-production step. That opens up new formats, but every invented angle is a piece of video that never happened, and the platforms started demanding labels this very week.
+What did The Verge's report show?
+Tools that take real footage and generate the angle you missed, with results that look filmed and parts that are pure invention. 
+TokenPost
+ also summed up the report.
+Two cases come up:
+Higgsfield, with Seedance.
+ The platform redoes a single phone video from another angle. You can upload photos, short videos or even a reference drawing, and a photo of the room taken from the other side reduces the invented background. Even so, the reporter saw garbled text in the background, a room with a different layout, movement that did not happen and even a table that was not in the original scene.
+Atlas, from World Labs.
+ From still photos taken by several cameras, it builds the scene in 3D and generates the views between one angle and the next. In the demo, four iPhones around a liquid suspended in the air became a bullet-time camera spin, an effect that used to require a row of synchronized cameras.
+The difference between the two explains the rest of this post. The first starts from one video and guesses the rest. The second starts from several views and rebuilds the space.
+What is a world model, and how is it different from a video generator?
+A video generator predicts frame after frame; a world model understands the scene as space. The generator you use today does not know where the wall is when the camera turns, it just draws something plausible. A world model estimates depth from the photos, ties each image to a camera position and keeps the geometry when the point of view changes.
+In the 
+Atlas announcement
+ from September 1, World Labs describes the model as "omni": trained from scratch to work with text, images, video and 3D at the same time. According to the official page, it:
+Generates camera-controlled video from one to six images, up to 1 minute at 1440p in the demos.
+Reconstructs scenes from one to dozens of photos and accepts more than a hundred context images.
+Redoes a recording made with only three cameras, freezing time and changing the point of view.
+Exports point clouds and gaussian splats.
+A gaussian splat is the format that makes a scene navigable: millions of small, colored, semi-transparent blobs placed in space that, seen from anywhere, form the image. It is the same format as Marble, the company's world generator, and it runs on the device itself.
+The World Labs line I would remember is "the more it sees, the less it imagines." With a single photo, almost everything behind the object is invented. With dozens, it reconstructs.
+It is a different family from 
+Google's Genie 4
+, which generates a world in real time that you walk through with the keyboard. Genie delivers interactive video. Atlas delivers a 3D file to use in games, design and visual effects.
+How much does Atlas cost and who can use it?
+It has been open since November 12, pay-as-you-go and priced in dollars. According to 
+The Batch from DeepLearning.AI
+, the API charges $0.04 for the first frame and $0.008 for each following frame, at 720p, the highest resolution the API offers. A refined splat costs $5. New accounts get $10 in API credit and another $10 for the web apps.
+The apps are the way in for people who do not code: Viewfinder builds the scene from photos (up to 64), Chisel from a reference image or text, Relight changes the lighting and Splats to Mesh converts to a 3D mesh.
+Two catches before you get excited:
+Anything made on the free plan cannot be used commercially, according to The Batch. A sponsored post made with the free credit is out.
+World Labs has not published a technical paper or a model card. The quality numbers (first place among 19 models in following camera instructions on the Rapidata leaderboard, 76.7% preference in comparisons) come from the company's own tests or a public leaderboard, and nobody outside has reproduced the 3D reconstruction.
+On the Brazilian market: the Atlas page lists no country restrictions, but it does not confirm Brazil either, and billing is in US dollars.
+Why did AMD pay $8.2 billion for World Labs?
+To use world model research in planning its own AI chips and to compete with Nvidia on models for robots. AMD 
+announced the acquisition on September 28
+ for about $8.2 billion in stock and closed the deal on November 16, according to 
+Yahoo Finance
+. Fei-Fei Li, co-founder of World Labs, became AMD's executive vice president and chief scientist.
+For creators, one detail from The Batch matters: no AMD statement mentions Atlas or the future of World Labs products. A startup tool bought by a chip maker can end up as a technical showcase instead of a creator product. I would not build an entire workflow that depends on it.
+Who wins and who loses with the invented angle?
+Winners are people who shoot objects and short actions; losers are people who sell "this is how it happened." Bullet time with three or four phones is the clearest case: a skate trick, a keepy-uppy, a recipe with flour flying, an unboxing. That used to take equipment small creators did not have.
+Who loses:
+People who rely on faces.
+ The side of the face the camera did not see is invented, and World Labs itself warns that faces, moving bodies and fine detail can change between views. On Higgsfield, even with a reference photo, the reporter saw action that did not happen. A single-camera podcast that wants a second angle on the guest is exactly the case where the AI will get wrong what the audience looks at most.
+People who make proof content.
+ A soccer match clip, a caught-on-camera moment, a review that shows a defect: an invented angle with a table that did not exist wrecks the credibility of the whole channel.
+People who forget the label.
+ Since December 2, Instagram and Facebook 
+remove unlabeled realistic AI from recommendations
+, and the rule covers real video significantly altered with AI. An angle nobody filmed, mixed with real footage, falls under that rule. Getting it wrong once takes the post out of recommendations; repeating it takes the whole profile out. On YouTube, a realistic scene that did not happen also 
+has to be disclosed
+.
+It is the same direction as the 
+platform crackdown on mass-produced AI content
+: the tool gets more convincing, and the platform starts demanding transparency from the people using it.
+What can today's video generators already do with the camera?
+They can do a convincing camera spin, but they invent the scene instead of reconstructing yours. To see the gap between the two worlds, I ran the same request on two current video models in the 
+Cut.Pro
+ Generator. Prompt (in English, as the models prefer): bullet time in a real kitchen, a glass of orange juice knocked off the table, glass and splash frozen in the air, camera rotating 180 degrees around it, window light. Five seconds, vertical.
+Kling O3 Standard took about 1 minute and 13 seconds and cost 72 credits. In the cover frame I checked, the wood of the table and the window light are convincing, but the model did not knock anything over: the glass is standing, floating slightly above the table, with a puddle of juice already underneath. And the crown-shaped splash came out whitish, almost milk-colored, while the juice inside the glass is orange. It is the kind of mistake a world model, with the real scene as its base, should not make.
+Seedance 2.0 Fast took about 3 minutes and 16 seconds and cost 44 credits. It understood the request better: the glass appears tipping over, with orange juice splashing in droplets and the whole kitchen in the background, with cabinets, coffee maker and stove. The catch is the rim of the glass, which comes out doubled in the cover frame, as if there were one glass inside another. And the kitchen is just some kitchen, not yours.
+The practical lesson: a video generator is for scenes that do not exist. For an extra angle on a scene you shot, it knows nothing about your room. The closest it gets is the two-image mode: in the Generator, when you add two photos, the video "goes from the first image to the second." Two photos of the same object taken from different sides become a camera move between them. The middle is invented, but the start and end are yours. To choose a model, the price and quality comparison is in the 
+list of the best AI video generators
+.
+When will this reach the tools you already use?
+Partly it already has, and the rest depends on video platforms adopting 3D reconstruction. Higgsfield does reprojection from a single video, with the errors the report listed (its pricing analysis is in 
+Is Higgsfield worth it in 2026
+). Atlas uses the same format as Marble, and World Labs says it integrates with the company's other products, with no date announced. Google has Genie 4 and Runway has GWM Worlds 2, both with restricted access, according to The Batch.
+The signal I would watch is not the next model, but the feature inside the editor: the day a short-form video app lets you upload three phone recordings and pick the camera path on a timeline. Until then, it is an experiment for people with time to test.
+What to do starting today
+If your content is objects or short actions (food, product, tricks), shoot your next scene with two or three phones around it, even without using AI yet. That footage is exactly what a world model needs, and you will have material to test Atlas with the free credit (remember: no commercial use). If you want a camera spin now, a video generator handles invented scenes, as I showed in the 
+step-by-step guide to AI video
+.
+And in any case: an angle the camera did not record that looks real goes out with the AI label on. Today that costs you no reach; forgetting costs you the new audience.
+Frequently asked questions
+What is a 3D world model?
+It is an AI model that understands a scene as space, not just as a sequence of frames. It estimates depth from photos or video, builds a 3D version of the place and generates images from any point of view, including angles no camera recorded. World Labs' Atlas and Google DeepMind's Genie 4 are examples.
+Is World Labs Atlas open to the public?
+Yes. World Labs announced Atlas on September 1, 2026 and, according to The Batch, opened the model to the public on November 12, through web apps and a pay-as-you-go API. New users get $10 in API credit and another $10 for the apps, but anything made on the free plan cannot be used commercially.
+Can AI change the angle of a video I already shot?
+It can, with errors. According to The Verge's report, Higgsfield redoes a phone video from another angle, but it invents what the camera did not see: garbled text in the background, furniture that was not there and movement that did not happen. World Labs' Atlas gets more faithful the more photos it receives, because it rebuilds the scene instead of guessing what is missing.
+Does a video with an AI-generated angle need a label?
+If it looks like real footage, yes. Since December 2, 2026, Instagram and Facebook no longer recommend unlabeled realistic AI video to people who do not follow the account, and that includes real video significantly altered with AI. On YouTube, a realistic scene that did not happen should also be disclosed as altered content.
+Share
+Keep reading
+More insights and tutorials to help you grow as a content creator.
+Genie 4 comes to Project Genie: playable AI worlds, now with sound
+Google released Genie 4 to eligible Google AI Ultra subscribers inside a new Project Genie, with real-time generated audio, an agent that builds the world through conversation and a community gallery. Here is what you can do with it, what it costs in Brazil and what content it can produce.
+2026-11-18
+Read more
+Critical Role is getting a live-action movie from Fox Creator Studios
+Critical Role, the live tabletop RPG show played by voice actors since 2015, is getting a live-action movie funded by Fox Creator Studios. Here is what was announced, what we still don't know, and what the channel's path teaches creators who want their content to be worth something beyond social media.
+2026-12-04
+Read more
+TikTok Shop: Creators Drive $1 Billion in US Black Friday Sales
+More than 2.5 million creators earned commission and drove over $1 billion in sales on US TikTok Shop over Black Friday and Cyber Monday 2026, with live sales up more than 255%. Here is what the number says, what TikTok left out and what to do with the campaign still running in Brazil until December 12.
+2026-12-04
+Read more
