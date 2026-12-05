@@ -1,0 +1,154 @@
+{
+ "id": "service-chrome-https-ecdsa-p256",
+ "category": "service",
+ "title": "Chrome、2027年3月15日から証明書基準を強化",
+ "summary": "証明書の切り替えが遅れると、一部のサイトをChromeで開けなくなります。",
+ "visual": {
+  "icon": "lock",
+  "kicker": "Chrome警告"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "Googleが、Chromeで安全な接続に使う証明書の基準を厳しくします。",
+    "2027年3月15日から、特定の鍵を使う証明書の発行元を信頼しなくなります。",
+    "切り替えが遅れたサイトでは全画面の警告が出ます。見る側に事前の操作は要りません。"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Googleは12月3日（現地時間）、Chromeで証明書の基準を厳しくすると発表しました。2027年3月15日から、対応が遅れたサイトに全画面の警告が出ます。"
+  },
+  {
+   "type": "h",
+   "text": "証明書の基準はどう変わる"
+  },
+  {
+   "type": "p",
+   "text": "Android Authorityによると、Chromeは2026年にHTTPS接続を標準にしました。HTTPSは、サイトとの通信を暗号で守る仕組みです。正しい相手につないでいるかは、接続時に電子証明書で確かめます。"
+  },
+  {
+   "type": "p",
+   "text": "証明書を発行する機関が認証局です。認証局は、発行した証明書に鍵を使って電子的な印を付けます。Chromeは発行元をたどり、信頼できる認証局につながるかを調べます。途中に「ECDSA P-256」という種類の鍵を使う認証局があると、警告の対象です。"
+  },
+  {
+   "type": "h",
+   "text": "警告が出るサイトの条件"
+  },
+  {
+   "type": "p",
+   "text": "対象の証明書を使い続けるサイトでは、HTTPS接続でも全画面の警告が出ます。Ars Technicaによると、警告が出ても多くのサイトは開けます。対象のうち、HTTPS接続を必須にする設定のサイトはChromeで開けなくなります。"
+  },
+  {
+   "type": "p",
+   "text": "同誌は、2026年11月に発行された新しい証明書の推計も紹介しました。そのうち27.5％は、P-256の鍵を使う認証局が直接署名した分です。BleepingComputerは、GoogleやChatGPTでも対象の証明書を確認しました。"
+  },
+  {
+   "type": "p",
+   "text": "サイトのサーバーは、閲覧者にページを届けるコンピューターです。サーバー自体の鍵がP-256でも、認証局が基準を満たせば今回の警告は出ません。"
+  },
+  {
+   "type": "h",
+   "text": "サイト運営者がやること"
+  },
+  {
+   "type": "p",
+   "text": "Googleは、対象の認証局すべてに連絡しました。運営者は、認証局かサーバーを貸す会社に相談します。対象なら、2027年3月15日より前に新しい証明書を手に入れて設定します。"
+  },
+  {
+   "type": "p",
+   "text": "発行元をたどって、すべての認証局がP-256以外の鍵を使っているかを確かめます。Googleは、暗号方式を定めた基準「CNSA 1.0」に合う認証局をすすめています。"
+  },
+  {
+   "type": "p",
+   "text": "Googleは、サーバー自体の鍵も別の方式に替えるよう強くすすめています。通信に使う鍵の決め方には「ハイブリッドML-KEM」を挙げました。新旧の暗号技術を組み合わせ、将来の攻撃に備える仕組みです。"
+  },
+  {
+   "type": "h",
+   "text": "Googleの認証局の対応"
+  },
+  {
+   "type": "p",
+   "text": "Googleの認証局「Google Trust Services」も、12月3日付で対応を発表しました。サイトに証明書を発行する中間認証局では、ECDSA方式にP-256の鍵を使っています。"
+  },
+  {
+   "type": "p",
+   "text": "同社は、P-384以上の鍵を使う新しい中間認証局を立ち上げます。それまでは、ECDSA方式の証明書の発行を一時的に止めます。別方式の「RSA」を使う証明書は、当面、今の体制で発行する予定です。"
+  },
+  {
+   "type": "h",
+   "text": "量子コンピューター対策の一環"
+  },
+  {
+   "type": "p",
+   "text": "Googleは、量子コンピューターの攻撃に備える「耐量子暗号」の普及に取り組んできました。Chromeでは10年以上かけて対応を進め、いまは切り替えを急いでいます。"
+  },
+  {
+   "type": "p",
+   "text": "米国家安全保障局は、国の安全に関わるシステムで暗号の切り替えを急ぐよう呼びかけました。米政府は、AI企業から現在の暗号の安全性に関わる発見の報告を受けました。この発見とChromeの変更に関係があるかは、明らかになっていません。"
+  },
+  {
+   "type": "p",
+   "text": "米政府の関係機関は、現時点で広い範囲に差し迫った危険はないと判断しています。GoogleやMicrosoftなども共同声明を出し、耐量子暗号への切り替えを促しました。"
+  },
+  {
+   "type": "p",
+   "text": "耐量子暗号に対応する新しい証明書の仕組みが、Merkle Tree Certificates（MTC）です。Googleは、2027年の早い時期にChromeでMTCを使えるよう認証局と準備を進めています。互いの仕組みが一緒に動くかを確かめる試験も始まりました。主なブラウザーの多くも、MTCへの対応を発表しています。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "2027年3月15日",
+     "label": "対象の鍵を信頼しなくなる日"
+    },
+    {
+     "value": "P-384以上",
+     "label": "Googleの新しい中間認証局の鍵"
+    },
+    {
+     "value": "27.5％",
+     "label": "2026年11月の新規証明書のうち、対象の鍵で直接署名された割合"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "ふだんChromeでサイトを見るだけの人は、今のところ特にすることはありません。",
+    "サイト運営者は、2027年3月15日より前に証明書の発行元を認証局かサーバーを貸す会社に確認します。",
+    "運営者は、サーバー自体の鍵がP-256なら、別の方式への切り替えも検討します。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "よく使うサイトでも、証明書の切り替えが遅れると開けない場合があります。急ぎの用事なら、運営元に別の窓口があるか確かめるとよさそうです。"
+  }
+ ],
+ "source_name": "CNET Japan",
+ "source_url": "https://japan.cnet.com/article/35255878/",
+ "published": "2026-12-05",
+ "refs": [
+  {
+   "name": "CNET Japan",
+   "url": "https://japan.cnet.com/article/35255878/"
+  },
+  {
+   "name": "Google",
+   "url": "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+  },
+  {
+   "name": "Ars Technica",
+   "url": "https://arstechnica.com/security/2026/12/chrome-will-stop-trusting-popular-https-certificates-in-march/"
+  },
+  {
+   "name": "BleepingComputer",
+   "url": "https://www.bleepingcomputer.com/news/security/google-chrome-to-block-ecdsa-p-256-ca-certs-amid-cryptography-warnings/"
+  },
+  {
+   "name": "Android Authority",
+   "url": "https://www.androidauthority.com/google-chrome-block-websites-warning-march-2027-3742972/"
+  }
+ ]
+}
