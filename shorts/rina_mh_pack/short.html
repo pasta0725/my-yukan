@@ -204,7 +204,9 @@ function cal(x,y,s,mark){g.save();g.translate(x,y);g.scale(s,s);rrect(-150,-140,
 const GCOL={'ワールド':'#2E7D5B','ライズ':'#B04A2F','ワイルズ':'#3B4FA0'};
 function gbox(name,x,y,w,h,dim){g.save();if(dim)g.globalAlpha*=0.45;rrect(x,y,w,h,24,GCOL[name]||C.card2);rrect(x+12,y+12,w-24,h*0.18,14,'rgba(255,255,255,0.18)');
   text(name,x+w/2,y+h*0.58,Math.min(56,w*0.24),'#FFFFFF','center',900,w-30);g.restore();}
-function tile(k,x,y,w,dim){g.save();if(dim)g.globalAlpha*=0.45;ipic(k,x,y,w,w,26);g.restore();}
+// one base-game cover cut out of the pack picture (World / Rise / Wilds; no expansions)
+const COV={world:[331,17,192,397],rise:[528,17,186,397],wilds:[721,17,190,397]};
+function tile(k,x,y,w,dim){const c=COV[k];g.save();if(dim)g.globalAlpha*=0.45;cropPic('pack',x,y,w,w*2.05,c[0],c[1],c[2],c[3],22);g.restore();}
 function priceBar(lab,val,x,y,w,col,k,valCol){if(k<=0)return;rrect(x,y,Math.max(1,w*ease(k)),110,24,col);text(lab,x+24,y+55,44,'#FFFFFF','left',900,w*0.5);if(k>0.7)text(val,x+w-24,y+55,60,valCol||'#FFFFFF','right',900,w*0.5);}
 // the 0 s picture: the three game covers of the pack (Capcom) over a dark Wilds scene (Famitsu); also the last frame = loop
 function openPic(z){fullPic('key',1.0+(z-1)*0.5,0.5,0.5,0.35);const zz=1+(z-1)*0.3;g.save();g.translate(CX,800);g.scale(zz,zz);g.translate(-CX,-800);cropPic('pack',90,491,900,618,324,15,588,404,0);g.restore();}
@@ -215,9 +217,9 @@ const S={
       const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1640);g.scale(sc,sc);g.translate(-CX,-1640);bigTelopS(last,1640,112);g.restore();});},
  // games you already own are taken off the price
  tease(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'代金')),d-0.7);
-   ['world_ib','rise_sb','wilds'].forEach((k,j)=>withEnter(enter(u,0.1+j*0.15),()=>tile(k,165+j*255,480,240,u>t1&&j<2)));
-   if(u>t1){check(285,790,50,(u-t1)/0.3);check(540,790,50,(u-t1-0.1)/0.3);}
-   if(u>t1+0.3)tagI('持ってる分は引く',CX,950,(u-t1-0.3)/0.3,C.acc,C.onAcc,60);creditAt(CCAP,915,1030);},
+   ['world','rise','wilds'].forEach((k,j)=>withEnter(enter(u,0.1+j*0.15),()=>tile(k,180+j*250,400,220,u>t1&&j<2)));
+   if(u>t1){check(290,920,50,(u-t1)/0.3);check(540,920,50,(u-t1-0.1)/0.3);}
+   if(u>t1+0.3)tagI('持ってる分は引く',CX,1060,(u-t1-0.3)/0.3,C.acc,C.onAcc,60);creditAt(CCAP,900,1140);},
  // "1分でまとめます" (reused pose clip): the Steam store picture behind her, darker
  hook(u,d,L){abs(()=>{fullPic('store',1.15+0.06*u/Math.max(1,d),0.5,0.5);g.fillStyle='rgba(0,0,0,0.36)';g.fillRect(0,0,W,H);bigRina(HOOK_R);creditAt(CFAM,1020,340);});},
  // Capcom, from Dec 4, Steam winter sale
@@ -246,10 +248,10 @@ const S={
    if(u>t1)tagI('1,807円お得',CX,1110,(u-t1)/0.3,C.acc,C.onAcc,62);},
  // own Rise and World -> Wilds for 2,470
  owned(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'ワイルズ')),d-0.8);
-   withEnter(enter(u,0),()=>{tile('rise_sb',165,480,240,true);tile('world_ib',420,480,240,true);});
-   if(u>0.3){check(285,790,50,(u-0.3)/0.3);check(540,790,50,(u-0.4)/0.3);}
-   if(u>t1)withEnter(enter(u,t1),()=>tile('wilds',675,480,240,false));
-   if(u>t1+0.4){const k=back((u-t1-0.4)/0.35);g.save();g.translate(795,800);g.scale(k,k);text('2,470円',0,0,72,C.acc,'center',900,260);g.restore();}creditAt(CCAP,915,880);},
+   withEnter(enter(u,0),()=>{tile('rise',180,400,220,true);tile('world',430,400,220,true);});
+   if(u>0.3){check(290,920,50,(u-0.3)/0.3);check(540,920,50,(u-0.4)/0.3);}
+   if(u>t1)withEnter(enter(u,t1),()=>tile('wilds',680,400,220,false));
+   if(u>t1+0.4){const k=back((u-t1-0.4)/0.35);g.save();g.translate(790,930);g.scale(k,k);text('2,470円',0,0,72,C.acc,'center',900,260);g.restore();}creditAt(CCAP,900,1010);},
  // but: the two big expansions are not in the pack
  twist(u,d,L){bg(u);mini(u);stamp('ただし',CX,400,u/0.25,C.warn,64);
    withEnter(enter(u,0.35),()=>{card(150,520,780,190,32,C.card);text('アイスボーン',CX,615,66,C.text,'center',900,700);});
