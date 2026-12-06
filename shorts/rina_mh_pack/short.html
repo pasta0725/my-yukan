@@ -204,6 +204,7 @@ function cal(x,y,s,mark){g.save();g.translate(x,y);g.scale(s,s);rrect(-150,-140,
 const GCOL={'ワールド':'#2E7D5B','ライズ':'#B04A2F','ワイルズ':'#3B4FA0'};
 function gbox(name,x,y,w,h,dim){g.save();if(dim)g.globalAlpha*=0.45;rrect(x,y,w,h,24,GCOL[name]||C.card2);rrect(x+12,y+12,w-24,h*0.18,14,'rgba(255,255,255,0.18)');
   text(name,x+w/2,y+h*0.58,Math.min(56,w*0.24),'#FFFFFF','center',900,w-30);g.restore();}
+function tile(k,x,y,w,dim){g.save();if(dim)g.globalAlpha*=0.45;ipic(k,x,y,w,w,26);g.restore();}
 function priceBar(lab,val,x,y,w,col,k,valCol){if(k<=0)return;rrect(x,y,Math.max(1,w*ease(k)),110,24,col);text(lab,x+24,y+55,44,'#FFFFFF','left',900,w*0.5);if(k>0.7)text(val,x+w-24,y+55,60,valCol||'#FFFFFF','right',900,w*0.5);}
 // the 0 s picture: the three game covers of the pack (Capcom) over a dark Wilds scene (Famitsu); also the last frame = loop
 function openPic(z){fullPic('key',1.0+(z-1)*0.5,0.5,0.5,0.35);g.save();g.translate(CX,800);g.scale(z,z);g.translate(-CX,-800);cropPic('pack',0,430,1080,742,330,15,582,400,0);g.restore();}
@@ -214,9 +215,9 @@ const S={
       const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1640);g.scale(sc,sc);g.translate(-CX,-1640);bigTelopS(last,1640,112);g.restore();});},
  // games you already own are taken off the price
  tease(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'代金')),d-0.7);
-   ['ワールド','ライズ','ワイルズ'].forEach((n,j)=>withEnter(enter(u,0.1+j*0.15),()=>gbox(n,170+j*260,470,220,300,u>t1&&j<2)));
-   if(u>t1){check(280,820,50,(u-t1)/0.3);check(540,820,50,(u-t1-0.1)/0.3);}
-   if(u>t1+0.3)tagI('持ってる分は引く',CX,980,(u-t1-0.3)/0.3,C.acc,C.onAcc,60);},
+   ['world_ib','rise_sb','wilds'].forEach((k,j)=>withEnter(enter(u,0.1+j*0.15),()=>tile(k,165+j*255,480,240,u>t1&&j<2)));
+   if(u>t1){check(285,790,50,(u-t1)/0.3);check(540,790,50,(u-t1-0.1)/0.3);}
+   if(u>t1+0.3)tagI('持ってる分は引く',CX,950,(u-t1-0.3)/0.3,C.acc,C.onAcc,60);creditAt(CCAP,915,1030);},
  // "1分でまとめます" (reused pose clip): the Steam store picture behind her, darker
  hook(u,d,L){abs(()=>{fullPic('store',1.15+0.06*u/Math.max(1,d),0.5,0.5);g.fillStyle='rgba(0,0,0,0.36)';g.fillRect(0,0,W,H);bigRina(HOOK_R);creditAt(CFAM,1020,340);});},
  // Capcom, from Dec 4, Steam winter sale
@@ -234,28 +235,27 @@ const S={
    if(u>0.5){const k=back((u-0.5)/0.35);g.save();g.translate(CX,990);g.scale(k,k);text('3,510円',0,0,150,C.acc,'center',900,760);g.restore();}},
  // Wilds alone (sale) 3,742 vs the pack 3,510: 232 yen cheaper
  single(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'セットの方')),d-1.0),t2=Math.min(Math.max(t1+0.5,telHas(L,'232')),d-0.6);
-   withEnter(enter(u,0),()=>{ipic('wilds',175,440,320,320,28);creditAt(CCAP,495,785);text('ワイルズ1本',335,850,46,C.text,'center',900,320);text('3,742円',335,940,66,C.text,'center',900,330);});
-   if(u>t1)withEnter(enter(u,t1),()=>{ipic('pack',560,525,360,168,24,1,0.5,0.5);text('3作セット',740,850,46,C.text,'center',900,320);text('3,510円',740,940,66,C.acc,'center',900,330);});
-   if(u>t2)tagI('232円安い',CX,1070,(u-t2)/0.3,C.acc,C.onAcc,64);},
+   withEnter(enter(u,0),()=>{ipic('wilds',175,440,320,320,28);text('3,742円',335,850,66,C.text,'center',900,330);});
+   if(u>t1)withEnter(enter(u,t1),()=>{ipic('pack',560,516,360,168,24,1,0.5,0.5);text('3,510円',740,850,66,C.acc,'center',900,330);});
+   if(u>t2)tagI('232円安い',CX,990,(u-t2)/0.3,C.acc,C.onAcc,64);creditAt(CCAP,915,1080);},
  // bought separately 5,317 vs pack 3,510
- sum(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'1807')),d-0.8);const B=1010,HM=420;
-   withEnter(enter(u,0),()=>text('3作をそろえると',CX,420,56,C.text,'center',900,700));
+ sum(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'1807')),d-0.8);const B=960,HM=460;
    const k1=ease((u-0.2)/0.6),k2=ease((u-0.6)/0.6);
-   if(k1>0){const h=HM*k1;rrect(230,B-h,260,h,24,C.card2);text('別々',360,B+50,48,C.text,'center',900,260);if(k1>0.8)text('5,317円',360,B-h-45,58,C.text,'center',900,300);}
-   if(k2>0){const h=HM*3510/5317*k2;rrect(590,B-h,260,h,24,C.brand);text('セット',720,B+50,48,C.text,'center',900,260);if(k2>0.8)text('3,510円',720,B-h-45,58,C.acc,'center',900,300);}
-   if(u>t1)tagI('1,807円お得',CX,1150,(u-t1)/0.3,C.acc,C.onAcc,62);},
+   if(k1>0){const h=HM*k1;rrect(230,B-h,260,h,24,C.card2);text('別々',360,B+50,48,C.text,'center',900,260);}
+   if(k2>0){const h=HM*3510/5317*k2;rrect(590,B-h,260,h,24,C.brand);text('セット',720,B+50,48,C.text,'center',900,260);}
+   if(u>t1)tagI('1,807円お得',CX,1110,(u-t1)/0.3,C.acc,C.onAcc,62);},
  // own Rise and World -> Wilds for 2,470
  owned(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'ワイルズ')),d-0.8);
-   withEnter(enter(u,0),()=>{gbox('ライズ',170,450,220,280,true);gbox('ワールド',430,450,220,280,true);});
-   if(u>0.3){check(280,800,50,(u-0.3)/0.3);check(540,800,50,(u-0.4)/0.3);}
-   if(u>t1)withEnter(enter(u,t1),()=>gbox('ワイルズ',690,450,220,280));
-   if(u>t1+0.4){const k=back((u-t1-0.4)/0.35);g.save();g.translate(800,800);g.scale(k,k);text('2,470円',0,0,72,C.acc,'center',900,260);g.restore();}},
+   withEnter(enter(u,0),()=>{tile('rise_sb',165,480,240,true);tile('world_ib',420,480,240,true);});
+   if(u>0.3){check(285,790,50,(u-0.3)/0.3);check(540,790,50,(u-0.4)/0.3);}
+   if(u>t1)withEnter(enter(u,t1),()=>tile('wilds',675,480,240,false));
+   if(u>t1+0.4){const k=back((u-t1-0.4)/0.35);g.save();g.translate(795,800);g.scale(k,k);text('2,470円',0,0,72,C.acc,'center',900,260);g.restore();}creditAt(CCAP,915,880);},
  // but: the two big expansions are not in the pack
  twist(u,d,L){bg(u);mini(u);stamp('ただし',CX,400,u/0.25,C.warn,64);
    withEnter(enter(u,0.35),()=>{card(150,520,780,190,32,C.card);text('アイスボーン',CX,615,66,C.text,'center',900,700);});
    withEnter(enter(u,0.7),()=>{card(150,750,780,190,32,C.card);text('サンブレイク',CX,845,66,C.text,'center',900,700);});
    if(u>1.3){cross(830,615,55,(u-1.3)/0.3);cross(830,845,55,(u-1.5)/0.3);}
-   if(u>1.8)tagI('大型拡張は別',CX,1040,(u-1.8)/0.3,C.warn,'#FFFFFF',58);},
+   },
  // the sets with the expansion: Rise 958, World 998
  expand(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'ワールド')),d-0.8);
    withEnter(enter(u,0.1),()=>{ipic('rise_sb',150,470,360,360,28);text('958円',330,930,84,C.acc,'center',900,340);});
