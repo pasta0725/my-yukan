@@ -21,6 +21,7 @@ parent (Opus) only dispatches, waits once and reads 「RESULT: OK|LOOK|FAILED」
       one report from the parts: RESULT OK only when every part is OK; all LOOK lines with the part's name."""
 import glob, json, os, re, shutil, subprocess, sys, wave
 from datetime import datetime, timedelta, timezone
+from statistics import median
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 NORM = re.compile(r"[\s、。，．,.!?！？「」『』（）()・…ー〜~：:]")
@@ -52,6 +53,17 @@ def tts_count(name):
 
 
 # ---------- voice report ----------
+TTS_DIRECTIONS = re.compile(
+    r"\b(?:synthesize speech for the performance below|the notes are direction only|speak only the lines under)\b"
+)
+
+
+def reads_tts_directions(heard, script):
+    heard = re.sub(r"[^a-z]+", " ", heard.lower())
+    script = re.sub(r"[^a-z]+", " ", script.lower())
+    return any(match[0] not in script for match in TTS_DIRECTIONS.finditer(heard))
+
+
 def voice_report(name, lines_json, split_log, check_log, count, out):
     L, groups, model = lines_of(lines_json)
     sp = open(split_log, encoding="utf-8").read() if os.path.exists(split_log) else ""
@@ -65,8 +77,18 @@ def voice_report(name, lines_json, split_log, check_log, count, out):
     heard = {}
     for m in re.finditer(r"^s(\d+) (LOOK )?([\d.]+)\n  script: (.*)\n  heard : (.*)$", ck, re.M):
         heard[int(m.group(1))] = (m.group(5), float(m.group(3)))
-        if m.group(2):
+        if reads_tts_directions(m.group(5), m.group(4)):
+            looks.append(f"- LOOK s{m.group(1)}｜読み上げの指示文が混じった｜台本「{m.group(4)}」｜聞こえた「{m.group(5)}」")
+        elif m.group(2):
             looks.append(f"- LOOK s{m.group(1)}｜聞こえた文が台本と違う（似ている度合い {m.group(3)}）｜台本「{m.group(4)}」｜聞こえた「{m.group(5)}」")
+    if L and 1 in durs:
+        sizes = [len(NORM.sub("", line)) for line in L]
+        # 冒頭の長さに引きずられないよう、ほかの文の速さの中央値を使う。
+        rates = [durs[i] / size for i, size in enumerate(sizes[1:], 2) if size >= 6 and i in durs]
+        if sizes[0] and len(rates) >= 3:
+            expected = sizes[0] * median(rates)
+            if durs[1] > max(expected * 1.7, expected + 2):
+                looks.append(f"- LOOK s1｜冒頭が台本の字数に比べて長い｜ほかの文の速さなら約{expected:.1f}秒｜実際は{durs[1]:.1f}秒")
     if not durs: looks.append("- LOOK 全体｜分けられなかった｜-｜split_tts.py のログ（Actions の画面）")
     elif len(durs) != len(L): looks.append(f"- LOOK 全体｜分けた数 {len(durs)} と台本の文の数 {len(L)} が違う｜-｜split_tts.py")
     if ck and not heard: looks.append("- LOOK 全体｜文字起こしができなかった｜-｜check_split.py のログ")
