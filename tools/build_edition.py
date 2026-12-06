@@ -34,6 +34,7 @@ except Exception:
     pass
 by_cat, seen_urls, seen_ids = defaultdict(list), set(), set()
 for f in sorted(glob.glob(f"{SRC}/*_[ABCD].json")):
+    worker_cat = os.path.basename(f).split("_", 1)[0]
     try: items = json.load(open(f))
     except Exception as e: print("BAD", f, e); continue
     for a in items:
@@ -42,7 +43,9 @@ for f in sorted(glob.glob(f"{SRC}/*_[ABCD].json")):
         if isinstance(u, str) and u.startswith("http://"): a["source_url"] = u = "https://" + u[7:]   # Issue #12: http links were dropped silently
         for r in a.get("refs", []) if isinstance(a.get("refs"), list) else []:
             if isinstance(r, dict) and str(r.get("url", "")).startswith("http://"): r["url"] = "https://" + r["url"][7:]
-        why = ("category " + str(cat)) if cat not in CATS else ("no https source_url" if not ok(u) else
+        why = ("category " + str(cat)) if cat not in CATS else (
+              f"担当外（担当: {worker_cat}、記事: {cat}）" if worker_cat in CATS and cat != worker_cat else
+              "no https source_url" if not ok(u) else
               "dropped by id" if a.get("id") in DROP else "same id" if a["id"] in seen_ids else
               "same source_url in this edition" if u in seen_urls else "already published (used.txt)" if u in used else "")
         if not why:
