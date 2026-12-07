@@ -85,7 +85,7 @@ Claudeの検索回数には1回の作業あたりの上限（約200回）があ�
 4. `python3 -I tools/research_pages.py export data/ED.json WORKDIR/arts` で記事を1本ずつのファイルにし、Sonnet（effort high）8本に分けて書き足させる。各担当は WORKDIR/arts/<id>.json と research/ED/<id>.txt だけを読み、ウェブは開かない。同じ出来事を伝えているページ（status 200 で本文があるもの）から、新しい事実（数字・日付・価格・仕様・対象・背景・各社の反応・今後）を style.md どおり自分の言葉で足す。媒体どうしで食い違えば「〇〇は△△と伝えています」。使ったページだけを refs に {name,url} で足す（最大6本、source_url を先頭のまま）。別の出来事のページ・まとめサイト・転載は使わない。id・category・image は変えない。同じファイルに上書き保存。スクリプトや一時ファイルは自分の組のフォルダ WORKDIR/fill_<組番号>/ にだけ置き、共有のスクラッチパッドや他の組のファイルは使わない・実行しない（2026-11-12 Issue #14：別の組のスクリプトを実行して refs が重複した）。
 5. `python3 -I tools/research_pages.py import data/ED.json WORKDIR/arts` で戻す（x-todo.json の見出し・要約も合わせる）。そのあと手順5-1・5-2へ（事実の点検は新しい refs も取得する）。
 6. 2026-11-14〜：2. を `-f 'inputs[fill]=yes'` 付きで動かすと、調べたページを push したあと Codex が4. の書き足しまで行う（codex-fill.yml）。8組に分け、各組は同時に2本ずつ進める。15分は1記事の1回の実行にかける上限。結果はブランチ research の research/ED/arts/<記事id>.json（検査に通った記事だけ）と arts/report.md。Claude は `python3 -I tools/research_pages.py import data/ED.json WORKDIR/research/ED/arts` で取り込み、report.md で「却下」「未処理」の記事だけを4. のやり方（Sonnet）で書き足す。arts が無いときは4. のやり方で全部。
-- Codexが締め切り（5:15／15:25）までに終わらなければ待たずに次へ進む。
+- Codexが締め切り（5:15／15:25）までに終わらなければ待たずに次へ進む。書き足しの取り込みは本文を置き換えるので、事実の点検より前に行う。点検が始まってから届いた結果を使うときは、根拠を確かめた追記だけを点検後の記事に足す。
 - Codexが見つけた公式ページは、あとの「公式画像の補充」の1回目に渡す（`python3 -I tools/research_pages.py imgjobs WORKDIR/research/ED imgjobs/ED.json` → official-images.yml の extra）。調査結果が見つからなければ、号づくり側で実行の有無と検索の結果を確かめ、補充の1回目は extra なしで進める。公式ページを自分で検索するのは、下の手順3の2回目だけ。
 
 ## 公式画像の補充（2026-11-09〜、毎日6:12と16:31の別作業）

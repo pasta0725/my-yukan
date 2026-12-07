@@ -39,6 +39,7 @@ For each chosen picture write a caption in Japanese: what is shown, 10–40 char
 as the article text (e.g. 「Pixel 10の新しい通話画面」). No URL, no 「公式画像」, no guesses about things you cannot see.
 If a number is hard to tell from the picture, leave it out of the caption.
 保存前に、画像に読める製品名・催しの名前・日付があれば、説明文と照らし合わせる。
+型番や順位は、画像で読み取れて記事の内容とも一致するときだけ書く。
 調査グラフの説明文は、図に書かれた見出しや項目名を読んで、何を調べた図か確かめてから書く。
 
 Output:

@@ -2,8 +2,8 @@
 Saves the daily TTS quota: 16 lines -> 4 requests.
 usage: python3 tools/split_tts.py <lines.json of the groups> <dir with s1.wav..sN.wav of the groups> <out_dir>
 writes out_dir/s1.wav ... one per line (numbered across all groups) and prints each length.
-Cut points: use long pauses when their count and spacing fit the script. Otherwise estimate each line's end
-from its share of the characters, with longer pauses preferred. Run with --selftest to check pause selection.
+Cut points: use pauses of at least 0.8 seconds if there is exactly one per line break. Otherwise use the
+character counts and prefer longer pauses. Run with --selftest to check pause selection.
 Prints CHECK when a line is much slower/faster than the others or was cut at a very short pause (a cut in the wrong place;
 listen to it / compare with the voice check). Exit code 3 if any CHECK (2026-11-12: groups grew to 6-8 lines)."""
 import json, os, re, sys, wave
@@ -22,9 +22,14 @@ def nearest_gaps(gaps, weights, first, last):
 
 
 def select_gaps(gaps, weights, first, last):
+    cut_count = len(weights) - 1
+    # 長い無音の数が文の切れ目の数と合えば、読む速さが文ごとに違ってもその位置を使う。
+    clear_gaps = [gap for gap in gaps if gap[1] - gap[0] >= 80]
+    if len(clear_gaps) == cut_count:
+        return sorted(clear_gaps)
+
     # 0.5秒以上の間を先に試し、文ごとの長さが自然なときに採用する。
     long_gaps = [gap for gap in gaps if gap[1] - gap[0] >= 50]
-    cut_count = len(weights) - 1
     if cut_count and len(long_gaps) >= cut_count:
         cuts = nearest_gaps(long_gaps, weights, first, last)
         bounds = [first] + [(start + end) // 2 for start, end in cuts] + [last]
@@ -44,6 +49,9 @@ if sys.argv[1:] == ["--selftest"]:
     assert select_gaps([comma, first_end, second_end, extra_pause], [10, 10, 10], 0, 900) == [first_end, second_end]
     comma, first_end, second_end = (474, 547), (575, 635), (1110, 1170)
     assert select_gaps([comma, first_end, second_end], [10, 10, 10], 0, 1710) == [first_end, second_end]
+    first_end, comma, second_end, extra_pause = (60, 140), (287, 315), (550, 650), (720, 800)
+    assert select_gaps([first_end, comma, second_end], [10, 10, 10], 0, 900) == [first_end, second_end]
+    assert select_gaps([first_end, comma, second_end, extra_pause], [10, 10, 10], 0, 900) == [comma, second_end]
     sys.exit(0)
 
 import numpy as np
