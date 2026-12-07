@@ -1,0 +1,513 @@
+===== https://stripe.com/blog/pqc
+(status 200)
+Experts have long expected quantum computers to eventually weaken some widely used cryptography, including the algorithms that protect most internet traffic. Yesterday, the National Security Agency (NSA) urged organizations to 
+immediately accelerate their transition
+ to post-quantum cryptography (PQC), which is designed to resist attacks by quantum computers.
+These advisories reflect forward-looking cryptographic research findings, not an active attack. We have no indication of any impact on Stripe’s systems or user data. This is consistent with 
+another announcement
+ by the US government regarding risks to cryptography, which said that “recent SI [super intelligence] advances do not present an immediate and widespread threat.”
+Many of Stripe’s internal systems already use PQC, and we are working to expand PQC adoption across our services and partners. This applies across our products and services, including payments, treasury management, AI, and crypto. To balance the urgency of PQC migration with the reliability Stripe users expect, we’re accelerating our rollout of PQC support over the coming weeks. Stripe expects to support post-quantum key exchange algorithms for compatible clients across our customer-facing dashboard and API by December 31, 2026.
+Most modern operating systems, browsers, and cryptographic libraries automatically use PQC, so these protections will apply for many users, with no changes to Stripe integrations. Integrations that rely on older or out-of-date software might need updates to support PQC.
+What you can do today
+The most important action you can take is to keep your Stripe integration—including software dependencies and operating systems—current with routine software and hardware updates, and to make sure you’ve enabled automatic updates where possible. You should also make sure you are managing Stripe API keys safely, following 
+Stripe’s recommendations
+.
+To improve PQC readiness for your business, you can start by following 
+NIST’s framework
+.
+Take inventory of your systems, vendors, and partners. Identify what kind of cryptography they use.
+Make sure you know how to change the systems you’ve inventoried.
+Complete low-effort or automatic migrations as soon as you can.
+For more challenging migrations, such as legacy systems, give yourself more time to understand and fix dependencies.
+In general, focus on the most valuable systems first. If a system handles proprietary data or moves money, prioritize it. Ask yourself, “If this data fell into the wrong hands, how much would we care?”
+We’ll track ongoing developments and keep you updated on important actions you should take to protect your business.
+
+===== https://clearingpost.com/insights/stripe-visa-swift-post-quantum-cryptography-after-us-ai-warning/
+(status 200)
+← Back to 
+Analysis
+Analysis
+December 5, 2026
+10 min
+ read
+Where Stripe, Visa and Swift Stand on Post-Quantum Cryptography After the U.S. AI Warning
+U.S. agencies said on 2 December that frontier AI companies had disclosed discoveries affecting some cryptography in use, while assessing no immediate and widespread threat. ClearingPost maps where payments still rely on vulnerable public-key cryptography, which commitments carry dates, and how far banks are from their own targets.
+Sources:
+Office of the National Cyber Director, NSA and CISA
+ →
+·
+National Security Agency
+ →
+·
+Visa
+ →
+·
+Visa (technical paper)
+ →
+·
+Stripe
+ →
+·
+Swift
+ →
+·
+Swift
+ →
+·
+Swift (Chief Information Officer)
+ →
+·
+Bank for International Settlements
+ →
+·
+European Banking Authority
+ →
+·
+Sveriges Riksbank
+ →
+·
+EMVCo
+ →
+·
+European Central Bank
+ →
+·
+The White House (Executive Order 14412)
+ →
+·
+NIS Cooperation Group (European Commission)
+ →
+·
+G7 Cyber Expert Group
+ →
+·
+Mastercard
+ →
+·
+Google Chrome
+ →
+·
+Anthropic
+ →
+·
+Anthropic (joint industry statement)
+ →
+·
+OpenAI (joint industry statement)
+ →
+·
+Cryptography Incident Review Group
+ →
+·
+Council on Foreign Relations (Adam Segal)
+ →
+Stripe and Visa set out their post-quantum plans on 3 and 4 December, after a joint statement issued on 2 December by the Office of the National Cyber Director (ONCD), the National Security Agency (NSA) and the Cybersecurity and Infrastructure Security Agency (CISA). Swift's plan for a network release enabled for post-quantum cryptography (PQC), and a test of post-quantum signatures run by the Bank for International Settlements (BIS) with three Eurosystem central banks, both predate that statement. The joint statement said the latest "Super Intelligence (SI)" models developed by U.S. companies had "demonstrated the capability to solve some of the most complex and previously unsolved problems in the field of mathematics." Its assessment was that "recent SI advances do not present an immediate and widespread threat" to the cryptography in use.
+What the agencies said
+In a press release the same day, the NSA advised an immediate transition to PQC to protect National Security Systems (NSS). It said "Frontier SI companies have engaged with the U.S. government to responsibly disclose recent discoveries that impact the security of some cryptographic systems currently in use." It described that threat, "alongside the existing concerns about quantum computing," as "a significant threat to cryptographic systems protecting sensitive information."
+The NSA's specific instructions are addressed to NSS owners and operators, who "must prioritize implementation of Commercial National Security Algorithm Suite 2.0 (CNSA 2.0)." Its release also says organisations in general "must prioritize the transition to PQC before outdated systems can be exploited."
+Neither the joint statement nor the NSA press release names the companies involved or the cryptographic systems affected. A joint statement published by Anthropic on 2 December, in the names of Amazon, Anthropic, Apple, Cloudflare, Google, Meta, Microsoft, OpenAI and Oracle, said the companies "strongly support the guidance issued by the U.S. government" urging organisations to move to NIST's PQC standards. The version published by OpenAI the same day lists eight companies, without Meta.
+The joint statement says Executive Order 14412, signed in June, was meant to "accelerate the nation's transition to a post-quantum cryptography readiness posture." It adds: "As SI capabilities have advanced, the Administration has further accelerated this effort." The order's PQC deadlines, compared in the table below, cover federal high-value assets and high impact systems, excluding National Security Systems. For National Security Systems, Section 5(c) of the order separately requires the NSA director to report to the President, through the Committee on National Security Systems, within 180 days of the order and annually after that until the PQC transition is complete, on the transition status of agencies that own or operate those systems.
+How the announced initiatives compare
+Initiative
+Scope
+Type
+Date
+Stripe
+Post-quantum key exchange for compatible clients on its customer-facing dashboard and API
+Company target
+By 31 Dec 2026 (announced 3 Dec 2026)
+Visa
+Phased move to TLS 1.3; remaining asymmetric cryptography moving to quantum-resistant alternatives
+Company programme
+No end date given (announced 4 Dec 2026); its paper calls the next 18-24 months critical
+Swift
+SwiftNet 8.0 with PQC; 15-month migration period once available
+Mandatory major software release
+Planned for end July 2027 (plan set out at the Operations Forum, 24-25 Nov 2026)
+Chrome
+Intends to stop trusting ECDSA P-256 certification authority keys
+Announced browser trust policy
+Intended from 15 Mar 2027 (announced 3 Dec 2026)
+Mastercard
+Quantum Advisory Practice and readiness white paper
+Advisory service
+Launched 18 Nov 2026
+BIS Project Leap Phase 2
+Post-quantum signatures on T2 liquidity transfers
+Experiment in a test environment
+Report published 11 Dec 2025
+Executive Order 14412
+PQC deadlines: federal high-value and high impact systems, excluding NSS; NSS: NSA status reports to the President
+Binding on federal agencies
+Signed 22 Jun 2026; key establishment by 31 Dec 2030; signatures by 31 Dec 2031; first NSS report within 180 days
+NSA
+NSS owners and operators to prioritise CNSA 2.0
+Agency advisory
+2 Dec 2026
+ECB letter to bank CEOs
+Banks it supervises: AI-enabled cyber threats; PQC adoption "must start now"; quantum risk to follow in a separate letter
+Supervisory letter
+7 Jul 2026
+EU coordinated roadmap (NIS Cooperation Group)
+Member States; risk-based transition
+Recommendation
+Initial national roadmaps by end-2026; high-risk by end-2030; medium-risk by end-2035; low-risk as far as feasible by end-2035
+G7 Cyber Expert Group roadmap
+Financial sector
+Non-prescriptive, non-authoritative planning range
+2035 overall planning target; 2030-32 given as an example for critical systems
+The Stripe date applies to its external connections. Stripe separately says many of its internal systems already use PQC, without giving a date for the rest.
+Demonstrated or theoretical
+Two different risks are now being discussed together. One is a quantum computer able to break RSA and elliptic-curve cryptography, which CFR's Adam Segal says has been assumed to be possible within five to ten years. The other, raised by the 2 December statements, is that frontier AI models are producing new mathematics relevant to cryptography.
+The AI-assisted cryptography results published so far are research findings. On 28 July, Anthropic reported that researchers using its Claude Mythos Preview model had found an improved attack on HAWK, a candidate post-quantum signature scheme, and an attack on a reduced version of the AES cipher. Anthropic said "neither of these results has a practical impact on today's computer systems."
+On 30 November, the Cryptography Incident Review Group (CIRG) published an assessment of lattice results that Anthropic had shared with several of its members. CIRG said Anthropic's most prominent claim is a quantum algorithm for attacking certain module-lattice problems. Applied to ML-KEM and ML-DSA, the NIST structured-lattice standards, the attack "requires vastly more computation than the best previously known attacks," CIRG said. According to CIRG, Anthropic said it found no improvement in classical attacks on mainstream lattice cryptosystems. Neither the joint statement nor the NSA press release refers to this research.
+None of the sources reviewed describes a demonstrated attack on payment cryptography. Visa states that "there is no publicly demonstrated practical break" of RSA-2048 or of ML-KEM. Stripe says the advisories "reflect forward-looking cryptographic research findings, not an active attack." Stripe reports no indication of any impact on its systems or user data.
+Sweden's central bank raised the same possibility before the U.S. statements: the Riksbank's Financial Stability Report 2026:2 says it "cannot be ruled out" that frontier AI models will identify weaknesses in cryptographic algorithms before quantum computers become a threat.
+The NSA gives a reason not to wait for proof: "Adversaries are already collecting encrypted information to decrypt once the capabilities become available." EMVCo has said this harvest-now-decrypt-later risk "does not apply to EMV Chip transactions," which do not require long-term data confidentiality. EMVCo's article, published in June 2025, says it does not expect quantum computing to threaten EMV infrastructure "until at least 2040."
+Where payments depend on the vulnerable parts
+Visa's account of its own systems separates two kinds of cryptography. Symmetric cryptography, which uses one shared key, "faces substantially lower quantum risk than asymmetric cryptography," Visa says. Its core payment processing and tokenisation are built on symmetric cryptography. Asymmetric cryptography is used for authentication, certificates, digital signatures and setting up secure connections. Visa says it has "largely eliminated" asymmetric cryptography from its online transaction processing stack. ClearingPost reads Visa's account as placing much of its remaining asymmetric-cryptography exposure in certificates, signatures and connection set-up around its online processing stack.
+Connection handshakes.
+ Visa says it is moving to TLS 1.3 in phases so that quantum-resistant algorithms can reach all relevant infrastructure and client connections. Visa calls TLS 1.3 the primary handshake "that enables how our partners connect to Visa." Visa's own technical paper adds that "TLS 1.3 by itself is not post-quantum resilient." Stripe says most modern operating systems, browsers and cryptographic libraries use PQC automatically. Integrations on older software might need updates, according to Stripe.
+Web certificates.
+ Under Chrome's intended change, websites whose certificates chain to an ECDSA P-256 certification authority key will need a new certificate to stay trusted by default. Chrome also asks website operators to adopt hybrid ML-KEM key agreement. The change applies to checkout and online banking pages as much as to any other website.
+Card acceptance.
+ EMVCo says an offline cryptogram, which uses public-key cryptography, is verified locally by the terminal. EMV supports ECC and RSA in that scenario, according to EMVCo. EMVCo says it is "exploring future mitigation strategies."
+Network software and hardware.
+ Swift says its 8.0 roll-out covers SwiftNet Link, Alliance Gateway, Alliance Access and Alliance Web Platform, with "PQC enhancements at the product level." Swift's chief information officer wrote on 24 November: "Initial implementation activities are now underway, focusing on our core services." The NSA warns that firmware signatures and hardware roots of trust "may be difficult to update throughout a device's operational lifetime."
+What Project Leap tested
+Project Leap Phase 2 tested post-quantum signatures on liquidity transfers in an existing T2 test environment, "without impacting live operations." The BIS Innovation Hub Eurosystem Centre ran it with the Bank of Italy, the Bank of France, Deutsche Bundesbank, Nexi-Colt and Swift. The test replaced the RSA signature on the business application header with the NIST Round 3 version of CRYSTALS-Dilithium, not the standardised ML-DSA. The report says simultaneous validation of traditional and post-quantum signatures was not feasible within the existing configuration.
+For the test, a software key file temporarily stood in for the physical hardware security module (HSM). Average signature verification took 209.9 milliseconds with the post-quantum algorithm, against 28.1 milliseconds with traditional cryptography. The BIS says that gives "an indication of the potential need for more computing power." The report notes that performance can vary significantly with the type of HSM used. It adds that further testing would need to include certificates operated by an HSM, not only software-generated keys.
+Bank and vendor readiness
+The European Banking Authority's November 2026 Risk Assessment Report found that 66% of the banks responding to its questionnaire aim to migrate their high-risk use cases to PQC by 2030. Only 8% had a PQC transition roadmap in operation. The EBA warns that banks' timelines "may be constrained by the providers' PQC roadmaps and support." It found that 73% of banks have no documented knowledge of their vendors' PQC readiness roadmaps and timelines.
+In the spring, the Riksbank surveyed the PQC transition at financial institutions of particular importance to Swedish financial stability. It found that management is providing too little support and that the work risks not being completed on time. The Riksbank cites the Swedish National Cyber Security Centre's recommendation to finish by 2030 for systems handling data that must stay confidential for at least ten years, and by 2035 for all systems. It names inventories of cryptographic algorithms and supplier dependencies among the central tasks.
+What operators should do next
+Check client stacks and certificates.
+ Firms that connect to processors and card networks can confirm that their TLS libraries and operating systems are current. Website operators can check whether any certificate in their chain has an ECDSA P-256 CA key before 15 March 2027, as Chrome advises. Visa says everyone that works with it should be compliant with post-quantum standards and "have a specific roadmap to get there."
+Plan Swift releases as a sequence.
+ The Swift date is a software availability date, not a cut-over date. Swift's release page says support for release 7.9 ends 15 months after the release of "the mandatory major release 8.0." Swift also says release 7.9 will need to be deployed by most of its community, because there is no upgrade path from release 7.7 to release 8.0. Release 7.7 reaches end of support at the end of June 2027. Users still on 7.7 therefore face two upgrades in sequence: 7.9 before 7.7 support ends in June 2027, then 8.0 within 15 months of its release.
+Inventory, and ask vendors.
+ The NSA, Stripe, Visa and the Riksbank each recommend an inventory of cryptographic dependencies. Stripe's advice is to prioritise any system that handles proprietary data or moves money. ClearingPost recommends asking suppliers for documented PQC roadmaps alongside the cryptographic inventory.
+Plan for hardware.
+ Payment hardware with long service lives, such as hardware security modules and card terminals, faces the update problem the NSA describes for firmware signatures and hardware roots of trust. Operators whose systems use HSMs would need to confirm that those HSMs support the new algorithms, and at what speed, before deployment.
+Test performance before production.
+ Operators with tight processing time limits, such as instant payment schemes, would need to test the signature overhead at production volumes.
+Separate advice from obligation.
+ The NSA's mandatory wording applies to NSS owners and operators. The executive order's PQC deadlines apply to federal high-value and high impact systems outside NSS. The EU roadmap is a recommendation, the G7 timeline is explicitly not prescriptive, and the EBA figures describe intentions. For most payment firms, the binding dates will come from scheme and processor requirements, mandatory network software releases, browser trust policies and, where adopted, regulation.
+What to watch
+The nature of the discoveries disclosed to the U.S. government has not been published in the documents reviewed, nor has a list of affected cryptographic systems. Either disclosure would let operators judge the exposure of specific payment protocols.
+The Visa materials reviewed do not say by when its partners must be compliant with post-quantum standards. Swift's materials reviewed do not name the algorithms in SwiftNet 8.0. No separate quantum letter was listed on the ECB's public letters-to-banks page when ClearingPost checked it on 5 December 2026. EMVCo's 2040 view predates the 2 December statements, so any revision would matter for card acceptance.
+Also mentions
+T2 / TARGET
+Search ClearingPost records
+Get insights like this weekly
+Payment infrastructure analysis, migration updates, and regulatory changes.
+
+===== https://compound.ie/wealth/stripe-post-quantum-cryptography/
+(status 200)
+FREE WEEKLY NEWSLETTER
+Join the
+Compound 
+Club
+.
+Irish financial news, investing insights, exclusive content and selected financial offers. Delivered weekly.
+Free. One email each week. Unsubscribe anytime. 
+Privacy policy
+.
+Wealth / The Compound journal
+Photo: 
+panumas nikhomkhai / Pexels — Pexels licence (https://www.pexels.com/license/).
+ · Illustrative image.
+On 3 December 2026, Stripe said it was accelerating its transition to post-quantum cryptography. Its target is to offer quantum-resistant key establishment for compatible clients connecting to its customer-facing dashboard and API by 31 December.
+That is a security migration, not an announcement that Stripe has been hacked. The company said it had found no indication that its systems or user data had been affected.
+For businesses that use Stripe to receive payments, the economic challenge is to improve long-term protection while avoiding unnecessary interruptions to today’s transactions.
+See our 
+Stripe company research hub
+ for the wider business context.
+What Stripe announced
+Question
+Position on 6 December 2026
+Announcement date
+3 December 2026
+Target
+31 December 2026
+Stated scope
+Customer-facing dashboard and API connections from compatible clients
+Existing breach
+Stripe reported no indication of impact on its systems or user data
+Changes for merchants
+Many current software environments should support the migration automatically; older integrations may need updates
+The 
+Stripe security announcement
+ also says that some internal systems already use post-quantum methods. The company is extending adoption throughout its wider infrastructure and partner ecosystem.
+The year-end date is a target, not confirmation that every client connection is already protected. Nor is it a promise that every product, partner and cryptographic function will have completed a full migration by then.
+What is post-quantum cryptography?
+Many public-key cryptographic systems depend on mathematical problems that are extremely difficult for ordinary computers. A sufficiently capable quantum computer could make some of those problems far easier.
+Post-quantum cryptography uses different mathematical approaches intended to resist those future threats. It can run on conventional computing hardware: a merchant does not need to own a quantum computer to use it.
+In 2024, 
+NIST approved three initial post-quantum standards
+, covering key establishment and digital signatures. Its October 2026 
+transition guidance
+ describes how to move from vulnerable approaches to quantum-resistant ones.
+Key establishment is the process through which communicating systems agree on secret key material used to protect a connection. Digital signatures are a distinct mechanism for verifying authenticity and integrity. Migrating one component is not the same as migrating all of them.
+Stripe’s December target specifically concerns key exchange for compatible dashboard and API clients. It would be inaccurate to describe this as proof that all payment and cryptocurrency systems are now immune to quantum attacks.
+Why a payments company cannot treat cryptography as a simple software update
+Payments infrastructure needs both confidentiality and availability. A more secure connection is useful only if merchants, consumers and integrated services can connect reliably.
+Legacy servers and dependencies may lack support for newer approaches. Merchants may also connect indirectly through platforms that need to update their own infrastructure. The migration therefore involves compatibility testing and coordination as well as the cryptographic implementation.
+Imagine a merchant processes €20 million in payments in a typical month. If a poorly tested technology change disrupted 0.1% of the flow, €20,000 of attempted transaction volume would be affected.
+That does not mean €20,000 of Stripe revenue would disappear: some payments might succeed on retry, and payment value is not the same as the fee the processor earns. It illustrates how even a small disruption percentage can matter to an individual merchant.
+For a payments provider, the investment case for security includes lower exposure to potential losses, less disruption, customer confidence and the ability to satisfy demanding enterprise procurement requirements. The return is not always identifiable as a separately billed product.
+What merchants in Ireland should check
+The first step is to maintain existing software rather than assume that a completely new payment integration is needed.
+Keep your operating systems, browsers and application dependencies on supported versions.
+Identify any older servers or payment integrations that are difficult to update.
+Use current official Stripe integration guidance and retain a tested recovery process for changes.
+Keep API credentials securely managed and review access permissions.
+These are general readiness measures, not proof of compatibility for a specific setup. Businesses with sensitive data or complex infrastructure should consult their technical and security teams and follow vendor documentation.
+Stripe has not said that merchants must reissue cards, move funds, or stop accepting payments because of this announcement.
+Does this affect Stripe’s valuation?
+Security spending may increase short-term costs through engineering time, testing and coordination. It may also reinforce the long-term reliability on which transaction and software revenue depend.
+Stripe reported a $159 billion tender valuation in February 2026; later reported discussions point to a possible higher valuation. Our 
+Stripe valuation and IPO prospects
+ separates those figures from any actual IPO timeline.
+One reason the security migration matters is that Stripe is extending its platform beyond payments into sensitive financial operations. The ability to protect those services is important as customers explore 
+Stripe Treasury for AI agents
+.
+There is no disclosed financial estimate for Stripe’s accelerated migration in the December announcement. We would not attach a precise profit or valuation uplift to it.
+What to look for next
+The clearest milestone is a company update confirming whether the 31 December target was met, what connections are covered, and whether merchants with older software need to take further action.
+The change is a timely reminder that a payment network’s value depends not only on transaction growth but also on its ability to adapt safely as the underlying technology changes.
+Research checked 6 December 2026. Technical deployment status is based on Stripe’s published announcement, not independent testing of individual connections.
+wealth
+private company
+company research
+company stripe
+stripe
+quantum computing
+cybersecurity
+payments
+cryptography
+
+===== https://codewalkers.com/news/security/post-quantum-cryptography-nsa-warning/
+(status 200)
+More on this page
+ What the Agencies Have Confirmed 
+ Cloudflare Brings Its Deadline Forward 
+ How Other Providers Are Responding 
+ Where Anthropic's Research Fits 
+ What Is Still Unknown? 
+ What Operators Can Do Now 
+ Security 
+ Breaking 
+4 min read
+ NSA and Tech Companies Urge Faster Post-Quantum Migration 
+ NIST plans faster deadlines as Cloudflare targets 2027 and Mozilla changes its plans. What the cryptography warnings establish and what operators can check. 
+December 4, 2026 at 4:10 PM UTC
+ Mark Gates 
+ Author & Technology Writer 
+Illustration: AI-generated with OpenAI; conceptual, not evidence of a breach
+The US National Security Agency (NSA) and major technology companies are urging a faster move to post-quantum cryptography after AI researchers privately disclosed findings affecting some cryptography in use. 
+The affected algorithms and the discoveries themselves have not been publicly identified.
+On December 3, the National Institute of Standards and Technology (NIST) said it would publish a more aggressive timetable for retiring vulnerable cryptography. Cloudflare brought its full migration target forward to 2027, while Mozilla and other providers announced changes to their own systems.
+Post-quantum cryptography uses algorithms designed to withstand attacks by quantum computers. The current migration also responds to concerns about AI-assisted mathematical research. It changes the cryptography used by ordinary computers; it does not require customers to buy quantum hardware.
+What the Agencies Have Confirmed
+The 
+December 2 joint statement
+ from the Office of the National Cyber Director, NSA and Cybersecurity and Infrastructure Security Agency (CISA) says US AI companies disclosed findings affecting some existing cryptography. Its assessment is that recent advances 
+"do not present an immediate and widespread threat to that cryptography."
+The NSA's 
+separate advisory announcement
+ calls on owners, operators and vendors of US National Security Systems to accelerate migration immediately. That audience includes sensitive government systems with requirements beyond those of a typical website.
+Technology companies including Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle 
+backed the move to NIST's post-quantum standards
+. Anthropic's copy of the joint statement also lists Meta as of December 4.
+NIST's December 3 response
+ says it remains confident in its post-quantum standards after assessing Anthropic's research. It wants high-risk and critical systems prioritized and plans an earlier timetable for retiring quantum-vulnerable standards. 
+That statement does not give the replacement deadlines.
+Cloudflare Brings Its Deadline Forward
+Cloudflare's 
+December 3 Project Quantum Leap announcement
+ moves its full post-quantum target from 2029 to 
+the end of 2027
+, covering systems that depend on RSA or elliptic-curve cryptography. It cites AI-accelerated research and its own risk assessment alongside quantum-computing concerns.
+In that announcement, the company says 73% of human connections to its network already use post-quantum encryption, but their certificates still use classical cryptography. Encryption protects the data being sent; certificate authentication helps establish who is receiving it. Upgrading one does not complete the other.
+End of 2026:
+ key internal components support post-quantum cryptography.
+Q1 2027:
+ readiness to issue post-quantum Merkle Tree Certificates.
+Q2 2027:
+ post-quantum support for JWT tokens and encrypted, authenticated TLS and SSH interfaces.
+End of 2027:
+ all products and internal infrastructure migrated, with requirements for critical vendors.
+Cloudflare says its post-quantum upgrades remain free. Its announcement does not disclose the findings behind the government warning.
+How Other Providers Are Responding
+Mozilla said on December 3
+ that it is accelerating its transition. Its cryptography team is planning on the assumption that well-resourced state actors might be able to attack a widely deployed public-key system. 
+Mozilla says the discoveries have not been disclosed to it
+; this is its risk assessment, not confirmation of a named break.
+Firefox will continue to prefer hybrid key exchange, which combines classical and post-quantum algorithms, and promote P-384 ahead of P-256 and X25519 when a post-quantum connection is unavailable. Mozilla also asks website operators to enable post-quantum support and automate certificate renewal so future changes are easier to deploy.
+Stripe expects post-quantum key exchange
+ for compatible dashboard and API clients by December 31, 2026. It reports no indication of an impact on its systems or customer data. Older client software may need updating.
+Tailscale's version 1.106
+ adds hybrid key exchange using ML-KEM-768. Both devices must run 1.106 or later; a connection to an older device falls back to the standard WireGuard handshake. These announcements show why operators need to check both ends of a connection.
+Where Anthropic's Research Fits
+On November 30, Anthropic 
+published four theoretical papers
+ on lattice cryptography. The research improves a theoretical attack on certain lattice problems, but does not make attacks on deployed ML-KEM or ML-DSA practical.
+The 
+Cryptography Incident Review Group
+ described the resources required against current standards as "galactic" and recommended continuing migration. The UK's 
+National Cyber Security Centre (NCSC)
+ also said the research does not threaten ML-KEM and ML-DSA as deployed. Those standards cover key establishment and digital signatures respectively.
+The government statements do not identify a connection between these papers and the privately disclosed discoveries. The public research can be assessed from the papers and independent reviews; the undisclosed findings cannot yet be examined in the same way.
+What Is Still Unknown?
+The statements do not reveal the affected algorithms, the companies responsible for the discoveries, the resources an attack would require or evidence of exploitation. They do not establish that RSA or a particular elliptic curve has been broken.
+Cryptographer Filippo Valsorda 
+interpreted the advisory
+ as suggesting some 256-bit elliptic curves may be weaker than previously thought. That remains an inference. Mozilla's precautionary changes also do not prove that a particular curve has been broken.
+What Operators Can Do Now
+The NSA asks National Security Systems owners to inventory cryptographic dependencies, prioritize firmware signatures and hardware trust components, and require its approved post-quantum suite, CNSA 2.0, in acquisitions.
+For other operators, the provider guidance gives concrete starting points:
+Find the dependencies:
+ identify certificates, VPNs, SSH connections, signing systems and services that handle sensitive data.
+Check the deployed versions:
+ keep clients, servers and cryptographic libraries current, and confirm that both endpoints support the intended protection.
+Plan changes with vendors:
+ distinguish encryption upgrades from authentication upgrades and identify equipment that cannot be updated.
+The 
+NCSC's published guidance
+ retains January 1, 2031 for highest-priority migration actions. NIST's revised timetable is still forthcoming. Operators should follow the requirements for their systems while preparing to change algorithms as guidance develops.
+Sources checked December 4, 2026 at 10:59 UTC. The privately disclosed findings remain unidentified in the statements reviewed.
+Sources
+[1]
+ Joint Statement on Recent Advances in Cryptographic and Cybersecurity Capabilities 
+(nsa.gov)
+[2]
+ NSA Advises Immediate Transition to Post-Quantum Cryptography 
+(nsa.gov)
+[3]
+ Joint statement on transition to post-quantum cryptography 
+(anthropic.com)
+[4]
+ NIST Statement on Implications of Recent Research on Cryptographic Security 
+(nist.gov)
+[5]
+ Project Quantum Leap: Cloudflare will be fully post-quantum in 2027 
+(blog.cloudflare.com)
+[6]
+ Accelerating our post-quantum transition 
+(blog.mozilla.org)
+[7]
+ Securing internet commerce with post-quantum cryptography 
+(stripe.com)
+[8]
+ Post-quantum key exchange in Tailscale v1.106 
+(tailscale.com)
+[9]
+ Lattice cryptography papers 
+(github.com)
+[10]
+ Initial Assessment of Anthropic's Findings on Lattice Cryptography 
+(cirg.org)
+[11]
+ NCSC statement on recent post-quantum cryptography research 
+(ncsc.gov.uk)
+[12]
+ What to Make of the NSA Advisory 
+(words.filippo.io)
+[13]
+ NCSC advises urgent action on migration to post-quantum cryptography 
+(ncsc.gov.uk)
+Read Next
+ Application Security 
+Application Security
+ Understand application security, the checks your project needs, and where to start with dependency scanning, code analysis and secure development. 
+By Matthew Lake
+ post-quantum cryptography 
+ NSA advisory 
+ post-AI 
+ ML-KEM 
+ ML-DSA 
+ Cloudflare 
+ CISA 
+ CNSA 2.0 
+ NCSC 
+← Back to News
+Recent News
+November 2026 Developer Security Roundup
+ Dec 4 
+CodeWalkers Acquires Squash.io, Bringing Its Developer Audience to a New Home
+ Nov 16 
+October Security Roundup: Breaches, Stolen Keys and Critical PHP Flaws
+ Nov 2 
+Railway Breach Puts API Keys at Risk Amid Major Outage
+ Oct 24 
+PHP Releases Fixes for Two Critical Remote Code Execution Flaws
+ Oct 22
+
+===== https://prtimes.jp/main/html/rd/p/000000146.000077879.html
+(status 200)
+耐量子暗号 (PQC) によるインターネット商取引の保護推進について
+ストライプジャパン株式会社
+2026年12月4日 14時38分
+いいね！数を読み込み中です
+プログラマブルな金融サービスを提供する Stripe は 2026 年 12 月 3 日 (米国時間)、米国家安全保障局 (NSA) から発表された耐量子暗号 (PQC: Post-Quantum Cryptography)* への移行を促す勧告を受け、Stripe セキュリティ責任者による最新の対応方針と推奨事項を発表しました。
+将来的に量子コンピュータが主要な暗号技術を脅かす可能性については、専門家の間でかねてより指摘されており、インターネット上の大半のトラフィックを保護している暗号アルゴリズムも含まれます。こうした背景から、米国家安全保障局は、量子コンピュータによるサイバー攻撃への耐性を備えた PQC への移行を、各組織において直ちに加速させるよう
+強く呼びかけました
+。
+なお、今回の勧告は現在進行中のサイバー攻撃等に対応するものではなく、暗号分野における将来を見据えた研究成果に基づく指示です。現時点で、Stripe のシステムやユーザーデータへのセキュリティ上の影響は確認されていません。これは
+米国政府による過去の発表
+とも一致しており、「直近の SI (AI などの超知能) 技術の進歩が、差し迫った広範な脅威をもたらすものではない」と説明されています。
+Stripe では、すでに多くの内部システムに PQC を導入済みであり、現在はすべてのサービスおよびパートナー企業への導入を加速させています。これは決済、資金管理、AI、暗号資産をはじめとする、Stripe のすべての製品・サービスに適用されます。PQC 移行に伴う緊急性と、ユーザーの皆様が求める高度な信頼性の両立を図りながら、今後数週間でさらに対応を強化してまいります。
+2026 年 12 月 31 日までに、Stripe のダッシュボードおよび API において、対応する互換性のあるクライアント (通信側環境) 向けに次世代の暗号技術であるポスト量子鍵交換アルゴリズムのサポートを開始する予定です。最新の OS、ウェブブラウザ、暗号ライブラリの多くはすでに PQC を自動適用しているため、ユーザーの皆様においては Stripe の統合設定を変更する必要はありません。ただし、旧バージョンや更新が適用されていないソフトウェア環境において統合されている場合は、PQC 対応のためのアップデートが必要となる場合があります。
+今すぐご対応いただける対策
+最も重要な対策は、ソフトウェアの依存関係や OS を含む Stripe の統合環境に対し、定期的なソフトウェアおよびハードウェアのアップデートを実施し、常に最新の状態を維持することです。可能な限り自動更新機能を有効化しておくことを推奨いたします。あわせて、
+Stripe のセキュリティ推奨事項
+に従い、API キーを適切に管理・運用してください。
+また、各事業者様における PQC 対応の強化にあたっては、
+NIST (米国立標準技術研究所) が提供するセキュリティフレームワーク
+の参照をお勧めいたします。
+自社システム、利用している外部システム、および連携パートナーを一度棚卸して、それぞれが使用している暗号技術の種類を把握・整理する
+棚卸しによって特定した各システムの変更手順や運用プロセスを事前に確認
+移行にあたっての負荷が少ないシステムや自動移行が可能な範囲については、できる限り早期に完了させる
+レガシーシステム等、移行難易度が高い環境については、依存関係の把握と対応準備に十分な期間を確保する
+まずは事業の中核となる重要なシステムから優先的に取り組むこと。特に独自データを扱うシステムや資金移動を伴うシステムを優先し、「該当データが万が一悪意ある第三者に流出した際の影響度」を判断基準とする
+Stripe は今後も動向を注視し、ビジネスを保護するための最新情報と対策をお知らせしてまいります。
+※耐量子暗号 (PQC: Post-Quantum Cryptography)
+耐量子暗号 (PQC) は、量子コンピュータをもってしても解読が困難な数学的問題 (格子問題など) を基盤とした次世代の暗号技術の総称です。現在インターネット上で広く使われている RSA 暗号や楕円曲線暗号 (ECC) などの公開鍵暗号は、現在のコンピュータでは時間がかかりすぎるため現実的には解読できません。しかし、十分な演算能力を持つ量子コンピュータが登場した場合、これらのアルゴリズムは理論上解読可能になるとされています。NIST は 2024 年に PQC の標準アルゴリズムを初めて正式に公表しており、現在、各国政府・企業での導入が急速に進んでいます。
+#####
+Stripe について
+Stripe は、プログラマブルな金融サービスを構築する企業です。世界の何百万もの企業が Stripe を利用して、オンラインおよび対面での決済や組込型金融、収益モデルのカスタマイズを推進し、より収益性の高いビジネスを築いています。サンフランシスコとダブリンに本社を置く Stripe は、世界の GDP の 1.6% に相当する年間 1.9 兆ドル (約 300 兆円) 以上の決済を処理しています。AI とステーブルコインにフォーカスを置いた事業拡大と研究開発への投資を通じて、Stripe はグローバル経済における最先端技術の普及に貢献しています。
+詳しくは 
+https://stripe.com/jp
+ をご覧ください。
+このプレスリリースには、
+メディア関係者向けの情報があります
+メディアユーザーログイン
+既に登録済みの方はこちら
+メディアユーザー新規登録
+無料
+メディアユーザー登録を行うと、企業担当者の連絡先や、
+イベント・記者会見の情報など様々な特記情報を閲覧できます。
+※内容はプレスリリースにより異なります。
+すべての画像
+種類
+商品サービス
+ビジネスカテゴリ
+ネットサービス
+システム・Webサイト・アプリ開発
+キーワード
+PQC
+NSA
+耐量子暗号
+米国家安全保障局
+Stripe
+ストライプ
+セキュリティ
+脆弱性
+AI
+不正
+関連リンク
+https://stripe.com/blog/pqc
+ダウンロード
+プレスリリース素材
+このプレスリリース内で使われている画像ファイルがダウンロードできます

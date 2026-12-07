@@ -1,0 +1,601 @@
+===== https://www.theregister.com/os-platforms/2026/12/03/windows-11-counts-past-9999-and-catches-intune-policies-short/5314232
+(status 200)
+os platforms
+    Windows 11 counts past 9999 and catches Intune policies short
+        Four-digit revision caps could flag updated PCs as noncompliant
+Richard Speed
+Richard
+Speed
+MICROSOFT ECOSYSTEM REPORTER
+Published
+thu 3 Dec 2026 // 13:16 UTC
+Make us preferred on Google
+READ MORE
+VMware sues Rimini Street for alleged license breaches
+46 minutes ago
+Infosys founder says not hiring entry-level staff due to AI is a business-killer
+3 hours ago
+Lisp machines refuse to stay consigned to the parentheses of history
+16 hours ago
+Excel world title changes hands with less than a minute on the clock
+1 day ago
+In-flight entertainment chickens out halfway to Doha
+1 day ago
+Windows 11's growing version numbers could leave updated PCs flagged as noncompliant or blocked from company resources if administrators have capped their Intune policies at four-digit revisions.
+The build revision is the last part of the operating system version. November's Windows 11 26H2 security update took the OS to build 26300.9974, and the optional non-security preview is 
+26300.10075
+.
+The 
+problem
+ comes when an organization has compliance policies with a maximum operating system version ending in .9999, or enrollment restrictions with a similar limit. A device might end up being incorrectly flagged as noncompliant and therefore blocked.
+REG AD
+Filters, scripts, dynamic groups, and reports that assume four-digit revisions could also be affected.
+REG AD
+There have long been rumors that the jump from Windows 8.x to Windows 10 was in part driven by the need to avoid software that would only look at the first digit and conclude that Windows 9 was part of the Windows 95 and 98 family.
+ Although the Windows giant has said nothing officially, an alternative reason might also have been a desire to distance the operating system from its predecessor.
+Microsoft says Intune accepts revision values up to 65535. Administrators should review affected limits and adjust them to suit their policies.
+The preview update is optional, but the next Patch Tuesday falls on December 8, and compliance issues might therefore put in an unwelcome appearance, just in time for the holidays. As such, administrators should check for .9999 caps before the next round of security updates reaches their devices. ®
+os platforms
+Make us preferred on Google
+
+===== https://petri.com/windows-11-build-changes-intune-compliance/
+(status 200)
+Blog
+Windows
+Windows 11
+Post
+                                            Windows 11                                        
+Dec 03, 2026
+Windows 11 Build Number Changes Could Break Some Intune Compliance Policies
+A routine Windows update could unintentionally trigger compliance failures if device-management policies rely on outdated version-number assumptions. Affected devices may be denied access to corporate resources even though they're fully patched and secure.
+By 
+                            Rabia Noureen                                                
+on Dec 03, 2026
+Key Takeaways:
+Windows 11 preview builds have exceeded the four-digit revision limits that some organizations hardcoded into Intune configurations.
+Affected compliance policies may incorrectly classify fully updated devices as unsupported or non-compliant.
+Microsoft recommends replacing upper version limits ending in .9999 with larger supported values such as .65535.
+Microsoft has warned IT administrators using Microsoft Intune to manage Windows device compliance after recent Windows 11 builds exceeded a version-number threshold that many organizations may have hardcoded into their policies.
+This issue stems from a change in how Windows builds are numbered. Previously, the revision component of a Windows build number remained below 10,000, leading some organizations to configure compliance policies, enrollment restrictions, dynamic groups, scripts, and reports with maximum OS version limits ending in.9999. That assumption is no longer valid.
+Microsoft identifies a potential Intune compliance issue
+According to a recent 
+Microsoft 365 Message Center advisory
+, preview releases of Windows 11 have already moved to five-digit revision numbers. For example, Windows 11 version 26H2 advanced from build 26300.9974 in November’s security update to 26300.10075 in the subsequent preview release. As a result, 
+Microsoft Intune
+ policies that use 26300.9999 as an upper limit may incorrectly identify fully updated devices as running unsupported software.
+The potential consequences extend beyond inaccurate reporting. In organizations that tie compliance status to Conditional Access policies, affected devices could lose access to corporate applications, data, and other protected resources despite having the latest Windows updates installed.
+Microsoft noted that this issue currently affects preview builds but is expected to appear in regular security updates as Windows version numbers continue to increase. The company is urging administrators to review any configuration that compares operating system versions against four-digit revision values. This includes compliance policies, enrollment restrictions, device filters, dynamic groups, scripts, and custom reporting tools.
+Reviewing version-based configurations is now recommended
+Microsoft advises replacing upper limits such as 10.0.26200.9999 with larger supported values such as 10.0.26200.65535, ensuring that future revisions remain within the permitted range.
+The tradeoff is that organizations must audit and potentially modify existing Intune configurations, which is a task that may require coordination between endpoint management, security, and identity teams. However, failing to do so could result in unnecessary support incidents and access disruptions once five-digit revision numbers become more common across supported Windows releases.
+Keep in mind that even seemingly minor platform changes can have downstream effects on automated compliance systems. As Windows build numbers evolve, IT teams will need to ensure that device-management policies are designed to accommodate future versioning changes rather than relying on historical assumptions.
+	                          Rabia Noureen                        
+News Editor
+Follow
+Rabia has a master's degree in Software Engineering and she has years of experience writing professionally about Microsoft products and other technologies. Rabia has also written for OnMSFT.com as well as Windows Report. She is always up to date on t...
+SHARE ARTICLE
+Related Articles
+              See all            
+              Windows 10            
+              Windows 11            
+        How to Use Windows Memory Diagnostic Tool and How Much You Can Trust the Result      
+            Brien Posey          
+Jul 14, 2026
+              Windows 11            
+        Windows 11’s Low Latency Profile Fixes One of the Most Annoying Issues in File Explorer      
+            Russell Smith          
+Jun 15, 2026
+
+===== https://itpicks.dev/news/6867
+(status 200)
+IT Picks編集部
+12月のセキュリティ更新から、
+Windows 11 のビルド番号の最後の部分（ビルドリビジョン）が 9999 を超えて5桁になります
+。Microsoft は2026年12月4日（米国時間）、Windows の公式の告知ページ「Windows message center」で、IT 管理者に「5桁に備えて」と呼びかけました。
+Windows message center
+Windows Update の動きそのものは変わりません。困るのは、
+「リビジョンは4桁まで」と思い込んで作った設定やスクリプト
+です。たとえば「OS バージョンの上限を 10.0.26200.9999 にする」設定では、更新した PC が
+会社の規則に合わない端末として扱われる
+おそれがあります。この記事では、どこが5桁になるのか、何を見直せばいいのか、自分の PC のビルドの確かめ方と PowerShell での正しい比べ方までをまとめます。番号の桁が1つ増えるだけの話ですが、管理の現場では
+年末の「静かな落とし穴」
+という位置づけです。
+この記事はこんな人向けです
+「Windows 11 のビルド番号が5桁になる」と聞いて、何が困るのか知りたい
+PowerShell や Excel で、PC のビルド番号を比べたり集計したりしている
+Intune などで「OS バージョンの上限」を決めて PC を管理している
+目次
+Windows 11のビルドリビジョン5桁とは？一言でまとめると
+ビルド番号の読み方：どこが5桁になるのか
+いつから・どのバージョンが5桁になる？
+影響を受けうるもの：公式が挙げた範囲
+自分のPCのビルドを確かめる方法
+管理者が確かめること：チェックの手順
+実際にPowerShellで比べてみた
+家庭のPCや個人の利用者は何かする必要がある？
+IT Picks的な所感
+まとめ
+Windows 11のビルドリビジョン5桁とは？一言でまとめると
+一言でいうと、
+月例の更新を重ねて増えてきた番号が、ついに 10000 台に入った
+ということです。
+項目
+内容（2026年12月7日時点）
+何が変わる
+OS バージョンの最後の部分「ビルドリビジョン」が
+4桁から5桁
+に（例: 
+26300.10075
+）
+最初に5桁になった更新
+2026年11月19日のプレビュー更新 KB5132057
+（26H2・25H2）
+広く届くのは
+2026年12月のセキュリティ更新
+（26H2・25H2・24H2）
+Windows Update の動き
+変わらない
+。更新のポリシーも変えなくてよい
+見直すもの
+9999 を上限にした
+コンプライアンス ポリシー・フィルター・スクリプト・レポート
+、管理やセキュリティの製品
+公式の発表
+Windows message center「Prepare for five-digit Windows 11 build revisions」（2026年12月4日）
+2026年12月7日時点（出典: Microsoft Learn「Windows message center」）
+ポイントは、
+番号の意味も更新の中身も変わらない
+ことです。変わるのは「桁数」だけなので、家庭の PC で Windows Update を自動にしている人は、何もしなくてかまいません。気をつけるのは、PC の番号を
+機械で比べたり、上限を決めたり
+している管理者です。
+ビルド番号の読み方：どこが5桁になるのか
+Windows のバージョン番号は、ドットで区切った
+4つの部分
+でできています。Intune の設定画面などで使う形は「
+major.minor.build.revision
+」です。
+部分
+例
+意味
+変わるタイミング
+メジャー
+10
+Windows 10 から続く番号
+変わらない
+マイナー
+0
+同上
+変わらない
+ビルド
+26200
+年1回のバージョン（25H2 なら 26200）
+年1回の機能更新
+リビジョン
+10075
+毎月の更新でどこまで入ったか
+毎月の更新
+Microsoft「Windows message center」「Windows 11 – release information」をもとに IT Picks 編集部が作成
+ふだん目にする「OS ビルド 26200.10075」は、このうち
+後ろの2つ
+です。前半の 
+26300・26200・26100
+ がバージョン（26H2・25H2・24H2）を、後半の
+リビジョン
+が月例の更新の進み具合を表します。
+リビジョンは1つのバージョンを使い続ける間、更新のたびに増えていきます。24H2・25H2・26H2 は同じ土台を共有しているため、どれも同じ数字で並んで増え、
+2026年10月に 9711、11月のセキュリティ更新で 9974
+ まで来ていました。そこから
+11月19日のプレビュー更新で 10075
+ になり、ついに5桁に入りました。
+いつから・どのバージョンが5桁になる？
+対象は、
+Windows 11 の 26H2・25H2・24H2
+ です。2026年12月7日時点の公式のリリース情報を並べると、次のようになります。
+バージョン
+OS ビルド
+今の最新（2026年12月7日時点）
+12月のセキュリティ更新で
+26H2
+26300
+26300.10075
+（11月19日のプレビュー、KB5132057）
+5桁のセキュリティ更新
+に
+25H2
+26200
+26200.10075
+（同上）
+5桁のセキュリティ更新
+に
+24H2
+26100
+26100.9974
+（11月10日のセキュリティ更新、KB5132061）
+初めて5桁
+に
+26H1
+28000
+28000.3620（11月19日）
+告知の対象外（まだ4桁）
+23H2
+22631
+22631.7714（11月13日）
+更新終了
+24H2 の 
+Home・Pro はすでに更新が終わっている
+ため、24H2 で5桁になるのは主に 
+Enterprise・Education と LTSC
+ の PC です。会社の PC を 24H2 のまま固定している職場ほど、12月で初めて5桁に出会うことになります。
+日付
+出来事
+2026年10月13日
+10月のセキュリティ更新。24H2・25H2・26H2 は 
+.9711
+2026年11月10日
+11月のセキュリティ更新。
+.9974
+（4桁で最後のセキュリティ更新）
+2026年11月19日
+プレビュー更新 KB5132057 で 26H2・25H2 が 
+.10075
+（初めての5桁）
+2026年12月4日
+Microsoft が「5桁に備えて」と告知
+2026年12月8日（米国時間）
+12月のセキュリティ更新。
+26H2・25H2・24H2 で5桁
+に
+2026年12月後半
+年末年始のため、
+プレビュー更新は出ない
+2027年1月
+月例の更新が通常どおりに戻る
+Microsoft「Windows message center」「Windows 11 – release information」をもとに IT Picks 編集部が作成
+セキュリティ更新は
+毎月第2火曜日（米国時間）
+に出る決まりなので、12月は
+米国時間12月8日、日本では9日
+の予定です。プレビュー更新は任意なので、入れていない PC が多い職場では、
+12月のセキュリティ更新が「最初の5桁」
+になります。
+あわせて読みたい
+11月のWindows Update、KB番号と悪用1件【2026年11月】
+影響を受けうるもの：公式が挙げた範囲
+Microsoft が名前を挙げたのは、「ビルドリビジョンは4桁を超えない」と思い込んだ次のものです。公式の告知に無いものまで広げずに、
+告知の範囲だけ
+を整理します。
+見直すもの
+起きうること
+見る場所の例
+デバイスのコンプライアンス ポリシー
+最大 OS バージョンが 
+10.0.26200.9999
+ などだと、
+更新した PC が非準拠
+になる
+Intune の「Maximum OS version」「Valid operating system builds」
+フィルター
+9999 と比べる条件から、更新した PC が外れる
+割り当てのフィルター・グループの条件
+スクリプト
+4桁を前提にした比べ方・切り出しで判定を誤る
+PowerShell などのログオン スクリプト・点検用のスクリプト
+レポート
+並べ替えや集計で、新しい PC が古く見える
+資産管理の台帳・Excel の集計
+管理・セキュリティ・レポートの製品
+製品の作りによっては同じ問題が起きる
+提供元に5桁対応を確認する
+いちばん影響が大きいのは、
+コンプライアンス ポリシーの「最大 OS バージョン」
+です。Intune の説明では、最大より新しい OS の PC は
+組織のリソースへのアクセスがブロック
+され、利用者には「IT 管理者に連絡して」と表示されます。ルールを直すまでアクセスは戻りません。12月の更新を入れた翌朝に、
+社員が一斉にメールや社内システムに入れない
+——という事態は避けたいところです。
+なぜ「4桁前提」が壊れるのかは、
+文字として比べるか、数として比べるか
+の違いで説明できます。「10075」と「9999」を文字として比べると、先頭の「1」と「9」で大小が決まるため、
+10075 のほうが小さい
+と判定されます。末尾の4文字だけを切り出す処理なら、10075 は「0075」になります。どちらも、番号が5桁になって初めて表に出る誤りです。
+自分のPCのビルドを確かめる方法
+まずは手元の PC がいまどの番号かを見てみましょう。画面で見る方法とコマンドで見る方法があります。
+① winver で見る（いちばん簡単）
+［Windows］＋［R］キー
+を押し、「
+winver
+」と入力して［OK］を押します。［Windows のバージョン情報］が開き、「Microsoft Windows」の下に
+バージョン（25H2 など）と OS ビルド（26200.10075 など）
+が表示されます。
+② 設定アプリで見る
+［スタート］を右クリック →［設定］→［システム］→［バージョン情報］
+を開き、「Windows の仕様」を見ます。エディションとバージョンが分かります。
+③ コマンドで見る（4つの部分をまとめて）
+コマンド プロンプトの 
+ver
+ を使うと、Intune の設定と同じ「major.minor.build.revision」の形で表示されます。ver は
+コマンド プロンプト専用
+で、PowerShell からはそのままでは動かないため、PowerShell では cmd を通して呼びます。
+PowerShell（Windows）
+cmd /c ver
+表示の形式
+Microsoft Windows [Version 10.0.26200.10075]
+スクリプトで使うなら、レジストリの 
+UBR（Update Build Revision）
+からリビジョンを読み、ビルドとつなげる方法があります。PowerShell の Get-ComputerInfo の OsVersion は「10.0.ビルド」までで、
+リビジョンを含まない
+点に注意してください。
+PowerShell（Windows）
+$cv = Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion'
+$os = [version]"10.0.$($cv.CurrentBuild).$($cv.UBR)"
+$os
+最後の行の 
+[version]
+ は、文字列を
+バージョン番号として扱う型
+です。こうしておけば、次の節のように
+数として正しく比べられます
+。
+管理者が確かめること：チェックの手順
+Microsoft の告知に沿って、管理者がやることを順番に並べると次のとおりです。
+Windows Update のポリシーは変えなくてかまいません
+。
+Microsoft「Windows message center」「Windows compliance settings in Microsoft Intune」をもとに IT Picks 編集部が作成
+① 「9999」を上限にしている所を探す
+コンプライアンス ポリシーの
+最大 OS バージョン
+、フィルター、スクリプトの比較の値で、リビジョンに 
+9999
+ を使っている所を探します。Intune なら「
+Maximum OS version
+（最大 OS バージョン）」と、OS ビルドの範囲を複数書ける「
+Valid operating system builds
+」を見ます。
+② 上限を、製品が受け付ける最大の値に変える
+Microsoft は「
+管理ソリューションが対応する最大の値
+」に直すよう勧めています。Intune の「Valid operating system builds」は
+各部分の最大が 65535
+ なので、たとえば 25H2 なら 
+10.0.26200.65535
+ のように書けます。
+③ スクリプトの比べ方を「数として」に直す
+番号を文字列のまま 
+-lt
+ や 
+-gt
+ で比べている所は、
+[version]
+ に変えます。末尾の4文字を切り出す処理や、
+\d{4}
+ のように
+4桁に決め打ちした正規表現
+も見直し対象です。
+PowerShell（直したあとの比べ方）
+$min = [version]'10.0.26200.9974'
+if ($os -ge $min) { '11月以降の更新が入っています' } else { '更新が必要です' }
+④ 製品の提供元に5桁対応を確かめる
+資産管理・セキュリティ・レポートの製品は、中の作りが見えません。Microsoft も
+提供元に5桁への対応を確認する
+よう勧めています。12月の更新を広く配る前に、
+一部の PC で先に入れて
+、台帳やダッシュボードの表示が崩れないかを見ておくと安心です。
+実際にPowerShellで比べてみた
+2026年12月7日に、テスト用の Linux 環境（Docker）で、Microsoft の公式イメージの 
+PowerShell 7.4.2
+ を使って、4桁と5桁の番号の比べ方を実際に動かしました。Windows の PC ではなく、
+番号の比べ方だけ
+を試しています。
+① 文字列のまま比べる
+PowerShell 7.4（Docker）
+'10.0.26200.10075' -lt '10.0.26200.9999'
+'10.0.26200.10075' -gt '10.0.26200.9974'
+実行結果
+True
+False
+文字列のまま比べると、5桁の 
+10075 が 9999 より「小さい」
+と判定され、11月の 
+9974 より「新しくない」
+という結果になりました。上限 9999 のチェックなら素通りし、下限 9974 のチェックなら「更新が足りない」と誤って判定されます。
+② [version] にして比べる
+PowerShell 7.4（Docker）
+[version]'10.0.26200.10075' -lt [version]'10.0.26200.9999'
+[version]'10.0.26200.10075' -gt [version]'10.0.26200.9974'
+[version]'10.0.26200.10075' -le [version]'10.0.26200.65535'
+実行結果
+False
+True
+True
+[version]
+ にすると、
+10075 は 9999 より大きく、9974 より新しい
+という正しい結果に変わりました。上限を 65535 にした範囲にも収まります。
+③ 並べ替えと切り出し
+2026年12月7日時点（出典: Microsoft の公式イメージ mcr.microsoft.com/powershell の PowerShell 7.4.2 での実行結果）
+9974・10075・9818 の3つを文字列のまま 
+Sort-Object
+ で並べると、
+10075 が先頭（いちばん古い扱い）
+に来ました。
+{ [version]$_ }
+ を付けて並べ直すと、9818 → 9974 → 10075 の正しい順になりました。末尾の4文字を切り出す処理では、10075 が 
+0075
+ になり、
+\d{4}$
+ の正規表現は5桁の番号に一致しませんでした（
+\d{4,5}
+ にすると一致）。台帳の並べ替えや「最新の PC だけ抜き出す」処理は、
+5桁の番号を1つ混ぜて試す
+のがいちばん手早い点検です。
+家庭のPCや個人の利用者は何かする必要がある？
+立場によって、やることはかなり違います。
+立場
+やること
+家庭・個人の PC
+何もしなくてよい
+。Windows Update の動きは変わらない
+会社の PC を使う社員
+基本は何もしない。更新後に「準拠していない」と出たら IT 担当に連絡
+小さな会社のひとり情シス
+自作のスクリプト・Excel の台帳で番号を比べていないか見る
+Intune などで管理する管理者
+最大 OS バージョン・フィルター・スクリプトの 
+9999 を見直す
+管理・セキュリティ製品の担当
+提供元に
+5桁対応
+を確認し、一部の PC で先に試す
+画面に出る番号が「26200.10075」のように1桁長くなるだけなので、
+見た目以外の変化は家庭の PC にはありません
+。26H2 の自動配信など、最近の Windows 11 の更新の流れは次の記事にまとめています。
+あわせて読みたい
+Windows 11 26H2が自動で届く：確かめ方と待ち方【2026年11月】
+IT Picks的な所感
+番号の桁が増えるのは、それだけ
+同じ土台のまま長く更新を重ねてきた
+証拠です。24H2・25H2・26H2 が同じコードを共有し、有効化パッケージで年1回の更新を軽く済ませる今のやり方では、リビジョンは今後も増え続けます。
+5桁は一度きりの事件ではなく、これからの「ふつう」
+と考えたほうがよいと思います。
+評価したいのは、Microsoft が
+12月のセキュリティ更新の前に、具体的な例（10.0.26200.9999）まで挙げて
+告知したことです。一方で、告知が出たのは12月4日（米国時間）で、セキュリティ更新まで
+実質数日しかありません
+。年末で人手が少ない職場ほど、「9999 を探す」「
+[version]
+ で比べ直す」の2つだけでも、今週中に済ませておくのがおすすめです。
+まとめ
+Windows 11 のビルドリビジョン5桁化のポイントをまとめます。
+何が変わる：OS バージョンの最後の部分（リビジョン）が 
+9999 を超えて5桁
+に（例: 26300.10075）
+最初の5桁：
+2026年11月19日のプレビュー更新 KB5132057
+（26H2・25H2）
+広がる時期：
+2026年12月のセキュリティ更新
+（米国時間12月8日の予定）で 26H2・25H2・24H2
+Windows Update：
+動きは変わらない
+。更新のポリシーも変えなくてよい
+見直すもの：9999 を使う
+最大 OS バージョン・フィルター・スクリプト・レポート
+、管理やセキュリティの製品
+直し方：上限は製品の最大値（Intune は各部分 
+65535
+）に。スクリプトは 
+[version]
+ で比べる
+家庭の PC：
+何もしなくてよい
+管理者の方は、まず手元のスクリプトやポリシーで「9999」を検索するところから始めてみてください。
+#ITノウハウ
+#IT業界トレンド
+ABOUT ME
+IT Picks 編集部
+ITツール・Webサービス紹介メディア
+IT Picks 編集部。VPS・クラウド・AIツール・SaaSを中心に、実際に検証した情報を届けるITメディアです。「本当に使えるか」を基準に、初心者からエンジニアまで役立つ記事を制作しています。
+
+===== https://www.howto-connect.com/windows-11-five-digit-build-numbers/
+(status 200)
+Windows 11 build revision numbers have shifted beyond four digits, and Microsoft is notifying organizations to inspect their device-management settings before the release of the December 2026 security update. Several Windows 11 systems may be wrongly marked as noncompliant when an organization has installed an outdated maximum OS version.
+However, the change does not affect the way Windows installs updates, but it can affect Microsoft Intune policies, device filters, scripts, and reporting tools that assume build revisions cannot surpass 9999.
+Reason Behind Windows 11 Build Numbers Change?
+A Windows version number consists of multiple components. For instance, 
+26300.10075
+ has the OS build number 
+26300
+ and revision number 
+10075
+.
+Earlier, most organizations configured maximum OS version limits ending in 
+.9999
+. This was based on the presumption that Windows build revisions would stay within four digits.
+That presumption is no longer applied.
+Microsoft’s November 2026 non-security preview update, KB5132057, showed five-digit revisions for Windows 11 versions 26H2 and 25H2.
+The November preview update also introduced several other changes to Windows 11, which are explained in our guide to 
+Windows 11 KB5132057 new features and fixes
+.
+The affected preview builds include:
+Windows 11 26H2: 26300.10075
+Windows 11 25H2: 26200.10075
+Microsoft states that the December 8, 2026, security update will include five-digit revisions for Windows 11 24H2, 25H2 and 26H2.
+Microsoft has published its 
+five-digit Windows 11 build revision announcement
+, explaining the rollout schedule and the management changes organizations should review.
+Problems Five-Digit Revisions Can Cause?
+The main concern is regarding device-management policies that compare Windows version numbers.
+For instance, an organization might set an Intune compliance policy with a maximum OS version of:
+10.0.26200.9999
+A system running Windows 11 build 
+26200.10075
+ surpasses that limit. As a result, the device could be wrongly labeled as noncompliant.
+Based on the organization’s security configuration, this could set off a compliance warning, begin a grace period, or limit access to your company’s resources.
+Other possible affected configurations include:
+Maximum OS version settings in compliance policies.
+Windows enrollment restrictions.
+Device filters and dynamic device groups.
+PowerShell scripts that compare OS version numbers.
+Security and reporting tools that parse Windows build revisions.
+The same preview release has also received user reports involving taskbar and mouse behavior, discussed in our coverage of 
+Windows 11 KB5132057 taskbar and mouse issues
+.
+Therefore, the problem is not just limited to Intune. Various different management resolutions may also require compatibility checks.
+Steps to Check Your Windows 11 Build Number
+Administrators can verify the installed Windows version before examining their management policies.
+Press 
+Windows + R
+.
+Type 
+winver
+ and press Enter.
+Check the Windows version and OS build information.
+You can also open 
+Settings > System > About
+ and find the exact Windows specifications segment.
+The final component of the OS build number signifies the revision. A five-digit value, such as 
+10075
+, shows the newer numbering format.
+Prepare Microsoft Intune for Five-Digit Builds
+Microsoft suggests evaluating maximum OS version limits that end in 
+.9999
+.
+For Intune administrators:
+Open the Microsoft Intune admin center.
+Navigate to 
+Devices > Compliance > Policies
+.
+Review Windows compliance policies.
+Check the operating system version setting.
+Find maximum version values ending in 
+.9999
+.
+Update the maximum revision to the highest value supported by the management solution.
+Microsoft Intune is compatible with revision values up to 
+65535
+. For instance, an administrator managing Windows 11 25H2 could use 
+10.0.26200.65535
+ as the upper limit if necessary.
+For the supported OS version limits and configuration details, consult 
+Microsoft Intune Windows compliance settings documentation
+.
+Also review enrollment limitations, device filters, dynamic groups, and custom scripts. Consult third-party management vendors in case their products compare Windows build numbers.
+Home Users do not Need to Change Anything?
+No special action is needed for general Windows 11 users because of this numbering transition.
+Windows Update will continue the installation of updates regularly. Users do not need to make any changes to registry entries, reinstall Windows, or modify update settings.
+The main preparation is developed for IT administrators accountable for device compliance and enterprise access policies.
+Microsoft’s suggestion is direct and straightforward: examine version limits and confirm that management tools can acknowledge five-digit build revisions before the December 8 security update.
+Organizations that prefer not to use restrictive OS version limits do not need to apply changes just because of this particular update.
+Related
+Tags:
+windows 11 news
+ (tag)
+Leave a Reply
+previous
+How to See Error Log in Windows 11: Uncover Crashes and Failed Updates
+next
+Windows 11 Will Show Which App Is Blocking Your Folder From Being Deleted
+
+===== https://learn.microsoft.com/en-us/windows/release-health/windows-message-center
+(status 200)
+How to get the Windows 11 2026 Update
