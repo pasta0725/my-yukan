@@ -1,5 +1,7 @@
-RESULT: FIXED=0 PARTIAL=1 HOLD=1 KEEP=0 NONE=0 COMMIT=46961c3
-#59 一部直した（残りは保留）：調査グラフの説明を図の見出しと項目名で確かめるよう明記
-#98 保留：EC・決済の担当が検索上限を超えた理由の確認待ち
-実行：https://github.com/pasta0725/my-yukan/actions/runs/47783055943
-run_id: 47783055943
+RESULT: FIXED=0 PARTIAL=3 HOLD=0 KEEP=1 NONE=0 COMMIT=3c83e35
+#54 保留のまま：Colabで同じ症状が続いているため、保留のまま。
+#59 一部直した（残りは保留）：画像の型番と順位は、画像と記事で確かめてから書くよう明記。
+#99 一部直した（残りは保留）：長い無音で文を分けやすくしました。冒頭の英語は確認待ち。
+#101 一部直した（残りは保留）：書き足しの順番を明記。ニュース取得の原因は確認待ち。
+実行：https://github.com/pasta0725/my-yukan/actions/runs/47937141245
+run_id: 47937141245
