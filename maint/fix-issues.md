@@ -1,7 +1,4 @@
-RESULT: FIXED=0 PARTIAL=3 HOLD=0 KEEP=1 NONE=0 COMMIT=3c83e35
-#54 保留のまま：Colabで同じ症状が続いているため、保留のまま。
-#59 一部直した（残りは保留）：画像の型番と順位は、画像と記事で確かめてから書くよう明記。
-#99 一部直した（残りは保留）：長い無音で文を分けやすくしました。冒頭の英語は確認待ち。
-#101 一部直した（残りは保留）：書き足しの順番を明記。ニュース取得の原因は確認待ち。
-実行：https://github.com/pasta0725/my-yukan/actions/runs/47937141245
-run_id: 47937141245
+RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=0 NONE=0 COMMIT=98cf19a
+#102 一部直した（残りは保留）：古い記事が候補に残る不具合を修正。取得できないサイト、記事不足、重複は保留。
+実行：https://github.com/pasta0725/my-yukan/actions/runs/48022309483
+run_id: 48022309483
