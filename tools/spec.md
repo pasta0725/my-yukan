@@ -38,7 +38,8 @@ Before writing, group your candidates by event and write at most one story for e
   - Rules or bans about AI made by a non-AI company (an airline, a bank, a school banning AI agents or AI use) are ai, not service or other. If the main source is English, ai_D takes it; otherwise ai_A (2026-11-12, Issue #14: ai_D, service_A and other_A all wrote the same airline story).
   - AIの開発や公開の安全対策を求める発言は、行政機関の発言でも AI が主題。ITmedia が報じた英MI6長官の開発企業への要請は ai_A が担当する。
   - A new phone, tablet or PC model (e.g. a new iPad mini) is mobile_A's if it is on ITmedia Mobile/ケータイ Watch/Apple Newsroom, otherwise mobile_B's. mobile_B never writes a model that mobile_A's sites also cover; hands-on reviews of the same model are part of that one story.
-  - A change to a service or app feature or availability (a support forum closing, a feature ending) is service. Security fixes for server software (e.g. a GitLab security update) belong to other_A.
+  - A change to a service or app feature or availability (a support forum closing, a feature ending) is service.
+  - ソフトやサービスの欠陥の報告や、その修正が主題なら、パソコン向けのソフトでも「その他」の other_A が担当する。
   - フリマアプリのアカウント復旧機能など、取引や決済のルールとは別のアプリ機能の変更は service が担当する。
   - 携帯会社の料金や通信容量など、回線契約の変更や通信障害は「その他」の other_A が担当する。
   - 情報漏えい・不正アクセスと、それに伴う見舞金などの被害者への対応は、サービスやアプリに関するものも other_A が担当する。

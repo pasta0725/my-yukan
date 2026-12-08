@@ -117,12 +117,17 @@ def from_page(u, html, cut, dates):
                 if count > best_count:
                     best_feed, best_source, best_count = items, "feed:" + feed_url, count
             except Exception: pass
-    host, seen, out = urlparse(u).netloc, set(), []
+    source = urlparse(u)
+    netflix_japan = source.hostname == "about.netflix.com" and source.path.rstrip("/") == "/ja/newsroom"
+    host, seen, out = source.netloc, set(), []
     for a in s.find_all("a", href=True):
         h = urljoin(u, a["href"]).split("#")[0]
         t = re.sub(r"\s+", " ", a.get_text(" ", strip=True))
         p = urlparse(h)
         if p.netloc != host or h in seen or len(t) < 12 or len(p.path) < 8 or h.rstrip("/") == u.rstrip("/"): continue
+        # Netflixの日本向け一覧からは、日本語と英語の公式記事へのリンクを拾う。
+        if netflix_japan and not re.fullmatch(r"/(?:ja|en)/news/[^/]+/?", p.path):
+            continue
         # Google Japan Blog の製品記事には、URL に年や /news/ がないものもある。
         google_article = p.hostname == "blog.google" and re.fullmatch(r"/intl/ja-jp/products/[^/]+/[^/]+/?", p.path)
         if not google_article and not re.search(r"\d{4,}|/20\d\d|/news/|/article|/press|/blog/|/topics/", p.path): continue

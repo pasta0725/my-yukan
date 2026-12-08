@@ -30,6 +30,15 @@ class FetchNewsTests(unittest.TestCase):
         google_article = next(a for a in google_edition["articles"] if a["id"] == "service-google-ai-mode-restaurant")
         google_url = next(ref["url"] for ref in google_article["refs"] if ref["url"].startswith(google_home))
         google_entry = {"title": google_article["title"], "url": google_url}
+        netflix_home = "https://about.netflix.com/ja/newsroom"
+        netflix_edition = json.loads((data / "2026-12-08-pm.json").read_text(encoding="utf-8"))
+        netflix_articles = {a["id"]: a for a in netflix_edition["articles"]}
+        netflix_jp = netflix_articles["service-netflix-kanazawa-contract"]
+        netflix_en = netflix_articles["service-culinary-class-wars-s3"]
+        netflix_entries = [
+            {"title": netflix_jp["title"], "url": next(r["url"] for r in netflix_jp["refs"] if "/ja/news/" in r["url"])},
+            {"title": netflix_en["title"], "url": netflix_en["source_url"]},
+        ]
         lists = {site + str(n): entries[:n] for n in (1, 2, 3)}
         lists[site + "old"] = [dict(entry, date="2000-01-01") for entry in entries[:3]]
         lists[site + "recent"] = [entries[1]]
@@ -64,6 +73,8 @@ class FetchNewsTests(unittest.TestCase):
             article_text[url] = story["summary"]
         article_text[articles[0]["source_url"]] = ""
         article_text[google_entry["url"]] = google_article["summary"]
+        article_text.update({entry["url"]: article["summary"]
+                             for entry, article in zip(netflix_entries, (netflix_jp, netflix_en))})
         pictured = articles[2]
         picture = next(b for b in pictured["body"] if b["type"] == "img" and b.get("page") == pictured["source_url"])
         image = Mock(get={"src": picture["src"], "alt": ""}.get)
@@ -106,6 +117,8 @@ class FetchNewsTests(unittest.TestCase):
                 return Mock(text="old-home", headers={"content-type": "text/html"}, encoding="utf-8")
             if url == google_home:
                 return Mock(text="google-home", headers={"content-type": "text/html"}, encoding="utf-8")
+            if url == netflix_home:
+                return Mock(text="netflix-home", headers={"content-type": "text/html"}, encoding="utf-8")
             path = url.removeprefix(site)
             if path in ("home", *feed_paths):
                 return Mock(text=path, headers={"content-type": "text/html"}, encoding="utf-8")
@@ -124,6 +137,12 @@ class FetchNewsTests(unittest.TestCase):
                                 (google_entry["url"], google_entry["title"])]
                 links = [MagicMock(**{"__getitem__.return_value": url, "get_text.return_value": title})
                          for url, title in google_links]
+                return Mock(**{"find_all.side_effect": lambda tag, **kwargs: links if tag == "a" else []})
+            if text == "netflix-home":
+                french_url = netflix_entries[0]["url"].replace("/ja/news/", "/fr/news/")
+                links = [dict(url=french_url, title="Une actualité de Netflix"), *netflix_entries]
+                links = [MagicMock(**{"__getitem__.return_value": e["url"], "get_text.return_value": e["title"]})
+                         for e in links]
                 return Mock(**{"find_all.side_effect": lambda tag, **kwargs: links if tag == "a" else []})
             images = [image] if text == pictured["summary"] else []
             meta = [{"content": page_dates[text]}] if text in page_dates else []
@@ -148,6 +167,7 @@ class FetchNewsTests(unittest.TestCase):
         ]}]}
                   for worker, paths in workers.items()}
         config["service_B"]["sites"].append({"name": "Google Japan Blog", "urls": [google_home]})
+        config["service_B"]["sites"].append({"name": "Netflix", "urls": [netflix_home]})
         config["future_A"]["period_h"] = sources["period_h"]
         config["future_A"]["sites"].extend(future_sites.values())
         with tempfile.TemporaryDirectory() as tmp, contextlib.chdir(tmp):
@@ -170,7 +190,7 @@ class FetchNewsTests(unittest.TestCase):
                     for row, entry in zip(rows, entries):
                         self.assertIn(entry["url"], row)
                     self.assertTrue(all("（本文なし）" not in row for row in rows[1:]))
-            expected = {"service_A": entries[1:2], "service_B": entries[2:4] + [google_entry], "game_A": entries[3:],
+            expected = {"service_A": entries[1:2], "service_B": entries[2:4] + [google_entry] + netflix_entries, "game_A": entries[3:],
                         "game_B": [], "future_A": entries[:3] + future_entries, "other_A": entries[1:2],
                         "mobile_A": dated_entries[1:]}
             for worker, candidates in expected.items():
@@ -184,7 +204,7 @@ class FetchNewsTests(unittest.TestCase):
             mobile_index = (Path("out") / "mobile_A" / "index.md").read_text(encoding="utf-8")
             self.assertIn(" | 2026-12-05 14:00 | ", mobile_index)
             report = Path("out/report.md").read_text(encoding="utf-8")
-            self.assertIn("記事ページ 12/13 本の本文を取得", report)
+            self.assertIn("記事ページ 14/15 本の本文を取得", report)
             self.assertIn("mobile_A: 記事ページで公開日が期間外と分かった候補を1本除外", report)
             self.assertIn("404", report)
 
