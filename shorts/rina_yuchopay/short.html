@@ -202,7 +202,7 @@ function bank(x,y,s){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=C.card2;
   for(let j=0;j<4;j++)g.fillRect(-140+j*80,-40,40,170);g.fillRect(-180,140,360,40);g.restore();}
 function slip(x,y,w,h){rrect(x,y,w,h,16,'#FFFFFF',C.bar);rrect(x,y,w,60,[16,16,0,0],'#3FA66B');g.fillStyle=C.bar;for(let j=0;j<3;j++)g.fillRect(x+30,y+90+j*44,w*(j%2?0.45:0.6),16);
   g.fillStyle=C.ink;for(let j=0;j<22;j++)g.fillRect(x+30+j*((w-60)/22),y+h-80,(j%3?4:8),55);}
-function phoneScreen(x,y,w,h){rrect(x,y,w,h,w*0.14,C.card2);cropPic('code',x+w*0.06,y+h*0.04,w*0.88,h*0.92,280,95,225,385,w*0.09);}
+function phoneScreen(x,y,w,h){rrect(x,y,w,h,w*0.14,C.card2);cropPic('code',x+w*0.06,y+h*0.04,w*0.88,h*0.92,280,95,170,385,w*0.09);}
 function exitI(x,y,s){g.save();g.translate(x,y);g.scale(s,s);rrect(-90,-130,140,260,10,'#FFFFFF',C.card2);g.strokeStyle=C.card2;g.lineWidth=22;g.lineCap='round';g.lineJoin='round';
   g.beginPath();g.moveTo(10,0);g.lineTo(150,0);g.moveTo(110,-40);g.lineTo(150,0);g.lineTo(110,40);g.stroke();g.restore();}
 // the 0 s picture: the official Yucho Pay icon, also the last frame = loop
@@ -214,13 +214,13 @@ const S={
       const k=u-t0;const sc=u<0.05?1:0.9+0.1*back(k/0.18);g.save();g.translate(CX,1610);g.scale(sc,sc);g.translate(-CX,-1610);bigTelopS(last,1610,112);g.restore();});},
  // cancel first and you lose the points (reason kept for later)
  tease(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(0.9,telHas(L,'入金')),d-0.7);
-   withEnter(enter(u,0.05),()=>exitI(330,640,1.3));
+   withEnter(enter(u,0.05),()=>exitI(350,640,1.3));
    withEnter(enter(u,0.25),()=>pill('先に退会',330,900,52,C.card2));
    if(u>t1)withEnter(enter(u,t1),()=>coin(750,640,150,'P','#E8A020'));
    if(u>t1+0.25)cross(750,640,120,(u-t1-0.25)/0.3);
    if(u>t1+0.5)tagI('入金なし',750,900,(u-t1-0.5)/0.3,C.warn,'#FFFFFF',52);},
  // "1分でまとめます" (reused pose clip): the payment code screen behind her, darker
- hook(u,d,L){abs(()=>{fullPic('code',1.0+0.06*u/Math.max(1,d),0.68,0.55);g.fillStyle='rgba(0,0,0,0.36)';g.fillRect(0,0,W,H);bigRina(HOOK_R);creditAt(CYU,1020,340);});},
+ hook(u,d,L){abs(()=>{fullPic('code',1.35+0.06*u/Math.max(1,d),0.66,0.66);g.fillStyle='rgba(0,0,0,0.36)';g.fillRect(0,0,W,H);bigRina(HOOK_R);creditAt(CYU,1020,340);});},
  // the end of payments: Dec 20, 23:59 (official notice)
  when(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'午後')),d-0.8);
    withEnter(enter(u,0),()=>pill('ゆうちょ銀行',CX,420,46,C.brand));
@@ -244,9 +244,9 @@ const S={
    if(u>t1)tagI('申し込み不要',CX,1000,(u-t1)/0.3,C.brand,'#FFFFFF',60);},
  // but: cancelling or closing the account first = not paid
  twist(u,d,L){bg(u);mini(u);stamp('ただし',CX,410,u/0.25,C.warn,64);const t1=Math.min(Math.max(1.0,telHas(L,'口座')),d-1.2),t2=Math.min(Math.max(t1+0.6,telHas(L,'対象外')),d-0.5);
-   withEnter(enter(u,0.3),()=>{exitI(300,680,0.9);text('退会',300,860,52,C.text,'center',900,240);});
+   withEnter(enter(u,0.3),()=>{exitI(320,680,0.9);text('退会',320,860,52,C.text,'center',900,240);});
    if(u>t1)withEnter(enter(u,t1),()=>{bank(780,690,0.6);text('口座の解約',780,860,52,C.text,'center',900,280);});
-   if(u>t2){cross(300,680,90,(u-t2)/0.3);cross(780,690,90,(u-t2)/0.3);tagI('入金の対象外',CX,1030,(u-t2-0.2)/0.3,C.warn,'#FFFFFF',60);}},
+   if(u>t2){cross(320,680,90,(u-t2)/0.3);cross(780,690,90,(u-t2)/0.3);tagI('入金の対象外',CX,1030,(u-t2-0.2)/0.3,C.warn,'#FFFFFF',60);}},
  // the points left on Jan 31 count
  target(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.4,telHas(L,'残って')),d-0.8);
    withEnter(enter(u,0),()=>cal(CX,640,1.1,'31','2027年1月'));
@@ -259,7 +259,7 @@ const S={
  // some payment slips: via the Yucho passbook app
  payslip(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'通帳')),d-1.0);
    withEnter(enter(u,0),()=>slip(160,500,360,460));
-   if(u>t1){arrowH0(545,640,730,(u-t1)/0.4);withEnter(enter(u,t1+0.2),()=>{rrect(690,450,240,460,36,C.card2);rrect(706,480,208,400,24,'#FFFFFF');text('通帳',810,640,60,'#3FA66B','center',900,180);text('アプリ',810,720,52,'#3FA66B','center',900,180);});}
+   if(u>t1){arrowH0(545,600,730,(u-t1)/0.4);withEnter(enter(u,t1+0.2),()=>{rrect(650,450,240,460,36,C.card2);rrect(666,480,208,400,24,'#FFFFFF');text('通帳',770,640,60,'#3FA66B','center',900,180);text('アプリ',770,720,52,'#3FA66B','center',900,180);});}
    if(u>t1+0.6)tagI('一部の払込票',CX,1070,(u-t1-0.6)/0.3,C.card2,'#FFFFFF',56);},
  // Rina's view: use the points up in a shop by the 20th
  view(u,d,L){bg(u);mini(u);const t1=Math.min(Math.max(1.0,telHas(L,'20日')),d-0.8);
@@ -269,7 +269,7 @@ const S={
  verdict(u,d,L){bg(u);const t2=Math.max(0.8,d-1.3);const kz=ease((u-t2)/0.6);
    abs(()=>{if(kz<1)glow(CX,1250,600,C.brand,0.32);
      if(kz>0){g.save();g.globalAlpha=kz;openPic(1.0);g.restore();}
-     if(kz<0.95){g.save();g.globalAlpha=1-kz;ipic('ylogo',300,290,480,320,28,1.0);creditAt(CYU,770,320);g.restore();}
+     if(kz<0.95){g.save();g.globalAlpha=1-kz;ipic('ylogo',330,300,420,315,28,1.0);creditAt(CYU,750,645);g.restore();}
      bigRina(VERD_R);if(kz>0.95)creditAt(CYU,1020,340);});},
 };
 function arrowH0(x0,x1,y,k){if(k<=0)return;const x=x0+(x1-x0)*ease(k);g.save();g.strokeStyle=C.acc;g.fillStyle=C.acc;g.lineWidth=24;g.lineCap='round';g.beginPath();g.moveTo(x0,y);g.lineTo(x-20,y);g.stroke();g.beginPath();g.moveTo(x-34,y-30);g.lineTo(x-34,y+30);g.lineTo(x+6,y);g.closePath();g.fill();g.restore();}
