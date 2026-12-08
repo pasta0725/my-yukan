@@ -1,0 +1,504 @@
+===== https://forest.watch.impress.co.jp/docs/news/2162656.html
+(status 200)
+ニュース
+2026年12月のAndroidセキュリティ情報、ユーザー操作不要の権限昇格脆弱性などに対処
+ 深刻度最高の「Critical」は3件 
+樽井 秀人
+2026年12月8日 08:05
+2026年12月のAndroidセキュリティ情報が公開
+ 　米Googleは12月7日（現地時間）、Android OSのセキュリティ情報（Android Security Bulletin：ASB）を発表した。
+216件の脆弱性が修正された11月
+から一転、今月修正された脆弱性は21件と小規模だ。深刻度の評価は、4段階中最高の「Critical」が3件、2番目の「High」が18件となっている。 
+ 　なかでももっとも深刻な問題は、「System」コンポーネントに存在する権限昇格（EoP）の脆弱性。ペアリング済みのデバイスを介した権限昇格につながるおそれがある。悪用に追加の実行権限やユーザー操作は不要とされている。 
+ 　なお、脆弱性が実際に悪用されているという報告は今のところないようだ。 
+ 　Android OSのセキュリティ更新プログラムは、リリース月（2026-12）ごとに「01」と「05」という2つのセキュリティパッチレベルに分けられている。「01」はすべてのAndroidデバイスに共通する一部の問題を迅速に修正できるようにしたサブセットで、「05」はそれ以外の問題にも対処した、いわば完全版だ。すべての問題に対処するには、セキュリティパッチレベルが「2026-12-05」以降である必要がある。 
+セキュリティパッチレベル「2026-12-01」
+ 　「2026-12-01」で修正されたのは18件。「Critical」の3件は、いずれも「System」に存在する。 
+System
+：12件（うち「Critical」3件）
+Framework
+：6件
+ 　このうち5件は、「Google Play」システムのアップデート（Project Mainline）経由でも配信される。Android 10以降の対応デバイスでは、セキュリティ更新プログラムに加えて「Google Play」システムアップデートも受け取れる。 
+ 　「Framework」「System」の修正対象として挙げられているAOSPバージョンは、Android 14/15/16/16-QPR2/17/17-QPR2。対象は脆弱性ごとに異なる。 
+セキュリティパッチレベル「2026-12-05」
+ 　「2026-12-05」では、「2026-12-01」の修正に加えて3件に対処する。いずれもハードウェアベンダー由来のコンポーネントで、深刻度は「High」。 
+Arm components
+：1件
+Imagination Technologies
+：1件
+Qualcomm closed-source components
+：1件
+ 　パッチは公開から48時間以内にAOSPリポジトリへ反映される予定で、その後、本セキュリティ情報にAOSPへのリンクが追記される。 
+ 　なお、同社はセキュリティ情報の公開より1カ月以上前に、Androidのパートナー企業へすべての問題を通知しているという。各デバイスへの更新の提供有無や時期は、メーカーによって異なる。メーカーからパッチが提供され次第、速やかに適用したい。 
+Amazonで購入
+「Android」関連商品
+Amazonで購入
+
+===== https://source.android.com/docs/security/bulletin/2026/2026-12-01?hl=ja
+(status 200)
+2026 年より、トランク安定版開発モデルに沿ってエコシステムのプラットフォームの安定性を確保するため、第 2 四半期と第 4 四半期に AOSP にソースコードを公開します。AOSP のビルドと投稿には、
+android-latest-release
+ を使用します。
+android-latest-release
+ マニフェスト ブランチは、常に AOSP にプッシュされた最新のリリースを参照します。詳細については、
+AOSP の変更点
+をご覧ください。
+            Google は AI 技術を使用して、コンテンツをご希望の言語に翻訳しています。AI 翻訳には誤りが含まれる場合があります。
+          AOSP
+          Docs
+          Security
+          AOSP の公開情報
+      Android のセキュリティに関する公開情報 - 2026 年 12 月
+      コレクションでコンテンツを整理
+      必要に応じて、コンテンツの保存と分類を行います。
+2026 年 12 月 7 日公開
+この Android のセキュリティに関する公開情報には、Android デバイスに影響を及ぼすセキュリティの脆弱性の詳細を掲載しています。セキュリティ パッチレベル 2026-12-05 以降では、下記のすべての問題に対処しています。デバイスのセキュリティ パッチレベルを確認するには、
+Android のバージョンを確認して更新する方法
+をご覧ください。
+この公開情報の初回の公開から 48 時間以内に、対応するソースコードのパッチを Android オープンソース プロジェクト（AOSP）リポジトリにリリースします。その後、AOSP リンクを追加してこの公開情報を改訂します。
+下記の問題のうち最も重大度の高いものは、システム コンポーネントに存在する重大なセキュリティの脆弱性です。これにより、追加の実行権限がなくても、ペア設定したデバイスで権限が昇格されるおそれがあります。この脆弱性を悪用するためにユーザーの操作は必要ありません。
+重大度の評価
+は、攻撃対象のデバイスでその脆弱性が悪用された場合の影響に基づくものであり、プラットフォームやサービスのリスク緩和策が開発目的でオフになっているか、回避されたと仮定しています。
+Android セキュリティ プラットフォームの保護や Google Play プロテクトについて詳しくは、
+Android と Google Play プロテクトでのリスク軽減策
+をご覧ください。こうした保護により、Android プラットフォームのセキュリティが改善されます。
+Android パートナーには、情報公開の 1 か月前までにすべての問題が通知されます。
+Android と Google サービスでのリスク軽減策
+ここでは、
+Android セキュリティ プラットフォーム
+の保護と 
+Google Play プロテクト
+のようなサービスの保護によるリスクの軽減について概説します。こうした機能は、Android でセキュリティの脆弱性が悪用される可能性を減らすものです。
+Android 上の多くの問題の悪用は、Android プラットフォームの最新版で機能が強化されるほど困難になります。Google では、すべてのユーザーに対し、できる限り最新バージョンの Android に更新することをおすすめしています。
+Android セキュリティ チームは、
+Google Play プロテクト
+によって脆弱性の悪用を積極的に監視しており、
+有害な可能性があるアプリ
+についてユーザーに警告しています。Google Play プロテクトは、
+Google モバイル サービス
+を搭載したデバイスではデフォルトで有効になっており、Google Play 以外からアプリをインストールするユーザーにとっては特に重要です。
+セキュリティ パッチレベル 2026-12-01 の脆弱性の詳細
+  以下に、パッチレベル 2026-12-01 に該当するセキュリティ脆弱性の各項目の詳細を示します。脆弱性は、影響を受けるコンポーネントごとに分類しています。下の表に、問題の内容について説明し、CVE ID、関連する参照先、
+脆弱性のタイプ
+、
+重大度
+、更新対象の AOSP バージョン（該当する場合）を示します。該当する場合は、バグ ID の欄に、その問題に対処した一般公開されている変更（AOSP の変更の一覧など）へのリンクがあります。複数の変更が同じバグに関係する場合は、バグ ID の後に記載されている番号に、追加の参照へのリンクが設定されています。Android 10 以降を搭載したデバイスは、セキュリティ アップデートと 
+Google Play システム アップデート
+を受信することがあります。
+フレームワーク
+このセクションの最も重大な脆弱性により、追加の実行権限がなくても、ローカルで権限を昇格されるおそれがあります。この脆弱性を悪用するためにユーザーの操作は必要ありません。
+CVE
+参照
+タイプ
+重大度
+更新対象の AOSP バージョン
+CVE-2026-58860
+A-503541238
+EoP
+高
+14、15、16、16-qpr2、17
+CVE-2026-59054
+A-514736436
+EoP
+高
+14、15、16、17
+CVE-2026-59034
+A-514734952
+ID
+高
+16、17
+CVE-2026-59056
+A-514735540
+ID
+高
+15、16、16-qpr2、17、17-qpr2
+CVE-2026-59050
+A-514860635
+DoS
+高
+14、15、16、17
+CVE-2026-59063
+A-527036926
+DoS
+高
+14、15、16、17、17-qpr2
+システム
+このセクションの最も重大な脆弱性により、追加の実行権限を必要とすることなく、ペア設定したデバイスの権限を昇格されるおそれがあります。この脆弱性を悪用するためにユーザーの操作は必要ありません。
+CVE
+参照
+タイプ
+重大度
+更新対象の AOSP バージョン
+CVE-2026-55268
+A-522373202
+EoP
+重大
+16、16-qpr2、17
+CVE-2026-58820
+A-522366268
+EoP
+重大
+16、16-qpr2、17、17-qpr2
+CVE-2026-59062
+A-540563975
+DoS
+重大
+15、16、17、17-qpr2
+CVE-2026-59055
+A-514738597
+EoP
+高
+17、17-qpr2
+CVE-2026-104156
+A-522373556
+EoP
+高
+16、17
+CVE-2026-59061
+A-517378591
+ID
+高
+15、16、17、17-qpr2
+CVE-2026-55260
+A-517377772
+DoS
+高
+15、16、16-qpr2、17、17-qpr2
+CVE-2026-55281
+A-514746480
+DoS
+高
+17
+CVE-2026-55284
+A-514745323
+DoS
+高
+17
+CVE-2026-58872
+A-514746269
+DoS
+高
+17
+CVE-2026-59049
+A-514744718
+DoS
+高
+14、15、16、16-qpr2、17
+CVE-2026-59051
+A-515033319
+DoS
+高
+14、15、16、17
+Google Play システム アップデート
+プロジェクト Mainline のコンポーネントには次の問題が含まれています。
+サブコンポーネント
+CVE
+メディア コーデック
+CVE-2026-59034
+メディア コーデック、メディア フレームワーク コンポーネント
+CVE-2026-58860
+Cell Broadcast
+CVE-2026-59062
+メディア フレームワーク コンポーネント
+CVE-2026-59055
+MediaProvider
+CVE-2026-59061
+セキュリティ パッチレベル 2026-12-05 の脆弱性の詳細
+  以下に、パッチレベル 2026-12-05 に該当するセキュリティ脆弱性の各項目の詳細を示します。脆弱性は、影響を受けるコンポーネントごとに分類しています。下の表に、問題の内容について説明し、CVE ID、関連する参照先、
+脆弱性のタイプ
+、
+重大度
+、更新対象の AOSP バージョン（該当する場合）を示します。該当する場合は、バグ ID の欄に、その問題に対処した一般公開されている変更（AOSP の変更の一覧など）へのリンクがあります。複数の変更が同じバグに関係する場合は、バグ ID の後に記載されている番号に、追加の参照へのリンクが設定されています。
+Arm コンポーネント
+  この脆弱性は Arm コンポーネントに影響を与えます。詳細については Arm から直接入手できます。
+  この問題の重大度の評価は、Arm から直接提供されたものです。
+CVE
+参照
+重大度
+サブコンポーネント
+CVE-2026-19096
+A-551963344 
+*
+高
+マリ
+Imagination Technologies
+  この脆弱性は Imagination Technologies コンポーネントに影響を与えます。詳細については Imagination Technologies から直接入手できます。この問題の重大度の評価は、Imagination Technologies から直接提供されたものです。
+CVE
+参照
+重大度
+サブコンポーネント
+CVE-2026-74915
+A-559572248 
+*
+高
+PowerVR-GPU
+Qualcomm クローズドソース コンポーネント
+  Qualcomm クローズド ソース コンポーネントに影響する脆弱性は次のとおりです。詳細については、該当する Qualcomm のセキュリティに関する公開情報やセキュリティ通知をご覧ください。この問題の重大度の評価は、Qualcomm から直接提供されたものです。
+CVE
+参照
+重大度
+サブコンポーネント
+CVE-2026-25267
+A-500022048 
+*
+高
+クローズド ソース コンポーネント
+一般的な質問と回答
+上記の公開情報に対する一般的な質問とその回答は以下のとおりです。
+1. 上記の問題に対処するようにデバイスが更新されているかどうかを確かめるには、どうすればよいですか？
+デバイスのセキュリティ パッチレベルを確認するには、
+Android のバージョンを確認して更新する方法
+をご覧ください。
+セキュリティ パッチレベル 2026-12-01 以降では、セキュリティ パッチレベル 2026-12-01 に関連するすべての問題に対処しています。
+セキュリティ パッチレベル 2026-12-05 以降では、セキュリティ パッチレベル 2026-12-05、およびそれ以前のすべてのパッチレベルに関連するすべての問題に対処しています。
+デバイス メーカーは、こうしたアップデートを組み込む場合、パッチレベル文字列を以下のとおり設定する必要があります。
+[ro.build.version.security_patch]:[2026-12-01]
+[ro.build.version.security_patch]:[2026-12-05]
+Android 10 以降を搭載した一部のデバイスでは、Google Play システム アップデートに、セキュリティ パッチレベル 2026-12-01 と一致する日付文字列が含まれます。セキュリティ アップデートのインストール方法について詳しくは、
+こちらの記事
+をご覧ください。
+2. この公開情報に 2 つのセキュリティ パッチレベルがあるのはなぜですか？
+この公開情報では、2 つのセキュリティ パッチレベルを掲載しています。これは、すべての Android デバイスにまたがる同様の脆弱性をひとまとめにして、Android パートナーが迅速かつ柔軟に修正できるようにするためです。Android パートナーには、この公開情報に掲載されている問題をすべて修正し、最新のセキュリティ パッチレベルを使用することが推奨されています。
+2026-12-01 のセキュリティ パッチレベルを使用するデバイスには、そのセキュリティ パッチレベルに関連するすべての問題と、それより前のセキュリティに関する公開情報で報告されたすべての問題の修正を含める必要があります。
+2026-12-05 以降のセキュリティ パッチレベルを使用するデバイスには、今回（およびそれ以前）のセキュリティに関する公開情報に掲載された、該当するすべてのパッチを組み込む必要があります。
+パートナーは、対処するすべての問題の修正を 1 つのアップデートにまとめて提供することが推奨されています。
+3. 「タイプ」
+列の項目はどういう意味ですか？
+脆弱性の詳細の表で「タイプ」
+列に記載した項目は、セキュリティの脆弱性の分類を示しています。
+略語
+定義
+RCE
+リモートコード実行
+EoP
+権限昇格
+ID
+情報開示
+DoS
+サービス拒否攻撃
+なし
+該当する分類なし
+4. 「参照」
+列の項目はどういう意味ですか？
+脆弱性の詳細の表で「参照」
+列に記載した項目には、その参照番号が属する組織を示す接頭辞が含まれる場合があります。
+接頭辞
+参照
+A-
+Android バグ ID
+QC-
+Qualcomm の参照番号
+M-
+MediaTek の参照番号
+N-
+NVIDIA の参照番号
+B-
+Broadcom の参照番号
+U-
+UNISOC の参照番号
+5. 「参照」
+列の Android バグ ID の横にある「*」はどういう意味ですか？
+公開されていない問題には、対応する参照 ID の横に「*」を付けています。そうした問題に対するアップデートは、通常、
+Google デベロッパー サイト
+から入手できる Google Pixel デバイス用最新バイナリ ドライバに含まれています。
+6. セキュリティの脆弱性が、この公開情報とデバイスやパートナーのセキュリティに関する公開情報（Pixel のセキュリティに関する公開情報など）に分けられているのはなぜですか？
+Android デバイスの最新のセキュリティ パッチレベルを宣言するためには、このセキュリティに関する公開情報に掲載されているセキュリティの脆弱性への対処が必要となります。デバイスやパートナーのセキュリティに関する公開情報に掲載されている追加の脆弱性への対処は、セキュリティ パッチレベルを宣言するための必須条件ではありません。また、Android デバイスやチップセットのメーカー（
+Google
+、
+Huawei
+、
+LGE
+、
+Motorola
+、
+Nokia
+、
+Samsung
+ など）からも、各社製品に固有のセキュリティの脆弱性に関する詳細情報が公開される場合があります。
+バージョン
+バージョン
+日付
+メモ
+1.0
+2026 年 12 月 7 日
+情報公開
+
+===== https://androidfit.com/december-2026-android-security-patch
+(status 200)
+Quick answer:
+ Google published the December 2026 Android security bulletin on December 7, 2026. It fixes 21 issues, including 3 rated critical. A phone on security patch level 
+2026-12-05
+ is covered for all of them, and 
+2026-12-01
+ covers the main platform fixes.
+Pixel phones are already getting the December update. Samsung has the December 5 patch in its Galaxy S26 beta, while Xiaomi, Motorola and OnePlus owners are still waiting for a confirmed December patch build. The table below separates what is confirmed from what is only expected.
+December is one of the bigger security months of the year for Android. Google has now published the monthly December 2026 bulletin, so we finally have the official list of what this month’s patch actually fixes.
+If you just want to know where your phone stands, do one thing first. Open Settings, find your Android security patch level, and compare it with the two dates in the box above. Everything else in this guide explains what those dates mean.
+This is a living tracker. We will update the brand table below as Samsung, Xiaomi, Motorola and OnePlus confirm their December builds, so bookmark this page and check back if your phone has not received the update yet.
+Illustration: AndroidFit
+December 2026 patch at a glance
+Item
+Detail
+Bulletin published
+December 7, 2026, on Google’s 
+Android Security Bulletin page
+Patch levels
+2026-12-01 and 2026-12-05
+Issues fixed
+21 in total: 18 at the 2026-12-01 level, plus 3 chip fixes at 2026-12-05
+Severity
+3 critical, 18 high
+Android versions in the tables
+Android 14, 15, 16 and 17, including QPR2 builds where listed
+First phones covered
+Pixel 6a through Pixel 11 series, rolling out since December 2
+Google’s bulletin says patch levels of 2026-12-05 or later address all of these issues. The 2026-12-01 level covers the platform fixes in the first group. The extra three fixes at 2026-12-05 are for phone chips and graphics parts, explained below.
+The 3 critical fixes, in plain language
+The most serious flaw this month sits in Android’s System component. Google describes it as a paired-device escalation of privilege. In plain terms, a nearby paired device could gain higher control over the phone than it should have, with no extra permissions needed and no tap required from you.
+That “no tap required” part is why these three carry the critical rating. Here they are:
+CVE
+What it could allow
+Android versions listed
+CVE-2026-55268
+Escalation of privilege in System: an attacker gains higher control than allowed
+16, 16-qpr2, 17
+CVE-2026-58820
+Escalation of privilege in System, the same paired-device class Google flags as most severe
+16, 16-qpr2, 17, 17-qpr2
+CVE-2026-59062
+Denial of service in System: the phone or a system service can be disrupted or crashed
+15, 16, 17, 17-qpr2
+Google’s December bulletin does not report active exploitation of these monthly issues. That is good news, but it is not a reason to sit on an old patch. Once fix details are public, attackers study them, so installing the update when your maker offers it is the safe move.
+The high-severity fixes
+The other 15 issues at the 2026-12-01 level are all rated high. They fall into three plain-language groups:
+Escalation of privilege (EoP):
+ an app or attacker gets more control over the phone than it should have.
+Information disclosure (ID):
+ private data could leak to someone who should not see it.
+Denial of service (DoS):
+ the phone, an app or a system service can be crashed or made unusable.
+In the Framework group, Google lists CVE-2026-58860 and CVE-2026-59054 (EoP), CVE-2026-59034 and CVE-2026-59056 (information disclosure), and CVE-2026-59050 and CVE-2026-59063 (DoS). These affect a mix of Android 14 through 17 builds, with the exact versions named per issue in the bulletin.
+In the System group, the high-rated fixes are CVE-2026-59055 and CVE-2026-104156 (EoP), CVE-2026-59061 (information disclosure), and CVE-2026-55260, CVE-2026-55281, CVE-2026-55284, CVE-2026-58872, CVE-2026-59049 and CVE-2026-59051 (DoS). Most of these touch Android 16 and 17, and several reach back to Android 14 and 15.
+Five of the December fixes can also arrive through Google Play system updates on Android 10 and later phones, covering Media Codecs, Media Framework components, Cell Broadcast and MediaProvider. That is why checking both your system update and your Google Play system update is worth the extra minute.
+Why the 2026-12-05 level matters
+The second patch level adds three chip-level fixes, all rated high. Google lists CVE-2026-19096 for Arm Mali graphics, CVE-2026-74915 for Imagination PowerVR graphics, and CVE-2026-25267 for a Qualcomm closed-source component.
+If your phone shows 2026-12-01, you have the main platform fixes, but one of these chip fixes may still be missing depending on your hardware. A phone on 2026-12-05 has everything in this bulletin. Pixel phones and the Samsung beta below are already on the December 5 level.
+Illustration: AndroidFit
+December has two security stories. Do not mix them up
+December brought two separate Google security releases, and they are easy to confuse. On December 1, Google published the Android 17 QPR2 security release notes, listing 85 issues for QPR2 devices, including one critical flaw, CVE-2026-45530, and remote code execution flaws such as CVE-2026-59024, CVE-2026-59039 and CVE-2026-49928. A patch level of 2026-12-01 protects QPR2 devices against those notes.
+The monthly bulletin covered in this guide is the wider December release for Android 14 through 17 phones. For the QPR2 side in full, read our 
+Pixel December 2026 update guide with builds by model
+ and our 
+Android 17 QPR2 update guide
+. This tracker focuses on the monthly fixes and on when each brand ships them.
+Rollout by brand: confirmed vs expected
+Google publishes the fixes, but each phone maker builds its own update. That is why two phones on the same Android version can show different patch dates this week. Here is the honest state of play as of December 8, 2026.
+Brand
+Status
+What we know
+Google Pixel
+Confirmed: rolling out
+Google began the rollout on December 2 for 23 models, from Pixel 6a to the Pixel 11 series. Builds are CP4A.261205.008.B2 on most models, B3 on Pixel 10 phones and B4 on Pixel 10a, all on the December 5, 2026 patch. Reports on December 4 and 5 say delayed updates also began reaching T-Mobile Pixels, plus phones on Mint Mobile and Tello. Rollout is staged, so timing varies by carrier and device.
+Samsung Galaxy
+Confirmed in beta; stable not yet
+One UI 9.5 Beta 2 for the Galaxy S26, S26+ and S26 Ultra began rolling out on December 2 in beta markets including the US, with the December 5, 2026 patch in a roughly 1.5GB build ending in ZZKU, as reported by 
+GSMArena
+ and other outlets. No stable Galaxy model had a confirmed December patch as of our December 7 check, and Samsung’s own December security bulletin was not yet listed. Stable waves are expected in the coming weeks, with US carrier models on Verizon, AT&T and T-Mobile typically following unlocked phones. No stable date is confirmed yet.
+Xiaomi, Redmi, POCO
+Not yet confirmed
+A firmware tracker reading Xiaomi’s official update files showed November 2026 as the newest patch across the fleet at its December 7 check, with 12 of 139 supported devices on November. HyperOS 4’s December wave is rolling out, but those builds were not yet carrying a December patch in the tracker data. December patch builds are expected over the coming weeks, flagships first, based on Xiaomi’s usual pattern. That timing is expected, not confirmed.
+Motorola
+Not yet confirmed
+No December patch build is confirmed yet. As a sign of where things stand in the US, Verizon’s moto g power (2025) update released December 1 carries the November 2026 patch. Motorola says security update timing varies by product, region and carrier, so US carrier phones may lag unlocked models. Expect December patch builds on each model’s own cadence, with no confirmed date yet.
+OnePlus
+Reported; December patch level unconfirmed
+Users reported an early December SOTA update with build suffix C30P01 on the OnePlus 12 and Nord 5 in late November, ahead of an official announcement, and those reports do not by themselves confirm a December patch level. Separately, the ColorOS 17 December schedule has announced start dates: December 8 for Nord CE6 Lite and Pad 2, December 15 for OnePlus 12R, December 17 for Nord 5 and Nord CE5, and December 24 for OnePlus 11. Those are OS rollout dates, so check your patch level after installing.
+For the Samsung side, our 
+One UI 9.5 Beta 2 guide for Galaxy S26
+ covers the beta fixes and how to join, and the 
+Samsung One UI update status hub
+ tracks stable rollout news. For Xiaomi owners, the 
+HyperOS 4 update list for Redmi, POCO and Xiaomi phones
+ shows which models are in the December wave.
+Illustration: AndroidFit
+How to check your patch level
+The check takes under a minute on every brand:
+Open 
+Settings
+.
+Tap 
+About phone
+ (on Samsung, then tap 
+Software information
+).
+Tap 
+Android version
+ and read the 
+Android security update
+ or 
+Android security patch level
+ date.
+If the date is earlier than December 2026, open your brand’s update screen below and tap the check button.
+How to install the update, brand by brand
+Brand
+Update path
+Google Pixel
+Settings > System > Software updates > System update, then Check for update
+Samsung Galaxy
+Settings > Software update > Download and install
+Xiaomi, Redmi, POCO
+Settings > About phone > HyperOS version (or System updates), then Check for updates
+Motorola
+Settings > System > System updates, then Check for updates
+OnePlus
+Settings > System & update > Software update
+Menu names can vary a little by model and software version. If the screen says your phone is up to date but your patch date is still November or earlier, your maker or carrier has not released the December build for your model yet. Check again in a few days rather than downloading update files from random websites.
+Also check Google Play system updates. On Pixel phones, go to Settings > Security & privacy > System & updates > Google Play system update. Some December fixes for media and cell broadcast parts can arrive this way, without waiting for a full system update.
+What your patch date means
+Your patch date
+What it means
+2026-12-05 or later
+Fully covered for everything in the December bulletin, including the chip fixes
+2026-12-01
+Covered for the main December platform fixes; a chip fix may still be pending on some hardware
+November 2026 or earlier
+Not yet covered for December. Install the update as soon as your phone offers it
+No update offered for months
+Your model may be out of support. A factory reset does not patch system flaws, so plan around a supported phone
+More December updates worth knowing about
+The security patch is only one of December’s Android stories. The 
+Android 17 December Update guide
+ covers the December Release features, including Auracast voice broadcast in preview and the custom hues color slider. The 
+December Android Drop guide
+ covers the app-side features such as Tap to Share. And if you are on test software, our 
+Android 17 QPR3 tracker
+ follows the beta builds. These are separate from the monthly security patch, but they land on many of the same phones.
+FAQ
+When was the December 2026 Android security patch published?
+Google published the December 2026 bulletin on December 7, 2026. Pixel phones started receiving the December update earlier, on December 2, ahead of the public bulletin.
+How many flaws does the December patch fix?
+The monthly bulletin lists 21 issues: 18 at patch level 2026-12-01 and 3 chip fixes at 2026-12-05. Three are rated critical and 18 are rated high.
+Which December flaws are critical?
+CVE-2026-55268 and CVE-2026-58820 are critical escalation-of-privilege flaws in System, and CVE-2026-59062 is a critical denial-of-service flaw. Google says the most severe could let a paired device gain higher privileges with no tap needed from the user.
+My phone still shows November 2026. Am I unsafe?
+You are missing the December fixes, but Google’s bulletin does not report active exploitation of these monthly issues. Install the December update as soon as your maker offers it, keep Google Play Protect on, and avoid installing apps from outside trusted stores in the meantime.
+Why has my Samsung, Xiaomi, Motorola or OnePlus phone not received it yet?
+Each maker tests Google’s fixes in its own software, and US carrier models on Verizon, AT&T and T-Mobile can take longer than unlocked phones. As of December 8, only Pixel phones and the Samsung Galaxy S26 beta have a confirmed December 5 patch. The other brands are expected to follow in the coming weeks, but no firm dates are confirmed.
+What is the difference between the 85 QPR2 fixes and these 21 fixes?
+The 85 fixes come from the Android 17 QPR2 security release notes published December 1, which cover QPR2 devices. The 21 fixes in this guide come from the monthly December bulletin for Android 14 through 17 phones. Both point to a December 2026 patch level, which is why the numbers get mixed up.
+Bottom line
+Google’s December 2026 security patch is official, and the target is simple: get your phone to patch level 2026-12-05. Pixel owners can check today. Galaxy S26 beta testers already have it. Everyone else should watch their update screen over the coming weeks and install the December build as soon as it appears. Two minutes in Settings now closes three critical flaws that need no tap from you to exploit.
+Also check this
+Pixel December 2026 Update Rolling Out: 85 Security Fixes, 8 Bug Fixes & How to Check
+Android 17 QPR2 Update Rolling Out: 200+ Security Fixes, Critical CVE-2026-58868 Patch & How to Check Your Phone
+Android 17 QPR3: Features, Beta Status & Release Date (Tracker)
+November 2026 Pixel Feature Drop & Android 17: 6 Hidden Features You Need to Try
+Android 17 December Update: Auracast Voice Broadcast, Custom Hues & Pixel Watch December Update
+Android 17
+Android security bulletin
+Android security patch
+Android update
+CVE-2026-55268
+December 2026 security update
+Pixel update
+Samsung update
