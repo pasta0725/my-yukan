@@ -1,0 +1,40 @@
+URL: https://pc.watch.impress.co.jp/docs/news/2162685.html
+TITLE: VRAMが足りなくても動く、StrataとMayaがQwen4-35B-A3B対応
+SITE: PC Watch
+PUBLISHED: 2026-12-08 10:19 (page: 2026-12-08T10:19:12+09:00)
+OG_IMAGE: https://pc.watch.impress.co.jp/img/pcw/list/2162/685/1.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/pcw/docs/2162/685/1_l.jpg | 
+- https://asset.watch.impress.co.jp/img/pcw/docs/2162/685/2_l.jpg | 
+- https://images-na.ssl-images-amazon.com/images/P/B0DNH4BM57.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+VRAMが足りなくても動く、StrataとMayaがQwen4-35B-A3B対応
+劉 尭
+2026年12月8日 10:19
+AlibabaのAIモデル「Qwen4」を手元のGPUで動かす選択肢が増えた。オープンソースのローカルLLM推論エンジン「Strata」と「Project Maya」が、それぞれQwen4-35B-A3Bへの対応を果たした。Strataはバージョン0.2.26、Mayaは1.2.0から対応しており、いずれもGitHubで公開されている。
+Strataは、Qwen4向けに専用エンジン「strata-q4-lite」を追加した。独自形式の.strataファイルによる「Compact」、「Balanced」、「Ultra」の3段階のビルド(Intel除く)と、UnslothのGGUFファイルを選択できる。コンテキスト長は.strataで最大512K、GGUFで最大1Mトークン。Pascal以降のNVIDIA GPU、AMD Radeon、Intel Arc、Apple Siliconに対応する。VRAMに収まらない部分はメインメモリやストレージから読み込むため、容量の小さなビデオカードでも速度は落ちるものの動作する。
+直近のエンジン更新では、ISTA-DASLabによる13.4GBのIQ2_S版などの小型ビルド(NVIDIAとAMDのみ)も追加されたほか、長いプロンプトの読み込みが1.5～4倍高速化した。GeForce RTX 5070(12GB)とCompactの組み合わせでは、生成速度が85tok/sから112tok/sに向上したという。
+Qwen4-35B-A3B is now officially in Strata! 👀
+With an option of a looped transformer that boosts the quality of the output by around 15% from base.
+Next up - performance upgrades and harness adapter!
+Supports only Unsloth's Q4 and Q3 packs and .strata quantizations. I'll add…
+pic.twitter.com/kkdB8QY8GT
+— Niko Veit (@coldniko)
+December 4, 2026
+Mayaも同様に専用エンジン「maya-qwen4moe」を用意。V100以降のNVIDIA GPU、Linux上のAMD Radeon、CPUで動作し、1.2.1からIntel Arcにも対応した。VRAMに収まらない部分をメインメモリやSSDから読み込む点はStrataと同じだ。
+UnslothのGGUF全23種類(21.3GBのUD-IQ1_SからBF16まで)を選べるほか、1.2.6で複数GPUへのレイヤー自動分割にも対応した。ただし、1.2.6はWindowsのNVIDIA環境でビルドできないため、修正版の1.2.7を利用する必要がある。
+Mayaのチームが公開している生成速度は、Tesla V100 32GBで94.6tok/s(MTPによる投機的デコード併用時は124.1tok/s)、Arc B580 12GBで74.2tok/sなど。ただし、これらは1bit級量子化のUD-IQ1_Sを使った値だ。
+🚀 Project Maya v1.2.6 is out!
+Qwen4-35B-A3B gets major speed improvements across NVIDIA, AMD Radeon and Intel Arc, with gains of up to 118%.
+Also new:
+- Automatic multi-GPU layer splitting
+- 🆕 Faster 2 GB Q8_0 MTP drafter
+- GPU pictures across CUDA, HIP and SYCL
+- 4 new…
+pic.twitter.com/Gp7ztr5gIx
+— Peasant Smith (@PeasantSmith)
+December 7, 2026
+「Radeon」関連アイテム
+Amazonで購入
