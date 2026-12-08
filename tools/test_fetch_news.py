@@ -71,7 +71,12 @@ class FetchNewsTests(unittest.TestCase):
         image.find_parent.return_value = Mock(find_all=Mock(return_value=[image]), find=Mock(return_value=caption))
         dated_articles = json.loads((data / "2026-12-05-pm.json").read_text(encoding="utf-8"))["articles"][:3]
         dated_entries = [{"title": a["title"], "url": a["source_url"]} for a in dated_articles]
-        lists[site + "dated-pages"] = dated_entries
+        # 一覧には新しい日付があっても、記事ページが示す公開日時で判断する。
+        lists[site + "dated-pages"] = [
+            dict(dated_entries[0], date="2026-12-08T14:00:00+09:00"),
+            dict(dated_entries[1], date="2026-12-08T14:00:00+09:00"),
+            dated_entries[2],
+        ]
         article_text.update({a["source_url"]: a["summary"] for a in dated_articles})
         page_dates = {a["summary"]: stamp for a, stamp in zip(dated_articles, (
             "2026-12-05T13:59:00+09:00", "2026-12-05T05:00:00Z", "2026-12-05",
@@ -176,6 +181,8 @@ class FetchNewsTests(unittest.TestCase):
                         self.assertIn(entry["url"], row)
             page_text = (Path("out") / "ai_C" / "ai_C-03.txt").read_text(encoding="utf-8")
             self.assertIn(f"- {picture['src']} | {picture['caption']}\n", page_text)
+            mobile_index = (Path("out") / "mobile_A" / "index.md").read_text(encoding="utf-8")
+            self.assertIn(" | 2026-12-05 14:00 | ", mobile_index)
             report = Path("out/report.md").read_text(encoding="utf-8")
             self.assertIn("記事ページ 12/13 本の本文を取得", report)
             self.assertIn("mobile_A: 記事ページで公開日が期間外と分かった候補を1本除外", report)

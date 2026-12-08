@@ -170,7 +170,8 @@ def page(u):
         if "pdf" in r.headers.get("content-type", ""): return {"ok": False, "text": "(PDF)"}
         s = BeautifulSoup(r.text, "html.parser")
         meta = lambda *ks: next((m.get("content") for k in ks for m in s.find_all("meta", attrs={"property": k}) + s.find_all("meta", attrs={"name": k}) if m.get("content")), "")
-        pub = meta("article:published_time", "og:published_time", "pubdate", "date", "dc.date", "DC.date.issued")
+        explicit_pub = meta("article:published_time", "og:published_time", "pubdate", "DC.date.issued")
+        pub = explicit_pub or meta("date", "dc.date")
         if not pub:
             t = s.find("time"); pub = (t.get("datetime") or t.get_text(strip=True)) if t else ""
         og = meta("og:image", "twitter:image")
@@ -192,7 +193,8 @@ def page(u):
             description = re.sub(r"\s+", " ", description).strip()[:80]
             seen.add(src); imgs.append(f"{src} | {description}")
         text = re.sub(r"\n{3,}", "\n\n", body.get_text("\n", strip=True))
-        return {"ok": bool(text), "pub": pub, "og": og, "imgs": imgs[:15], "text": text[:15000]}
+        return {"ok": bool(text), "pub": pub, "has_explicit_pub": bool(explicit_pub),
+                "og": og, "imgs": imgs[:15], "text": text[:15000]}
     except Exception as e:
         return {"ok": False, "text": f"(could not open: {type(e).__name__} {str(e)[:80]})"}
 
@@ -225,18 +227,21 @@ for w, rows in picked.items():
     n, expired = 0, 0
     for r in rows:
         p = pages[r["url"]]
-        if not r["date"]:
+        page_pub = p.get("pub", "")
+        pub = r["date"].astimezone(JST).strftime("%Y-%m-%d %H:%M") if r["date"] else (page_pub or "?")
+        # 配信一覧の日付は更新日の場合がある。記事ページに明記された公開日を優先する。
+        if p.get("has_explicit_pub") or not r["date"]:
             # 時刻がない公開日もあるので、境目の日は候補に残す。
-            published, has_time = when(p.get("pub"))
+            published, has_time = when(page_pub)
             if published:
-                too_old = (published < cuts[w] if has_time
-                           else published.astimezone(JST).date() < cut_day)
+                local_pub = published.astimezone(JST)
+                too_old = published < cuts[w] if has_time else local_pub.date() < cut_day
                 if too_old:
                     expired += 1
                     continue
+                pub = local_pub.strftime("%Y-%m-%d %H:%M") if has_time else local_pub.date().isoformat()
         n += 1
         sid = f"{w}-{n:02d}"
-        pub = r["date"].astimezone(JST).strftime("%Y-%m-%d %H:%M") if r["date"] else (p.get("pub") or "?")
         idx.append(f"{sid} | {pub} | {r['site']} | {r['title']} | {r['url']}" + ("" if p["ok"] else " | （本文なし）"))
         with open(os.path.join(d, sid + ".txt"), "w", encoding="utf-8") as f:
             f.write(f"URL: {r['url']}\nTITLE: {r['title']}\nSITE: {r['site']}\nPUBLISHED: {pub} (page: {p.get('pub', '')})\nOG_IMAGE: {p.get('og', '')}\nIMAGES:\n"
