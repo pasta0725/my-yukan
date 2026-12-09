@@ -1,0 +1,188 @@
+===== https://dispatch2170.com/networks-infrastructure/openai-codex-nemesiis-exchange-sharepoint-vulnerability/
+(status 200)
+AI-generated conceptual illustration.
+Credit: Dispatch 2170
+OpenAI says it used its Codex coding agent to trace a .NET vulnerability across Microsoft Exchange Server and SharePoint Server, finding different attack requirements in tests of the two products and developing temporary protections while Microsoft prepared a patch.
+The flaw, called NemesIIS, is a chain of logic errors in software shared by the server products, OpenAI said in a Dec. 8 account. The company said the products use the shared software differently, so testing one did not establish the risk in the other.
+OpenAI said it analyzed binaries for both products with Codex and independently checked its findings in controlled research environments on systems it owned. On the Exchange server it tested, an attacker could run code without signing in. On the SharePoint server, the same outcome required an account with permission to add or edit site content, the company said.
+OpenAI and vulnerability researcher Searchlight Cyber reported their findings to Microsoft and notified the U.S. Cybersecurity and Infrastructure Security Agency, according to OpenAI. While Microsoft developed a patch, OpenAI said it used Codex to design and test temporary protections in its own lab. The post did not provide technical details or independent evaluations of those protections.
+The case illustrates a defensive use of coding models beyond finding a flaw: comparing how a shared dependency behaves inside different products, then testing mitigations before a vendor fix is ready. But the account describes OpenAI’s own work and does not quantify whether Codex shortened response time or how broadly the temporary protections apply.
+OpenAI said researcher Adam Kues discovered the vulnerability using Codex and its Daybreak models. Daybreak is OpenAI’s restricted cybersecurity program, whose access page says applicants are verified and their planned use reviewed. The company said it recently expanded access to trusted researchers, security companies, open-source maintainers and organizations protecting essential services.
+Sources (2)
+Sources
+OpenAI, “Scaling a coordinated response to critical vulnerabilities,” Dec. 8, 2026
+OpenAI, Daybreak cybersecurity program
+Company coverage:
+Microsoft
+OpenAI
+Topics
+openai
+
+===== https://aifeed.jp/news/2026-12-09-openai-zwdkek2/
+(status 200)
+2026.12.09 WED
+03:00 JST
+OpenAI
+OpenAI
+、脆弱性対応にAI活用
+条件付き
+研究者・メンテナ限定で提供
+脆弱性の影響範囲の特定やパッチ前の防御策検証にAIを活用する実例と連携体制を公開しました。
+脆弱性影響の特定や暫定保護策の検証にCodex等を活用する協調対応体制を公表
+Windowsの.NET脆弱性NemesIISでバイナリ解析や製品間の影響差を特定
+信頼できる研究者やOSSメンテナ向けにDaybreakモデルの提供枠を拡大
+目線
+防御側の解析負荷を軽減するAI利用の実例であり、対象のセキュリティ研究者はアクセス申請や提携プログラムの活用を検討できる。
+対象
+セキュリティエンジニア、OSSメンテナ、脆弱性対応担当者
+使える場面
+複雑な脆弱性報告における影響バイナリの比較解析
+公式パッチ提供前における暫定的な緩和策・保護策の検証
+試すなら
+Patch the Planet等の対象となるOSSメンテナや研究者はDaybreakアクセス条件を確認する
+確認点
+Daybreakモデルへのアクセスは信頼できる研究者やセキュリティ企業、OSSメンテナ等に限定される
+背景
+AIにより脆弱性の発見速度が加速する中、防御側の対応時間短縮と製品横断のリスク把握が課題となっている。
+何が変わったか
+Searchlight Cyberと連携し、.NETの脆弱性NemesIISにおけるExchangeとSharePointの影響差をCodexで解析
+パッチ公開前のラボ環境で、Codexを用いた一時的な保護策の設計とテストを実施
+セキュリティ研究者やOSSメンテナ向けにDaybreakモデルのアクセス枠を拡大
+使える場面・影響
+複数製品にまたがる共通ライブラリの欠陥において、優先順位付けと影響評価にかかる工数を削減できる。
+試す前に確認
+Microsoftが提供した.NET Frameworkのセキュリティ更新プログラムの適用要否を確認
+一次ソース
+OpenAI: Scaling a coordinated response to critical vulnerabilities
+openai.com
+
+===== https://tech.iheartgeek.com/news/openai-ai-vulnerability-response-codex
+(status 200)
+News
+OpenAI says AI can cut the time between finding flaws and fixing them
+OpenAI says Codex helped researchers assess a vulnerability across Exchange and SharePoint while Microsoft prepared a security update.
+iHeartGeek News Desk
+9 Dec 2026, 00:10 UTC
+Share
+OpenAI says it is using Codex and its frontier models to help security researchers trace serious vulnerabilities across software products, assess who is exposed and test temporary protections before patches are ready.
+1
+The company’s latest security post focuses on NemesIIS, a chain of logic flaws affecting software shared by Microsoft Exchange Server and SharePoint Server. OpenAI says Searchlight Cyber researcher Adam Kues discovered the vulnerability using Codex and OpenAI’s Daybreak models, after which the teams worked together to understand its reach.
+1
+Why the vulnerability was difficult to assess
+The same underlying software behaved differently in Exchange and SharePoint, so evidence that one product was vulnerable did not automatically show that the other was exposed. OpenAI says researchers used Codex to analyse binaries for both products and then independently checked the findings in controlled environments.
+In the Exchange environment tested, an attacker could run code without signing in. The SharePoint test required an account with permission to add or edit site content. That difference matters to administrators responsible for prioritising systems and deciding where defensive work is most urgent.
+1
+OpenAI says the teams reported the findings to Microsoft and notified the US Cybersecurity and Infrastructure Security Agency. While Microsoft prepared a patch, the researchers also used Codex to design and test temporary protections in a lab. Microsoft’s update says the vulnerability extends beyond Exchange and SharePoint, so organisations should check where affected .NET Framework versions are installed and apply the relevant security updates.
+2
+The announcement places this work in a wider effort to coordinate disclosure for widely used software. OpenAI says it worked with maintainers and security providers on a separate PHP vulnerability, and is expanding access to Daybreak for trusted researchers, security companies, open-source maintainers and organisations protecting essential services.
+1
+The company’s argument is straightforward: AI can speed up both vulnerability discovery and the defensive work needed to understand a flaw’s practical impact. That does not remove the need for human verification. OpenAI says its Exchange and SharePoint findings were independently checked in controlled environments, which is the important distinction between an AI-generated lead and a tested security result.
+Our opinion
+This is a more useful picture of AI in security than the usual promise that a model will magically find every bug. The hard part is often the less glamorous work after discovery: reproducing the issue across versions, working out which deployments are actually exposed and giving administrators something useful to do while a fix is prepared. Codex may help with that scale problem, but the value still depends on researchers checking the result and vendors shipping clear guidance.
+For businesses, the practical takeaway is not to wait for AI to make patching automatic. Check Microsoft’s current guidance, map affected .NET installations and treat OpenAI’s account as a description of a coordinated response rather than a replacement for your own security testing. The gap between finding a flaw and fixing it remains a process problem, even when better tools shorten parts of the investigation.
+The hero image is an abstract software-security photograph by Dan Davison, provided through Pexels.
+3
+
+===== https://news.resiliencesecurities.com/story/openai-details-ai-assisted-coordination-for-critical-net-vulnerability-affecting-ed1489c863
+(status 200)
+Image: OpenAI News
+Key points
+NemesIIS is a logic-flaw chain in shared .NET Framework code affecting Microsoft Exchange Server and SharePoint Server differently.
+OpenAI's Codex and Daybreak models were used to trace the vulnerability across products, verify exploitability and test pre-patch mitigations.
+Exchange allowed unauthenticated RCE; SharePoint required authenticated access with content-editing rights.
+Microsoft has released a security update noting the flaw extends beyond those two products to other .NET Framework installations.
+OpenAI is expanding Daybreak access and running Patch the Planet to help open-source maintainers and vendors coordinate faster fixes.
+OpenAI has published an account of how its Codex agent and Daybreak models were used to coordinate the response to a serious vulnerability chain dubbed NemesIIS in the .NET Framework on Windows. The flaw was initially discovered by Searchlight Cyber researcher Adam Kues using the same AI tooling. Because the vulnerable code is shared between Microsoft Exchange Server and SharePoint Server but behaves differently in each product, determining the true exposure required extensive binary analysis and configuration testing.
+OpenAI says it used Codex to analyze binaries for both Exchange and SharePoint, independently verifying findings in controlled lab environments. On the Exchange systems tested, the chain allowed unauthenticated remote code execution, while on SharePoint it required an account with permission to add or edit site content. That distinction directly affects how defenders prioritize patching and interim protections across the two platforms.
+The findings were jointly reported to Microsoft with Searchlight Cyber, and CISA was notified. While Microsoft developed a security update, OpenAI also used Codex to design and test temporary mitigations in its lab, aiming to give organizations more time to validate and deploy patches. Microsoft's released update indicates the vulnerability extends beyond Exchange and SharePoint, urging customers to check all installations of affected .NET Framework versions across Windows environments.
+OpenAI frames the episode as evidence that AI is accelerating vulnerability discovery in decades-old software, narrowing the window for defenders before attackers gain similar capabilities. The company cites a prior case where its models helped uncover a critical PHP flaw, leading to coordinated fixes with maintainers, Wiz, Cloudflare and others, plus a tool to identify vulnerable PHP versions.
+To broaden defensive capacity, OpenAI has expanded Daybreak access to trusted security researchers, vendors, open-source maintainers and operators of essential services. Through its Patch the Planet initiative, the firm is helping maintainers investigate flaws, develop patches and coordinate disclosure, with the goal of shortening the time between discovery and deployed fixes worldwide.
+Why it matters
+AI-assisted discovery is compressing the timeline for finding deep-seated flaws in widely deployed libraries, which means defenders must patch or mitigate faster across heterogeneous environments. Coordinated multi-party response — involving researchers, vendors, cloud providers and government agencies — is becoming essential to shrink the exposure window before attackers weaponize the same capabilities.
+What defenders should do
+Inventory all Windows systems running affected .NET Framework versions, not only Exchange and SharePoint servers.
+Apply Microsoft's security update for the NemesIIS vulnerability chain as soon as testing permits.
+Deploy interim mitigations such as network segmentation, least-privilege service accounts and WAF rules while patches are validated.
+Monitor CISA advisories and vendor guidance for additional affected products or exploitation activity.
+Evaluate AI-assisted vulnerability triage tooling to accelerate internal impact assessments for future disclosures.
+This brief was written by the Resilience Intel desk with AI assistance (nvidia/nemotron-3-ultra-550b-a55b) from the publisher's article. Facts belong to the original reporting; verify critical details at the source.
+☆ Save
+Copy link
+LinkedIn
+X
+WhatsApp
+Email
+Read the full report at OpenAI News ↗
+
+===== https://openai.com/index/vulnerability-response-with-ai/
+(status 200)
+December 8, 2026
+Security
+Scaling a coordinated response to critical vulnerabilities
+Share
+AI is helping security researchers uncover vulnerabilities in software that has been in use for decades. As the pace of discovery accelerates, so does the pressure on the people responsible for protecting customers.
+We want Codex to be as useful to the engineer receiving a vulnerability report as it is to the researcher who filed it.
+Some of the most time-consuming work in cybersecurity begins when that report arrives. A single flaw in widely used software can affect many different products, and even small differences in how those products are built or configured can change who’s at risk and what it takes to protect them.
+We’re continuing to 
+coordinate
+⁠
+ the response to some of the most serious vulnerabilities in software that much of the internet depends on. We bring security researchers, software developers and security providers together to share findings and prepare fixes ahead of public disclosure. Together, we use Codex and our frontier models to trace vulnerabilities across products, determine where customers are exposed and test ways to protect them before a patch is ready.
+Understanding how far a vulnerability reaches
+Recently, Adam Kues of 
+Searchlight Cyber’s research team
+⁠
+(opens in a new window)
+ discovered a serious vulnerability in .NET on Windows using Codex and OpenAI’s 
+Daybreak
+⁠
+ models. When Searchlight Cyber shared its discovery with us, we began working together to understand how far the vulnerability reached and what we could do to protect customers.
+The vulnerability, known as NemesIIS, involved a chain of logic flaws in software shared by Microsoft Exchange Server and SharePoint Server. Because the two products use that software differently, confirming that one was vulnerable told us relatively little about the risk to the other.
+This is where AI can take on some of the most labor-intensive work in a security investigation. Researchers often need to install and configure multiple versions of the same software, compare how they behave and verify which versions and configurations are affected.
+We used Codex to analyze the binaries for both products and independently verified our findings in controlled research environments on systems we owned.
+On the Exchange server we tested, an attacker could run code without signing in (unauthenticated remote code execution, or RCE). On the SharePoint server we tested, doing so required an account with permission to add or edit site content.
+For a security team responsible for both systems, that distinction can change which servers they prioritize and how they protect them.
+We jointly reported our findings to Microsoft with Searchlight Cyber and notified the U.S. Cybersecurity and Infrastructure Security Agency (CISA).
+While Microsoft developed a patch, we also used Codex to design and test temporary protections in our lab. This work is especially important for organizations that may need time to test and deploy a security update across their systems.
+Note on Microsoft Update: Microsoft has released a 
+security update
+⁠
+(opens in a new window)
+ which indicates that the vulnerability extends beyond Exchange and SharePoint. Organizations should check where affected versions of .NET Framework are installed across their Windows environments, apply the applicable security updates, and review Microsoft’s guidance as quickly as possible.
+A narrowing window for defenders
+We expect discoveries like these to become increasingly common as AI gives researchers the ability to revisit decades of software and uncover flaws that might otherwise remain undiscovered for years.
+Attackers will increasingly have access to these capabilities, too. That gives defenders a narrowing window to get ahead.
+For vulnerabilities in widely used software, how quickly defenders can act often depends on how quickly many different organizations can work together.
+In October, we 
+shared
+⁠
+ how researchers at Calif used one of our models to discover a critical vulnerability in PHP, one of the most widely used programming languages on the web. PHP’s maintainers led the fixes. We helped coordinate the response with Wiz, Cloudflare and others, worked with maintainers to test fixes and released a tool to help organizations identify potentially vulnerable versions of PHP.
+Putting more capable AI in the hands of defenders
+We want more of the people responsible for securing the world’s software to have access to the same capabilities that are accelerating vulnerability discovery.
+That’s why we’ve recently 
+expanded
+⁠
+ Daybreak access for trusted security researchers, security companies, open source maintainers and organizations protecting essential services.
+Through 
+Patch the Planet
+⁠
+(opens in a new window)
+, we’re helping open source maintainers investigate vulnerabilities and develop and test patches. With commercial software vendors and security providers, we’re working to assess the impact of vulnerabilities across products, coordinate disclosure and get fixes to customers faster.
+Because so much of the internet runs on shared software, a single discovery can help protect people and organizations around the world, including those without dedicated security teams of their own.
+For a small business running its own email server, the work of several research teams can arrive in the form of a single security update.
+As our models improve, one of the most important measures of progress will be how much we can shorten the time between discovering a vulnerability and getting a fix onto the systems people rely on.
+We’re grateful to Searchlight Cyber for sharing their discovery and working alongside us, and to Microsoft for moving quickly to protect customers.
+Cybersecurity
+2026
+Author
+OpenAI
+Keep reading
+View all
+Joint statement from OpenAI and Anthropic on recent advances in cryptography
+Security
+Dec 5, 2026
+Joint statement on transition to post-quantum cryptography
+Security
+Dec 2, 2026
+OpenAI and AWS expand partnership at re:Invent
+Company
+Dec 1, 2026

@@ -1,0 +1,740 @@
+===== https://www.epifive.com/blog/patch-tuesday-december-2026
+(status 200)
+On this page
+Microsoft released its December 2026 security updates on Tuesday 8 December 2026. The Security Update Guide data lists 
+1,327 Microsoft CVEs
+: 105 Critical and 1,222 Important. No release-day CVE is marked as exploited, but two are publicly disclosed, and an Exchange Server spoofing bug published on 6 December is marked "Exploitation Detected". Patch Exchange and SharePoint servers first, then Hyper-V hosts, then the rest of Windows in your normal rings.
+This page is the December entry of the EpiFive 
+Patch Tuesday hub
+. All counts below come from Microsoft's own data unless they are marked as reported by someone else.
+This summary is for Windows and Microsoft 365 administrators, small IT teams and managed service providers who have to decide what to deploy this week. By the end you will have the numbers that matter, the KB for each Windows version, the known issues to test for, and an order you can paste into a change request.
+December 2026 at a glance
+The totals count CVEs that Microsoft itself issued and first published on 8 December 2026, from the machine-readable release (CVRF) behind the Security Update Guide release notes. The guide also republishes Linux kernel, Red Hat, GitHub and other third-party CVEs under other assigners; they are not in these numbers, which is why some news totals are higher.
+Measure
+Count
+Microsoft CVEs published 8 December 2026
+1,327
+Critical
+105
+Important
+1,222
+Moderate
+0
+Exploited (Microsoft "Exploitation Detected"), published on release day
+0
+Publicly disclosed before release
+2
+Rated "Exploitation More Likely"
+43
+Rated "Exploitation Less Likely"
+1,179
+Rated "Exploitation Unlikely"
+103
+By impact type, the 1,327 CVEs split into 564 elevation of privilege, 394 remote code execution, 224 information disclosure, 76 denial of service, 28 security feature bypass, 26 spoofing and 15 tampering. Two CVEs carry no exploitability rating (N/A).
+Reported totals differ.
+ BleepingComputer reported 1,541 flaws and four zero days in its December headline. That is the outlet's count and its definition of a zero-day; Microsoft's own flags on the release-day CVEs show none exploited and two publicly disclosed, so treat the Security Update Guide as the authority.
+Two CVEs were published on other December days and are marked exploited in Microsoft's data; they are covered in the next section.
+Zero-days: two disclosed bugs and two exploited CVEs from earlier in December
+Publicly disclosed on release day
+ (not exploited, per Microsoft):
+CVE
+Component
+Impact
+CVSS
+Microsoft's exploit rating
+CVE-2026-135312
+Windows Narrator
+Elevation of privilege
+6.8
+Exploitation Less Likely
+CVE-2026-20961
+Microsoft Entra Connect Sync
+Elevation of privilege
+7.2
+Exploitation Less Likely
+Entra Connect Sync is the one with an admin action beyond Windows Update: check the version of every Entra Connect server and update it through the usual download, because it is not delivered by the cumulative update.
+Marked exploited, published before release day:
+CVE-2026-145693, Microsoft Exchange Server spoofing
+, Critical, CVSS 9.3, first published 6 December 2026, assessment "Exploitation Detected". Check the CVE page in the Security Update Guide for the Exchange build that fixes it, and compare it with the December Exchange Server Subscription Edition update in the KB table below.
+CVE-2026-139934, Azure API Management elevation of privilege
+, Critical, CVSS 9.8, first published 3 December 2026, flagged exploited with the rating "Exploitation Less Likely". It is a cloud service, so read the CVE page for whether any customer action is needed.
+CISA's Known Exploited Vulnerabilities catalog had no entry for a December Patch Tuesday CVE at the time the data was built, so there are no KEV due dates to quote yet.
+Critical remote code execution bugs that change the patch order
+Microsoft rates 43 CVEs "Exploitation More Likely". These are the Critical or high-CVSS remote code execution ones that matter most for ordering:
+CVE
+Component
+CVSS
+Why it matters
+CVE-2026-130196, CVE-2026-136561, CVE-2026-136562
+SharePoint
+9.8
+Exploitation More Likely; three separate CVEs
+CVE-2026-135353
+Windows OLE
+9.8
+Exploitation More Likely
+CVE-2026-142748
+.NET Framework
+9.8
+Exploitation More Likely
+CVE-2026-130134
+Microsoft Office Visio
+9.8
+Exploitation More Likely; opening a crafted file
+CVE-2026-132569
+Exchange Server
+8.1
+Exploitation More Likely
+CVE-2026-122215
+Windows Cryptographic Services
+8.2
+Exploitation More Likely
+CVE-2026-122273
+Windows Remote Desktop
+7.5
+Exploitation More Likely
+CVE-2026-116709, 118284, 122200, 122203, 122209, 122272
+Windows Hyper-V
+7.0 to 7.5
+Exploitation More Likely
+Other Critical items worth a ticket:
+Exchange Server:
+ CVE-2026-118158 and CVE-2026-132575 (both CVSS 9.8, Exploitation Less Likely). Exchange Online also has Critical CVEs (CVE-2026-128173 and CVE-2026-131664); Microsoft's cloud service fixes need no deployment from you.
+Windows services:
+ Kerberos CVE-2026-132566 (9.8), Microsoft QUIC CVE-2026-135352 (9.8), Windows Imaging Component CVE-2026-141666 (9.8), Routing and Remote Access Service CVE-2026-122199, CVE-2026-125602, DNS CVE-2026-122206 and CVE-2026-142747.
+Defender, Intune, Copilot and Azure:
+ Microsoft Defender CVE-2026-135332 (9.8), Intune CVE-2026-145700 (9.8), Microsoft Copilot CVE-2026-118743 (9.6, Exploitation More Likely) and Azure Center for SAP Solutions CVE-2026-133300 (CVSS 10, no exploitability rating). Check each page for whether a customer action is required.
+Office:
+ many Excel, Visio and PowerPoint fixes; Excel alone has 115 CVEs this month, so the Microsoft 365 Apps update is not optional.
+Products affected: where the 1,327 CVEs sit
+Counts are Microsoft CVEs by product tag in Microsoft's data. A CVE can carry more than one product tag, so the rows do not add up to 1,327.
+Product
+CVEs
+Microsoft Office Excel
+115
+SQL Server
+103
+Windows Hyper-V
+54
+Microsoft Office Word
+52
+Microsoft Office SharePoint
+43
+Visual Studio
+43
+Windows Kernel
+34
+Windows DNS
+22
+Microsoft Graphics Component
+19
+Windows Management Instrumentation
+17
+Microsoft Exchange Server
+13
+Microsoft Office Outlook
+13
+Dozens of smaller Windows components (NFC, Biometric Service, DHCP Server, Autopilot, SMB Client, Search, NTFS, Storage drivers) have between 6 and 17 CVEs each.
+KB numbers for each Windows version
+Each build below is the highest build Microsoft lists for the product in the December 2026 release. Installing the newest cumulative update also installs everything before it.
+Windows version
+December 2026 KB
+OS build
+Windows 11 26H2 and 25H2 (all editions); 24H2 Enterprise and Education
+KB5135566
+26300.10248 / 26200.10248 / 26100.10248
+Windows 11 24H2, 25H2, 26H2 (hotpatch)
+KB5135659
+26100.10185 / 26200.10185 / 26300.10185
+Windows 11, version 26H1
+KB5135564
+28000.3779
+Windows 10, versions 22H2 and 21H2
+KB5134642
+19045.7940 / 19044.7940
+Windows 10 version 1809, Windows Server 2019
+KB5134640
+17763.9623
+Windows 10 version 1607, Windows Server 2016
+KB5134786
+14393.9782
+Windows Server 2025
+KB5134635
+26100.34029
+Windows Server 2025 (hotpatch)
+KB5134633
+26100.33917
+Windows Server 2022
+KB5133464
+20348.6016
+Windows Server 2012 R2 (Monthly Rollup)
+KB5126836
+6.3.9600.23470
+Windows Server 2012
+KB5126835
+6.2.9200.26434
+Microsoft's data also lists KB5141820 for Windows 11 24H2, 25H2 and 26H2 at builds ending .10229, and KB5141821 for Windows Server 2025 at build 26100.33991. We did not open those pages, so check their titles before treating them as a separate package. Windows 11 version 23H2 has no December entry in the data; its last listed update is KB5131087 from November.
+Other server products:
+Product
+December 2026 update
+Build
+Exchange Server Subscription Edition RTM
+KB5133455
+15.02.2562.058
+SharePoint Server Subscription Edition
+KB5002953
+16.0.20326.20440
+Office Online Server
+KB5002957
+16.0.10417.20251
+SQL Server 2025 (CU11 / GDR)
+KB5133577 / KB5136058
+17.0.5075.4 / 17.0.1165.4
+SQL Server 2022 (CU28 / GDR)
+KB5133578 / KB5136059
+16.0.4335.5 / 16.0.1230.4
+SQL Server 2019 (CU32 / GDR)
+KB5136060 / KB5136061
+15.0.4520.7 / 15.0.2220.5
+SQL Server 2017 (CU31 / GDR)
+KB5136062 / KB5136063
+14.0.3580.5 / 14.0.2160.6
+Microsoft Defender antimalware platform
+Release notes
+1.1.26100.4
+For Microsoft 365 Apps, take the build from Microsoft's 
+Microsoft 365 Apps security updates
+ page for your channel.
+Known issues to test for before you deploy
+Checked on the Windows 11 25H2 release health page (last updated 8 December 2026, 18:12 UTC):
+Windows might not start on devices with old versions of the PxHlpa64.sys driver (Mitigated).
+ Opened 7 December. Devices with Adobe Photoshop Elements 9 or older, or older Roxio, Corel or Sonic disc-burning software, can restart repeatedly or open recovery when virtualization-based security (VBS) is on. Affected driver: version 3.1.16 or earlier of 
+PxHlpa64.sys
+ in 
+C:\Windows\System32\drivers
+; 3.1.17 and later are fine. Microsoft says the December update (KB5135566) prevents additional devices from hitting it, and plans an automated recovery for devices already stuck. It applies to Windows 11 versions 24H2 to 26H2 and 26H1. Check the driver version first with the file's Properties > Details tab, update or uninstall the software, then install the update.
+SQL Server linked server connections might remain open (Resolved).
+ Microsoft opened this on 4 December for updates since 13 October and marked it resolved on 8 December by KB5135566 and later updates. Affected Windows 11, Windows 10 1809 and Windows Server 2012 to 2025. If you are still on an older update, Microsoft offers a mitigation through Support for business.
+USB audio devices (Resolved on 10 November)
+ by KB5132061; nothing to do if you are current.
+We opened only the Windows 11 25H2 page. Windows Server and Windows 10 pages can list issues of their own, so check them for your estate.
+What to patch first
+Exchange Server:
+ install the December Exchange Server Subscription Edition update (KB5133455) and confirm the build fixes CVE-2026-145693, the Exchange spoofing bug Microsoft marks "Exploitation Detected".
+SharePoint Server (KB5002953) and Office Online Server (KB5002957)
+ for the three Critical "Exploitation More Likely" SharePoint CVEs, then Entra Connect Sync servers for the disclosed CVE-2026-20961.
+Hyper-V hosts
+, after one test host per cluster: six Hyper-V CVEs are rated "Exploitation More Likely".
+Domain and internet-facing servers:
+ Kerberos, QUIC, Remote Desktop, RRAS and DNS servers.
+Microsoft 365 Apps
+ for the Excel, Visio and PowerPoint fixes.
+All Windows clients
+ in normal rings; check for the PxHlpa64.sys driver first. 
+SQL Server hosts
+ can take the Windows update that resolves the linked-server issue.
+Developer machines:
+ Visual Studio (43 CVEs), .NET and PowerShell updates.
+How to deploy the December updates
+Microsoft Intune:
+ Windows quality updates follow your update rings; for urgent cases use an expedited quality update policy. See 
+Intune update rings and Windows hotpatch
+.
+Windows Autopatch:
+ the December release flows through your Autopatch rings; use the expedite option for the Exchange-adjacent Windows hosts if you need them sooner.
+WSUS / Configuration Manager:
+ approve the December cumulative updates for each product and classification; Exchange, SharePoint, SQL Server and Microsoft 365 Apps updates are separate.
+Azure Update Manager
+ for Azure and Arc-enabled servers: see 
+patching Arc servers with Azure Update Manager
+.
+After deployment, check the OS build with 
+winver
+ or:
+Get-ComputerInfo
+ -
+Property OsName
+,
+ OsVersion
+,
+ OsBuildNumber
+The build should match the table above or be higher (for example 26200.10248 or later on version 25H2).
+What we checked
+Used Microsoft's December 2026 security update release (CVRF 2026-Dec, document tracking 8 December 2026) as built into the radar's data file on 9 December 2026: 1,327 Microsoft-issued CVEs first published on 8 December (105 Critical, 1,222 Important), no CVE flagged "Exploited: Yes", two flagged "Publicly Disclosed: Yes".
+Noted two CVEs in the same data that were published on 3 and 6 December and are flagged exploited, and listed them separately instead of adding them to the 8 December count.
+Checked CISA's Known Exploited Vulnerabilities feed as part of the same data build: no December Patch Tuesday CVE had been added yet.
+Opened the support.microsoft.com page for KB5135566 on 9 December 2026: its title is "December 8, 2026 - KB5135566 (OS Builds 26300.10248, 26200.10248 and 26100.10248)" and it covers 26H2, 25H2 and 24H2 Enterprise and Education.
+Read the Windows 11 25H2 release health page on 9 December 2026 for the PxHlpa64.sys and SQL Server linked server entries and their statuses.
+Compared our total with BleepingComputer's reported 1,541 flaws and four zero days and noted the difference.
+Not checked: the other KB pages (we took their numbers and builds from Microsoft's release data), the Security Update Guide pages themselves (they load only with JavaScript, so we could not read each CVE's description or FAQ), and the release health pages for Windows Server and Windows 10. We did not install the updates on test machines.
+Last tested: 2026-12-09
+References
+Microsoft Security Update Guide, December 2026 release notes: 
+https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec
+MSRC CVRF data for 2026-Dec: 
+https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/2026-Dec
+CVE-2026-145693 in the Security Update Guide: 
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693
+CISA Known Exploited Vulnerabilities catalog: 
+https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+KB5135566 release notes: 
+https://support.microsoft.com/help/5135566
+Windows 11, version 25H2 known issues: 
+https://learn.microsoft.com/en-us/windows/release-health/status-windows-11-25h2
+Microsoft 365 Apps security updates: 
+https://learn.microsoft.com/en-us/officeupdates/microsoft365-apps-security-updates
+Expedite Windows quality updates in Intune: 
+https://learn.microsoft.com/en-us/intune/device-updates/windows/manage-quality-updates
+Reported: BleepingComputer, December 2026 Patch Tuesday: 
+https://www.bleepingcomputer.com/news/microsoft/microsoft-december-2026-patch-tuesday-fixes-1-541-flaws-four-zero-days/
+Was this helpful?
+👍
+ Helpful
+👎
+ Not helpful
+December 2026 Patch Tuesday, quick answers
+How many vulnerabilities did Microsoft fix on December 2026 Patch Tuesday?
+Microsoft's Security Update Guide data for 8 December 2026 lists 1,327 Microsoft-issued CVEs: 105 Critical and 1,222 Important. BleepingComputer reported a higher total, 1,541 flaws, because outlets count differently, for example by adding third-party CVEs that Microsoft republishes in the same guide. EpiFive uses the Microsoft-issued count.
+Is there a zero-day in the December 2026 Patch Tuesday?
+In Microsoft's data, none of the CVEs published on release day is marked "Exploitation Detected". Two are marked publicly disclosed: CVE-2026-135312 (Windows Narrator) and CVE-2026-20961 (Microsoft Entra Connect Sync). Separately, Microsoft published two CVEs earlier in December that it marks as exploited, including Exchange Server CVE-2026-145693 on 6 December. BleepingComputer's headline reports four zero days; that is the outlet's own count.
+What is the December 2026 cumulative update for Windows 11?
+KB5135566 (OS builds 26100.10248, 26200.10248 and 26300.10248) covers Windows 11 versions 26H2 and 25H2, and version 24H2 Enterprise and Education. Version 26H1 gets KB5135564 (build 28000.3779). Hotpatch devices get KB5135659.
+Does the December update fix the SQL Server linked server issue?
+Yes. Windows release health lists "SQL Server linked server connections might remain open" as Resolved by KB5135566, released 8 December 2026. A separate issue, Windows failing to start on devices with an old PxHlpa64.sys driver, is listed as Mitigated.
+Patch Tuesday
+Windows Update
+Exchange Server
+SharePoint Server
+Microsoft Intune
+Share:
+LinkedIn
+X
+Email
+Comments
+Questions and tips are welcome. Comments are checked by the EpiFive team before they appear; please do not share passwords, phone numbers or other private details.
+Related guides
+CVE-2026-112732 Visio RCE: Check Your Office Build and Update
+Microsoft added Critical Office Visio flaw CVE-2026-112732 (CVSS 9.8) to November 2026.
+8
+ min read
+Exchange CVE-2026-145693: OWA Zero-Day, No Patch, What to Do
+Microsoft says CVE-2026-145693, an Exchange Server OWA cross-site scripting flaw, is exploited and has no patch yet.
+6
+ min read
+Zero Trust identity and device access policies: the recommended Conditional Access set
+Microsoft's recommended Conditional Access, Intune app protection and device compliance baseline, in deployment order…
+19
+ min read
+Intune Maintenance Windows for Windows Updates: What MC1574383 Changes
+Microsoft Intune now has maintenance windows for Windows 11 updates.
+11
+ min read
+Oracle Java SE November 2026 Critical Patch Update (cpunov2026): What to Patch First
+Oracle Java SE in the November 2026 Critical Patch Update (cpunov2026): 11 fixes, all remote without authentication.
+10
+ min read
+Fake Windows Apps on GitHub Spread Infostealers: What to Do Now
+Hundreds of fake GitHub repositories impersonate Windows apps and use ClickFix to run an infostealer.
+11
+ min read
+Get the next guide
+Free checklists and new guides: a short weekly digest on Sundays, or an email each day with new articles. Unsubscribe in one click.
+New: 
+free 7-day email courses
+ on Microsoft 365 admin and a cybersecurity career.
+
+===== https://forest.watch.impress.co.jp/docs/news/2163041.html
+(status 200)
+ニュース
+Microsoft、2026年最後の「Windows Update」 ～1,329件の脆弱性、「緊急」は107件
+ 悪用確認の「Exchange Server」は緩和策のみで修正パッチなし 
+樽井 秀人
+2026年12月9日 09:11
+Microsoft、2026年12月の「Windows Update」「Microsoft Update」を実施
+ 　米Microsoftは12月8日（現地時間）、すべてのサポート中バージョンのWindowsに対し月例のセキュリティ更新プログラムをリリースした（パッチチューズデー）。現在、「Windows Update」や「Microsoft Update カタログ」などから入手可能。 
+リリースノート
+の概要によると、12月分として掲載されたCVEのうち、Microsoftが採番したものは1,329件。
+先月の1,094件
+から増え、3カ月連続で1,000件を超えた。 
+ すでに悪用が確認されている脆弱性は、以下の2件 
+ 。 
+CVE-2026-145693
+：Microsoft Exchange Server のなりすましの脆弱性（緊急）
+CVE-2026-139934
+：Azure API Management の特権の昇格の脆弱性（緊急）
+ 　「CVE-2026-145693」は、細工したメールを「Exchange Server」のメールボックスへ送り付け、ユーザーが「Outlook on the web」でそのメッセージを表示すると、ユーザーのセッションでスクリプトが実行されてしまうというもの。攻撃者はそのユーザーとしてメールを読んだり、送信したりできるおそれがある。CVSS基本値は「9.3」。 
+ 　この脆弱性に対する
+ セキュリティ更新プログラムは、まだ提供されていない 
+ 。2026年6月以降の更新を適用した「Exchange Server Subscription Edition」では、「Exchange Emergency Mitigation」（EM）サービスが有効なら緩和策が自動で適用される。Microsoftは「Exchange Health Checker」での適用確認を推奨しており、EMサービスを使えない環境向けには
+手動の緩和策
+も案内している。ただし、これは恒久的な修正ではなく、「Internet Explorer」や「Microsoft Edge」のIEモードでアクセスした「Outlook on the web」のセッションは保護されない。 
+ 　「CVE-2026-139934」はクラウドサービスの脆弱性で、Microsoftは11月19日に対処済み。ただし、それ以前に漏洩したおそれのある資格情報は無効にならないため、「Azure API Management」のClassic階層（Developer/Basic/Standard/Premium）の利用者は、11月24日付の「Azure Service Health」の通知（追跡ID：MZK9-GH0）で影響の有無を確認し、該当する場合は資格情報やシークレットをローテーションする必要がある。 
+ 　また、事前に詳細が公開されていた脆弱性は以下の2件。 
+CVE-2026-135312
+：Windows ナレーターの特権の昇格の脆弱性（重要）
+CVE-2026-20961
+：Microsoft Entra Connect の特権の昇格の脆弱性（重要）
+ 　前者は、端末に物理的にアクセスできる攻撃者が、ロック画面から「ナレーター」を使ってサインインの制限を回避できるというもの。後者は、オンプレミスとクラウドのアカウントの同期を悪用して、クラウドテナントの管理者権限を奪えるというものだ。 
+ 　深刻度が最高の
+ 「Critical」（緊急）と評価された脆弱性は107件 
+ 。影響範囲はWindows本体や「Office」とその構成要素のほか、「Exchange Server」、「SharePoint Server」、「.NET Framework」、「Azure」、「Microsoft Defender」などに及ぶ。 
+Windows 10/11およびWindows Server 2016/2019/2022/2025
+ 　Windows関連の脆弱性は811件。最大深刻度は「緊急」（リモートでコードが実行される）。 
+Windows 11 バージョン 26H2：
+KB5135566
+（OSビルド 26300.10248）
+Windows 11 バージョン 26H1：
+KB5135564
+（OSビルド 28000.3779）
+Windows 11 バージョン 25H2：
+KB5135566
+（OSビルド 26200.10248）
+Windows 11 バージョン 24H2（Enterprise/Education）：
+KB5135566
+（OSビルド 26100.10248）
+Windows 10 バージョン 22H2（ESU）：
+KB5134642
+（OSビルド 19045.7940）
+Windows Server 2025：
+KB5134635
+（OSビルド 26100.34029）
+Windows Server 2022：
+KB5133464
+（OSビルド 20348.6016）
+Windows Server 2019：
+KB5134640
+（OSビルド 17763.9623）
+Windows Server 2016：
+KB5134786
+（OSビルド 14393.9782）
+ 　「Windows 11 バージョン 26H2/25H2」向けの更新プログラム（KB5135566）には、
+11月の非セキュリティプレビュー更新プログラム（KB5132057）
+の内容が含まれる。おもな新機能は以下の通り（段階的に展開）。 
+デザインを刷新し、検索結果から直接操作できるようになった
+新しい「Windows Search」
+（まずは英語環境から）
+モダンなデザインになった
+［ファイル名を指定して実行］（Run）
+ダイアログ（既定無効）。［Windows］＋［R］キーを押すと現れる
+「Windows Hello」の顔認証時に画面を一時的に明るくする機能
+「XBOX モード」の
+「ゲーミング タスク ビュー」のナビゲーションバーに［クイック設定］
+を追加
+ロービジョンのユーザーがマウスポインターの位置を見つけやすくする
+「ポインター インジケーター」
+「ライブキャプション」で、システム音声、マイク音声、または両方を字幕にできるように
+新しい「Windows Search」
+新しい［ファイル名を指定して実行］ダイアログ。［設定］アプリの［システム］＞［詳細設定］で有効化できる
+「ポインター インジケーター」。［Windows］＋［Ctrl］＋［Shift］＋［X］キーを押すと、マウスポインターの位置を縦横の線で示してくれる
+「Windows Hello」の顔認証時に画面の明るさを自動調整するオプション
+「XBOX モード」の「ゲーミング タスク ビュー」のナビゲーションバーに［クイック設定］
+ 　そのほかにも、以下の変更・不具合修正が含まれているとのこと。 
+起動できない問題を修正
+：
+ドライバー「PxHlpa64.sys」（v3.1.16以前）がインストールされた一部のデバイス
+で、仮想化ベースのセキュリティ（VBS）が有効な場合に起動できないことがあった
+SQL Serverのリンクサーバー接続が残る問題を修正
+：クエリの完了後も接続が開いたままになり、サーバーのパフォーマンスが徐々に低下することがあった
+印刷できない問題を修正
+：高さまたは幅がゼロの画像を含むドキュメントの印刷に失敗することがあった
+［Copilot］キーの問題を修正
+：新しいユーザーで
+［Copilot］キー
+を押すと、「Microsoft 365 Copilot」ではなく［設定］アプリが開くことがあった
+制約付き「PowerShell」リモート処理のセキュリティを強化
+：同じリモートセッションを再利用する一部のコマンドが「Creation of nested pipelines is not supported.」エラーで失敗するようになる場合がある
+ 　なお、
+「Autodesk Desktop Connector」で同期したファイルが読み取れなくなる問題
+は、既知の不具合として引き続き調査中。また、欧米の休暇シーズンと新年に伴い、12月は後半の非セキュリティプレビュー更新プログラムが提供されない。通常のサイクルは2027年1月に再開される予定だ。 
+ 　「Windows 11 バージョン 24H2」は
+Home/Proエディションのサポートがすでに終了
+しており、今月の更新はEnterprise/Educationエディションのみが対象。「Windows 11 バージョン 23H2」のEnterprise/Educationエディションは
+先月でサービスが終了
+しており、今月の更新プログラムは提供されていない。 
+関連記事
+システム・ファイル
+システム
+Windows
+Windows 11 23H2 Enterprise/Education、.NET 8/9、PowerShell 7.4/7.5などがサービス終了
+ 　「Windows 10 バージョン 22H2」はすでに一般向けのサポートが終了している。「拡張セキュリティ更新プログラム」（Extended Security Updates：ESU）に登録しないとセキュリティパッチを受け取れない点には注意。個人向けは
+2027年10月まで無償で延長
+可能だ。 
+Microsoft Office関連のソフトウェア
+ 　「Microsoft Office」関連のセキュリティ修正に関しては、以下のドキュメントを参照のこと。 
+Release notes for Microsoft Office security updates - Office release notes
+ 　「Office」製品に関連する脆弱性は220件。うち23件が深刻度「緊急」と評価されており、すべてリモートでコードが実行される脆弱性だ。内訳は「Excel」が11件、「Visio」が6件、「PowerPoint」が2件、「Outlook」が1件など。 
+Microsoft SharePoint
+ 　「Microsoft SharePoint」関連では、43件の脆弱性が修正された。最大深刻度は「緊急」で、内訳はリモートでコードが実行される脆弱性が15件、なりすましが10件、特権の昇格が10件、情報漏洩が8件。 
+ 　なかでも
+CVE-2026-130196
+と
+CVE-2026-136562
+（いずれも緊急：リモートでコードが実行される）は、CVSS基本値が「9.8」と高い。 
+Microsoft Exchange Server
+ 　「Microsoft Exchange Server」関連では、以下の14件の脆弱性が公表された。最大深刻度は「緊急」。前述の通り、「CVE-2026-145693」はまだ修正されていない。 
+CVE-2026-118158
+（緊急：リモートでコードが実行される）
+CVE-2026-132575
+（緊急：リモートでコードが実行される）
+CVE-2026-132569
+（緊急：リモートでコードが実行される）
+CVE-2026-132572
+（緊急：リモートでコードが実行される）
+CVE-2026-145693
+（緊急：なりすまし）
+CVE-2026-118155
+（重要：特権の昇格）
+CVE-2026-132570
+（重要：特権の昇格）
+CVE-2026-132576
+（重要：特権の昇格）
+CVE-2026-139917
+（重要：特権の昇格）
+CVE-2026-139921
+（重要：特権の昇格）
+CVE-2026-132573
+（重要：なりすまし）
+CVE-2026-132578
+（重要：なりすまし）
+CVE-2026-132571
+（重要：情報漏洩）
+CVE-2026-132577
+（重要：サービス拒否）
+ 　なかでも「CVE-2026-118158」と「CVE-2026-132575」（いずれも緊急：リモートでコードが実行される）はCVSS基本値が「9.8」と評価されており、警戒が必要。たとえば「CVE-2026-118158」は、細工した添付ファイル付きのメールを送るだけで、サーバーがインデックス作成のために添付ファイルを自動処理する際にコードが実行されるおそれがある。受信者がメールを開く必要はない。 
+Microsoft Visual Studio/Visual Studio Code
+ 　「Visual Studio」関連では、43件の脆弱性が修正された。最大深刻度は「重要」で、内訳は特権の昇格が29件、情報漏洩が10件、リモートでコードが実行される脆弱性が4件。 
+ 　「Visual Studio Code」関連の修正は、計6件。最大深刻度は「重要」で、内訳はリモートでコードが実行される脆弱性が3件、セキュリティ機能のバイパスが2件、情報漏洩が1件となっている。 
+Microsoft .NET/.NET Framework
+ 　「.NET」「ASP.NET Core」では、23件の脆弱性が修正された。最大深刻度は「重要」で、内訳はサービス拒否が17件など。 
+ 　また、「.NET Framework」では
+「CVE-2026-142748」
+（緊急：リモートでコードが実行される）が修正された。CVSS基本値は「9.8」。実行時コンパイルを許可する「ASP.NET」アプリケーションに細工したリクエストを送ることで、認証なしでコードを実行できるおそれがある。 
+Microsoft Edge
+ 　「Microsoft Edge」は、「パッチチューズデー」とは関係なくアップデートされている。デスクトップ向け安定版の最新セキュリティアップデートは、米国時間12月3日リリースのv158.0.4370.61。「Chromium」のセキュリティアップデートを随時取り込んでいるので、常に最新版を適用するように心掛けたい。 
+関連記事
+セキュリティ
+脆弱性
+Windows
+「Google Chrome 158」で“致命的”なもの21件を含む229件の脆弱性修正
+そのほかの製品
+ 　そのほか、以下の製品・サービスに関連する脆弱性が掲載されている。括弧内は最大深刻度。 
+Azure関連：13件（緊急）
+Microsoft SQL Server関連：104件（重要）
+Microsoft Dynamics 365（on-premises）：3件（重要）
+Microsoft Identity Manager（MIM）：5件（緊急）
+Microsoft Defender関連：2件（緊急）
+Microsoft Exchange Online：2件（緊急、対処済み）
+Microsoft Copilot：1件（緊急）
+Microsoft Intune（Microsoft Tunnel VPN Gateway）：1件（緊急）
+Skype for Business：9件（重要）
+Windows App（リモートデスクトップクライアント）：4件（重要）
+PowerShell：4件（重要）
+Microsoft Teams関連：2件（重要）
+Windows Subsystem for Linux、OneDrive、Microsoft Authenticator、Microsoft 365 Copilot、GitHub Copilot CLI、NuGet、Microsoft Authentication Library（MSAL）：各1件（重要）
+Amazonで購入
+「Windows」関連商品
+Amazonで購入
+
+===== https://www.sbbit.jp/article/cont1/189134
+(status 403)
+403 Forbidden
+nginx
+
+===== https://www.jpcert.or.jp/english/at/2026/at260037.html
+(status 200)
+JPCERT-AT-2026-0037
+JPCERT/CC
+2026-12-09
+I. Overview
+Microsoft has released December 2026 Security Updates to address the vulnerabilities in their products. Attackers leveraging these vulnerabilities may be able to execute arbitrary code remotely or elevate privileges, etc. Please refer to the latest information provided by Microsoft and implement the measures described in "II. Solution."
+Microsoft Corporation
+December 2026 Security Updates
+https://msrc.microsoft.com/update-guide/releaseNote/2026-Dec
+Separately from the December 2026 monthly security updates, Microsoft has published information on the following vulnerabilities that have been exploited. Please also check whether the appropriate countermeasures have been implemented.
+CVE-2026-139934
+Azure API Management Elevation of Privilege Vulnerability
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-139934
+CVE-2026-145693
+Microsoft Exchange Server Spoofing Vulnerability
+https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-145693
+Note: Microsoft plans to release a fix for this vulnerability. Until then, please apply the recommended mitigations.
+II. Solution
+Please apply the available security update programs through Microsoft Update, Windows Update, etc.
+Microsoft Update Catalog
+https://www.catalog.update.microsoft.com/
+Windows Update: FAQ
+https://support.microsoft.com/en-us/help/12373/windows-update-faq
+III. References
+Microsoft Corporation
+Release Notes
+https://msrc.microsoft.com/update-guide/
+If you have any information regarding this alert, please contact JPCERT/CC.
+JPCERT Coordination Center (Cyber Security Coordination Group)
+MAIL: ew-info@jpcert.or.jp
+https://www.jpcert.or.jp/english/
+Top
+
+===== https://www.microsoft.com/en-us/msrc/blog/2026/12/202612-security-update
+(status 200)
+2026 年 12 月のセキュリティ更新プログラム (月例)
+          Japan Security Team
+/
+        By 
+Japan Security Team
+/
+        December 7, 2026
+2026 年 12 月 8 日 (米国時間)、マイクロソフトは、マイクロソフト製品に影響する脆弱性を修正するために、セキュリティ更新プログラムを公開しました。影響を受ける製品をご利用のお客様は、できるだけ早期にセキュリティ更新プログラムを適用してください。なお、マイクロソフト製品では、一部の例外を除き既定で自動更新が有効になっており、自動的にセキュリティ更新プログラムが適用されます。最新の情報は、
+セキュリティ更新プログラム ガイド
+を確認してください。
+なお、今月の「
+悪意のあるソフトウェアの削除ツール
+」では、新たに対応を追加したファミリはありません。
+■ セキュリティ更新プログラム、セキュリティ アドバイザリに関する主な注意点
+Microsoft Exchange の更新プログラムを展開する際のガイダンスは、Microsoft Exchange チームブログ 
+Released: December 2026 Exchange Server Security Updates – Microsoft Tech Community
+ も併せてご参照ください。
+今月の Windows Server 2022 Datacenter: Azure Edition 向け更新プログラムは、ホットパッチではなく、再起動が必要なベースライン更新プログラムです。本件は、ホットパッチを利用している環境にのみ影響があり、通常の Windows Server 2022 環境には影響しません。Windows Server 2022 Datacenter: Azure Edition のホットパッチのスケジュールは、
+Windows Server 2022 Azure Automanageの Hotpatch のリリース ノート
+ を参照してください。
+セキュリティ更新プログラムにおける既知の問題は、各セキュリティ更新プログラムのサポート技術情報を参照してください。既知の問題が確認されている各セキュリティ更新プログラムのサポート技術情報一覧は、
+2026 年 12 月セキュリティ更新プログラム リリースノート
+に掲載されています。
+CVE-2026-142748
+ .NET Framework のリモート コード実行の脆弱性について:
+本脆弱性の CVSS 基本値は 9.8 で、悪用や事前の一般公開は確認されていません。しかし、マイクロソフトの悪用可能性指標では、今後悪用される可能性が高いと評価しています。影響を受ける製品をご利用のお客様は、早急に更新プログラムの適用をお願いいたします。
+Azure Web Application Firewall (WAF) による緩和策については、
+Addressing CVE-2026-142748: upgrade guidance and Azure WAF mitigations 
+を参照してください。
+12 月 7 日 (米国時間) に定例外で公開した 
+CVE-2026-145693
+ Microsoft Exchange Server のなりすましの脆弱性について:
+本脆弱性の修正は、12 月の月例セキュリティ更新プログラムに含まれていません。修正は、今後の Exchange SE 更新プログラムで提供される予定です。それまでは緩和策を実施する必要があります。本脆弱性はすでに悪用が確認されています。
+影響を受ける製品をご利用のお客様は、早急に緩和策の適用をお願いいたします。詳細は、
+Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693
+ を参照してください。
+■ 2026 年 12 月のセキュリティ更新プログラムを公開した製品、コンポーネント一覧
+2026 年 12 月 8 日 (米国時間) にセキュリティ更新プログラムを公開した製品およびコンポーネントの一覧は、
+2026 年 12月セキュリティ更新プログラム リリースノート
+をご確認ください。
+■ 2026 年 12 月のセキュリティ更新プログラム一覧
+2026 年 12 月 8 日 (米国時間) に公開したセキュリティ更新プログラムの一覧は次の通りです。
+最新の情報は、
+セキュリティ更新プログラム ガイド
+ を確認してください。
+製品ファミリ
+最大深刻度
+最も大きな影響
+関連するサポート技術情報またはサポートの Web ページ
+Windows 11 v26H2, v26H1, v25H2, v24H2
+緊急
+リモートでコードが実行される
+v26H2, v25H2, v24H2 
+5135566
+v26H2, v25H2, v24H2 HotPatch 
+5135659
+v26H1 
+5135564
+Windows Server 2025 (Server Core installationを含む)
+緊急
+リモートでコードが実行される
+5134635
+HotPatch 
+5134633
+Windows Server 2022,(Server Core installationを含む)
+緊急
+リモートでコードが実行される
+5133464
+Windows Server 2019 , 2016 (Server Core installation を含む)
+緊急
+リモートでコードが実行される
+Windows Server 2019 
+5134640
+Windows Server 2016 
+5134786
+Microsoft Office
+緊急
+リモートでコードが実行される
+https://learn.microsoft.com/officeupdates
+Microsoft SharePoint
+緊急
+リモートでコードが実行される
+https://learn.microsoft.com/officeupdates/sharepoint-updates
+Microsoft Exchange
+緊急
+リモートでコードが実行される
+https://learn.microsoft.com/exchange
+Released: December 2026 Exchange Server Security Updates
+Microsoft SQL Server
+重要
+リモートでコードが実行される
+https://learn.microsoft.com/SQL
+Microsoft Dynamics 365
+重要
+リモートでコードが実行される
+https://learn.microsoft.com/dynamics365
+Microsoft Azure
+重要
+リモートでコードが実行される
+https://learn.microsoft.com/azure
+Microsoft .NET
+緊急
+リモートでコードが実行される
+https://learn.microsoft.com/dotnet
+Microsoft Visual Studio
+緊急
+リモートでコードが実行される
+https://learn.microsoft.com/visualstudio
+Microsoft Defender
+緊急
+リモートでコードが実行される
+https://learn.microsoft.com/defender
+■ 既存の脆弱性情報の更新
+今月、更新した既存の脆弱性情報はありません。
+■ 新規セキュリティ アドバイザリの公開
+今月、新たに公開したセキュリティ アドバイザリはありません。
+■ 既存のセキュリティ アドバイザリの更新
+2026 年 12 月 8 日 (米国時間) に、既存のアドバイザリ 1 件を更新しました。
+ADV990001 
+最新のサービス スタック更新プログラム
+新しいバージョンのサービス スタック更新プログラムが入手可能であることをお知らせするために、アドバイザリが更新されました。詳細については、FAQ を参照してください。
+■ 補足情報
+最新のサービス スタック更新プログラム (SSU) は、
+アドバイザリ ADV990001
+ を確認してください。
+Microsoft Edge (Chromium-based) のセキュリティ情報は、公開のスケジュールが月例のリリースとは異なりますので、セキュリティ更新プログラム ガイド上で製品にて Microsoft Edge (Chromium-based) を選択し、確認してください。または、
+Edge のセキュリティ リリース情報
+にてご確認ください。
+各脆弱性情報 (CVE) のページには、緩和策、回避策、注意事項やよく寄せられる質問など、追加の情報が掲載されている場合があります。セキュリティ更新プログラムの適用の前に、併せてご確認ください。
+最新の情報は、
+セキュリティ更新プログラム ガイド
+ を確認してください。セキュリティ更新プログラムガイドでは、セキュリティの脆弱性および更新プログラムの情報を、CVE、KB 番号、製品、またはリリース日別に並べ替えたりフィルターをかけたりすることができます。各月のセキュリティ更新プログラムを絞り込むには、日付範囲に絞り込む月の第 2 火曜日を指定して検索してください。なお、セキュリティ更新プログラム ガイド API を活用して、自社に特化したカスタム レポートを作成することができます。API の活用方法を紹介する 6 つのビデオ (
+API の情報 (GitHub)
+、
+API へのアクセス
+、
+HTML ファイルの出力
+、
+Excel へのエクスポート
+、
+CVE リストの取得
+、
+KB リストの取得
+) を公開していますので、是非ご活用ください。
+マイクロソフトでは、セキュリティ更新プログラムの新着情報及び更新情報を、お客様がタイムリーに受け取れるように、通知方法法をリニューアルしました。まだ購読されていない方、これまでのメールでの通知のみ受信している方は、この機会にどちらかの方法で、是非ご登録ください。
+o    通知方法 1 プロファイルを作成する方法 : 
+セキュリティ更新プログラム ガイドの通知システム : 今すぐプロファイルを作成しましょう
+o    通知方法 2 RSS フィードで購読する方法 : 
+セキュリティ更新プログラムの通知・配信の改善 – 新しい配信方法について
+次回のセキュリティ更新プログラムのリリースは、2027 年 1 月 12 日 (米国時間) を予定しています。詳しくは、
+年間スケジュール
+ を参照してください。
+■ 変更履歴
+2026 年 12 月 9 日:
+CVE-2026-142748
+ .NET Framework のリモート コード実行の脆弱性を追記しました。
+CVE-2026-145693
+ Microsoft Exchange Server のなりすましの脆弱性の記載を更新しました。
+アドバイザリ
+セキュリティ更新
+セキュリティ更新プログラム
+月例セキュリティ更新日
