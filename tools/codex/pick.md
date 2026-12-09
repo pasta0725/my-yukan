@@ -33,6 +33,7 @@ A picture fits only if ALL of these are true:
    feature may be chosen even if it has a lot of text); a generic site share image;
    a blurry, broken, mostly empty or "(could not load)" picture; a near-duplicate of a picture you
    already chose (then keep only the bigger one).
+   製品の使用例でも、人物の顔が写真の大きな部分を占めるものは外す（例：ヘアアイロンで前髪を整える顔のアップ）。
 When in doubt, leave it out.
 
 For each chosen picture write a caption in Japanese: what is shown, 10–40 characters, plain words, using the same names
