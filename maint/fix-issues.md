@@ -1,5 +1,5 @@
-RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=1 NONE=0 COMMIT=ee0eddf
-#54 保留のまま：Colabの借り直しは、同じ状況が続いているため保留のままです。
-#103 一部直した（残りは保留）：Netflixの候補集めと、ソフトの欠陥を扱う担当を直しました。
-実行：https://github.com/pasta0725/my-yukan/actions/runs/48179490851
-run_id: 48179490851
+RESULT: FIXED=1 PARTIAL=0 HOLD=1 KEEP=0 NONE=0
+#91 保留：前の号と同じ出来事を見分ける方法は保留です。
+#104 直した：公式画像8枚は、現在の上限12枚の範囲内でした。
+実行：https://github.com/pasta0725/my-yukan/actions/runs/48263643128
+run_id: 48263643128
