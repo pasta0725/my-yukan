@@ -1,0 +1,54 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2163214.html
+TITLE: AIエージェント「Hermes Agent」がv1.0.0に到達、ベータ版を卒業／デスクトップアプリとWebアプリを一新、「Hermes Cloud」のマシンとも連携
+SITE: 窓の杜
+PUBLISHED: 2026-12-09 15:35 (page: 2026-12-09T15:35:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2163/214/hermes.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/214/image0_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/214/image1_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B0H6CYK5YT.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+AIエージェント「Hermes Agent」がv1.0.0に到達、ベータ版を卒業
+デスクトップアプリとWebアプリを一新、「Hermes Cloud」のマシンとも連携
+樽井 秀人
+2026年12月9日 15:35
+刷新された「Hermes Desktop」
+米Nous Researchは12月8日（現地時間）、オープンソースのAIエージェント「Hermes Agent」の最新版v1.0.0を公開した。『The Olympus Release』と名付けられた本バージョンで、同プロジェクトは正式にベータ版を卒業。同社は『これまでで最大のユーザビリティの刷新』としている。
+We're officially out of beta: Hermes Agent 1.0.0 is here!
+This is our biggest usability overhaul ever. The redesigned Hermes Desktop and Webapp now work seamlessly across your local machine, remote servers, and Hermes Cloud as one cohesive ecosystem.
+We packed v1 with major upgrades:
+- Multi-machine group chats
+- Prompt caching optimizations for ~15% lower API spend
+- Permissioned desktop access for remote and Cloud agents
+- Local-to-cloud agent migration
+- New installer bundles for ~50x faster updates (existing users can reinstall to get the faster updates)
+- Many more features + architectural improvements under the hood
+Download free at https://t.co/KzNmKeot9c.
+Paid plans at https://t.co/3Uj27KjSik get you a 24/7 Hermes Cloud agent you can launch in one click.
+— Nous Research (@NousResearch)
+December 8, 2026
+目玉は、全面的に再設計された「Hermes Desktop」とWebアプリだ。チャット、エージェント、接続などがナビゲーションペインへ統合され、マシン、エージェント、プロジェクト単位で管理しやすくなった。
+Webアプリ
+「Nous」のアカウントでサインインすると、アカウントに紐づいた「Hermes Cloud」のマシンが［Machines］ページに自動で表示される。クラウドやリモートのエージェントに、「Hermes Desktop」を開いているPCでのコマンド実行、ファイル編集、画面操作を許可できる。この機能は既定で無効で、有効にすると操作のたびに確認するか、常に許可するかを選べる。設定の［Backup & Transfer］からは、ローカルのエージェントを「Hermes Cloud」へ移行することもできる。
+常時動作させるエージェントとして、起動や再起動、作業の再開にも以下のような改善が加えられた。
+新規インストールでは、ログイン時にバックグラウンドで起動するように（セットアップや設定でオプトアウト可能）
+実行中にメッセージングのチャネルを追加しても、再起動なしで数秒以内に接続
+アップデートで再起動が必要な場合も、作業が終わるまで応答を続けてから再起動
+再起動やクラッシュ、利用上限で止まったサブエージェントを、最初からやり直さずに再開可能
+プロンプトキャッシュを、再送信より安く済む間だけ維持。期限切れ前にアイドル状態のチャットを圧縮し、ステータスバーにカウントダウンを表示
+グループチャットがゲートウェイ上で動くようになり、複数のマシンにまたがって利用できるようになったのも大きな改善点で、デスクトップアプリを閉じていても会話が続くだけでなく、別のマシンのボットもチャットに参加させられる。実行中のグループチャットに履歴を失わずにボットを追加・削除したり、各ボットがどのツールを使って回答したかを確認したりすることも可能だ。デスクトップアプリやWebアプリからスケジュールしたジョブの結果は、新しい［Inbox］画面に届く。
+また、これまで5画面あった「hermes setup」は、「Hermes」を何で動かすかを尋ねる1つの質問に簡素化された。無料のモデルを選べば、アカウントもAPIキーもなしでチャットを始められる。
+そのほかにも、以下のような改善が施されている。
+「/mcp」コマンドやデスクトップアプリの［Connections］ページで、すべてのMCPサーバーを一元管理
+ターミナル版（CLI/TUI）で［Esc］キーを2回押すと会話を遡り、以前のプロンプトを編集して送り直せるように
+ルーティンなどで「Hermes」が自発的に始めたターンでは、マージやリリース、「main」ブランチへのプッシュを拒否（既定で有効）
+アプリ内ブラウザーで、「Hermes」の保管庫や「Bitwarden」「1Password」に保存したログイン情報を入力可能に
+プラグインカタログが1,051件から2,918件へとほぼ3倍に拡大
+デスクトップアプリに「Chromium」を同梱しないようにし、ダウンロードサイズを約200MiB削減（ブラウザーツールの初回利用時に導入）
+なお、Webhookの署名形式の変更や、一部のメッセージングプラットフォームのプラグインへの移行、スラッシュコマンドの統合など、互換性に影響する変更も含まれている。アップデートの前に、リリースノートの「Upgrade notes」を確認しておきたい。
+「Hermes Agent」は、同社が2026年2月にリリースしたオープンソースの自律AIエージェント（ライセンスは「MIT」）。Windows、macOS、Linux（WSL2を含む）に対応する。自分のデバイスへインストールするセルフホスト型で、「Telegram」「Discord」「Slack」などのチャットツールからの呼び出しも可能。エージェントのセッションをまたいでユーザーの好みやプロジェクトに関する知識が記憶されるほか、難しい課題を解決すると再利用可能なスキルを自動作成できるなど、“毎日賢くなるエージェント”を謳っている。
+Amazonで購入
+「AIエージェント」関連書籍
+Amazonで購入

@@ -1,0 +1,206 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2163041.html
+TITLE: Microsoft、2026年最後の「Windows Update」 ～1,329件の脆弱性、「緊急」は107件／悪用確認の「Exchange Server」は緩和策のみで修正パッチなし
+SITE: 窓の杜
+PUBLISHED: 2026-12-09 09:11 (page: 2026-12-09T09:11:45+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2163/041/microsoft.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/041/image_top_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/041/image11_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/041/image12_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/041/image13_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/041/image14_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/041/image15_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/list/2154/831/list.jpg | 
+- https://asset.watch.impress.co.jp/img/wf/list/2161/111/list.jpg | 
+- https://images-na.ssl-images-amazon.com/images/P/B000R5IZ8W.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+Microsoft、2026年最後の「Windows Update」 ～1,329件の脆弱性、「緊急」は107件
+悪用確認の「Exchange Server」は緩和策のみで修正パッチなし
+樽井 秀人
+2026年12月9日 09:11
+Microsoft、2026年12月の「Windows Update」「Microsoft Update」を実施
+米Microsoftは12月8日（現地時間）、すべてのサポート中バージョンのWindowsに対し月例のセキュリティ更新プログラムをリリースした（パッチチューズデー）。現在、「Windows Update」や「Microsoft Update カタログ」などから入手可能。
+リリースノート
+の概要によると、12月分として掲載されたCVEのうち、Microsoftが採番したものは1,329件。
+先月の1,094件
+から増え、3カ月連続で1,000件を超えた。
+すでに悪用が確認されている脆弱性は、以下の2件
+。
+CVE-2026-145693
+：Microsoft Exchange Server のなりすましの脆弱性（緊急）
+CVE-2026-139934
+：Azure API Management の特権の昇格の脆弱性（緊急）
+「CVE-2026-145693」は、細工したメールを「Exchange Server」のメールボックスへ送り付け、ユーザーが「Outlook on the web」でそのメッセージを表示すると、ユーザーのセッションでスクリプトが実行されてしまうというもの。攻撃者はそのユーザーとしてメールを読んだり、送信したりできるおそれがある。CVSS基本値は「9.3」。
+この脆弱性に対する
+セキュリティ更新プログラムは、まだ提供されていない
+。2026年6月以降の更新を適用した「Exchange Server Subscription Edition」では、「Exchange Emergency Mitigation」（EM）サービスが有効なら緩和策が自動で適用される。Microsoftは「Exchange Health Checker」での適用確認を推奨しており、EMサービスを使えない環境向けには
+手動の緩和策
+も案内している。ただし、これは恒久的な修正ではなく、「Internet Explorer」や「Microsoft Edge」のIEモードでアクセスした「Outlook on the web」のセッションは保護されない。
+「CVE-2026-139934」はクラウドサービスの脆弱性で、Microsoftは11月19日に対処済み。ただし、それ以前に漏洩したおそれのある資格情報は無効にならないため、「Azure API Management」のClassic階層（Developer/Basic/Standard/Premium）の利用者は、11月24日付の「Azure Service Health」の通知（追跡ID：MZK9-GH0）で影響の有無を確認し、該当する場合は資格情報やシークレットをローテーションする必要がある。
+また、事前に詳細が公開されていた脆弱性は以下の2件。
+CVE-2026-135312
+：Windows ナレーターの特権の昇格の脆弱性（重要）
+CVE-2026-20961
+：Microsoft Entra Connect の特権の昇格の脆弱性（重要）
+前者は、端末に物理的にアクセスできる攻撃者が、ロック画面から「ナレーター」を使ってサインインの制限を回避できるというもの。後者は、オンプレミスとクラウドのアカウントの同期を悪用して、クラウドテナントの管理者権限を奪えるというものだ。
+深刻度が最高の
+「Critical」（緊急）と評価された脆弱性は107件
+。影響範囲はWindows本体や「Office」とその構成要素のほか、「Exchange Server」、「SharePoint Server」、「.NET Framework」、「Azure」、「Microsoft Defender」などに及ぶ。
+Windows 10/11およびWindows Server 2016/2019/2022/2025
+Windows関連の脆弱性は811件。最大深刻度は「緊急」（リモートでコードが実行される）。
+Windows 11 バージョン 26H2：
+KB5135566
+（OSビルド 26300.10248）
+Windows 11 バージョン 26H1：
+KB5135564
+（OSビルド 28000.3779）
+Windows 11 バージョン 25H2：
+KB5135566
+（OSビルド 26200.10248）
+Windows 11 バージョン 24H2（Enterprise/Education）：
+KB5135566
+（OSビルド 26100.10248）
+Windows 10 バージョン 22H2（ESU）：
+KB5134642
+（OSビルド 19045.7940）
+Windows Server 2025：
+KB5134635
+（OSビルド 26100.34029）
+Windows Server 2022：
+KB5133464
+（OSビルド 20348.6016）
+Windows Server 2019：
+KB5134640
+（OSビルド 17763.9623）
+Windows Server 2016：
+KB5134786
+（OSビルド 14393.9782）
+「Windows 11 バージョン 26H2/25H2」向けの更新プログラム（KB5135566）には、
+11月の非セキュリティプレビュー更新プログラム（KB5132057）
+の内容が含まれる。おもな新機能は以下の通り（段階的に展開）。
+デザインを刷新し、検索結果から直接操作できるようになった
+新しい「Windows Search」
+（まずは英語環境から）
+モダンなデザインになった
+［ファイル名を指定して実行］（Run）
+ダイアログ（既定無効）。［Windows］＋［R］キーを押すと現れる
+「Windows Hello」の顔認証時に画面を一時的に明るくする機能
+「XBOX モード」の
+「ゲーミング タスク ビュー」のナビゲーションバーに［クイック設定］
+を追加
+ロービジョンのユーザーがマウスポインターの位置を見つけやすくする
+「ポインター インジケーター」
+「ライブキャプション」で、システム音声、マイク音声、または両方を字幕にできるように
+新しい「Windows Search」
+新しい［ファイル名を指定して実行］ダイアログ。［設定］アプリの［システム］＞［詳細設定］で有効化できる
+「ポインター インジケーター」。［Windows］＋［Ctrl］＋［Shift］＋［X］キーを押すと、マウスポインターの位置を縦横の線で示してくれる
+「Windows Hello」の顔認証時に画面の明るさを自動調整するオプション
+「XBOX モード」の「ゲーミング タスク ビュー」のナビゲーションバーに［クイック設定］
+そのほかにも、以下の変更・不具合修正が含まれているとのこと。
+起動できない問題を修正
+：
+ドライバー「PxHlpa64.sys」（v3.1.16以前）がインストールされた一部のデバイス
+で、仮想化ベースのセキュリティ（VBS）が有効な場合に起動できないことがあった
+SQL Serverのリンクサーバー接続が残る問題を修正
+：クエリの完了後も接続が開いたままになり、サーバーのパフォーマンスが徐々に低下することがあった
+印刷できない問題を修正
+：高さまたは幅がゼロの画像を含むドキュメントの印刷に失敗することがあった
+［Copilot］キーの問題を修正
+：新しいユーザーで
+［Copilot］キー
+を押すと、「Microsoft 365 Copilot」ではなく［設定］アプリが開くことがあった
+制約付き「PowerShell」リモート処理のセキュリティを強化
+：同じリモートセッションを再利用する一部のコマンドが「Creation of nested pipelines is not supported.」エラーで失敗するようになる場合がある
+なお、
+「Autodesk Desktop Connector」で同期したファイルが読み取れなくなる問題
+は、既知の不具合として引き続き調査中。また、欧米の休暇シーズンと新年に伴い、12月は後半の非セキュリティプレビュー更新プログラムが提供されない。通常のサイクルは2027年1月に再開される予定だ。
+「Windows 11 バージョン 24H2」は
+Home/Proエディションのサポートがすでに終了
+しており、今月の更新はEnterprise/Educationエディションのみが対象。「Windows 11 バージョン 23H2」のEnterprise/Educationエディションは
+先月でサービスが終了
+しており、今月の更新プログラムは提供されていない。
+関連記事
+システム・ファイル
+システム
+Windows
+Windows 11 23H2 Enterprise/Education、.NET 8/9、PowerShell 7.4/7.5などがサービス終了
+「Windows 10 バージョン 22H2」はすでに一般向けのサポートが終了している。「拡張セキュリティ更新プログラム」（Extended Security Updates：ESU）に登録しないとセキュリティパッチを受け取れない点には注意。個人向けは
+2027年10月まで無償で延長
+可能だ。
+Microsoft Office関連のソフトウェア
+「Microsoft Office」関連のセキュリティ修正に関しては、以下のドキュメントを参照のこと。
+Release notes for Microsoft Office security updates - Office release notes
+「Office」製品に関連する脆弱性は220件。うち23件が深刻度「緊急」と評価されており、すべてリモートでコードが実行される脆弱性だ。内訳は「Excel」が11件、「Visio」が6件、「PowerPoint」が2件、「Outlook」が1件など。
+Microsoft SharePoint
+「Microsoft SharePoint」関連では、43件の脆弱性が修正された。最大深刻度は「緊急」で、内訳はリモートでコードが実行される脆弱性が15件、なりすましが10件、特権の昇格が10件、情報漏洩が8件。
+なかでも
+CVE-2026-130196
+と
+CVE-2026-136562
+（いずれも緊急：リモートでコードが実行される）は、CVSS基本値が「9.8」と高い。
+Microsoft Exchange Server
+「Microsoft Exchange Server」関連では、以下の14件の脆弱性が公表された。最大深刻度は「緊急」。前述の通り、「CVE-2026-145693」はまだ修正されていない。
+CVE-2026-118158
+（緊急：リモートでコードが実行される）
+CVE-2026-132575
+（緊急：リモートでコードが実行される）
+CVE-2026-132569
+（緊急：リモートでコードが実行される）
+CVE-2026-132572
+（緊急：リモートでコードが実行される）
+CVE-2026-145693
+（緊急：なりすまし）
+CVE-2026-118155
+（重要：特権の昇格）
+CVE-2026-132570
+（重要：特権の昇格）
+CVE-2026-132576
+（重要：特権の昇格）
+CVE-2026-139917
+（重要：特権の昇格）
+CVE-2026-139921
+（重要：特権の昇格）
+CVE-2026-132573
+（重要：なりすまし）
+CVE-2026-132578
+（重要：なりすまし）
+CVE-2026-132571
+（重要：情報漏洩）
+CVE-2026-132577
+（重要：サービス拒否）
+なかでも「CVE-2026-118158」と「CVE-2026-132575」（いずれも緊急：リモートでコードが実行される）はCVSS基本値が「9.8」と評価されており、警戒が必要。たとえば「CVE-2026-118158」は、細工した添付ファイル付きのメールを送るだけで、サーバーがインデックス作成のために添付ファイルを自動処理する際にコードが実行されるおそれがある。受信者がメールを開く必要はない。
+Microsoft Visual Studio/Visual Studio Code
+「Visual Studio」関連では、43件の脆弱性が修正された。最大深刻度は「重要」で、内訳は特権の昇格が29件、情報漏洩が10件、リモートでコードが実行される脆弱性が4件。
+「Visual Studio Code」関連の修正は、計6件。最大深刻度は「重要」で、内訳はリモートでコードが実行される脆弱性が3件、セキュリティ機能のバイパスが2件、情報漏洩が1件となっている。
+Microsoft .NET/.NET Framework
+「.NET」「ASP.NET Core」では、23件の脆弱性が修正された。最大深刻度は「重要」で、内訳はサービス拒否が17件など。
+また、「.NET Framework」では
+「CVE-2026-142748」
+（緊急：リモートでコードが実行される）が修正された。CVSS基本値は「9.8」。実行時コンパイルを許可する「ASP.NET」アプリケーションに細工したリクエストを送ることで、認証なしでコードを実行できるおそれがある。
+Microsoft Edge
+「Microsoft Edge」は、「パッチチューズデー」とは関係なくアップデートされている。デスクトップ向け安定版の最新セキュリティアップデートは、米国時間12月3日リリースのv158.0.4370.61。「Chromium」のセキュリティアップデートを随時取り込んでいるので、常に最新版を適用するように心掛けたい。
+関連記事
+セキュリティ
+脆弱性
+Windows
+「Google Chrome 158」で“致命的”なもの21件を含む229件の脆弱性修正
+そのほかの製品
+そのほか、以下の製品・サービスに関連する脆弱性が掲載されている。括弧内は最大深刻度。
+Azure関連：13件（緊急）
+Microsoft SQL Server関連：104件（重要）
+Microsoft Dynamics 365（on-premises）：3件（重要）
+Microsoft Identity Manager（MIM）：5件（緊急）
+Microsoft Defender関連：2件（緊急）
+Microsoft Exchange Online：2件（緊急、対処済み）
+Microsoft Copilot：1件（緊急）
+Microsoft Intune（Microsoft Tunnel VPN Gateway）：1件（緊急）
+Skype for Business：9件（重要）
+Windows App（リモートデスクトップクライアント）：4件（重要）
+PowerShell：4件（重要）
+Microsoft Teams関連：2件（重要）
+Windows Subsystem for Linux、OneDrive、Microsoft Authenticator、Microsoft 365 Copilot、GitHub Copilot CLI、NuGet、Microsoft Authentication Library（MSAL）：各1件（重要）
+Amazonで購入
+「Windows」関連商品
+Amazonで購入
