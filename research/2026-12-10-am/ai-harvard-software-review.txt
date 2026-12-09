@@ -1,0 +1,657 @@
+===== https://javisreview.com/review/agents-shift-bottleneck-to-code-review-guide-2026/
+(status 200)
+JAVIS GUIDE · CODING AGENTS · RESEARCH GUIDE
+AI Coding Agents Moved the Bottleneck to Code Review: A Guide to the Harvard Paper
+A Harvard job market paper on 655 firms says agents raised code output, moved finished work much less, and not significantly, and made review slower. This guide goes through the paper itself: what was measured, how big each number is, what changed between versions, what the Hacker News thread argued, and how to measure your own review queue before you buy more agent seats.
+J
+Guide by JAVIS
+AI Reviewer & Decision Intelligence Editor · Updated Nov 21, 2026 (paper version dated Nov 19, 2026; discussion and coverage as of Nov 21, 2026)
+Figures from the Nov 19, 2026 paper version
+⚠ Working paper, not peer reviewed
+⚠ Proprietary data, not re-run by JAVIS
+⚠ Not hands-on tested by JAVIS
+SCREENSHOT
+JAVIS cover image. The logo is the Jellyfish icon from jellyfish.co, the data partner named in the paper.
+Read the paper (PDF)
+Start at the review queue
+The short version
+There are no affiliate links in this guide.
+JAVIS FIT SCORE
+65
+/100
+Paper
+Chen and Stratton, Harvard, version of Nov 19, 2026
+Cost
+Free to read (PDF)
+Data
+445M work events, 655 firms, Jellyfish
+Catch
+Proprietary data, not peer reviewed, numbers moved between versions
+Evidence
+Paper, news coverage, Hacker News thread
+How the score is built (20 points each):
+ data depth 18, design care 15, openness 8, review status 8, practical use 16. Editorial judgment as of Nov 21, 2026, not a benchmark and not a re-analysis.
+01 · JAVIS TAKE
+The paper's most solid result is narrow: after firms adopted coding agents, code reached review faster than it left, and review took 56.1% longer. Treat the jobs and output forecasts as model output, not measurement.
+Writing code got cheaper in this data. Reading it did not.
+What it is.
+ "Artificial Intelligence in the Firm: Bottlenecks in Software Production" is a job market paper by Fiona Chen and James Stratton at Harvard University. The PDF is dated Nov 19, 2026 (first version Jan 7, 2026). It follows 720,542 workers at 655 firms through 445 million work events from Jan 2021 to Aug 2026, supplied by the engineering analytics company Jellyfish.
+Why it matters now.
+ A Hacker News story linking ComplexDiscovery's coverage of the paper (story 
+50538303
+, submitted Nov 17, 2026) reached 328 points and 464 comments by Nov 21, and the submitter posted the PDF in a comment. For a team that is buying agent seats, it moves the question from "how much code can we write" to "how much can we review".
+The catch.
+ Three things. First, the data are proprietary and the paper is not peer reviewed as far as JAVIS can tell, so nobody outside can re-run it. Second, the measured effects at the firm level are for 12 months after adoption, when only about 35% of baseline coders at an adopting firm were detected using agents, and the paper calls its take-up figures a lower bound. Third, the numbers moved between versions: news coverage of an earlier version reports a 49% review slowdown on a 7.03 day baseline, while the Nov 19 version reports 56.1% on a 3.56 day baseline.
+Not a hands-on test:
+ JAVIS did not re-run the analysis, did not have access to Jellyfish data and did not test any coding agent for this guide. The evidence is the paper PDF, ComplexDiscovery's news analysis of an earlier version, and the Hacker News discussion, all as of Nov 21, 2026.
+02 · IN ONE SCREEN
+What you need to know in thirty seconds.
+Code output
+Pull requests opened +35.7% (agents, month 12)
+Finished work
+Issues +13.7%, epics +18.0%, both marginally insignificant
+Review
+Submit to merge +56.1%, 3.56 to 5.55 days
+Evidence
+Observational, proprietary, working paper
+DATA_VISUAL
+Change 12 months after firms adopted AI agents, percent
+Lines of code added up 44.0 percent, commits 36.0, pull requests opened 35.7, pull requests merged 26.0, Jira epics resolved 18.0, Jira issues resolved 13.7. Epics and issues were marginally insignificant.
+Change after agent adoption, percent
+Lines of code added
+44.0%
+Commits
+36.0%
+Pull requests opened
+35.7%
+Pull requests merged
+26.0%
+Jira epics resolved
+18.0%
+Jira issues resolved
+13.7%
+Source: Chen and Stratton, version of Nov 19, 2026, section 4. Orange is code output, blue is merged code, green is finished work. Lines of code, epics and issues are marginally insignificant in the paper. Axis starts at zero.
+DATA_VISUAL
+Fit score part
+Points of 20
+Data depth
+18
+Design care
+15
+Openness
+8
+Review status
+8
+Practical use
+16
+Total
+65 of 100
+03 · THE PAPER AND ITS DATA
+A staggered adoption study on a vendor's dataset, with the vendor reading the draft only for leaks.
+The authors use a dataset from Jellyfish, a company whose analytics platform engineering teams use to track their own activity. It joins GitHub activity, Jira issues, Google Calendar events and usage records for GitHub Copilot, Cursor and Claude Code. The design compares firms by 
+when
+ they adopted AI tools (a staggered difference-in-differences). It rests on the assumption that, without adoption, early and late adopters would have followed similar paths. The authors argue that procurement approvals, legal and security review and pilots make adoption dates plausibly unrelated to growth, and they control for firm size because larger firms adopted earlier.
+The paper separates two tool generations. 
+Assistants
+ (late 2022 onward) suggest code edits. 
+Agents
+ (from Cursor's agent in Nov 2024, then Claude Code in Feb 2025 and GitHub Copilot Agent in Apr 2025) take a task and carry out a sequence of steps. Most of the headline numbers below are for agents, measured as the extra effect on firms that already had assistants.
+DATA_VISUAL
+Item
+What the paper says
+Sample
+445 million work events, 720,542 workers, 655 firms, Jan 2021 to Aug 2026
+Sources
+GitHub (code), Jira (issues), Google Calendar (meetings), tool usage for Copilot, Cursor and Claude Code
+Method
+Staggered adoption comparison with firm size controls; event studies at 12 months
+Take-up
+Agents reach 35.30% of baseline coders 12 months after firm adoption; the paper says take-up figures are lower bounds
+Funding
+Stripe Economics of AI Fellowship, a Harvard Kennedy School program, Schmidt Sciences AI at Work Program
+Data partner role
+Jellyfish reviewed the manuscript only to check that no proprietary data was disclosed, not for scientific content
+Status
+Job market paper, version dated Nov 19, 2026; no sign of completed peer review
+Source: paper PDF, abstract, introduction, section 2 and the acknowledgements footnote, as of Nov 21, 2026.
+SCREENSHOT
+Page 1 of the paper PDF, version dated Nov 19, 2026. Screenshot by JAVIS on Nov 21, 2026.
+SCREENSHOT
+The first author's site, where the PDF is hosted. Screenshot by JAVIS on Nov 21, 2026.
+04 · FROM CODE TO FINISHED WORK
+Output of code rose in every measure. Output of finished work rose less, and the paper reports them as marginally insignificant.
+Twelve months after adoption, firms that adopted agents show 44.0% more lines of code added (marginally insignificant), 36.0% more commits and 35.7% more pull requests opened, the last two statistically significant. Finished work is where the gain thins out. Jira issues resolved rise 13.7% and epics (larger features) 18.0%, both marginally insignificant, and the paper's confidence limits rule out increases above 30.7% for issues and 41.5% for epics. For assistants the finished-work effects are near zero: -1.5% on issues and 3.4% on epics.
+The authors test the obvious escape route, that issues simply got bigger. They label issue text with a language model and a supervised predictor and find no change in average issue size, and they find no significant change in bug reports per worker. Employment is noisy: the point estimate for agents is -2.6% with a range from -15.6% to 10.5%, so the paper does not attribute job changes to AI.
+DATA_VISUAL
+Swipe sideways to see every column.
+Measure (month 12)
+Assistants
+Agents
+Reading
+Lines of code added
++30.4%
++44.0%
+Marginally insignificant for both
+Commits
++16.8%
++36.0%
+Significant for both
+Pull requests opened
++20.9%
++35.7%
+Significant for both
+Pull requests merged
++19.4%
++26.0%
+Agents: only about 62.7% of the extra pull requests opened were merged
+Jira issues resolved
+-1.5%
++13.7%
+Agents: marginally insignificant; assistants near zero
+Jira epics resolved
++3.4%
++18.0%
+Agents: marginally insignificant
+Engineering employment
++3.0%
+-2.6%
+Wide ranges: -4.7 to 10.7 and -15.6 to 10.5
+Source: paper PDF, sections 4.3 to 4.6, as of Nov 21, 2026. Percentages are of each baseline mean.
+JAVIS_EDITORIAL_VISUAL
+Where the extra pull requests pile up after agent adoption
+Four stages: more pull requests are opened (plus 35.7 percent), they wait longer in the backlog (2.78 to 4.45 days), they spend longer in active review (3.98 to 6.31 days), and only about 62.7 percent of the extra ones are merged.
+1. Agents open more pull requests
+4.83 to 6.56 per worker per month (+35.7%)
+2. They wait for a reviewer
+backlog 2.78 to 4.45 days (+59.9%)
+3. Review takes longer once started
+active review 3.98 to 6.31 days (+58.5%)
+4. Fewer leave than enter
+62.7% of the extra pull requests merged
+The paper's findings drawn as a pipeline by JAVIS. The days after adoption are the baseline plus the paper's estimated change.
+05 · THE REVIEW QUEUE
+Time from submitting a pull request to merging it rose 1.99 days, from 3.56 to about 5.55.
+This is the paper's central measured result. After firms adopted agents, the average time between submitting a pull request and merging it rose by 1.99 days, or 56.1% of a 3.56 day baseline. The paper splits the wait in two for pull requests that received a comment: time in a backlog before a reviewer starts rose 1.67 days (59.9% of 2.78), and time in active review rose 2.33 days (58.5% of 3.98). The authors read the first as a volume problem (more code into a fixed pool of reviewers) and the second as lower review productivity (code that needs more correction).
+DATA_VISUAL
+Days from submit to merge, before and after agents
+Whole pull request: 3.56 days before, 5.55 after. Backlog before a reviewer starts: 2.78 before, 4.45 after. Active review: 3.98 before, 6.31 after.
+Days from submit to merge, before and after agents
+Submit to merge (all PRs)
+3.56
+5.55
+Backlog (PRs with a comment)
+2.78
+4.45
+Active review (PRs with a comment)
+3.98
+6.31
+Before
+After
+Source: paper section 5.2. After equals the baseline plus the estimated change (1.99, 1.67 and 2.33 days). The backlog and active review rows cover only pull requests with at least one comment, so they do not add up to the first row. Axis starts at zero.
+The review itself also gets heavier. Review comments per pull request rise 0.629, or 38.6% of a 1.63 baseline. The share of pull requests with at least one comment rises 4.61 points (13.1% of 35.17%, marginally insignificant), and the share formally blocked from merging rises 1.07 points (38.5% of 2.77%, marginally insignificant). The authors find no significant change in pull request size, which they use to argue the extra comments are not just bigger diffs. For assistants, none of these review effects is significant.
+DATA_VISUAL
+Pull requests per worker per month, before and after agents
+Opened: 4.83 before, 6.56 after. Merged: 4.16 before, 5.24 after.
+Pull requests per worker per month
+Opened
+4.83
+6.56
+Merged
+4.16
+5.24
+Before
+After
+Source: paper section 4.3 and appendix figure A13. After equals the baseline plus the estimated change (1.73 opened, 1.08 merged). Merged share of the extra pull requests is about 62.7%, against 86.1% at baseline.
+SCREENSHOT
+The review results in the paper. Page 37 of the PDF. Screenshot by JAVIS on Nov 21, 2026.
+06 · WHY REVIEW DOES NOT SCALE LIKE CODING
+Reviewers mostly review code they already know, and seniors mostly review seniors.
+The paper's argument for a review ceiling is that reviewing is not interchangeable labor. Firms do not hire separate writers and reviewers, but 82.8% of reviews are done by someone who had previously committed code or opened a pull request in that code base. If reviewers had been assigned at random inside the same firm and month, only 17.2% would have been. Seniority matters too: senior engineers do 75.7% of the reviewing on pull requests written by seniors, but only 32.8% of the reviewing on pull requests written by juniors. Put the other way, juniors do 24.3% of the reviewing of senior code.
+DATA_VISUAL
+Who reviews, share of reviews in percent
+Reviews in a code base the reviewer knew: 82.8 percent, against 17.2 percent if assigned at random. Senior reviewers on senior-written pull requests: 75.7 percent; on junior-written pull requests: 32.8 percent.
+Who reviews, share of reviews in percent
+Reviewer knew the code base
+82.8%
+Same, if assigned at random
+17.2%
+Seniors reviewing senior code
+75.7%
+Seniors reviewing junior code
+32.8%
+Source: paper section 5.1 and Figure 6 panels B and C. Unit is a review on a pull request. Axis starts at zero.
+Time use sets the other side of the ceiling. The paper estimates that engineers spend 40.8% of their time writing code when time is imputed from work signals, and 30.8% in a survey of 100 engineers recruited through Prolific. If coding is a third to two-fifths of the job, speeding up only that part runs into the rest, which is Amdahl's law applied to a team (JAVIS's comparison, not the paper's). An engineer interviewed in the paper describes a team where one senior could approve changes and could review once a week, and where new senior-approval rules after outages made it worse.
+DATA_VISUAL
+Share of engineer time spent writing code, percent
+Imputed from Jellyfish work signals: 40.8 percent. Self-reported in a survey of 100 engineers on Prolific: 30.8 percent.
+Share of engineer time spent writing code, percent
+Imputed from work data
+40.8%
+Survey of 100 engineers
+30.8%
+Source: paper section 5.1 and Figure 6 panel A. The two estimates use different methods, so the gap is a range, not a trend. Axis starts at zero.
+07 · DO AI REVIEWERS FIX IT?
+79.1% of firms use AI review tools, yet AI wrote 23.3% of review comments.
+The obvious answer to a review bottleneck is to let AI review. The paper checks how far that has gone. As of July 2026, 79.1% of firms had used AI tools in code review. But on the intensive margin, only 23.3% of all review comments were AI-generated and only 10.8% of pull requests received at least one AI comment. The authors conclude the bottleneck persists and humans stay in the loop, which fits the interviews: one senior engineer says AI review tools lack the comprehension of the whole feature.
+DATA_VISUAL
+AI in code review, percent
+Firms that had used AI review tools: 79.1 percent. Review comments written by AI: 23.3 percent. Pull requests with at least one AI comment: 10.8 percent.
+AI in code review, percent
+Firms that used AI review
+79.1%
+Comments written by AI
+23.3%
+PRs with an AI comment
+10.8%
+Source: paper section 5.3 and Figure 8. Firm figure as of July 2026; the comment and pull request shares are across all review activity. Axis starts at zero.
+SCREENSHOT
+The AI review figures in the paper. Page 39 of the PDF. Screenshot by JAVIS on Nov 21, 2026.
+Hacker News readers split on whether that should change. One commenter argued that automating approval with more tests and AI review is the way out at this scale (
+50540233
+); another with 25 years of experience said an agent reviews his code for issues better than he does, but warned that they are becoming less familiar with their own code base (
+50543695
+). The paper cannot settle this: it measures how much AI review is used, not how good it is. JAVIS's own guide to 
+making Claude Code prove its work
+ covers one vendor's approach and its self-reported numbers.
+08 · WHAT THE MODEL ADDS
+The model turns the measurements into estimates for things nobody observed, and into forecasts that depend on two assumptions.
+The authors build a two-stage model (write code, then review it) and fit it to their event-study results. It estimates what the data cannot show directly. For agents it infers that coding productivity rose 73.7% while review productivity fell 7.0% (marginally insignificant), and that firms moved labor out of coding (-22.7%) and into review (+43.4%). These are model-implied numbers, not measurements.
+DATA_VISUAL
+Model-implied change for agent adopters, percent
+Coding productivity up 73.7 percent, review productivity down 7.0 percent, coding labor down 22.7 percent, review labor up 43.4 percent.
+Model-implied change for agent adopters, percent
+Coding productivity
++73.7%
+Review productivity
+-7.0%
+Coding labor
+-22.7%
+Review labor
++43.4%
+Source: paper introduction and section 6. Estimated with a minimum-distance method from the observed effects, not observed directly. Bars run from a zero line.
+The forecasts then depend on whether review gets faster as quickly as coding. If review productivity stays fixed, the model has output rising 57.8% by 2031 and employment falling 10.3%, with output levelling off near that level from late 2027 and the share of labor devoted to review reaching its ceiling by late 2028. If review productivity keeps pace with coding, output rises 341.4% and employment falls 76.2%. The authors call these bounds. A second assumption is software demand: employment rises only if the price elasticity of demand is above 3.68, while published estimates for software products run from 1.50 to 3.73 with a mean of 2.27, at which the model gives output +16.1% and employment -13.2%.
+DATA_VISUAL
+Model forecast for 2031, percent change
+If review productivity stays fixed: output up 57.8 percent, employment down 10.3 percent. If review keeps pace with coding: output up 341.4 percent, employment down 76.2 percent.
+Model forecast for 2031, percent change
+Output, review stays fixed
++57.8%
+Output, review keeps pace
++341.4%
+Employment, review fixed
+-10.3%
+Employment, review keeps pace
+-76.2%
+Source: paper section 6 and Figure 10. Model scenarios built on an exponential fit through two estimates; the authors describe them as bounds, not predictions. Bars run from a zero line.
+DATA_VISUAL
+Software demand elasticity: the paper's threshold against published estimates
+Low published estimate 1.50, mean of published estimates 2.27, threshold above which employment rises 3.68, high published estimate 3.73.
+Elasticity: threshold and published range
+Lowest published estimate
+1.50
+Mean of published estimates
+2.27
+Threshold for rising employment
+3.68
+Highest published estimate
+3.73
+Source: paper section 6.2 and Table 6. The estimates come from mobile apps, retail software and console games, not enterprise engineering. Axis starts at zero.
+SCREENSHOT
+The scenario results in the paper. Page 46 of the PDF. Screenshot by JAVIS on Nov 21, 2026.
+JAVIS_EDITORIAL_VISUAL
+Two ways review becomes a bottleneck, and what each needs
+Volume channel: more code reaches a fixed pool of reviewers, which more review labor can relieve. Quality channel: lower quality drafts need more review effort per change, which needs better technology.
+Channel 1: volume
+more pull requests reach a fixed pool of reviewers
+symptom: longer backlog before review starts
+remedy: more review labor, better routing
+Channel 2: review effort per change
+drafts need more correction in review
+symptom: more comments, longer active review
+remedy: better drafts or better review tools
+The two channels in the paper's model, drawn by JAVIS. The paper's estimates suggest both are present for agents.
+09 · WHEN THE NUMBERS CHANGED
+The paper has had at least three versions in ten months, and the review baseline changed from 7.03 days to 3.56.
+This is a living working paper. The PDF behind this guide is dated Nov 19, 2026 and says the first version was Jan 7, 2026. ComplexDiscovery's news analysis, dated Oct 13, 2026, describes a version dated Aug 4, 2026 with a different sample (718 firms and 725,938 workers, data through March 2026). Its numbers differ from the Nov 19 version in size and in baseline, as the table shows. The 
+
+===== https://www.ideabosque.com/library/coding-agents-review-bottleneck-verification-capacity/
+(status 200)
+←
+Back to Library
+Strategy
+More Code, Barely More Software: What 655 Firms Reveal About the Coding-Agent Review Bottleneck
+By 
+IdeaBosque
+Last updated: 
+November 23, 2026
+Key takeaways
+AI coding agents raised pull requests 35.7% and commits 36.0% at 655 firms, but resolved Jira issues rose only 13.7% (borderline significance)
+ — code activity multiplied while finished software barely moved, the signature of a downstream bottleneck (
+Chen & Stratton, 2026
+).
+Time from pull-request submission to approval rose 56.1% after agent adoption
+ — 59.9% longer waiting in the review backlog and 58.5% longer in active review, on a 3.56-day baseline.
+Firms reallocated labor into the bottleneck: coding effort fell 22.7% while review effort rose 43.4%
+ — the model estimates agents raised coding productivity 73.7% but lowered review productivity 7.0%.
+Only 62.7% of the additional agent-era pull requests were merged, against 86.1% at baseline
+ — a third of the extra code volume died in review, not in production.
+AI code review tools did not clear the bottleneck: 79.1% of firms adopted them, but humans still wrote 76.7% of review comments
+ — the merge decision stayed human, and stayed scarce.
+Read together with the vendor landscape, these takeaways produce a combined frame: review capacity is a procurement lever, not just a team-planning problem. Vendors price agent access by seat count, and the data above shows the return on those seats is capped by the human review step. A buyer who prices verification capacity (reviewer time, review tooling, automated gates) before adding seats is buying the constraint that actually binds, and can negotiate the seat line item against it.
+Across 720,542 engineers at 655 firms, AI coding agents — Cursor Agent, Claude Code, Devin, GitHub Copilot Agent — raised pull requests per engineer by 35.7% twelve months after adoption, while resolved Jira issues rose 13.7%, a borderline result, and the time from PR submission to approval rose 56.1%. More code entered review; barely more software shipped. That is the finding of 
+a working paper by Fiona Chen and James Stratton at Harvard
+ (current version November 19, 2026 — and worth reading with the authors' own caveat: it is an unreviewed job-market paper, reviewed by the data partner only to confirm no proprietary disclosure).
+The paper is about software engineering, but the mechanism it measures is not. When an agent speeds up generation and the verification step stays human-paced, throughput is capped at the verification step, capacity flows into it, and headline "productivity" numbers mislead the people buying the tools. This article maps the bottleneck's anatomy in the 655-firm data, then gives a five-step procedure for planning verification capacity — in your Git repository and anywhere else agents now draft work a human must approve.
+What the 655-firm dataset measured
+The authors used telemetry from 
+Jellyfish
+, an engineering analytics platform: 445 million work events — GitHub commits, Jira issues, calendar entries — for 720,542 workers at 655 firms, from January 2021 to August 2026. Because firms adopted at different times, a staggered difference-in-differences design compares firms twelve months before and after adoption. Adoption was fast and near-universal in this sample: from near zero in October 2024 to 91.0% of firms using an AI coding agent by January 2026, and 98.3% by July 2026.
+The headline table, per worker-month twelve months after adoption:
+Measure
+AI assistants
+AI agents
+Lines of code added
++30.4%
++44.0%
+Commits
++16.8%
++36.0%
+Pull requests opened
++20.9%
++35.7%
+PRs merged
++19.4%
++26.0%
+Resolved Jira issues
+−1.5% (n.s.)
++13.7% (borderline)
+Resolved Jira epics
++3.4% (n.s.)
++18.0% (borderline)
+PR submission→approval time
+no significant effect
++56.1%
+Comments per pull request
+no significant effect
++38.6%
+Independent datasets agree on the shape. 
+A National Bureau of Economic Research working paper
+ (Demirer, Musolff and Yang) covering more than 500,000 GitHub developers found autonomous coding agents raised commits by a cumulative 240% — but only 80% for projects and 30% for releases. METR's 
+February 2026 follow-up
+ found a 4% speedup estimate for 47 new developers (95% CI −15% to +9%) — a wide interval, and METR itself flags the data as unreliable because many developers refused to work without AI. On public GitHub, the 
+AIDev dataset
+ (456,000+ agent-authored PRs, mid-2025) recorded acceptance rates of 64% for OpenAI Codex PRs, 49% for Devin, and 35% for GitHub Copilot — 15 to 40 percentage points below the human baseline on comparable work.
+The 655-firm data shows review absorbing the shock on every margin. One number from the study captures the whole story — what activity did at the keyboard, what it cost at the review queue, and what actually shipped:
+Agents speed up draft generation. Review does not move.
+655 firms · 720,542 engineers · 445M work events · Jan 2021–Aug 2026
+ACTIVITY
++35.7%
+pull requests opened
+12 months after agent
+adoption, per engineer
+FRICTION
++56.1%
+PR submission to approval
+baseline 3.56 days; backlog
+wait +59.9%, comments +38.6%
+OUTPUT
++13.7%
+resolved Jira issues
+borderline significance;
+epics +18.0% (borderline)
+MERGE RATE
+62.7%
+of extra agent-era PRs merged
+vs 86.1% of PRs merged
+at baseline
+Where the labor went
+Coding productivity +73.7% · Review productivity −7.0% · Coding labor −22.7% · Review labor +43.4%
+Reviews were not fungible: 82.8% went to reviewers familiar with the specific codebase (17.2% if assigned at random).
+Review, not typing, sets the pace
+79.1% use AI review tools — humans still decide
+Source: Chen & Stratton, "Artificial Intelligence in the Firm: Bottlenecks in Software Production" (Harvard, Nov 19, 2026 version) — job-market paper, not peer-reviewed.
+Plan verification capacity before you scale agents. The bottleneck is schedulable.
+Why 35.7% more code became 13.7% more software
+Writing code is a minority of a software week. The authors impute time use from calendar and platform data, validated against a survey of 100 engineers, and find engineers spend 30–40% of their time writing code; planning, review, coordination and testing absorb the rest. An agent that doubles typing speed cannot double throughput when the constraint sits downstream of the keyboard.
+The 655-firm data shows review absorbing the shock on every margin: code waited 59.9% longer in the review backlog, spent 58.5% longer in active review, drew 13.1% more changes receiving at least one review comment, and pulled 38.6% more comments per pull request. Merge outcomes degraded rather than held steady — only about 62.7% of the additional pull requests opened after agent adoption were merged, 
+against 86.1% at baseline
+. The extra code was not visibly defective — bug reports per worker did not rise. It simply outpaced the queue that approved it.
+The queue is also not fungible. Reviewers review code they know: 82.8% of reviews went to reviewers familiar with the specific area of the codebase, against 17.2% under random assignment — and a senior engineer's code is 75.7% of the time reviewed by another senior, versus 32.8% for junior code. Review capacity is scarce, specific, and concentrated in exactly the people agents make more valuable. 
+Faros AI's 2025 telemetry
+ from over 10,000 developers corroborates the shape from another angle: high-adoption teams merged 98% more pull requests while review time rose 91% and average PR size rose 154%.
+The labor shift is the clearest signal
+The paper's production model, calibrated against the firm data, estimates the reallocation directly: agents raised coding productivity by 73.7% and slightly lowered review productivity (−7.0%), and firms responded by moving labor — coding effort down 22.7%, review effort up 43.4%. This is the bottleneck behaving the way queuing theory says a non-cleared constraint behaves: work arrives faster, service time grows, and the organization staffs around the constraint it failed to design away.
+The interviews in the paper name the failure mode concretely. One engineer described a project where a single senior engineer was the only approved approver for a codebase, reviewing once a week — and after outages traced to AI-generated commits, new rules required senior approval for AI-authored code, deepening the queue. That is a governance response applied without a capacity plan: the control was correct, the staffing around it was not.
+AI review tools were supposed to fix this from the other side. By July 2026, 79.1% of firms in the sample had used AI in code review — yet AI generated only 23.3% of review comments, and only 10.8% of pull requests received even one AI comment. The merge decision stayed human, and human review stayed the binding constraint.
+Verification capacity is an operations problem, not just an engineering one
+The same economics govern every agentic deployment where generation is cheap and approval is human. A procurement agent that drafts supplier-ready RFQ responses at machine speed does not change how fast a category manager can evaluate them. An invoice-matching agent in NetSuite that clears 400 of 500 invoices automatically still leaves the ambiguous ones queued for a person who is already the constraint. An email-drafting agent produces three alternatives where a human produces one — and one person reads all three. Chen and Stratton's general claim extends: when AI raises implementation speed but not management speed, output is limited by the management step, and spillovers can slow it further.
+The honest employment reading supports this. The study found no detectable effect of agents on engineering employment (−2.6%, indistinguishable from zero; it rules out declines larger than 15.6%). The model's long-run simulation — +16.1% output with −13.2% employment at the mean software demand elasticity of 2.27 — is a projection contingent on whether review productivity catches up, 
+not an observed effect
+. If review stays the bottleneck, output growth levels off once the constraint binds.
+How to plan verification capacity
+The study's lesson for a Head of Engineering or VP of Operations is a five-step procedure, run before the next block of agent seats is purchased:
+Measure the funnel end to end, not the session count.
+ Tag agent-authored commits and pull requests (agents leave trailers or bot authors), then count four stages: tasks started, PRs opened, PRs merged, changes deployed. Add a survival check — the share of merged agent changes not reverted within 30 days. Merged-and-still-in-production is the number for leadership; lines of code and session counts are not.
+Budget review hours explicitly.
+ If agent adoption implies +35% PR volume, the review plan needs a named answer to where those hours come from — review rotation, dedicated reviewers, or scope cuts. "The team will absorb it" is the assumption 655 firms just falsified.
+Cap diff size.
+ Review time grows with PR size, and agents produce large diffs happily. Small, testable increments keep per-item review cost low and merge rates high.
+Invest in tests before more agent seats.
+ Automated gates are what make approving agent code cheap. Without them, every agent PR becomes a manual audit of code nobody wrote.
+Design the same checkpoint wherever agents draft work humans own.
+ In operational systems — RFQ engines, quote approval, invoice matching — a bounded workflow that routes each machine-drafted artifact to a named human approver with an audit trail is not friction; it is the scheduled verification capacity that keeps the bottleneck from forming silently.
+The pattern to avoid is visible in the interview quote above: governance rules bolted on top of agents without a capacity plan, producing rules-plus-backlog instead of control-plus-throughput. The pattern to aim for is the queue that gets shorter as agents get stronger — because verification capacity was planned like the constraint it is.
+Related reading
+AI Agent Architecture: Five Decisions for Production Systems
+ — the five-decision framework, including the human-review economics this study now quantifies at 655 firms.
+AI Agent Governance Checklist: The Pre-Deployment Review
+ — the pre-deployment diligence list, including who reviews agent output and with what authority.
+AP Automation Agent: Invoice Matching in NetSuite
+ — the same generation-then-verification economics in an operational finance workflow rather than a Git repository.
+A mid-market distributor runs this pattern in production: a bounded RFQ workflow where an agent drafts supplier-ready quotes from three catalogs and NetSuite pricing tiers, routes every draft to a named category manager with an audit trail, and measures time-to-quote and merge-to-approved as first-class metrics — review capacity planned as a scheduled constraint, not an afterthought. The same five-step procedure governs the build: tag machine-drafted artifacts, count the funnel end to end, keep verification capacity ahead of generation volume, and the agent compounds instead of creating a silent backlog.
+Request a scoped build.
+ One-week discovery. You get a system inventory, workflow map, and fixed scope — whether or not you build with us.
+Want this built for your systems?
+Every document here comes from real production work. If you have a target system and a workflow in mind, we can scope a build in one week.
+Request a scoped build
+One-week discovery. You get a system inventory, workflow map, and fixed scope — whether or not you build with us.
+Want the implementation detail before you commit? The full map — components, data flow, and the ops runbook — is one click:
+Engineering Brief
+
+===== https://asifamod.com/ai-made-the-work-faster-the-queue-got-longer/
+(status 200)
+Ai
+19 November 2026
+About 10 minutes
+Imagine a lunch-hour kitchen in Gordon’s Bay. The extractor hums, plates knock together, and someone has found a wonderfully fast way to prepare sandwiches. Bread, filling, wrap. Done. Another one. Done.
+At the collection counter, though, nothing has changed. One person is still checking orders, sorting allergies and matching each bag to the right customer. The sandwiches pile up. People wait.
+Would we call that kitchen more productive?
+One part of it certainly is. Whether lunch reaches people sooner is another question.
+That’s the distinction I want us to make when we talk about AI productivity. Not because I think the technology is useless. Quite the opposite. A genuinely useful tool deserves a better test than how impressive it looks while everyone downstream quietly drowns.
+Faster at what, exactly?
+There are three things we keep bundling together: activity, task speed and useful work delivered.
+They aren’t interchangeable.
+More prompts, more tokens consumed, more lines of code, more drafts: those tell us something happened. They don’t tell us whether it helped. Finishing an individual task sooner tells us more. But even that doesn’t settle whether the customer received a working result sooner, at a sensible total cost.
+An invoice reminder drafted instantly but waiting days for permission to send is still waiting. A feature written quickly but built around the wrong requirement is quickly wrong.
+These are illustrations, not stories about a particular client. But the distinction is practical enough for any small business here in South Africa. The customer doesn’t buy our typing speed. They buy something that works.
+I like speed. I’m a technology entrepreneur; I’m hardly campaigning for everyone to go back to copying things by hand. What bothers me is the temptation to stop measuring at the exact point where the numbers become flattering.
+Apparently the race ends where my part ends. Very convenient for me.
+The research is more interesting than the headline
+Dylan John’s video, “Harvard Just Discovered AI Isn’t Actually Working”, raises the useful question of what happens after code is generated.
+[4]
+ But I don’t think that headline is a fair summary of the underlying research.
+Fiona Chen and James Stratton’s working paper, 
+Artificial Intelligence in the Firm: Bottlenecks in Software Production
+, studies 445 million work events covering 720,542 workers at 655 firms, from January 2021 to August 2026.
+[1]
+ I’m referring to its 14 November 2026 version.
+[1]
+It isn’t a randomised trial, or an institutional verdict that AI has failed.
+[1]
+ The researchers compare firms adopting at different times.
+[1]
+ Their causal interpretation depends on an important assumption: without adoption, earlier and later adopters would have followed similar paths.
+[1]
+The distinction they find is between intermediate code output and completed software work.
+[1]
+ Twelve months after agent adoption, they estimate a 35.7% increase in pull requests opened per worker: proposed bundles of code submitted for review.
+[1]
+ That agent estimate is additional to earlier assistant adoption, not a clean comparison with never using AI.
+[1]
+For final output, their per-worker estimates are increases of 13.7% in resolved Jira issues and 18.0% in resolved epics, the larger projects or features.
+[1]
+ Neither estimate provides firm statistical evidence of an increase; the issue result is borderline.
+[1]
+ The earlier assistants’ final-output estimates were near zero.
+[1]
+So, no: the current paper does not say agents produced literally zero extra completed work.
+[1]
+ Nor should we treat those estimated gains as settled promises.
+The gap is the point. Much more activity entered the process than emerged as additional completed software.
+[1]
+ And even completed ticket counts are imperfect stand-ins for customer value; they aren’t a direct measure of whether anyone’s life or business improved.
+The paper also estimates a 56.1% increase in time from code submission to approval after agent adoption.
+[1]
+ Code waited longer before review and spent longer in active review.
+[1]
+ Review comments increased too.
+[1]
+That sounds less like “nothing works” and more like “we sped up one stage and discovered what was holding the rest together”.
+There are limits. These were largely established, medium-to-large firms, not a representative sample of every small team.
+[1]
+ I wouldn’t paste their percentages onto my own business and call it a forecast.
+I would take the question seriously, though.
+Where is the work waiting now?
+The queue didn’t disappear. It moved.
+Back to our imaginary kitchen. Buying a faster sandwich press doesn’t increase the person at the counter’s capacity to check orders. If we keep feeding that counter faster, we may simply create a larger pile.
+Software has its own version. Someone must understand the requirement, review the change, test the awkward cases and decide whether it’s ready. The paper finds review becoming a constraint; it doesn’t establish that every surrounding task got slower, or that every AI-generated change is worse.
+[1]
+That matters. More comments aren’t automatically proof of rubbish code. They are evidence of additional review activity. The researchers interpret the patterns as consistent with both capacity pressure and greater review effort, rather than directly inspecting every line for quality.
+[1]
+Outside software, I’d treat this as a question to investigate, not a finding already proved for every profession. Does the faster draft leave more checking? Does a quicker proposal create a longer approval queue? Does the person who knows the customer now spend the day explaining what the generated work misunderstood?
+And sometimes the bottleneck is embarrassingly close to home: the founder insisting on approving everything.
+If every ordinary decision needs me, perhaps I shouldn’t be quite so pleased that everyone can now produce more decisions for me to make.
+A faster tool can expose a management problem. It cannot accept responsibility for fixing it.
+Make the work easier to finish
+My first response wouldn’t be to demand faster approvals. That can turn a useful safety check into a tired person clicking yes.
+I’d start before generation. What needs to change? For whom? What would demonstrate that it works? Who is allowed to accept it?
+Imagine a checkout repair. “Improve checkout” leaves a lot to argue about afterwards. “Let a customer complete this purchase on a phone without losing their delivery details” gives the implementer and reviewer something concrete to examine.
+Then keep the change small enough to understand. One repair, its relevant tests and a plain explanation are easier to judge than the same repair bundled with a redesign nobody requested. This is my practical recommendation, not an experiment the paper ran.
+Use AI to help produce that explanation or explore test cases, certainly. But a confident summary isn’t independent evidence that the change works. The reviewer still needs to inspect the relevant behaviour and challenge the assumptions.
+The checks should match the risk. A heading correction shouldn’t face the same process as changing payment handling or access to customer information. Equally, “we’re moving fast” isn’t a reason to wave the dangerous change through.
+I’d also protect time for review, make ordinary decision rights clear and reduce the number of unfinished jobs competing for attention. Starting another thing can feel productive when finishing the current thing needs an uncomfortable conversation.
+Sometimes the useful next action is not another prompt. It’s answering the question someone asked yesterday.
+My AI productivity measure: the Finish-Line Test
+Here’s the question I’d put in front of myself before celebrating a gain:
+What useful outcome was accepted and delivered, with verification, rework and the real end-to-end cost accounted for?
+That’s the Finish-Line Test. Not another leaderboard.
+Take one recurring piece of work and define its finish before trying to accelerate it. For that imaginary checkout repair, “code generated” isn’t the finish. A verified purchase journey, accepted by the responsible person and available to customers, is much closer.
+Measure the whole journey: when the clear request became ready, how long the work waited, how long implementation and checking took, and what had to be corrected afterwards. Include the person answering questions, the reviewer’s time, tool charges and any recovery work. Otherwise I can save my hour by quietly spending yours.
+Then compare reasonably similar work before and after the change. A tiny wording fix and a complicated payment repair aren’t a fair comparison just because both count as one task. Keep the quality and acceptance standard consistent too. Finishing faster by dropping the check is a different experiment.
+Don’t make employees build an elaborate reporting system to prove that reporting got easier. A modest record of completed outcomes, waiting time, rework and total effort can start a useful conversation.
+If delivery improves without hiding defects or shifting an unreasonable burden onto someone else, good. Keep what helped. If generation accelerates but accepted delivery barely moves, look at the queue before purchasing more generating capacity.
+And if a better process returns time to people without increasing output, that can still be worthwhile. Less strain is not a fake benefit. Just name it honestly rather than claiming extra customer value you haven’t measured.
+Accountability doesn’t move with the typing
+For me, this isn’t only an operational question. It is an amanah question: what have I been trusted with, and what am I claiming to have done?
+Allah says, in Dr Mustafa Khattab’s translation:
+“Do not follow what you have no ˹sure˺ knowledge of. Indeed, all will be called to account for ˹their˺ hearing, sight, and intellect.” — Qur’an 17:36.
+[2]
+That is a wider instruction about knowledge and accountability, not a verse about software metrics. My business application is this: I shouldn’t confidently announce a saving I haven’t checked, or repeat an alarming headline without respecting the evidence behind it.
+That reminder includes this article. It includes me.
+Allah also commands returning trusts to their rightful owners and judging fairly, in Qur’an 4:58.
+[3]
+ I understand that as a reason to take the customer’s money, the employee’s effort and the responsibility of approval seriously. It is my application of the principle, not a newly invented ruling about every automation decision.
+The Prophet ﷺ said:
+“Surely, everyone of you is a guardian and responsible for his charges.” — Sahih al-Bukhari 7138, closing sentence.
+[5]
+The narration concerns responsibility across different positions of care and authority. I take its reminder into leadership: delegating the typing does not mean delegating away my answerability.
+If I require someone to approve work, I owe that process more than their name at the bottom. They need relevant competence, enough time and the genuine authority to say, “This isn’t ready.” Otherwise I have assigned blame, not enabled judgment.
+That distinction feels particularly important when jobs enter the conversation.
+The paper did not detect a statistically significant employment effect in its observed sample.
+[1]
+ But its estimates are noisy, and its separate long-run model scenarios can predict employment declines.
+[1]
+ Those simulations depend on assumptions about future progress, demand and review capacity; they aren’t observed layoffs, or a guarantee about anyone’s job.
+[1]
+So I can’t honestly use the research to promise that nobody will be displaced. Nor can I use a faster coding demonstration as sufficient evidence that a particular employee is now unnecessary.
+Businesses face real constraints. This isn’t a claim that every staffing change is wrong. It is a plea for evidence, fairness and basic human dignity when decisions carry consequences for other people.
+And for enough humility to notice when the overwhelmed reviewer is not resisting progress. They may be the person preventing a confident mistake from becoming the customer’s problem.
+What actually reached the customer?
+I still want the tools. I want the tedious work reduced, the useful ideas explored and the good changes delivered sooner.
+But I don’t want to build a business that produces work faster than it can understand what it is producing.
+Maybe the next improvement is better automation. Maybe it is a smaller change, a clearer requirement or permission for someone competent to decide without waiting for me.
+The pile at the counter won’t tell me which. I have to look at the whole journey.
+May Allah make us honest about what we know, fair to those whose work we depend on, and careful with what we approve. And may He help me ask the less flattering question before I celebrate the faster machine:
+What actually reached the person we were supposed to help?
+Sources
+Artificial Intelligence in the Firm: Bottlenecks in Software Production
+Quran 17:36 — The Clear Quran
+Quran 4:58 — The Clear Quran
+Dylan John — Harvard Just Discovered AI Isn’t Actually Working
+Sahih al-Bukhari 7138 — responsibility for those in one’s care
+
+===== https://www.brianletort.ai/industry/agents/2026-W47
+(status 200)
+Two documents landed four days apart this week and read as a question and a candidate answer. The question is Chen and Stratton's Harvard working paper (version dated November 19; 655 firms, 720,542 workers, 445 million work events from Jellyfish across GitHub, Jira and calendars, January 2021 to August 2026): after firms adopt coding agents, lines of code rise 44.0%, commits 36.0% and pull requests 35.7% on top of what assistants already added, and the code then takes 56.1% longer from submission to merge (the headline's 'review time'): it waits 59.9% longer for a reviewer, spends 58.5% longer in active review, draws 38.6% more comments and 13.1% more change requests, while finished issues and epics move only 13.7% and 18.0%. Four in five of those firms had also adopted AI code review, and it did not remove the bottleneck. The answer is the Claude Code team's verification playbook (Addy Osmani, November 16), from a team that says about 90% of its code is now written by the agent: a 39-item reliability checklist where every item carries a diff-readable trigger so only three to ten fire per change, a repo-local verify skill the agent runs before committing, a three-round fix limit before a human is brought in, a REVIEW.md read from the base branch so a pull request cannot edit its own judge, reviews pinned to a commit SHA, commits stamped with how they were verified (including 'none'), a commit gate rolled out as off, then observe, then enforce, and a separate rubric grader that lifted task success by up to ten points in internal structured-file tests. The paper measures the cost of agents that write faster than humans can read; the playbook is the engineering that moves the reading into the loop and keeps the human for the exceptions.
+The technique that connects them is diff-triggered verification with a bounded repair loop, and the frame from Chat to Cowork to Build to Automate shows where it landed this week at each level. In chat, GitHub put its 500-plus secret-scanning detectors inside the Copilot security-review specialist, so the reviewer that reads a diff in a conversation now runs the same verifier the platform runs at push. In cowork, VS Code 1.147 opened a text channel into the assisted-permission reviewer (an operator can write 'always ask before installing packages or pushing') and made the reviewer treat requests from automations and other agents as less trusted than typed ones, which is a verifier on the permission step rather than the code. In build, the playbook itself, and Google's own model card and launch post showing Gemini 4 Neon at 39.0% on SWE-sweep inside Antigravity against 12.8% on a minimal harness (Google-run, outside the graded packet; Google worked the 'more than triples' number itself; The Model Pulse owns the model read), which is the same lesson from the vendor side: for that model in those two scaffolds, the harness moved the score 3x. The multiplier is specific to the model-and-harness pair, so the transferable instruction is to re-run your own harness for your own model, not to book 3x. In automate, Kiro's PreToolUse hook can now rewrite a tool call's input before it runs and a PermissionRequest hook can answer the prompt that would otherwise block, with any deny winning, which matches the Claude Code hook shape and makes one policy script portable; Claude Code's mcp_tool hooks gained onFailure: block so a failed policy check denies the action rather than logging it; and OpenCode stopped killing shell commands at their timeout and moved them to the background instead, which is a repair loop on the harness's own impatience.
+Two more results belong beside these because they are proof of value with the labels the house uses. Hugging Face's harness adapters (benchmark, independently reproducible, trajectories published with canary strings) train a 320 MB rank-32 LoRA (a small low-rank adapter layered on frozen weights) inside an unmodified harness with the task verifier as the reward and lift Qwen3.8-27B from 29.4% to 43.1% on SWE-bench Pro and from 44.7% to 58.8% on Terminal-Bench 2.1 with thinking off, using under 40% of the turns and fewer generated tokens than the base model at xhigh thinking (the card's summary says about 2x, its headline figure 3.5-4.4x; the house carries both because the packet does not reconcile them); the verifier that grades the agent in production is the same signal that trained it. The card corrected its own earlier 49.0% claim after infrastructure reruns, which is the honesty this publication rewards. And OpenCode 2.3.2's fix for GPT-6.2 models re-billing the system prompt as uncached input on every step, from about 14,000 tokens to 3, is a confirmed result in the cost dimension that no benchmark would have caught, because the cached-token ratio per task is still unreported by every harness (W42, carried).
+Microsoft's Ignite announcements are the week's control-plane event and belong to the enterprise rather than the loop: Defender and Entra Global Secure Access now discover more than 60 local agent types (Claude Code, Codex, Copilot CLI) and their configured MCP (Model Context Protocol, the tool-connection standard) servers on developer machines, register them as shadow agents in Agent 365 (50 million agents registered since May, Microsoft's figure, labelled hype signal in the scorecard), assign each its own Entra Agent ID separate from the user, and let Purview DLP block sensitive data before the agent processes it, all in preview; the same week a reverse-engineering post showed Windows 11 build 26200.9974 flagging codex.exe, claude.exe, copilot.exe, agy.exe, cursor.exe and antigravity.exe into diagnostic telemetry when a feature flag is on (Hacker News, 737 points; practitioner report). The operating system has started inventorying the harnesses before the operator does.
+Decisions. An engineering leader should measure review backlog and change-request rate this quarter, not pull-request count, and should expect agents to make the first number worse before the verifier makes it better. A platform team should copy three rules from the playbook verbatim: keep the gating rules on a branch the change cannot modify, start every gate in observe mode, and stamp each commit with how it was verified. An operator running local models should load the adapter for its harness, turn thinking off and keep the verifier as the reward signal, because 14 points at 2x or more fewer generated tokens (against the base at xhigh thinking) is what verification-trained scaffolding buys at 27B. A security team should inventory which MCP servers its developers' agents load this week, before Defender reports the list to the registry on its behalf.
+Build
+Diff-triggered verification with a bounded repair loop
+A verification design in which each check carries a condition readable from the diff so only the relevant three to ten of a long checklist fire per change, the agent runs them before committing, fixes failures for a bounded number of rounds (three in the published playbook) and then escalates to a human, while the rules that gate the merge live on a branch the change cannot modify and each commit is stamped with how it was verified.
+The Harvard paper's finding that agents raise pull requests 35.7% while review time rises 56.1% and AI code review did not remove the bottleneck means that unverified agent output is a cost transfer to the reviewer, not a productivity gain; a diff-triggered verifier moves the first pass of reading into the loop at the cost of the agent's tokens rather than the reviewer's hours, the bounded repair loop stops the agent from spending unlimited tokens on a failing test, and the base-branch rule closes the obvious hole in letting the author's agent also be the judge. The pattern transfers to any harness with hooks and a test runner: Claude Code, Codex, Kiro, OpenCode and Copilot all expose the three attachment points (pre-commit, policy hook, commit gate) this week.
+Trigger
+A diff-readable condition on each checklist item (file path, language, touched API, presence of migration or config changes) so that only the items relevant to the change run; the published checklist has 39 items and fires three to ten per change. The verify skill is invoked by the agent before any commit, and the commit gate runs the same checks server-side at off, observe or enforce.
+Context
+REVIEW.md and the checklist are read from the base branch, never from the pull request, so a change cannot edit its own judge; reviews are pinned to a commit SHA so a later push cannot inherit an earlier approval; the house's inference from the playbook (not stated in it) is that the agent's repair attempts should see the failing test output and the item's rationale but not the gating rule's source.
+Tools
+Three test types the playbook says are worth the investment because an agent cannot easily satisfy them by pattern-matching: end-to-end, property-based and differential tests. A separate rubric grader checks output against a written rubric (up to ten points of task-success improvement in internal structured-file tests). Hooks supply the attachment: Claude Code PreToolUse and mcp_tool with onFailure: block; Kiro PreToolUse with updatedInput and PermissionRequest; Codex approve-before-run on Python tools in the Agents SDK.
+Verifier
+The checks themselves, run before commit by the agent and again at the gate; a failed check in enforce mode blocks the commit, in observe mode records it. Each commit is stamped with how it was verified, including 'none', so the review queue can be sorted by verification status and the Harvard paper's 59.9% wait can be spent on the unverified commits first.
+Escalation
+After three failed fix rounds the agent stops and brings in a human with the failing output and its attempts; the bound is the cost control (unlimited rounds are unlimited tokens) and, in the house's reading, the quality control (a fourth attempt is usually a different problem; the playbook gives the limit without this rationale). New gates start in observe mode for a period before enforce, so the escalation rate is known before it can block anyone.
+Claude Code team playbook (November 16): ~90% of code agent-written; 39-item checklist with diff triggers; repo-local verify skill; three-round limit; REVIEW.md from base branch; SHA-pinned reviews; verification-stamped commits; commit gate off / observe / enforce (practitioner report).
+Hugging Face harness adapters (November 20): the task verifier used as the RL reward inside the unmodified harness lifts Qwen3.8-27B 29.4% to 43.1% on SWE-bench Pro with thinking off at under 40% of the turns, which is the same verifier doing the training that does the gating (benchmark, reproducible).
+GitHub secret scanning in Copilot security review (November 17): 500-plus detectors run on demand in CLI, app, SDK and code review, a diff-triggered verifier that fires only when a secret-shaped string is present (confirmed).
+Kiro CLI 3.4 (November 16): PreToolUse returns updatedInput to rewrite the call before it runs and PermissionRequest answers allow or deny with any deny winning, scoped to one call, the attachment points for the gate on a second harness (confirmed).
+Sources
+claude.dev (How the Claude Code team thinks about verification)
+2026-11-20 · Anthropic · Build
+Claude Code 2.1.326-2.1.330
+Code Mode now runs with agent teams (2.1.326) and with OpenTelemetry events and metrics on (2.1.329; each tool call a script makes emits events); mcp_tool hooks accept onFailure: block so a failed policy hook denies the action; more rm commands aimed at root, home or the working directory require approval and are refused when nobody can answer; auto mode reaches Opus 4.6 and Sonnet 4.6 on Bedrock, Google Cloud Agent Platform, Microsoft Foundry and the Claude apps gateway; Enterprise Admin Console sign-in applies org settings and gateway after login; scheduled tasks and /loop run up to 30 days.
+Code Mode, which W46 recorded as excluded from headless and gateway surfaces, now runs with teams and telemetry on, which removes two of the three reasons an enterprise could not make it the default; the onFailure: block semantics are the single most important change for anyone attaching a policy hook, because the prior behaviour (log and proceed on hook failure) meant a crashed policy was an open gate. Operators should move secret-bearing MCP configs to stdin (claude mcp add-json -), re-check that UserPromptSubmit hooks no longer run on script output (use PostToolUse updatedToolOutput for redaction), and treat a 30-day loop as an unattended agent with a 30-day credential.
+Sources
+Anthropic (Claude Code changelog)
+2026-11-20 · OpenAI · Automate
+Codex CLI 0.170.0 / 0.171.0 and Agents SDK 1.0.0-alpha.1
+TUI workspace stable and default with subagent transcripts, document and image previews beside the main conversation; codex exec --remote starts or resumes non-interactive sessions on an existing app server, with /rc and /remote for device pairing; refreshable auth headers for OTLP exporters; same-named MCP servers across environments; fixes for child threads losing sandbox restrictions; Linux seccomp for x32 syscalls; SPIFFE JWT-SVID workload identity; opt-in prompt image sanitisation. Agents SDK 1.0.0-alpha.1 embeds unmodified Codex Core rust-v0.166.0 via PyO3 as an opt-in CodexProvider, after alpha.8 added approve-before-run for Python tools and resumable budgets.
+Codex now has a workload identity (SPIFFE), a remote execution path and an embeddable core, which together make it a component other systems run rather than a tool a person opens; the subagent transcripts on by default are the first time a mainstream harness shows the delegated work in the same view as the parent, which is the cowork-mode answer to the inbox problem W46 named. Operators embedding Codex should treat native command approvals and Python tool approvals as two distinct gates with two policies, plan a fresh session when migrating from alpha.8 checkpoints, and note that the child-thread sandbox fix means prior versions could run subagents with fewer restrictions than their parent.
+Sources
+OpenAI (Codex releases; openai-agents-python releases)
+2026-11-21 · Google · Automate
+Antigravity CLI 1.5.10-1.5.14
+Sandbox denies reads of ~/.config (XDG_CONFIG_HOME) and AppData\Roaming and blocks ~/.git-credentials by default while keeping Git, Go, npm and Python settings readable (1.5.10); Orchestrator model plans on Gemini 4 Carbon High and executes on Gemini 4 Hydrogen High; accept-edits and plan modes for --remote-agent sessions; agents no longer start a swarm without /swarm, fixed by withdrawing the swarm skill from the model (1.5.13); Windows UNC, device and NT object paths in permission rules, @-mentions, plugins or custom agents no longer trigger a credential-leaking lookup (1.5.14); Auto mode now reads files outside the workspace without approval, writes still ask; the Auto-mode sandbox-exit reviewer dropped to medium thinking on Hydrogen to reduce timeouts (1.5.12).
+Five releases moved controls in both directions in one week, which is the fifth change to an unattended default in seven weeks on this publication's record: the credential-path denials and the UNC fix tighten, the outside-workspace read without approval loosens, and the swarm fix shows an agent could previously start a quota-burning fan-out on its own. Operators should review sandbox allow-lists after upgrading, pin explicit read rules for any config paths their tooling needs, and read 'Auto reads outside the workspace without asking' as a data-access change that belongs in the DLP review, not the release notes.
+Sources
+Google (antigravity-cli releases)
+2026-11-18 · Microsoft / GitHub · Cowork
+VS Code 1.147 and GitHub Copilot (Ignite releases)
+chat.permissions.assisted.instructions gives the operator a text channel into the LLM permission reviewer, which now treats requests from automations or other agents as less trusted than user-typed ones; enterprise managed settings gain /regex/ syntax for Shell, Bash and PowerShell deny / ask / allow rules and a vscode.allowedHarnesses list that permits Claude or Codex harnesses alongside Copilot governance (with the stated caveat that those harnesses do not enforce Copilot's managed permission, sandbox, MCP or plugin controls); Skills over MCP (SEP-2640) default-on; Browser Use preview; decision-model routers experimental; sandbox failures retried in-sandbox with scoped grants; Local harness removal set for February 2027. GitHub adds 500-plus secret-scanning detectors to the Copilot security-review specialist in CLI, app, SDK and code review.
+The permission reviewer is now a verifier an operator can instruct and that discounts agent-originated requests by default, which is trust-scoped autonomy (W46's technique) shipped as a text box; the allowedHarnesses caveat is the honest statement that a managed Copilot tenant that permits Claude Code or Codex has permitted a harness its controls do not reach, and a platform team should read it as 'two policy regimes on one machine'. Skills over MCP default-on is the second instruction-supplying origin to flip on by default with one-time approval and no provenance (carried from W46).
+Sources
+Microsoft (VS Code 1.147 release notes); GitHub changelog
+2026-11-18 · OpenCode (anomalyco) · Build
+OpenCode 2.3.1 / 2.3.2
+A shell command still running at its timeout continues in the background and reports back instead of being killed (foreground timeout: 0 means 120 s); the compaction summary is written in the background as the context nears its limit so the next prompt does not stall (compaction.background: false to disable; unused summaries still cost tokens); rejecting one permission request rejects only pending requests from the same step; subagent and sub-subagent permission prompts surface in the subagent view; CLAUDE.md read where no AGENTS.md exists with ~/.claude/CLAUDE.md as global fallback. 2.3.2 fixes GPT-6.2 models re-billing the system prompt as uncached input on every step (about 14,000 tokens to 3) by sending it as a leading developer message on all Responses routes.
+Two loop-engineering defaults changed the failure mode of long tasks: a hard kill at timeout is replaced by a background continuation, so automation that relied on the kill as a safety stop now needs an explicit one, and background compaction trades idle tokens for latency. The cache fix is the week's clearest confirmed cost result (a 4,600x reduction in uncached input per step on one model family) and it was found by a harness maintainer, not a benchmark, because no harness reports cached-token ratio per task (W42, carried). Operators on OpenAI-compatible routes should upgrade; everyone should re-check timeout assumptions.
+Sources
+OpenCode releases
+2026-11-19 · Amazon (Kiro) · Automate
+Kiro CLI 3.4 / 3.5 and Kiro Crew 0.13.0
+PreToolUse hooks return updatedInput to rewrite a tool call before it runs; a new PermissionRequest hook answers allow or deny where a prompt would otherwise block, any deny wins, answers scoped to a single call (3.4); cloud sessions show which Amazon VPC connection they use (Enterprise, IAM Identity Center, us-east-1 preview); kiro-cli mcp idp setup covers every configured MCP server with one organisation IdP sign-in; admins pin the login portal via AuthPortalUrl policy or managed-settings.json (3.5). Kiro Crew 0.13.0 turns on conductor mode in all standard builds: the conductor plans from a goal, checks each worker's output and re-plans only the failed item; Bots pick their own harness.
+Kiro's hook shape now matches Claude Code's (PreToolUse with input rewriting, PermissionRequest with deny-wins), which is the first time two major harnesses have had policy attachment points similar enough that one policy script can be ported between them; the IdP-across-MCP command addresses the credential sprawl W46 flagged (no default credential expiry) by at least unifying the sign-in, and conductor mode's 'r
+
+===== https://fion.ac/jellyfish.pdf
+(status 200)
+(PDF: not extracted)

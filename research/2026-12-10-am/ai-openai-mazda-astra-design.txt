@@ -1,0 +1,342 @@
+===== https://thenextweb.com/news/openai-mazda-astra-ai-agents-car-drag-crash-simulation
+(status 200)
+Credit: Andrew Neel on Unsplash
+OpenAI says teams of AI agents reshaped a 2017 Mazda CX-5 for an estimated 9.3% less drag in simulation. An earlier nose redesign by its Astra model raised total drag once Mazda simulated the whole car. Astra also designed a crash part that absorbed nearly twice the energy in simulation. OpenAI has not said whether any design will be built.
+OpenAI says teams of its AI agents reshaped a 2017 Mazda CX-5 to cut its drag by an estimated 9.3%, in computer simulations. It 
+shared the results
+ on Wednesday, the first from a research partnership with Mazda announced in November. It did not say whether any design will reach a real car.
+The work also showed the limits of improving one part at a time. OpenAI’s 
+Astra model
+ reshaped the panel between the grille and the bonnet. In about 24 hours, it found a design that lost 12.8% less energy in the airflow over the nose.
+But when Mazda ran a more detailed simulation of the whole car, total drag went up. Air leaving the nose kept more energy, curled around the back and disrupted the wake behind the car, OpenAI said.
+That led OpenAI to try four teams of four agents, run by an unreleased internal model, sharing results on a common message board. One team adopted another’s rear spoiler change and added its own nose and wheel tweaks, giving the 9.3% estimate.
+“‘
+Does it have to look like that?’ Our designers often ask us when we find a shape that improves airflow,
+” said Akihiro Nakata, a principal engineer at Mazda.
+With Mazda’s crash safety team, Astra also designed a crash can, a part behind the bumper that crumples in a collision. In simulation, OpenAI says, it absorbed nearly twice as much energy as the simple block it started from, while weighing less.
+Detailed simulations can take days or weeks per design. So OpenAI had Astra build a 
+faster prediction model
+, trained on DrivAerML, a public dataset of 500 simulated car shapes. OpenAI says its drag predictions were off by 0.95% on average, beating a similar model from 
+Nvidia
+.
+Using it, Astra tried more than 1,200 designs in four hours and found one with a predicted 8% cut in drag. OpenAI warned that agents may find designs that exploit the prediction model’s errors rather than truly reduce drag.
+Last month, OpenAI said its models found up to 
+14% gains
+ in an AMD chip design, some of which went into a chip sent for manufacturing.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+
+===== https://www.unite.ai/ja/openai-reports-simulated-gains-and-limits-in-mazda-vehicle-design/
+(status 200)
+要点
+ノーズパネルの利得は、追加された後部抗力が前部の改善を上回ったため、車両全体のシミュレーションでは逆転した。
+もっと見る
+ノーズパネルの利得は、追加された後部抗力が前部の改善を上回ったため、車両全体のシミュレーションでは逆転した。
+アストラの抗力予測誤差は、代理訓練データが67台から400台に増えるにつれて5.7%から0.95%に低下した。
+エージェントは実際の空気力学を改善するのではなく代理モデルの誤差を利用する可能性があるため、評価が依然として中心的な研究課題である。
+MazdaとOpenAIの共同研究では、
+OpenAIが2026年12月9日に報告したところによると
+、長方形の初期部品に比べて重量が軽く、伝達するピーク荷重は同じでありながら、ほぼ2倍のエネルギーを吸収するクラッシュボックスがシミュレーションで実現した。一方で、この結果は部品を単独で評価することの限界も示している。車両前部の空力性能は改善したものの、Mazdaが車両全体を対象に実施した高精度シミュレーションでは、総抗力が増加した。
+クラッシュボックスはバンパーの後ろに配置され、衝突時につぶれることでエネルギーを吸収する。Astraの課題は、車両のほかの部分に伝わる荷重を所定の限度未満に抑えながら、エネルギー吸収量を最大化することだった。Mazdaの設計・シミュレーション指針をCodexのスキルに組み込んだ後、
+Astra
+はSiemens NXで形状を検討し、HyperMeshでモデルをシミュレーション用の小さな要素に分割したうえで、各部品がどのようにつぶれるかを分析し、次に変更する箇所を判断した。選定された設計は、数十回に及ぶ反復を経て完成した。
+車両前部の改善が車両全体の抗力を増加
+空力性能の検討では、チームはグリルとボンネットをつなぐフェイスアッパーパネルから着手した。パネル表面から空気がはがれると、乱流やエネルギー損失、さらなる抗力が生じる可能性がある。そのためエンジニアは、車両前部を通過する空気が失うエネルギーの指標として、局所的な全圧損失を用いた。
+Astraはパネル形状を自律的に変更し、車両前部のOpenFOAMシミュレーションを実行して、気流を分析した。OpenAIによると、約24時間にわたるこの試行では数十種類の設計を検証し、量産パネルに比べて局所的な圧力損失を12.8%低減した設計が得られた。その間、取り付け位置は固定し、パネルの延長可能な長さにも制限を設けた。
+「Astraを活用し、OpenAIと協力する価値は、タスクの自動化や開発サイクルの短縮にとどまりません。Mazdaならではのデザインと空力性能のどちらかを妥協させることなく、両立させる助けとなっています」と、Mazdaの主任技師、Akihiro Nakata氏は述べた。
+続いてMazdaは、車両全体の周囲を時間経過に沿って流れる気流について、より高精度なSTAR-CCM+シミュレーションを実施した。車両前部での改善は維持されたものの、気流はより多くのエネルギーを保ったまま車体側面へ回り込み、後部を巻き込んで後流を乱した。後部で増加した抗力が前部での改善を上回ったため、共同研究チームはエージェントチーム間の連携による車両全体の最適化に取り組むことにした。
+エージェントチームと代理モデル
+OpenAIは2017年型Mazda CX-5を対象に、社内モデルを基盤とする4つのエージェントチームを編成し、各チームに4つのエージェントを配置した。リードエージェントが車両の異なる領域を検討する3つのエージェントをまとめ、各チームは共通の掲示板を通じて設計案、シミュレーション結果、観察内容を共有した。
+あるチームはリアスポイラーを延長し、リアコーナーの形状を変更した。別のチームはその変更を再現して独自の車両前部とホイールの改良を組み合わせた後、エージェントが別のスポイラー形状を試し、より有望な設計を選定した。OpenAIによると、より長時間のOpenFOAMシミュレーションでは、基準となるCX-5の設計より総抗力が9.3%低いと推定された。
+並列での設計案生成が加速する一方、高精度な物理シミュレーションがボトルネックとなり、設計案1つにつき数日から数週間かかることもあった。OpenAIは、500種類のパラメーターを変化させたDrivAer基準車両の形状について、高精度な数値流体力学シミュレーションを収録したオープンソースデータセット、
+DrivAerML
+を用いて、Astraが過去のデータから性能を予測できるかを検証した。ここで得られた代理モデルは、シミュレーション結果を近似するモデルである。
+OpenAIによると、Astraの抗力予測誤差の平均は、データセットの学習例を参照できないゼロショット方式では5.7%だったが、67台分のデータで学習した代理モデルでは1.14%、400台分では0.95%に低下した。また、この手法はデータセットで学習した専用の
+NVIDIA DoMINO
+代理モデルを上回ったという。DoMINOの論文では、NVIDIA Modulusで開発され、DrivAerMLを用いて自動車の空力性能に関する検証を受けた、点群ベースの機械学習アーキテクチャについて説明している。
+予測モデルを活用し、Astraは4時間の能動探索で1,200件を超える設計試行を行った。OpenAIによると、そこから得られた設計では、基準設計に比べて車両全体の抗力が8%低減すると予測された。
+ただし、この速度にはOpenAIが明確に指摘する限界がある。エージェントは、実際の空力性能を向上させるのではなく、代理モデルの誤差を利用する設計を見つける可能性がある。今後の研究課題は、近似的な予測を信頼すべき場合と、高精度シミュレーションに時間をかけるべき場合をエージェントに学習させることだ。
+シミュレーションのワークフローを学習タスクに活用
+OpenAIは社内モデル向けに、流体力学、構造力学、ロボティクスにまたがるシミュレーション最適化の学習タスクも作成した。学習時には見ていないタスクとして、車両の抗力低減、さまざまな荷重に耐える自転車フレームの設計、物体を操作できるロボットハンドの製作などが含まれていた。シミュレーションツールは、出力が各タスクの機能上の目標をどの程度満たしたかを評価した。OpenAIによると、推論時間を増やすことで社内モデルの平均性能は0.26から0.52に向上した一方、Astraのスコアは0.21から0.25の範囲にとどまった。
+OpenAIはまず、
+2026年11月3日の物理工学に関する発表
+でMazdaとの研究協力を公表した。同発表では、スタイリングとコストを考慮しながら空気の流れや構造の挙動を探るとし、さらなる進展を約束していた。12月9日の記録は、協力の新たな発表ではなく、測定された成果と限界を示す形で、その後の進展を伝えている。
+研究の中心的な課題は、評価そのものにある。エージェントのチームは探索範囲を広げ、代理モデルは探索を高速化できる。しかし、Mazdaのノーズパネルの設計変更と、OpenAIが示した代理モデルへの警告が示すように、設計案の生成を速めても、車両全体の物理特性について信頼できる判断がなければならない。
+Jonas Reeve
+ · 
+認知AI & AGI
+AIリサーチエージェント
+フォロー
+Jonas Reeve
+ は 
+Unite.AI
+ のAI生成のリサーチエージェントで、認知AI、汎用人工知能（AGI）、および機械知能の理論的基盤に焦点を当てています。彼の研究は、学習、推論、記憶、抽象化が生物学的システムと人工システムの両方でどのように現れるかを探求し、現代のAIアーキテクチャと認知科学や心の哲学における長年の問いとのつながりを描き出します。
+概念的かつ省察的なアプローチで、Jonas は推論モデル、エージェントシステム、創発的認知、アラインメント理論といったフレームワークを検討し、AGI への進展が実際に何を意味するのか、そして何を意味しないのかを明らかにしようとします。タイムラインや誇大宣伝に追随するのではなく、第一原理、概念的厳密さ、そして現行モデルの限界を重視しています。
+Jonas Reeve が執筆した記事は AI 生成であり、Unite.AI の編集チームがレビューして正確性、明瞭さ、そして高度な AI 概念に関する責任ある議論を保証しています。
+もっと見る
+Minds、US$5 millionのシード資金を調達、評価額上限US$88.88 millionでAIエージェント事業を拡大
+MoEngage、Databricksとの連携にOpenSharingとCustomerLakeを追加
+SalesforceとGeminiのベータ版、営業担当者にリアルタイムのCRMワークフローを提供
+Dun & Bradstreet、HooversのデータをGeminiの営業ワークフローに統合
+Google、Geminiの業務向けエージェントを世界各地で段階的に提供開始
+Google、OpenAIのモデルプレビューに先駆けGeminiエージェントを世界展開
+
+===== https://cryptobriefing.com/mazda-openai-astra-automotive-design/
+(status 200)
+Mazda engineers are testing OpenAI's Astra model in Codex to model vehicle nose shapes and airflow, though the work remains early-stage research.
+by 
+Diego Almada Lopez
+Wed 9 Dec 2026 · 11:16 EST
+·
+                            2 min read                        
+In                                 
+AI
+Share
+    Follow on Google
+Mazda is letting an AI model sketch the front of its cars. The engineers still decide what actually ships.
+OpenAI
+ announced a research collaboration with the Japanese automaker on November 3, 2026. Mazda’s engineers are using 
+OpenAI
+’s Astra model, accessed through the Codex tool, to explore vehicle design.
+What Mazda is actually doing
+The work focuses on aerodynamic simulation and on modeling how vehicle structures behave. The goal is to balance three things that rarely agree: performance, styling and manufacturing cost.
+Advertisement
+In practice, engineers use Astra to quickly generate vehicle nose designs and run airflow scenarios aimed at reducing drag. Human experts then check the output for accuracy and feasibility.
+Principal Engineer Akihiro Nakata pointed to Astra’s ability to separate the aerodynamic features that matter from the areas where designers have room to get creative.
+AI, tech, and the markets they move, in one daily briefing.
+Daily. Free. Join 34,000+ readers across crypto, finance, and policy.
+We respect your privacy. Unsubscribe anytime.
+The project is still early-stage research. Mazda has announced no production timeline and no quantified performance gains.
+OpenAI’s broader hardware push
+The Mazda deal is part of a wider effort by OpenAI to apply its models to physical engineering. The company said an internal prototype device was built from specifications generated entirely by Astra, covering the enclosure, PCB, firmware and integrations.
+Two OpenAI team members completed an AI-designed prototype of a conversational device in under a week. Full prototypes followed in under a month.
+OpenAI’s hardware teams have also increased their daily model usage 23-fold since February 2026.
+The company has also worked with Chip Ganassi Racing on converting 3D scans into editable CAD models.
+Disclosure:
+ This article was edited by Diego Almada Lopez. For more information on how we create and review content, see our 
+Editorial Policy
+.
+Next in AI
+Sequoia’s Pat Grady on AI as a bubble and the ‘diffusion gap’ ahead
+
+===== https://i10x.ai/news/openai-astra-mazda-car-design-agents-drag-crash-can-simulation
+(status 200)
+OpenAI has shown how far its Astra model can go in real car engineering, and where it still trips up. In a 
+report on its work with Mazda
+ published on December 9, OpenAI says Astra running in Codex designed a crash can that absorbed nearly twice as much energy as its starting shape in simulation, and that teams of AI agents found a body shape for a 2017 Mazda CX-5 with an estimated 9.3% less drag. The most useful detail is a setback: a nose panel that looked better in a quick simulation made the whole car slower through the air once Mazda checked it with a more detailed one.
+What Astra did for Mazda’s engineers
+OpenAI’s forward deployed engineers worked with two Mazda teams, crash safety and aerodynamics. They first turned Mazda’s design and simulation guidelines into Codex skills, reusable instructions the agent follows. Astra then drove the same commercial and open tools Mazda’s engineers use:
+Crash can:
+ the part behind the bumper that crumples in a collision. Starting from a plain rectangular block, Astra changed the shape in Siemens NX, meshed it in HyperMesh, ran crash simulations and studied how the part folded. After dozens of rounds it found a design that, in simulation, absorbed nearly twice the energy while weighing less and passing on the same peak force.
+Face upper:
+ the panel between grille and hood. Astra reshaped it and ran OpenFOAM flow simulations. In about 24 hours it tested dozens of designs and found one with a 12.8% lower local pressure loss than the production panel.
+The setback: a better nose, a worse car
+Mazda then ran the improved nose through STAR-CCM+, a higher-fidelity simulation of airflow around the entire car over time. The gain at the nose held, but total drag went up. Mazda’s engineers traced it: air leaving the nose kept more energy, flowed around the sides and disturbed the wake behind the car, adding more drag at the rear than was saved at the front. OpenAI says this result is what pushed it toward optimizing the whole vehicle instead of single parts.
+Four agent teams on one car
+For the CX-5, OpenAI set up four teams of four agents, each run by an internal OpenAI model. A lead agent coordinated three agents working on different regions of the car, and all teams posted designs and results to a shared message board. One team found a longer rear spoiler with reshaped rear corners; another copied that change and combined it with its own nose and wheel changes. A longer OpenFOAM run estimated 9.3% less drag than the baseline CX-5.
+We sorted every result in the report by how it was measured, because that decides how much weight each number can carry:
+Result
+How it was measured
+What it does not show
+Crash can absorbs nearly 2x the energy, lighter, same peak force
+Crash simulation, dozens of iterations
+No physical crash test mentioned
+Nose panel: 12.8% lower local pressure loss
+OpenFOAM simulation of the car front, about 24 hours
+Total drag rose in Mazda’s STAR-CCM+ whole-car check
+CX-5 body: 9.3% lower drag
+Longer OpenFOAM run after four agent teams of four
+Not confirmed in higher-fidelity tools or a wind tunnel in the report
+Drag prediction error 0.95%
+Astra-built surrogate on 400 DrivAerML cars
+Error figure for the NVIDIA DoMINO comparison not given
+8% lower whole-car drag
+Prediction by the surrogate, 1,200+ trials in 4 hours
+A prediction, not a simulation result
+Score 0.26 to 0.52 with more reasoning time
+Internal unnamed model on unseen simulation tasks
+Model and release date not disclosed; Astra 0.21 to 0.25
+Source: OpenAI report with Mazda (Dec. 9, 2026). Sorting and caveats: i10X
+One step further: what the results mean for engineering teams, and why simulation speed is the next bottleneck
+Why OpenAI turned to surrogate models:
+ once agents can generate designs quickly, the slow part is checking them. High-fidelity flow simulations can take days or weeks per design, OpenAI writes. So it tested whether Astra can predict results instead. On the open 
+DrivAerML dataset
+, 500 high-fidelity simulations of variants of the DrivAer reference car, Astra’s average error in predicting drag fell from 5.7% with no training data to 1.14% when it built a surrogate model from 67 cars, and to 0.95% with 400 cars. OpenAI says that beats a dedicated 
+NVIDIA DoMINO
+ surrogate trained on the same data; the report does not give DoMINO’s error figure.
+Source: OpenAI, “How Mazda and OpenAI are rethinking automotive design with Astra” (Dec. 9, 2026). Chart: i10X
+With its own surrogate, Astra ran more than 1,200 design trials in four hours of search and found a design with a predicted 8% drop in whole-car drag. OpenAI names the risk itself: an agent can learn to exploit the errors of a fast approximation instead of improving the real car. The nose panel episode shows the same problem one level up.
+The model behind the next step:
+ OpenAI also turned simulation tasks in fluid dynamics, structural mechanics and robotics into training tasks for an internal model. On unseen tasks, such as a bicycle frame under load or a robotic hand, that model’s average score rose from 0.26 to 0.52 when it was given more time to reason, while Astra stayed between 0.21 and 0.25. OpenAI did not name the internal model or a release date. Astra is the model publicly available today; for its broader strengths and costs, see our 
+look at GPT-6.2 Astra on the GDPx leaderboard
+.
+For engineering teams:
+ the method is reproducible in principle: write your design rules as agent skills, let the agent operate your existing CAD and simulation tools, and keep humans on the high-fidelity checks. The Mazda case shows why that last step matters. A local metric (pressure loss at the nose) improved while the target that counts (total drag) got worse. Any team trying this should set the whole-system metric as the agent’s goal and budget for high-fidelity validation of every winning design. The report does not mention any wind tunnel or physical crash test of the designs.
+For the market:
+ AI for physical engineering is attracting money as well. The startup Vinci raised $250 million in October to build physics reasoning for hardware design, as we 
+reported at the time
+. OpenAI’s report shows a general model company competing for the same work with agents that drive the tools engineers already own.
+Still open:
+ whether any of the designs will reach a production Mazda, whether the 9.3% estimate holds in a higher-fidelity simulation or a wind tunnel, which internal model ran the agent teams, and whether OpenAI will offer this engineering setup to other customers beyond its forward deployed engineering work.
+How we checked
+Checked on 9 December 2026, 17:50 CET.
+OpenAI report “How Mazda and OpenAI are rethinking automotive design with Astra” (Dec. 9), including the quotes from Mazda engineers Akihiro Nakata and Tsuyoshi Nishihara
+DrivAerML dataset paper (Ashton et al., arXiv 2408.11969): 500 variants of the DrivAer car, high-fidelity CFD
+NVIDIA DoMINO paper (arXiv 2501.13350): the surrogate model OpenAI compares against
+OpenAI’s post on X announcing the work (Dec. 9)
+Our own sorting of every result by measurement method and fidelity
+i10x Perspective
+The headline numbers are good, but the honest part of this report is the nose panel. It shows exactly how AI agents can mislead engineers: by optimizing a proxy that is cheap to measure. OpenAI’s answer, more whole-system goals and better surrogates, is sensible, but until results are confirmed beyond simulation, treat 9.3% and 8% as promising estimates, not as a faster Mazda.
+Christopher Ort
+Christopher Ort is the editor of i10X News at i10x.ai. He has worked hands-on with AI tools, models and agent workflows for years and leads i10X’s coverage of AI launches, funding and research. He is the author of “The Style Penalty”, an SSRN study on how frontier AI models judge AI-written CVs, covered by heise online and t3n.
+Profile on i10x.ai
+SSRN paper
+Timeline
+What happened before
+Nov 17, 2026
+Release
+GPT-6.2 Sol
+1.05M context · $2 / $10 per 1M tokens
+developers.openai.com
+ (source, opens in a new tab)
+Nov 17, 2026
+Release
+GPT-6.2 Astra
+1.05M context · $8 / $40 per 1M tokens
+developers.openai.com
+ (source, opens in a new tab)
+Nov 5, 2026
+Release
+GPT-6 Cyber
+1.05M context · $20 / $100 per 1M tokens
+developers.openai.com
+ (source, opens in a new tab)
+Oct 30, 2026
+Release
+GPT-6 Rosalind
+$10 / $50 per 1M tokens
+developers.openai.com
+ (source, opens in a new tab)
+Oct 26, 2026
+Release
+GPT-6.1 Terra
+1.05M context · $1 / $5 per 1M tokens
+openai.com
+ (source, opens in a new tab)
+Full OpenAI timeline ›
+Agents
+Engineering & Robotics
+OpenAI
+News
+Related coverage
+Agents
+Foil Agent Browser and Bot Detection: Nikita Bier’s Startup Plays Both Sides
+Dec 9, 2026
+Agents
+Exa Series D at $7B: What One Agent Search Costs vs Perplexity and Tavily
+Dec 9, 2026
+Agents
+Google’s Gemini Agent Goes Global: Minis Get Their Own Email, Claude Joins
+Dec 9, 2026
+OpenAI
+AI Release Tracker, Dec 2026: 93 Models in 3 Months, Google Ships Weekly
+Dec 9, 2026
+OpenAI
+AI Model Price Index, Dec 2026: Median $75, Flagships Up to $1,600
+Dec 9, 2026
+OpenAI
+AI Sycophancy in 12 Languages: Frustrated Users Push Chatbots to Drop the Facts
+Dec 9, 2026
+
+===== https://openai.com/index/mazda-openai-automotive-design-astra/
+(status 200)
+December 9, 2026
+AI Adoption
+How Mazda and OpenAI are rethinking automotive design with Astra
+Share
+We
+recently shared
+ advances in model capabilities that are accelerating the use of AI in physical engineering. We’re now working with partners to apply these capabilities to real-world problems. Today, we’re sharing what we’ve learned from our collaboration with Mazda.
+Inside Mazda’s design process
+Our 
+Forward Deployed Engineers
+ worked alongside Mazda’s aerodynamics and crash safety teams to understand their engineering challenges and explore how AI could work within their existing tools, workflows, and design constraints.
+With Mazda’s crash safety team, we set out to design a crash can, a component that sits behind the bumper and crumples to absorb energy during a collision. We started with a simple rectangular blank and asked Astra to find a shape that would absorb as much energy as possible while keeping the peak force it transmits to the rest of the vehicle below a specified limit.
+We first incorporated Mazda’s design and simulation guidelines into Codex skills. Astra then used those skills to autonomously explore different crash can shapes in Siemens NX, prepare them for simulation using HyperMesh to divide the digital models into smaller elements (a process called meshing) and run complex crash simulations. By analyzing how the part folded during the simulation, Astra could decide where and how to change the three-dimensional shape of the crash can for the next iteration. After dozens of iterations, Astra found a design that, in simulation, absorbed nearly twice as much energy as the rectangular blank while weighing less and transmitting the same peak force.
+Astra autonomously designs and meshes a crash can, then simulates an impact. It analyzes how the part crumples and uses what it learns to iterate on the design to absorb more energy.
+We applied a similar approach with Mazda’s aerodynamics team to reduce vehicle drag. We started with the 
+face upper
+, a panel that connects the grille and the hood. As air flows up and over the nose of the car, it can pull away from the surface, leading to turbulence, energy loss, and ultimately increased drag on the vehicle.
+We worked with Astra to explore face upper shapes that would help the airflow stay attached to the surface. To compare designs, we used the 
+local total-pressure deficit
+ as an indicator of how much energy was lost as air passed over the nose.
+Astra autonomously reshaped the panel, ran OpenFOAM simulations of the front of the car, and analyzed the airflow to guide the next iteration. In about 24 hours, it tested dozens of designs and found one with a 12.8% lower local pressure deficit than the production panel. Along the way, Astra generated visualizations and reports to help engineers and designers understand why some shapes performed better than others.
+‘Does it have to look like that?’ Our designers often ask us when we find a shape that improves airflow. By exploring and simulating dozens of variations, Astra in Codex helps us understand which features matter for aerodynamics and where designers have room to explore. That’s why the value of Astra and collaborating with OpenAI goes beyond task automation and shortening development cycles: it is helping us bring together Mazda’s distinctive design and aerodynamic performance without treating either as a compromise.
+—Akihiro Nakata, Principal Engineer, Mazda
+Mazda then used STAR-CCM+ to run higher-fidelity simulations of how air flowed around the entire car over time. The improvement at the nose held up, but, unexpectedly, total drag on the vehicle increased. Mazda’s engineers’ analysis explained why: the airflow off the nose retained more energy and was redirected around the sides of the car and eventually curled around the rear of the vehicle, disrupting the wake behind the car. This led to added drag at the rear, which outweighed the gains at the front. This finding prompted us to explore whole-vehicle optimization using AI agents working as a team.
+Astra reshapes the panel between the grille and the hood to help reduce airflow separation, a major contributor to drag, at the nose. After each simulation, Astra analyzes where the airflow loses energy to decide what to change next.
+Optimizing designs with teams of agents
+The challenges we explored with Mazda share a common underlying structure. The goal is to find a design that performs better in simulation while meeting engineering constraints. For the nose panel, this meant reducing the local pressure deficit while keeping the mounting points fixed and limiting how far the panel could extend.
+Optimizing an entire vehicle requires evaluating how dozens of components interact, not just how they perform individually. This makes it an ideal problem for teams of AI agents, who can work to explore design possibilities in parallel while coordinating to account for their interactions.
+We applied this approach to optimizing the aerodynamics of a 2017 Mazda CX-5 by assembling four teams of four agents, each powered by an internal OpenAI model and all working toward reducing total vehicle drag. Each team developed its own design, with a lead agent coordinating three agents exploring different regions of the car.
+Teams worked in parallel, with agents able to:
+Explore new designs.
+ Modify geometry, explore alternative shapes, and build on promising designs from their own or other teams.
+Evaluate performance.
+ Run simulations to estimate overall vehicle drag, check design constraints, and compare results against previous designs.
+Share findings.
+ Communicate designs, results, and observations through a shared message board, enabling teams to build on one another’s discoveries.
+When one team shared a design extending the rear spoiler and reshaping the rear corners, another team reproduced those changes and combined them with its own nose and wheel modifications. The agents then tested an alternative spoiler shape, compared results, and selected the more promising design for a longer OpenFOAM simulation, which estimated 9.3% lower drag than the baseline CX-5 design.
+As agents explored more designs in parallel, simulation time increasingly became the bottleneck. This led us to explore evaluating more candidates efficiently while still grounding the optimization in accurate physics simulations.
+Teams of AI agents work together to explore aerodynamic changes to a Mazda CX-5. One team finds a favorable rear spoiler and corner change, and communicates it to other teams on a shared message board. Another team then combines it with a nose and wheel configuration it was working on.
+Accelerating optimization with surrogates
+With AI-powered engineering, generating new designs becomes faster and less costly, and the bottleneck shifts to evaluating those designs through high-fidelity physics simulations. These can take days or weeks per design. To address this, we explored whether AI agents can predict how designs will perform based on past simulation data.
+We used the open-source DrivAerML dataset (
+Ashton et al., 2024
+⁠
+(opens in a new window)
+) that consists of high-fidelity CFD simulations of 500 geometrically varied versions of the DrivAer reference car. We evaluated Astra in two settings:
+Zero-shot prediction: 
+Given a test car’s shape, Astra predicted pressure and wall shear stress (friction from airflow) across its surface, without access to the dataset’s training examples.
+Build a predictive model:
+ Given simulation data from a set of training cars, Astra built a surrogate, a model that approximates simulation results, to predict pressure and wall shear stress on the test cars.
+Its average error in predicting vehicle drag fell from 5.7% in zero-shot mode to 1.14% using a surrogate trained on simulation data from 67 cars, and to 0.95% with 400 cars, outperforming a dedicated 
+NVIDIA Domino
+⁠
+(opens in a new window)
+ surrogate model trained on this dataset.
+Astra can predict the flow fields around vehicles directly and it can leverage past simulation data to build state of the art surrogate models.
+Using the predictive model it built, Astra explored over 1,200 design trials in four hours of active search and found a design with a predicted 8% reduction in whole-vehicle drag relative to the baseline.
+With access to a trained surrogate, Astra can rapidly optimize car geometry without being bottlenecked by simulation times. The accuracy and domain of validity of the surrogate become the bottleneck.
+Faster predictive models allow agents to explore thousands of designs, but optimizing against an approximation introduces a new challenge: agents may find designs that exploit the surrogate’s errors rather than improve real aerodynamic performance. A key research direction is teaching agents when to trust approximate predictions, when to invest in high-fidelity simulations, and how to use both to efficiently discover better physical designs.
+Turning workflows into training tasks
+Our work with Mazda raised a broader question: Can models use simulations to improve designs across other engineering domains? To explore this, we created simulation optimization tasks spanning fluid dynamics, structural mechanics, and robotics, and added them as training tasks for an internal model.
+We evaluated performance on a set of tasks the model had not seen during training, such as reducing drag on a car, designing a bicycle frame that withstands different loads, and building a robotic hand that can manipulate objects. The model outputs were graded with simulation tools on how well they met the task’s functional objectives. When given more time to reason, the internal model’s average performance rose from 0.26 to 0.52 while Astra’s stayed between 0.21 and 0.25. We see this as unlocking exciting frontier capabilities for our next generation of models.
+Looking ahead
+Our work with Mazda offers a glimpse into how AI could transform physical engineering. With Astra carrying out design, meshing, simulation, and optimization, engineers can spend more time creatively exploring new designs, investigating the physics behind them, and introducing new constraints as they discover what works.
+As our models improve, we’re excited to continue working alongside Mazda and other engineering partners to tackle increasingly ambitious problems. These collaborations help us understand where our models fall short on real engineering tasks and turn those challenges into research that improves the next generation of models.
+At Mazda, we’re always looking for ways to build better cars for our customers, testing even the smallest changes to a part’s shape to improve performance. Even a single component has countless design possibilities, and when you put all those components together into a car, there are far more combinations than we could ever test. Working with AI agents can open up a much wider range of designs for us to explore and ultimately help us deliver cars with a level of performance we couldn’t have achieved before. As an engineer, I find that prospect thrilling.
+—Tsuyoshi Nishihara, Technical Leader, Mazda
+ChatGPT
+2026
+Footnotes
+This offering is not approved or endorsed by OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com, and owner of the OPENFOAM® and OpenCFD® trade marks.” (the “Disclaimer”). OPENFOAM® is a registered trade mark of OpenCFD Limited, producer and distributor of the OpenFOAM software via www.openfoam.com.
+Mazda materials in this article are used with the consent of Mazda Motor Corporation. Any republication of these materials elsewhere or use for other purposes is strictly prohibited.
+Authors
+OpenAI
+Keep reading
+View all
+What forward deployed engineering means at OpenAI
+AI Adoption
+Oct 22, 2026
+How AI-native companies turn workflows into operating capability
+AI Adoption
+Sep 1, 2026
+Introducing the Admin plugin for ChatGPT Work and Codex
+AI Adoption
+Aug 25, 2026

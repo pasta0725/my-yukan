@@ -1,0 +1,1209 @@
+===== https://theintelligentcommit.com/research/the-token-bill-tracks-the-engineer-not-the-work/
+(status 200)
+Token spend has become a management number faster than anyone checked what it measures. Leaderboards of the heaviest users, spending targets and vendor dashboards that divide the AI bill by merged pull requests all assume that an engineer who spends more on coding agents produces more. Researchers at Carnegie Mellon, JetBrains and UC Irvine tested that assumption on a company's own usage data.
+JetBrains routes every coding-agent call through an internal gateway that counts tokens per person. The team matched five weeks of those counts to the commits of 404 engineers, comparing each engineer's busy weeks with their quiet ones as well as engineers with each other. They also analysed an anonymous company survey about what people use the agents for. Use was voluntary, with no target or mandate.
+Spend followed the person far more than the work.
+ Who the engineer was explained most of the variation in weekly tokens, and the ranking of heavy and light spenders stayed largely the same from week to week. Among weeks with similar commit counts, a heavy-spending week (one in the top tenth for spend) used 39 to 240 times the tokens of a light one (in the bottom tenth). 
+Within the same engineer, a week with double the usual spend came with only about 10% more commits.
+ Commits and lines changed together explained well under half of the differences in spend between engineers, and role and team on their own predicted it worse than simply assuming everyone spent the average.
+"Token spend therefore measures how much engineers use agents across many kinds of work and not the outcome and value of that work."
+Part of the reason is that commits are not what most agent use is for. In nearly nine in ten survey evaluations of the coding agents, technical staff said they had used them that week for something other than writing code, such as analysing data, research and planning. By the researchers' estimate, up to two fifths of spend does not move with the week's commits at all. They treat it as a ceiling, since it includes the fixed cost of using an agent at all and the spend behind commits written by hand. What the telemetry cannot say is how much of the rest was useful exploration and how much was the wrong, plausible-looking output that respondents named as their biggest time cost.
+"A token spent on a prototype that informs a design counts the same as one spent on output that is discarded, so the count alone cannot separate the two."
+The authors conclude firmly that companies should not judge engineers' output by their spend and should not expect spending targets to raise output much. The second half rests on an assumption the study cannot test. Engineers chose how much to use the agents, so the 10% figure is an association. A target imposed from above could do better or worse, and nobody in this data was under one.
+The cost-per-commit dashboards come off worst, on this evidence. Because spend barely rises when commits do, tokens per commit fall automatically in a busy week, so an engineer looks more efficient whenever they ship more for any reason. The researchers also found that weeks on a newly released model used noticeably more tokens for the same number of commits, which means a company's ratio can worsen overnight without anyone changing how they work. 
+A vendor reporting "return on token spend" may be measuring which model the team was on, and how busy the week was, as much as how well it works.
+The number still has uses. Because each person's spend is stable, the researchers note it is a reasonable basis for forecasting budgets, and it says plainly who is working through agents. The practical change is to stop letting it anywhere near performance conversations and to treat any efficiency ratio built on it with suspicion. If leadership wants to know what agent work is worth, the cheaper first step is the one the paper points towards, recording which ticket or task each agent session served so spend can be tied to outcomes rather than to commit counts. 
+Capping heavy users is a blunter tool than it looks, on this data.
+ The heaviest third account for most of the bill, and, as the researchers point out, the count gives no way to separate their productive spend from the rest.
+This is one company that builds AI developer tools, so some metered use may be staff testing their own products. Output means commits only, which misses review, design and code quality, and five weeks is short. The study also cannot say whether the engineers who spend most produce better work, as distinct from more commits, which is the question a manager most wants answered.
+Sources
+Agarwal, S., Lvova, O., Sergeyuk, A., Serova, A., Bryksin, T., Zimmermann, T., Vasilescu, B., "The AI Era's Lines of Code? A Case Study on What an Engineer's Token Spend Measures" — 
+https://arxiv.org/abs/2611.13396
+
+===== https://groundy.com/articles/token-spend-is-the-new-lines-of-code-what-ai-coding-bills-measure/
+(status 200)
+On this page
+11 sections
+Token spend is a real, metered number, which is exactly what makes it tempting as a productivity metric. A new case-study preprint, 
+arXiv:2611.13396
+, asks the question directly: what does an engineer’s token spend actually measure? The study followed 
+404 engineers at JetBrains
+, a software development company whose internal gateway meters the tokens of every coding-agent call. Everything in that study is preprint-reported, author-reported, single-company, and unreplicated, and it should be read that way. Within those limits, the authors’ conclusion is blunt: token spend “measures how much an engineer works through agents, not what they produce, so it should not be used as a measure of productivity.”
+If you are an engineering lead being asked whether the rising AI bill means the team is shipping more, that is your answer, with an important refinement developed below. The bill is not noise. It is stable, interpretable telemetry about agent behavior and budget consumption. The mistake is reading it as output.
+The timing pressure is real. The same preprint reports, citing another source, that Uber exhausted its 2026 budget for AI coding tools in four months, with its COO saying the link between token spend and shipped features “is not there yet.” That quote is a secondhand citation inside a preprint, not a vendor-published statement, so treat it as reported rather than established. It still captures the situation many leads face in late 2026: budgets for AI coding tools are now metered on token usage, and nobody has agreed on what the meter means.
+The JetBrains case: what the meter actually recorded
+The case study’s value is its setup. Because the company’s gateway meters every coding-agent call per engineer, the authors could observe token spend as a clean, per-person time series rather than a survey estimate. Their finding splits into two halves that are easy to conflate.
+The first half is the negative result: spend tracks the volume of work an engineer routes through agents, not the work that ships. An engineer who re-sends a large codebase context forty times looks exactly like an engineer who shipped forty features, and an engineer who lets an agent loop on a failed task outspends one who intervenes early, with nothing extra delivered.
+The second half is the part that should make managers careful, and it is the strongest counter-evidence against a lazy “spend is meaningless” reading. Five-week token totals rank engineers consistently, with a projected rank reliability of 0.87. A metric that consistent feels valid. It feels like it must be measuring something real about the engineer. It is measuring something real: how much that engineer works through agents. Consistency is not validity, and this metric is the cleanest illustration of that gap in these results. A ranking can be stable for weeks and still rank the wrong thing.
+The same study also surfaces downstream costs that never appear on the meter. Thirty-one percent of technical agent users reported higher cognitive load from agents, and 55% of the 299 respondents who answered a related question 
+in the preprint’s survey
+ reported handling colleagues’ suspected AI-generated material, at a mean cost of 1.6 hours per week. None of that is in the token bill. If your dashboard only shows spend, it is blind to both the input (what the agent did) and the cleanup (what colleagues absorbed).
+Anatomy of the bill: mostly cache, not generation
+The most useful structural fact comes from 
+a study of 2,848 paired, provider-billed coding-agent runs
+. Cache creation and cache reads dominated the cost composition: 
+about 87% of a four-component reconstruction
+ and about 80% of the actual bill, with an explicitly quantified 
+8.7% unattributed residual
+.
+Read that against the KPI question. If four-fifths of the bill is cache operations, then most of what an engineer “spends” is context being re-sent to the model, not tokens of reasoning or code being produced. A long session that repeatedly re-embeds the same repository state is expensive in exactly the way a productive session is expensive. The bill cannot tell them apart, because the dominant line item is the cost of reminding the model where it is.
+The same paper delivers the sharpest warning against naive cost control. Removing an estimated 38% of raw tool output, 
+a retrieval-stage token reduction
+ that looks like an obvious win, coexisted with a +6.8% paired cost increase. The mechanism: trajectory changes. With less tool output available, the agent spent extra turns on diagnosis, testing, and re-retrieval, and those turns cost more than the savings. Token reduction is not cost reduction, because the agent’s path through the task adapts to whatever you cut. A “spend less” mandate aimed at the visible number can raise the actual bill.
+This is also why the composition figures matter more than the totals. Before interpreting any movement in a team’s token spend, decompose it into cache creation, cache reads, generation, and retry traffic. A spike in cache reads during a migration week is a different event than a spike in generation during a feature push, and both look identical in a single total.
+Confounds no engineer controls
+Even the non-cache portion of spend is partially a function of inputs the engineer does not choose.
+Task specification is the clearest case. Across 2,700 agentic-coding runs with Kimi K3, 
+one study
+ found that a bare user story raised token spend by 29.7% over a full specification, while run-to-run variance was unaffected by any prompt changes. Two engineers with identical ability, assigned the same task written two ways, will post different bills. Whoever writes the ticket shapes the spend, which is often the lead, the PM, or a template, not the person being measured.
+Model and infrastructure choice is the second confound. 
+Work on quantization
+, a standard cost lever, found that quantized models often preserve final-answer accuracy while generating longer chains of thought than their full-precision counterparts, an effect that can offset or outweigh the per-token speedup quantization is supposed to deliver. If your platform team switches a backend model to a cheaper quantization, individual token counts can rise with no change in behavior and no change in answers. A per-engineer spend ranking will record that infrastructure decision as a change in the engineers.
+The third confound is that models make poor meters of themselves. 
+A study analyzing token consumption in agentic coding tasks
+ found that frontier models fail to predict their own token usage, with weak-to-moderate correlations up to 0.39, and systematically underestimate real costs. Human-rated task difficulty only weakly aligned with actual token costs, which undermines the intuition that a bigger bill means a harder task. Two evaluated models, Claude Sonnet 4.5 and Kimi-K2, each consumed over 1.5 million more tokens on average than GPT-5. Swapping models reshuffles everyone’s “productivity” overnight without anyone doing anything differently.
+The practical consequence: never let a model’s own estimate of its token use stand in for the metered bill, and never compare spend across periods that span a model or quantization change without normalizing for it.
+Loop risk: first-attempt failure multiplies cost two to five times
+The failure mode with the most direct KPI consequence is retry inflation. 
+Research on inflation-aware routing for agentic systems
+ quantified it: when a model fails on the first attempt, single-call cost estimates can be off by a factor of two to five. The authors call the gap token inflation, the ratio between what a workflow actually costs and what a single-call estimate predicts.
+This is the mechanism behind the unbounded agent loop problem. An agent that misses on attempt one does not cost one attempt plus a little; it costs several attempts’ worth of context rebuilds, re-reads, and regenerated plans. Spend climbs steeply while delivered work stays flat. If token spend is a KPI, this failure mode is actively rewarded: the engineer whose agent loops quietly on a bad task posts a bigger number than the engineer who kills the run and rewrites the prompt.
+There is a constructive flip side. Retry inflation is exactly the kind of signal spend telemetry is good at detecting, if you look for it. A run whose cost has crossed two or three times its single-call estimate is a loop candidate, and that is a budget and alerting question, not a performance question. This is where token telemetry earns its keep: anomaly detection on runaway agents, not rankings of people.
+Measurement window: 0.87 at five weeks, noise at one
+If you are going to track spend at all, window length is the first design decision, and the case study gives it an unusually specific answer. Five-week totals rank engineers at projected reliability 0.87; two single weeks rank-correlate at only 0.4 to 0.6. A single-week token ranking is closer to noise than signal, which makes weekly spend leaderboards worse than useless, since they are precise-looking noise with a name attached.
+A companion specification study offers a cheaper forecasting trick. 
+The same study
+ found that a single probe run costing eleven cents on an unseen task predicted that task’s spend across every other specification and thinking-effort setting 
+to typically within 36%
+. That is a bounded, preprint-reported result on one model and task set, not a general forecasting guarantee. But as a practice, running a cheap probe before committing a fleet of agent runs to a large task is a reasonable budgeting habit, and it comes straight from measured data rather than vendor guidance.
+The pairing checklist: what to measure alongside spend
+The consistent message across the studies cited here is that input metrics need outcome partners. Here is the checklist, with the evidence class of each item made explicit.
+Companion metric
+What it catches that spend cannot
+Evidence class
+Suggestion acceptance
+Whether agent output is used at all; roughly 30% Copilot acceptance reported in production
+Secondhand citation of a GitHub figure 
+inside a preprint
+, not a vendor-published measurement
+Cognitive load
+The 31% of agent users reporting higher load
+Self-reported survey data in 
+the case-study preprint
+Rework / review burden
+The 1.6 hours per week spent handling colleagues’ suspected AI-generated material
+Self-reported survey data in 
+the same preprint
+Code health
+Whether the codebase stays maintainable for humans and agents
+Measured, benchmark-level: 
+5,000 Python files refactored by LLMs
+Spend decomposition (cache vs generation vs retries)
+Whether a bill movement is context re-sends, new work, or loops
+~80% cache share
+ measured across 2,848 paired, provider-billed coding runs; 
+2–5x retry inflation
+ measured on GSM8K/HotpotQA retry benchmarks, not coding tasks
+Two of these deserve extra caution. The acceptance figure is a GitHub number as quoted inside a preprint, so verify against the vendor’s current published data before putting it in a slide. The code-health work operationalizes “AI-friendly code” via LLM-based refactoring on competitive-programming Python files, which is a long way from a production monorepo; it is a candidate quality counterweight, not a validated dashboard. And none of these metrics is self-sufficient either. Acceptance rates can be gamed toward trivial suggestions, and self-reported load shifts with team culture. The point of pairing is that each metric constrains the others’ failure modes.
+A bounded hypothetical makes the use case concrete. Suppose your gateway shows one engineer’s five-week spend doubling. The decomposition shows the growth is almost entirely cache reads and retry traffic, acceptance on their suggestions is unchanged, and review burden on their teammates ticked up. That pattern reads as an agent looping on poorly specified tasks, and the fix is task specs and loop timeouts, not a conversation about the engineer’s effort. Flip the decomposition to mostly generation with stable acceptance and flat rework, and the same bill increase reads as more agent-mediated work being absorbed without obvious harm. Same total, opposite interpretations, and only the paired metrics separate them.
+What one preprint cannot establish
+The limits here are structural, not incidental. The central result comes from 
+404 engineers at JetBrains
+, one company with one gateway configuration, author-reported and unreplicated; the paper itself notes that JetBrains builds AI coding tools, so some metered use may be testing of its own agents. The confound figures come from different populations entirely: 
+2,700 runs on Kimi K3
+ for the specification result, 
+2,848 provider-billed runs
+ for the cache composition, GPT-5 comparisons for the prediction result. Cache shares near 80%, 
+a 29.7% specification effect
+, and 
+2–5x retry multipliers
+ are measured numbers, but they are measured on specific models and setups, and the retry multipliers come from GSM8K and HotpotQA question-answering benchmarks with a synthetic retry protocol, not from coding tasks. Your gateway’s caching behavior, your model mix, and your task distribution will move all of them.
+The evidence also does not establish that token spend is useless. A stable five-week ranking of agent-mediated work volume is genuine information, about engagement, adoption, and budget consumption. What the evidence rules out is the inference from that ranking to output. And none of these studies validates a particular dashboard or threshold: the checklist above is my synthesis of measured findings, not a configuration any paper tested end to end.
+Verdict: read the meter, not the engineer
+Do not adopt token spend as a productivity KPI, and do not rank engineers on it at any window length. The best evidence available says it measures how much people work through agents, it is dominated by context re-sends rather than generation, it moves with task specifications and infrastructure choices nobody being measured controls, and it rewards exactly the retry behavior you want to discourage.
+Do use it as budget and agent-behavior telemetry. Aggregate five or more weeks before treating any number as stable. Decompose movements into cache, generation, and retry components before interpreting them, and treat runaway retry traffic as an alerting problem. Treat model-reported estimates as unreliable for budgeting, and prefer a cheap probe run when you need a forecast. Then pair everything with outcome signals: acceptance, rework, cognitive load, code health.
+If you are pushed to report one number upward, report spend alongside at least one outcome measure, and say plainly what the case study found: the link between this bill and shipped work is weak.
+Frequently Asked Questions
+How long should an engineering lead track token spend before treating the data as stable?
+Five-week totals rank engineers at projected reliability 0.87; two single weeks rank-correlate at only 0.4 to 0.6. A single-week token ranking is closer to noise than signal, which makes weekly spend leaderboards worse than useless, since they are precise-looking noise with a name attached.
+What is the primary component of the cost in AI coding agent bills?
+Cache creation and cache reads dominated the cost composition: 
+about 87% of a four-component reconstruction
+ and about 80% of the actual bill, with an explicitly quantified 
+8.7% unattributed residual
+.
+arXiv:2611.13396
+arxiv.org
+Accessed 
+November 11, 2026
+arXiv:2607.12161v5
+arxiv.org
+Accessed 
+November 11, 2026
+arXiv:2608.25399v1
+arxiv.org
+Accessed 
+November 11, 2026
+arXiv:2606.25519v2
+arxiv.org
+Accessed 
+November 11, 2026
+arXiv:2604.22750v3
+arxiv.org
+Accessed 
+November 11, 2026
+arXiv:2608.13571v1
+arxiv.org
+Accessed 
+November 11, 2026
+arXiv:2604.17092v1
+arxiv.org
+Accessed 
+November 11, 2026
+arXiv:2601.02200v1
+arxiv.org
+Accessed 
+November 11, 2026
+Join the discussion
+Share a useful perspective or ask a question about this article.
+Load comments
+Discussion guidelines
+Comments privacy
+
+===== https://tokenstrom.com/posts/twice-the-tokens-just-10-more-commits-what-jetbrains-data-reveals/
+(status 200)
+Illustrative image, AI-generated
+What's going on
+In 2026, token usage has become a stand-in currency for hard work. Tokens are the chunks of text AI providers bill by. At Meta, an internal leaderboard called "Claudeonomics" ranked tens of thousands of employees by their usage. Salesforce set minimum spending levels, according to the newsletter 
+The Pragmatic Engineer
+. At GTC in March, Nvidia CEO Jensen Huang suggested giving engineers tokens worth about half their salary on top of their pay "so they can be amplified tenfold." The practice now has its own name: 
+tokenmaxxing
+, burning as much AI as possible to look good on the leaderboards.
+Until now, the pushback consisted mostly of blog posts and anecdotes. Now, for the first time, there's company data. In the preprint 
+"The AI Era's Lines of Code?"
+, researchers from Carnegie Mellon University, UC Irvine and JetBrains linked around 3.1 million coding agent calls to the commits of 404 developers. Commits are saved code changes. The title nods to lines of code, which were once abused as a productivity metric. The question this article asks: what does the token count actually measure, and what doesn't it?
+The data: five weeks, two agents, no targets
+The study covers five weeks, from June 29 to August 2, 2026. JetBrains has around 2,600 employees. Nearly all tokens ran through two agents the paper doesn't name: "Agent A" with 69 percent and "Agent B" with 31 percent. The gateway, the central checkpoint all requests pass through, logged the tokens and the internal credits charged for each call. On top of that came an anonymous survey with 412 participants, 15.8 percent of the workforce.
+One detail matters for the debate: according to the paper, usage was voluntary, with "no target and no mandate." So JetBrains wasn't a tokenmaxxing shop. It still wasn't cheap. According to InfoQ, JetBrains' AI development costs rose roughly tenfold within six months. That's why the company introduced a central billing layer.
+The key numbers and what they really mean
+Some of the figures making the rounds tend to get oversimplified. The table below shows what's behind each one:
+Number
+What it actually says
+approx. +10% commits
+When 
+the same person
+ doubles their usage, they make about 10% more commits on average (slope 0.13, confidence interval 0.03 to 0.32)
+approx. +20% tokens
+Conversely: a week with twice as many commits costs around 20% more tokens (elasticity 0.26)
+39x to 240x
+Among weeks with 
+a similar number of commits
+, the week at the 90th percentile uses 39 to 240 times as much as the one at the 10th percentile
+71x
+Across all five weeks: person at the 90th percentile vs. person at the 10th percentile
+77%
+A week 
+without a single commit
+ costs, according to the model, 77% of an average week for the same person
+up to about two-fifths
+Share of usage that doesn't vary with the week's commits (lower bound 4%, 39 to 42% depending on the model)
+An elasticity tells you by what percentage one quantity changes when another changes by one percent. A percentile is a rank: the 90th percentile is higher than 90 percent of all values.
+Usage depends mainly on 
+who
+ the person is. According to the paper, that explains 79 percent of the variance. Heavy users are heavy users every week. Commits and changed lines explain only 38 percent of the differences between people and only 13 percent of week-to-week fluctuations. Role, team and management position actually predicted new people's usage worse than a simple average. And high-usage weeks didn't come with bigger commits.
+One event measurably drives usage up: a new model. In week 3, a new frontier model, i.e. a top-tier model, was released and accounted for 45 percent of spending within two weeks. Weeks using the new model had about 45 percent more tokens for the same number of commits.
+400 to 1: where the tokens really go
+Perhaps the most important finding is tucked away in the paper. A typical agent call (median) sends about 400 times as many tokens to the model as it gets back. Generated text makes up less than one percent of all tokens in both normal and expensive weeks, 0.6 and 0.9 percent respectively. Almost everything is 
+context
+: code, files, logs and the conversation history that the agent resends at every step, a bit like someone reading the whole case file aloud again before every follow-up question.
+That's where 
+caveman
+ comes in, a GitHub project that now has around 120,000 stars. Its slogan: "why use many token when few token do trick." The well-known "65 percent fewer tokens" isn't precisely defined on the project page. The values measured there refer to the 
+responses
+: across ten developer questions, output tokens fell by about 61 percent in the most aggressive mode compared with no instruction at all. Compared with a simple "Answer concisely," the reduction was only 3 to 35 percent. The author himself admits that the rules cost about 1,160 
+additional
+ input tokens.
+JetBrains tested the skill independently in July. According to InfoWorld and Botmonster, the test ran over 86 paired tasks in Claude Code. Output tokens fell by only about 8.5 percent, with quality and runtime unchanged. An initial run with ten tasks had shown around 30 percent. Overall, the benchmark was actually 
+more expensive
+ with caveman, because a single task crossed the threshold for the pricier long-context tier.
+Our math
+, using current list prices for Claude Opus 5.5 ($4 per million input tokens, $20 output, $0.20 for cache hits, $5 for cache writes) and the 400-to-1 ratio:
+Scenario
+Output share of costs
+Savings at 65% less output
+at 8.5% (JetBrains test)
+no caching
+approx. 1.2%
+approx. 0.8%
+approx. 0.1%
+84% cache hits (Anthropic's median for agent loops)
+approx. 4.9%
+approx. 3.2%
+approx. 0.4%
+This is a simplification. The 400:1 ratio is a per-call median, not an overall figure. And responses feed back in as input in later turns, so short answers have a small knock-on effect. Still, the order of magnitude is clear: caveman-speak trims the part that barely matters. To be fair, caveman can do more now. A proxy module called "Read less" compresses logs, JSON and test output before the model reads them. By the project's own measurements, that saves 33.2 percent of input tokens across full sessions, though this hasn't been independently verified. This part targets exactly where the paper would.
+What the vendors themselves recommend
+Anthropic's cost guide points the same way. The first step, it says, is to turn on 
+prompt caching
+, i.e. temporarily storing unchanging parts of the prompt so they cost only a fraction when resent. Without caching, Anthropic says, costs grow roughly with the square of the number of conversation turns. With Opus 5.5, cache hits cost just 0.05 times the normal input price. If your hit rate is below about 80 percent, something is breaking the cache, such as a timestamp ahead of the fixed portion of the prompt or switching the effort level mid-session. Models should be compared on 
+cost per completed task
+, not price per token. OpenAI charges 0.1 times the input price for cache hits on GPT-5.6 and newer, and 0.05 times on the GPT-6.1 models. Google passes the savings on automatically with Gemini but doesn't list a rate on its documentation page.
+The new Opus 5.5 guide, reported on by The Decoder, does away with old habits: drop "Think hard" from your prompts and start with the medium effort level. Effort is the setting for how much the model thinks and checks its own work. According to Anthropic, Opus 5.5 on "Medium" matches Opus 5 on "High." Those are vendor claims. The task description matters too: a preprint by Jakub Smékal analyzed 2,700 runs with Kimi K3. When a full specification was cut down to a terse user story, usage rose by 29.7 percent, and by 13 to 115 percent depending on the task.
+How companies measured, and what's left of it
+Company
+Practice
+Status
+Meta
+"Claudeonomics" leaderboard covering more than 85,000 employees, titles like "Token Legend"; 60.2 or 73.7 trillion tokens in around 30 days (figures vary)
+removed in April; CTO Bosworth: token usage is "not by itself a measure of impact"; budgets from 2027
+Amazon
+unofficial "KiroRank" leaderboard, goal: 80% of developers use AI weekly
+shut down at the end of May; memo dated October 27 calls token counts "deeply flawed"
+Salesforce
+minimum spend of $100 (Claude Code) and $70 (Cursor) per month, widget refreshing every 15 minutes
+according to The Pragmatic Engineer
+Microsoft
+token dashboard since January
+caps introduced in August: "Tokenmaxxing is not what we're optimizing for"
+Shopify
+first known leaderboard (2025)
+renamed "Usage Dashboard," automatic blocks for outliers
+The Amazon memo contains a line that fits the study well:
+"If your work doesn't benefit from current AI tools, that's a finding, not a failure."
+What the authors recommend instead
+The recommendations are concrete. Token usage should be used for cost accounting at most. Don't measure performance by it, and don't expect usage targets to meaningfully boost output. "Tokens per commit" doesn't work as an efficiency metric either, because the ratio automatically falls the more someone commits. To track AI adoption, the authors recommend metrics that don't scale with context size, such as days of use. Budgets should be summed over several weeks, since five-week totals rank people fairly reliably (reliability 0.87). Budgets need adjusting after new model releases. Before introducing caps, manage context, cache recurring context and route routine work to cheaper models. Track 
+billed costs
+ rather than tokens. And at the gateway, record which task each session served.
+The survey shows why commits alone aren't enough. In 89 percent of responses from technical staff, they also used the agents for work beyond coding, such as data analysis (52 percent), brainstorming (49) and research (44). The median self-reported time saving was 10 hours per week. That comes with costs: almost half of the reported time losses involved wrong or poor results. And 55 percent of respondents had to rework AI-generated material from colleagues, 1.6 hours per week on average.
+The bigger picture
+The study is the best evidence yet that token counts mainly measure 
+usage intensity
+, and that it's very unevenly distributed. They don't measure the value of the work. The authors name the limitations themselves: all results are correlations, not causes, since people chose their own usage. Commits are a crude measure, and pull request data was missing. The data covers only five weeks. JetBrains builds AI tools itself, so some of the usage may be testing. And the survey figures are self-reported. Whether the findings carry over to companies 
+with
+ usage targets is an open question. There, extra usage is likely to deliver even less, because idle work is deliberately generated. That's a hypothesis the study doesn't test.
+Our take: if you're planning AI budgets for 2027 right now, take three things from the paper. First, look at billed costs per completed task instead of token leaderboards. Second, check your cache hit rate before introducing caps. Third, reassess budgets after every major model switch. Cost-cutting tricks on agent responses may be fun, but the bill is driven by context.
+ Sources
+arXiv: The AI Era's Lines of Code? (HTML-Volltext)
+arxiv.org
+arXiv: Abstract 2611.13396
+arxiv.org
+arXiv: Can your AI agent be cheaper? (Smékal)
+arxiv.org
+GitHub: JuliusBrussee/caveman
+github.com
+InfoWorld: Caveman-Prompts sparen weit weniger als versprochen
+infoworld.com
+Botmonster: Caveman claimed 65%, JetBrains got 8.5%
+botmonster.com
+The Pragmatic Engineer: Tokenmaxxing as a weird new trend
+blog.pragmaticengineer.com
+The Decoder: Meta shifts from tokenmaxxing to token managing
+the-decoder.com
+heise: Amazon stoppt interne KI-Rangliste
+heise.de
+The Next Web: Amazon warns engineers against tokenmaxxing
+thenextweb.com
+404 Media: Microsoft – Tokenmaxxing is not what we are optimizing for
+404media.co
+Fortune: Jensen Huang auf der GTC 2026
+fortune.com
+InfoQ: JetBrains bekommt KI-Ausgaben in den Griff
+infoq.com
+The Decoder: Prompting-Gewohnheiten bei Claude Opus 5.5
+the-decoder.de
+Anthropic: Opus 5.5 als Standardmodell für Wissensarbeit
+claude.com
+Anthropic Docs: Optimizing for cost and intelligence
+platform.claude.com
+Anthropic Docs: Prompt caching
+platform.claude.com
+OpenAI Docs: Prompt caching
+developers.openai.com
+Google AI Studio Docs: Caching
+aistudio.google.com
+#tokenmaxxing
+#coding agents
+#jetbrains
+#costs
+#study
+#prompt caching
+Ask the AI assistant
+Questions about this article, installation or background? Our assistant knows this page and runs on our own machine, not in someone else's cloud.
+Connecting …
+What are tokens, and why count them for coding agents?
+How can I cut my own token usage as a developer?
+Is counting tokens as pointless as counting lines of code?
+Why did the caveman trick save only 8.5%, not 65%?
+How should companies measure their teams' AI value instead?
+Why do agents send 400 times more input than they get back?
+The Assistant is an AI (Gemma 4) and can make mistakes – please check important details against the source. Questions are used only to generate an answer and are deleted after one hour. Please don't enter any personal data.
+Comments 
+What do you think? Already tried it? Write it here, no sign-up needed.
+Loading comments …
+Comments are public. Links aren't allowed, and we delete abusive posts. You can delete your own comment at any time in this browser. Learn more in the 
+Privacy Policy
+.
+
+===== https://scienceunderway.com/articles/token-spend-tracks-how-much-engineers-use-ai-agents-not-what-they-ship
+(status 200)
+Figure 1 groups engineer-weeks by how many commits they contained and shows that, within each group, the heaviest-spending tenth used 39 to 240 times the tokens of the lightest tenth. Figure 1 from Shyam Agarwal et al., 2026, arXiv:2611.13396. CC BY.
+What the study shows
+Coding agents are AI tools that read code, run commands and make changes for an engineer. Their providers bill by the token, a small unit of text the model reads or writes. An engineer's token spend is the total of those units over a period.
+The authors are from Carnegie Mellon University, JetBrains and the University of California, Irvine. They linked five weeks of token counts from JetBrains' internal AI gateway to the commits of 404 engineers. A commit is a saved change to the code. They also analysed an anonymous company survey of 412 employees about AI use.
+The main comparison holds each engineer fixed and compares their weeks with one another. The authors report that a week with twice an engineer's usual spend had only about 10% more commits. If spend tracked output closely, doubling one would roughly double the other.
+The authors tested several explanations for the weak link. They tried lines changed instead of commits, days instead of weeks, and allowed for delays between spend and commits. None of these closed the gap.
+Spend varied far more between people than with their output. Among weeks with similar commit counts, the heaviest-spending tenth used 39 to 240 times the tokens of the lightest tenth. Commit-based measures explained under two fifths of the differences between engineers. Role and team added nothing useful.
+The authors estimate that between about 4% and about two fifths of spend does not vary with the week's commits. The upper figure also includes the fixed cost of using an agent at all and spend in weeks when the code was written by hand.
+In the survey, technical staff said they had used the coding agents for something other than coding in nearly nine of ten evaluations. Common uses were data analysis, brainstorming, research and planning. Most reported saving time, and those with broader use reported saving more hours. These are self-reports.
+The authors recommend using token spend only for resource accounting. They advise against using it to judge engineers' output or efficiency.
+Our reading
+In our reading, the comparison with lines of code holds up, with one twist. Lines of code at least count something produced. Tokens count an input, recorded whether or not anything useful comes out. A token spent on a prototype that shaped a design looks the same on the bill as one spent on output that was thrown away.
+The study's strongest feature is its design. Earlier figures came mostly from analytics vendors comparing groups of heavy and light users. Those comparisons mix up the person with the spend. Here each engineer is compared with themselves, and the link is still weak. So the problem is not just that different engineers work differently.
+A concrete example shows the risk. Suppose a manager divides an engineer's token bill by their commits to judge efficiency. In a busy week, the engineer will look about 40% more efficient without changing how they work. When a new model arrives, the same ratio can rise with no change in output, because newer models used more tokens for the same commits. The headline caveat is that these are associations at one company that builds AI coding tools.
+The rest of this story is for members. Membership is free: read it at
+scienceunderway.com/articles/token-spend-tracks-how-much-engineers-use-ai-agents-not-what-they-ship
+Free membership
+Read the rest of this story
+Membership is free. You get every article in full, and can save stories and follow topics.
+We send a sign-in link, no password needed. Already a member?
+Sign in
+Readiness assessment
+II
+Benchmarked
+Level
+Status
+Evidence
+I
+Lab only
+Met
+This is an empirical case study, with the analysis run on internal company records.
+II
+Benchmarked
+Met
+Results are measured on real telemetry and commit data from 404 engineers, with sensitivity checks and bootstrap intervals. There is no public benchmark, so this level is met only loosely, as a measured empirical result rather than a benchmark score.
+III
+Open source
+Not yet
+The replication package (github.com/CMUSTRUDEL/token-study-replication) has analysis scripts and supplementary material. The raw data and survey responses are not public. This is not a released tool, model or dataset.
+IV
+In production
+Not yet
+The study measures how a metric behaves. No organisation is documented as adopting its recommendations.
+What would move it up
+Releasing anonymised data, or a replication at other organisations with longer windows and pull request and quality outcomes, would strengthen it. Gateway records that link sessions to tasks would test the main claim directly. Documented adoption of the recommendations by a named organisation would support level 4.
+Checked automatically every week.
+The study
+Shyam Agarwal, Olga Lvova, Agnia Sergeyuk et al. 
+The AI Era's Lines of Code? A Case Study on What an Engineer's Token Spend Measures
+.
+arXiv, 
+10 November 2026
+.
+doi:10.48550/arxiv.2611.13396
+Preprint, not peer reviewed · Licence CC BY · Carnegie Mellon University, Pittsburgh · University of California, Irvine, Irvine
+Badge for this study
+Notes
+Agarwal, Lvova, Sergeyuk, Serova, Bryksin, Zimmermann and Vasilescu, 'The AI Era's Lines of Code? A Case Study on What an Engineer's Token Spend Measures', arXiv preprint, November 2026. Not peer reviewed. CC BY licence.
+Source
+Replication package with analysis scripts and supplementary material. Raw data and survey responses are not public; anonymised records may be available under a non-disclosure agreement.
+Source
+Within-engineer slope of commits on tokens: 0.13 (95% interval 0.03 to 0.32). Elasticity of tokens on commits: 0.26 (0.19 to 0.32). Instrumenting commits with lines changed raises it to 0.48.
+Commits, lines changed, bug-linked commits and commit-days explained 38% of between-engineer variation on held-out engineers and 13% of within-engineer variation on held-out weeks. The person alone explained 79% in sample. Role, manager flag and team together scored -6%.
+Share of spend not tied to output: floor about 4% (3.0% for above-median no-commit weeks); spline curve 39% (31% to 46%); log(1+x) 42%; raw counts 89%, which the authors rank worst on all diagnostics.
+Survey: 412 respondents (15.8% of employees). Of 167 technical coding-agent evaluations answering the use questions, 89% reported non-coding use; 91% reported saving time, median 10 hours in the past week.
+Five-week spend totals have projected rank reliability 0.87. Only 17 of 34 engineers in the top decile by tokens per commit in odd weeks were also in it in even weeks. Weeks fully on the newer model had about 45% more tokens at the same commit count.
+Survey costs: 31% of technical agent users reported higher cognitive load; 55% of 299 respondents reported handling colleagues' suspected AI-generated material, at a mean 1.6 hours a week.
+Edited and signed by
+Stefan Perdal
+Founder. Twenty-five years of building digital products.
+311 stories edited
+Stefan
+ read the study, set the readiness level and approved this story.
+ An AI system found the paper and wrote the first draft.
+About 
+Stefan
+How this was made
+An AI model read the study and wrote this article in the structure Science Underway uses. An editor reviewed it and approved it for publication. Check the original study before you rely on the details.
+No corrections to this article.
+Found an error?
+Report it
+.
+How we work
+
+===== https://arxiv.org/html/2611.13396v1
+(status 200)
+The AI Era’s Lines of Code? A Case Study on What an Engineer’s Token
+Spend Measures
+Shyam Agarwal
+Affiliation: 
+Carnegie Mellon University
+shyamaga@andrew.cmu.edu
+Olga Lvova
+Affiliation: 
+JetBrains
+olga.lvova@jetbrains.com
+Agnia Sergeyuk
+Affiliation: 
+JetBrains Research
+agnia.sergeyuk@jetbrains.com
+Anastasiia Serova
+Affiliation: 
+JetBrains
+anastasiia.serova@jetbrains.com
+Affiliation: 
+Timofey Bryksin
+Affiliation: 
+JetBrains Research
+timofey.bryksin@jetbrains.com
+Thomas Zimmermann
+Affiliation: 
+University of California, Irvine
+tzimmer@uci.edu
+Bogdan Vasilescu
+Affiliation: 
+Carnegie Mellon University
+vasilescu@cmu.edu
+Abstract
+Organizations use engineers’ token spend to monitor AI adoption, set budgets,
+and measure productivity, but the metric’s relationship with engineering output is
+unclear. We link five weeks of token usage in coding agents to the commits of
+404 engineers at JetBrains, and analyze
+a company survey of 412 employees. We find that token spend varied mostly between
+engineers, and which engineers spent the most stayed largely the same over
+the five weeks. Among weeks with similar commit counts, the 90th percentile
+of spend was 39 to 240 times the 10th. Within an
+engineer, doubling spend was associated with about 10% more commits.
+Available work metrics explained 38% of the variation in spend between
+engineers and 13% of the week-to-week variation within an engineer. In the
+survey, respondents
+in technical roles reported in nearly nine of ten agent evaluations using
+agents for tasks beyond
+coding, such as analysis, research, and planning. Token spend
+therefore measures how much engineers use agents across many kinds of
+work and not the outcome and value of that work.
+We recommend using token spend at most for resource
+accounting, and evaluating agent-assisted work with evidence about tasks
+and outcomes.
+I 
+Introduction
+Many engineers now write software by instructing a coding agent, reviewing
+what it did, and
+asking for changes or further
+work 
+[
+1
+, 
+2
+, 
+3
+]
+. Whatever code these interactions
+produce is still recorded, as before, in commits and pull requests.
+Every exchange with the agent is also recorded in the agent’s usage log,
+or 
+agent telemetry
+. For each exchange, the model provider
+logs and bills the tokens sent and received, along with the tool and model
+used. Summed per engineer and per week, these counts are the engineer’s
+token spend
+. Spend counts every exchange, including those that never
+lead to a commit, but it does not record what an exchange was about.
+Providers do not share session content by default, and few companies record
+it themselves, so the organization that pays usually sees only the token count, as
+in our data (Section 
+III-A
+).
+Some organizations already use token spend to evaluate engineers. At Meta, an employee
+built a dashboard on which colleagues competed to be the company’s top token
+user; it was taken down after the press reported on
+it 
+[
+4
+, 
+5
+]
+. Executives at Nvidia and Meta have
+said that a good engineer should use tokens worth a large share of their
+salary 
+[
+6
+]
+, and Salesforce has set minimum
+monthly spending targets 
+[
+7
+]
+.
+Analytics vendors divide token cost
+by merged pull requests and report the ratio as return on
+investment 
+[
+8
+, 
+9
+]
+. Each of these
+uses assumes that an engineer who spends more produces more. Practitioners
+have begun to doubt that assumption. Uber spent its 2026
+budget for AI coding tools in four
+months; its COO said that the link between token spend and shipped
+features “is not there yet” 
+[
+10
+]
+. One critic called token
+spend “the lines-of-code metric of the AI era: easy to measure, easy to
+game, and disconnected from actual productivity” 
+[
+5
+]
+.
+Fig. 1: 
+Within each weekly-commit quintile, the 90th percentile of token
+spend is 39 to 240 times the 10th (numbers at the top). Lines mark the 10th, 50th,
+and 90th percentiles; spend is relative to the median engineer-week.
+Ties are split at quintile edges, so adjacent ranges share an endpoint.
+Prior studies of whether more tokens mean more output give mixed answers. On
+benchmarks, agents that run longer do not reliably
+solve more tasks 
+[
+11
+, 
+12
+, 
+13
+]
+.
+In deployed use, output rises far less than spend: a press summary of vendor
+data reports that developers who spend ten times more merge about twice as
+many pull requests 
+[
+14
+]
+, and one
+enterprise doubled its throughput but raised its spend at least
+twenty-fold 
+[
+2
+]
+. Outside benchmarks, these comparisons are
+between engineers, or between organizations. Engineers differ in
+role, team, and work practices, so a difference in spend between two of them may
+reflect those differences as much as any difference in what they produced.
+No study has followed both spend and output for the same engineers over
+time, so whether an engineer’s spend varies with their output from
+week to week is not known. Telemetry from one agent shows how widely usage
+varies across users but does not have output data to compare it
+with 
+[
+1
+]
+, and recent panel studies measure agent use by
+days 
+[
+3
+]
+, interactions 
+[
+15
+]
+, or lines the
+agent wrote 
+[
+2
+]
+, and report spend only in aggregate, if at all.
+In this paper, we ask what an engineer’s token spend measures and what it
+can be used for. We study 404 engineers at a software development company
+whose internal gateway meters the tokens of every coding-agent call. From
+the gateway counts and the company’s repositories, we follow each
+engineer’s token spend and commits week by week for five weeks, and we
+analyze an anonymous survey of the company’s
+employees about their AI use.
+We ask two questions. 
+RQ1:
+How closely is an engineer’s
+token spend related to their output?
+ We compare an engineer’s weeks with
+one another, which holds the engineer fixed, and we compare engineers with
+each other. 
+RQ2:
+Where does the token spend that is not tied to repository output go?
+That spend may be work that never becomes a commit, which studies of
+repository output would miss, or overhead. The
+telemetry shows when each call happened and how many tokens it
+used, but not what it was for, so it cannot distinguish the two. We use the telemetry to
+estimate the share of spend not tied to output, and the survey to learn
+what engineers use agents for and how many hours they report saving.
+We find that spend depends more on the engineer than on the week’s output (RQ1).
+A week with twice an engineer’s usual spend has only about 10% more commits,
+weeks with similar commit counts differ in spend by a factor of 39 to 240
+(Figure 
+1
+), and the engineers who spend the most are
+largely the same over the five weeks. Up to about two fifths of spend does
+not vary with the week’s
+output, and in 89% of technical respondents’ evaluations of a coding agent,
+they had used it that week for something other than writing code (RQ2).
+Engineers choose how much to use agents, so these are associations.
+Our contribution is an empirical study that links engineers’ metered token
+spend to their repository output and to their own accounts of agent use. It
+shows that token spend measures how much an engineer works through agents,
+not what they produce, so it should not be used as a measure of productivity.
+II 
+Related work
+Organizations started adopting token spend as a management metric before
+peer-reviewed research could examine it, so we follow multivocal review
+guidance 
+[
+16
+]
+ and include grey literature (vendor
+reports, practitioner accounts, and technical press) alongside academic
+work.
+II-A
+Measuring developer productivity
+Lines of code became a productivity measure because they were cheap to
+count, and they have long been criticized for penalizing expressive
+languages and inviting padding 
+[
+17
+, 
+18
+, 
+19
+, 
+20
+]
+.
+Still, they stayed in use because program size is associated with effort closely
+enough to support cost models 
+[
+19
+]
+. That history suggests that
+an indicator that is convenient to collect is not automatically a valid proxy
+for the attribute of interest 
+[
+20
+]
+, and that a measure that
+becomes a target ceases to be a
+good measure 
+[
+21
+]
+. SPACE 
+[
+22
+]
+ and
+DORA 
+[
+23
+]
+, which replace single numbers with
+several, measure outputs, outcomes, and
+processes, but not the resources used, a reasonable omission while the
+main input was human time. For DX Core 4, which builds on
+both, AI makes the metrics noisier, because “the same number can now be
+produced by very
+different combinations of human and AI behavior” 
+[
+24
+]
+. Empirical
+studies of AI-assisted development
+mostly observe work through commits, pull requests, and
+reviews 
+[
+25
+, 
+26
+, 
+2
+, 
+3
+]
+.
+Agent telemetry adds a record of the resources used, metered per person,
+including the interactions that don’t produce any artifact.
+II-B
+Task-level evidence
+Most academic work on token consumption studies agent trajectories on
+benchmarks such as SWE-bench 
+[
+27
+]
+. Accumulated context and
+cache reads, not generated output, account for most tokens and most
+cost 
+[
+11
+, 
+28
+, 
+29
+, 
+1
+]
+.
+Spending more does not reliably increase success: accuracy peaks at
+intermediate cost, failed attempts cost more than successful ones, and the
+extra tokens go to repeated file views, retry loops, and generation after
+a passing solution 
+[
+11
+, 
+12
+, 
+13
+, 
+1
+]
+.
+Much of the variance is unrelated to the task: consumption depends on
+model, scaffold, and language, and only weakly on expert-rated
+difficulty 
+[
+11
+, 
+12
+, 
+13
+]
+.
+Token counts are also an unstable proxy for cost. Since cost became an
+evaluation dimension 
+[
+30
+]
+, many methods reduce
+tokens 
+[
+31
+, 
+32
+, 
+33
+, 
+34
+, 
+35
+, 
+36
+]
+,
+but fewer tokens do not always mean lower cost. Removing 38.4% of
+tool-output tokens 
+increased
+ billed cost by 6.8%, because the agent
+spent extra turns diagnosing and re-reading the removed
+context 
+[
+29
+]
+. With feature, review gate, and model
+held constant, cost per merged feature varies about 2.5-fold across
+harnesses 
+[
+37
+]
+. If token counts are an unreliable measure of
+cost at the task level, they are unlikely to be a reliable measure of value
+at the organizational level.
+II-C
+Individual- and organization-level evidence
+We did not find any peer-reviewed study of how token spend relates to engineering
+outcomes across developers or organizations. Telemetry studies show that
+spend varies 50-fold or more between users but do not report
+outcomes 
+[
+1
+, 
+38
+]
+, and a single-developer case study
+links higher token use to a lower fix-commit ratio but changed model and
+harness at the same time 
+[
+39
+]
+. Adoption studies find more commits or
+merged pull requests after adoption, with the gains shrinking before
+release 
+[
+25
+, 
+26
+, 
+3
+, 
+40
+, 
+41
+]
+,
+but they compare use with non-use and do not measure tokens. Two panel studies
+closest to ours measure how intensively engineers use AI tools,
+though also not in tokens. He et
+al. count AI-written lines and find that a mandate to double merged pull
+requests raised throughput 2.09-fold while spend increased at least
+20-fold 
+[
+2
+]
+; Heilman et al. count Copilot interactions and find
+40.5% more completed pull requests in an engineer’s weeks of heaviest use
+than in weeks without use 
+[
+15
+]
+.
+Self-reported speedups can diverge from measured time: in a randomized trial,
+developers took 19% longer with AI tools but thought they were
+faster 
+[
+42
+]
+.
+Only analytics vendors have joined token telemetry to delivery data across
+organizations, and they report that throughput rises far less than
+spend. From the lowest to the highest usage decile, weekly pull requests
+nearly tripled while cost per merged pull request rose about
+300-fold 
+[
+8
+]
+, and merged output per dollar fell
+by about 70% during 2026 
+[
+9
+]
+. Alongside the throughput gains,
+other reports find more bugs and churn, and lower acceptance once later
+revisions are counted 
+[
+43
+, 
+14
+]
+.
+None of these reports is peer reviewed, and their methods are only partly
+disclosed.
+Practitioners also disagree on what token spend is. Some treat it as a measure of
+engagement, equating good engineering with heavy use 
+[
+6
+]
+ or
+setting a daily token threshold for adoption 
+[
+44
+, 
+45
+]
+.
+Others treat it as a cost to cap 
+[
+46
+]
+ or to
+divide by output, or as a proxy for output itself, a practice called
+tokenmaxxing
+[
+5
+]
+; one practitioner observes that lines
+of code now correlate highly with token spend 
+[
+47
+]
+. Reports of
+employees inflating their
+usage 
+[
+4
+, 
+5
+, 
+48
+, 
+49
+]
+fit Goodhart-style
+gaming 
+[
+21
+]
+ but remain anecdotal.
+II-D
+Synthesis and open questions
+Prior work has not answered two questions about the engineers behind the
+telemetry. The first is what an individual’s spend reflects. Studies that join spend to
+output compare deciles of users or follow
+organizations 
+[
+8
+, 
+9
+, 
+2
+]
+, so
+they cannot separate how much an engineer habitually works through agents
+from how their use changes with the work at hand. The second is how much
+agent-assisted work ends up in the repository. Half of production agent turns
+are exploration or reasoning, not editing 
+[
+1
+]
+, yet
+adoption studies measure outcomes through repository
+artifacts 
+[
+25
+, 
+2
+]
+ and look for lost gains only after
+the first commit 
+[
+41
+]
+; no study has estimated how much consumption
+never leads to a commit. Token counts depend on model, harness, and caching
+regime 
+[
+11
+, 
+29
+, 
+39
+]
+, so our
+person-week panel addresses both questions within a single tooling
+environment, where the counts are comparable.
+III 
+Methods
+We combine gateway telemetry of agent use at JetBrains with repository records
+of the same engineers’ output. We also draw on an anonymous internal survey on
+AI tools that the company ran during the study period; survey responses
+cannot be linked to individual engineers’ telemetry or repository data.
+Because engineers choose
+how much to use the agents, all our estimates are associations, not causal effects.
+III-A
+Setting and data
+JetBrains builds software development tools and had about
+2,600 employees at the time of the study.
+1
+1
+1
+            About
+JetBrains 
+https://www.jetbrains.com/company/
+ We study coding-agent use
+as recorded by the company’s internal gateway,
+which logs every agent call in a consistent format.
+We extracted pseudonymized data from internal systems on the 584
+engineers who committed to one of the company’s main IDE products in our
+study window, 2026-05-10 to 2026-08-08. The commit data spans the
+window, but our access to the gateway’s
+token data spans only its last weeks; we analyze the five complete weeks
+in that period, 2026-06-29 to 2026-08-02 (the 
+analysis weeks
+). We
+exclude the final six days (2026-08-03 to
+2026-08-08), because
+commits during that period may have been merged after the extract date.
+The seven weeks before the analysis weeks (the
+pre-period
+) have commit data but no token data. Engineers had access to AI
+tools in the pre-period too, so it is not
+a period without AI. We use the pre-period data to describe each engineer’s
+prior work mix
+(Section 
+III-B
+).
+From the company directory we extract each engineer’s team, job title, and manager
+flag. We assign each engineer a role (developer, QA engineer, team lead or
+manager, intern, other) from keywords in the job title. QA and developer keywords take
+precedence over lead and manager, so a lead QA engineer is a QA engineer.
+The agent telemetry
+contains 3.1 million agent calls by 406 of the 584 engineers from
+2026-06-29 to 2026-08-08. Each call records a timestamp, the agent (two
+agents account for nearly all tokens: Agent A for 69% and
+Agent B for 31%), the
+model, the number of tokens, and the credits charged.
+Most tokens are context re-sent on every turn: the median call sends about
+400 times as many tokens as it receives. We measure spend in tokens; credits, the
+company’s cost unit, rank engineers almost identically (Spearman 
+ρ
+=
+0.97
+\rho=0.97
+) and serve as a sensitivity check. Tokens measure only the inference
+part of the input; the engineers’ own time, the larger cost, is not in our
+data. Spend varies widely between
+engineers (Figure 
+2
+): over the five analysis weeks, the
+engineer at the 90th
+percentile used 71 times as many tokens as the engineer at the 10th.
+Fig. 2: 
+Token spend relative to the median, per metered person-week
+(left, 
+n
+=
+1,599
+n=1{,}599
+) and per engineer (right, 
+n
+=
+397
+n=397
+), over the five
+analysis weeks. Solid lines: medians. Dotted lines: 10th and 90th
+percentiles, at 0.05 and 5.3 times the median for person-weeks and 0.06
+and 4.3 for engineers. Values under a thousandth of the median are pooled
+in the first bin.
+For output we measure the number of commits. We date each commit by its author date,
+when the change was written and the agent was used, not by the commit date,
+which rebases and squash merges change to be the merge time. For each commit we
+also know its size (lines added and deleted and files changed, recorded in
+bins; we use bin midpoints), whether it changes the shared IDE platform or a
+surrounding project, and the issues referenced in its message, with the
+issue’s type (bug, task, feature) from the issue tracker. In the analysis
+weeks, 71% of commits change the platform and 35% reference an issue.
+Commit counts miss code quality and
+work that does not change the code, such as review and design. We also
+considered pull requests, as some prior work
+did 
+[
+2
+, 
+8
+]
+, but lacked the data.
+III-B
+The telemetry panel
+Person-weeks
+Our unit of analysis is the person-week (Monday to
+Sunday): we relate an engineer’s total token spend in a week to their total
+commits in that week. Weeks 0 to 4 (2026-06-29 to 2026-08-02) form the
+panel, and weeks 
+−
+7
+-7
+ to 
+−
+1
+-1
+ serve only as a pre-period. A person-week is in
+the panel if it has any metered tokens or commits;
+of the 2,030 person-weeks of the 406 metered engineers, we treat the 203
+with neither as weeks the person was away and leave them out. The panel has
+404 engineers (the other two used the agents only after week 4; 397 with
+metered use in these weeks) and 1,827 person-weeks,
+88% with metered use, of which 12.9% have no
+commit. The median active week has 8 commits. The 178 engineers with no
+metered use are not in the panel; in the pre-period
+they committed slightly more than metered users (median 65 vs. 52 commits,
+Mann–Whitney 
+p
+=
+0.08
+p=0.08
+) and differ from them by at most 0.24 standard
+deviations on any pre-period covariate. The gateway does not meter chatbots
+or other assistants, so engineers outside the panel may use AI.
+Analysis approach common to all RQs
+We answer each RQ between engineers and from week to week within an
+engineer, since the two can disagree: heavy users may also ship a lot, yet
+a busier week need not cost an engineer more than a slower one. We model
+weekly token counts with Poisson regression estimated by quasi-maximum
+likelihood 
+[
+50
+]
+, which keeps zero-token weeks and
+estimates the mean consistently however dispersed spend
+is 
+[
+51
+]
+. Within-person models include person and week
+fixed effects 
+[
+52
+]
+, i.e., they compare each engineer’s
+weeks with one another after removing the engineer’s level and anything
+common to all engineers in a week, such as a model release. A new frontier
+model arrived in week 3 and accounted for 45% of all spend within two
+weeks; week effects absorb such a change only on average. For engineer
+i
+i
+ in week 
+t
+t
+, the within-person model is
+E
+⁡
+[
+tokens
+i
+​
+t
+]
+=
+exp
+⁡
+(
+c
+i
++
+d
+​
+log
+⁡
+(
+commits
+i
+​
+t
+)
++
+t
+t
+)
+,
+E[\text{tokens}_{it}]=\exp\!\left(c_{i}+d\log(\text{commits}_{it})+t_{t}\right),
+(1)
+where 
+c
+i
+c_{i}
+ is the engineer’s own level, 
+t
+t
+t_{t}
+ the week, and the elasticity
+d
+d
+ is the percentage change in tokens per percentage change in commits.
+Between-person slopes are least-squares fits on engineers’ log averages
+over the five weeks. Where we compare the two levels, we fit them jointly
+in the within–between (Mundlak) form 
+[
+53
+, 
+54
+]
+, so that
+their difference has a confidence interval. Confidence intervals are 95%
+percentile intervals from a cluster bootstrap over
+engineers 
+[
+55
+]
+. The replicatio
