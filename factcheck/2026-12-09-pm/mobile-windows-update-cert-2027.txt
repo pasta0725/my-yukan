@@ -1,0 +1,1064 @@
+===== https://pc.watch.impress.co.jp/docs/news/2163137.html
+(status 200)
+ニュース
+Windows Update証明書が2027年に期限切れ、Microsoftが再告知
+劉 尭
+2026年12月9日 12:13
+ 　長期間更新していないWindows PCは、2027年の半ばからWindows Updateを利用できなくなる可能性がある。Microsoftは12月7日(現地時間)、Windows Updateの公式X(旧Twitter)アカウントにて、デバイスを最新の状態に保つよう改めて呼びかけた。2027年に実施されるWindows Update証明書の入れ替えに備えるためだ。 
+Keep your Windows devices ready for the 2027 Windows Update certificate rotation. Replacement certificates are included in monthly updates for most supported devices, but some versions require IT action before expiration. Review the guidance:
+https://t.co/jKjwjr2XQj
+pic.twitter.com/1PgDfKI4Mb
+— Windows Update (@WindowsUpdate)
+December 7, 2026
+ 　Windows Updateでは、デバイスが正規の更新サーバーに対して接続していることを証明書で確認している。同社が10月8月にWindows IT Proブログで告知した通り、この証明書の一部が2027年5月17日と6月19日有効期限を迎えるため、入れ替えが行なわれる。多くのデバイスでは通常の月次アップデートに新しい証明書が含まれるので問題はないが、一部のWindowsバージョンではIT部門による対応が必要となる。バージョンごとに必要な対応と期限は以下の通り。 
+バージョン
+必要な対応
+期限
+Windows 11 25H2以降
+対応不要
+-
+Windows 11 24H2、Windows Server 2025
+2025年9月以降のセキュリティ更新プログラムを適用
+2027年6月19日
+サポート期間内のそのほかのWindows 11、Windows Server 2022
+2026年7月以降のセキュリティ更新プログラムを適用
+2027年6月19日
+サポート期間内のWindows 10
+2026年7月以降のセキュリティ更新プログラムを適用
+2027年6月19日
+Windows 10 Enterprise LTSC 2019、Windows Server 2019/2016のLTSB/LTSC
+2026年7月以降のセキュリティ更新プログラムを適用
+2027年5月17日
+サポートが終了したそのほかのバージョン
+サポート期間内のバージョンへ移行
+-
+ 　なお、OSのサポート期間内でありながら更新しなかったデバイスは、期限後にWindows Updateへ接続できなくなる。ただし、新しい証明書を含む更新プログラムをMicrosoft Updateカタログから入手するか、企業の場合は管理ツールで配布すれば、接続を回復できる。 
+ 　Microsoftは管理者に対し、3つの対応を推奨している。古いバージョンやサポートが終了したバージョンのデバイスを洗い出すこと、サポート期間内のデバイスに月例の更新プログラムを適用し続けること、サポートが終了したデバイスは期限までに移行計画を立てることだ。 
+Windows 11 Home
+Windows 11 Pro
+
+===== https://techcommunity.microsoft.com/blog/windows-itpro-blog/prepare-for-windows-update-certificate-rotation-in-2027/4562463
+(status 200)
+Windows IT Pro Blog 
+3 MIN READ
+Prepare for Windows Update certificate rotation in 2027
+Andrew-Brown
+Microsoft
+Oct 08, 2026
+It's time to update your devices to ensure connectivity to Windows Update moving forward.
+Windows Update uses certificate-based trust to confirm that your devices are connecting to authoritative Windows Update servers, so that you can have confidence in the update content delivered to your devices. As a standard security practice, these certificates have an expiration date. This means that they eventually need to be rotated (that is, replaced by new certificates). A set of these certificates will expire on 
+May 17, 2027 
+and 
+June 19, 2027
+.
+While Microsoft is delivering solutions for most devices through normal monthly updates, some Windows versions will need IT action. If unaddressed, affected devices will stop connecting and receiving all types of updates from Windows Update. However, the key to getting updates from Windows Update beyond 2027 is to keep your devices up to date today.
+Note: 
+This doesn't apply to devices receiving updates from Windows Server Update Services (WSUS).
+Identify and prepare devices that require action
+Our goal is to accomplish this certificate rotation with minimal impact to your organization. In most cases, no action is required. That's your case if your devices are running an in-support version of Windows and are up to date with recent monthly quality updates. For older or out-of-date Windows versions, however, take action as recommended in the table and described below.
+Windows version
+Action required
+Windows 11, version 25H2 and later
+None.
+Windows 11, version 24H2 and Windows Server 2025
+Install the September 2025 Windows security update or later before 
+June 19, 2027
+.
+Other Windows 11 versions in support and Windows Server 2022
+Install the July 2026 Windows security update or later before 
+June 19, 2027
+.
+Windows 10 versions in support
+Install the July 2026 Windows security update or later before 
+June 19, 2027
+.
+Long-Term Servicing Branch (LTSB)/Long-Term Servicing Channel (LTSC) releases of Windows 10 Enterprise 2019 LTSC, Windows Server 2019, and Windows Server 2016
+Install the July 2026 Windows security update or later before 
+May 17, 2027
+.
+Other Windows versions
+Upgrade these devices to a supported version of Windows for 
+client
+ or 
+server
+. Because these devices are out of support, they'll lose access to Windows Update services.
+To find and access release notes for your versions of Windows, browse 
+Windows release health
+.
+What happens after the expiration date
+Devices on supported and updated versions of Windows
+These devices continue receiving updates without interruption. They already have the necessary updated certificates.
+Devices on supported versions of Windows that aren't up to date
+After the May and June 2027 certificate expiration dates, these devices won't be able access Windows Update services. Reference the table above to install the appropriate Windows security update or later depending on your OS version. These updates contain the new certificates. Use 
+Microsoft Update Catalog
+ to directly download and install required updates on these devices. Alternatively, distribute them via your regular management tools.
+Devices on unsupported versions of Windows
+These devices will lose access to Windows Update services and won't receive any updates as a result. We recommend upgrading to a supported version of Windows 
+client
+ or 
+server
+.
+Recommended action plan for IT admins
+If your organization has devices that require action, here's your action plan:
+Identify devices running older or unsupported versions of Windows.
+Keep supported devices current with monthly Windows updates.
+Create an upgrade plan for unsupported devices before May and June 2027.
+Start today for early readiness
+Keep supported Windows devices current for a smooth certificate rotation. Doing this today has the following benefits beyond June 2027:
+Avoid update disruptions.
+Reduce security and compliance risk.
+Minimize last-minute remediation.
+Use the timeline to align upgrade, servicing, and lifecycle planning.
+And if you do need to act on older device populations, there's still time! Review, update, and plan upgrades for unsupported versions before the May 2027 or June 2027 certificate expiration dates.
+Have questions? Leave us a comment below or share your thoughts on our 
+discussion board post
+.
+Securing today. Preparing for what's next.
+Learn more in the 
+Windows Security book
+ and 
+Windows Server Security book
+. To stay up to date on the latest in security features and enhancements, visit the 
+Microsoft Security site
+, follow the 
+Microsoft Security Blog
+, or connect with 
+Microsoft Security
+ on LinkedIn and 
+@MSFTSecurity
+.
+Updated 
+Oct 08, 2026
+Version 2.0
+servicing and updates
+windows 11
+Like
+Like
+Comment
+Comment
+Andrew-Brown
+Microsoft
+Joined 
+August 21, 2018
+Send Message
+View Profile
+Windows IT Pro Blog 
+Follow this blog board to get notified when there's new activity
+
+===== https://www.underup.net/blog/windows-update-certificate-expiry-2027/
+(status 200)
+この
+記事の
+元の
+動画
+動画を
+再生する
+動画の
+章を
+見る
+（⁠押すと⁠、
+その
+場面から
+再生します⁠）
+2:01
+Windows Update⁠の
+「⁠証明書⁠」⁠とは
+何か
+4:11
+対応が
+必要に
+なるのは
+どんな
+パソコンか
+7:20
+ステップ⁠1⁠：⁠Windows⁠の
+種類と
+バージョンを
+確かめる
+8:59
+ステップ⁠2⁠：⁠毎月の
+更新が
+止まっていないか
+確かめる
+10:28
+セキュリティ対策アプリが
+あれば
+大丈夫⁠、⁠は
+誤解です
+12:21
+ステップ⁠3⁠：⁠止まっていたら
+早めに
+直す
+（⁠Windows 11⁠の
+場合⁠）
+16:06
+Windows 10⁠の
+場合と⁠、
+更新が
+うまく
+いかない
+時
+19:09
+気づかないうちに
+更新が
+止まっている
+ことも
+2026⁠年⁠10⁠月⁠8⁠日⁠、
+Microsoft⁠は⁠、
+Windows Update⁠に
+つなぐ
+時に
+使う
+証明書が⁠、
+2027⁠年⁠5⁠月⁠17⁠日と
+6⁠月⁠19⁠日に
+期限切れに
+なると
+発表しました⁠。
+新しい
+証明書が
+入っていない
+パソコンは⁠、
+期限の
+後⁠、
+Windows Update⁠から
+更新を
+受け取れなくなります⁠。
+ただし⁠、
+サポート中の
+Windows⁠を
+毎月の
+更新で
+最新に
+している
+パソコンは⁠、
+多くの
+場合は
+何もしなくて
+大丈夫です⁠。
+新しい
+証明書は⁠、
+ふだんの
+毎月の
+更新で
+届いているからです⁠。
+この
+記事では⁠、
+対応が
+必要な
+パソコンの
+見分け方と⁠、
+バージョン・更新状況の
+確かめ方⁠、
+更新が
+止まっていた
+時に
+やる
+ことを
+順番に
+ご説明します⁠。
+ご家庭向けの
+パソコンの
+お話ですので⁠、
+会社や
+学校の
+パソコンは
+管理者に
+ご確認ください⁠。
+Windows Update⁠の
+「⁠証明書⁠」⁠とは
+何か
+Windows Update⁠は⁠、
+パソコンが
+Microsoft⁠の
+本物の
+更新サーバーに
+つながっているかを⁠、
+証明書と
+いう
+仕組みで
+確かめています⁠。
+証明書は⁠、
+インターネット上の
+身分証のような
+ものです⁠。
+証明書が
+無いと⁠、
+悪意の
+ある
+サーバーに
+つながり⁠、
+パソコンに
+害の
+ある
+ものを
+入れられる
+おそれが
+あります⁠。
+運転免許証などの
+身分証に
+有効期限が
+あるように⁠、
+証明書にも
+期限が
+あります⁠。
+期限が
+来る
+前に
+新しい
+証明書へ
+入れ替えるのは⁠、
+セキュリティの
+世界では
+ごく
+普通の
+ことです⁠。
+Microsoft⁠の
+案内では⁠、
+パソコンに
+新しい
+証明書が
+入っていないと⁠、
+期限の
+後は
+Windows Update⁠に
+つながれなくなります⁠。
+そうなると⁠、
+毎月の
+セキュリティの
+更新も⁠、
+新しい
+バージョンへの
+更新も⁠、
+Windows Update⁠からは
+届きません⁠。
+な
+お⁠、
+以前
+話題に
+なった
+「⁠セキュアブート⁠」⁠の
+証明書とは
+別の
+ものです⁠。
+セキュアブートの
+証明書は⁠、
+パソコンを
+起動する
+時の
+安全確認に
+使います⁠。
+期限も
+必要な
+対応も
+違う
+ため⁠、
+混ぜて
+考えないように
+してください⁠。
+この
+場面を
+動画で
+見る
+（⁠2:01⁠から⁠）
+対応が
+必要に
+なるのは
+どんな
+パソコンか
+Microsoft⁠は⁠、
+Windows⁠の
+バージョンごとに
+必要な
+対応を
+発表しています⁠。
+ここでは⁠、
+Home⁠や
+Pro⁠など
+ご家庭向けの
+Windows⁠に
+関係する
+点だけを
+まとめます⁠。
+Windows 11 バージョン⁠25H2⁠以降
+：⁠対応は
+不要です⁠。
+2026⁠年⁠9⁠月末から
+配信が
+始まった
+26H2⁠も
+含みます⁠。
+Windows 11 バージョン⁠24H2⁠：⁠必要な
+更新が
+入っていれば⁠、
+証明書の
+対策は
+済んでいる
+場合が
+あります⁠。
+ただし⁠、
+Home⁠・⁠Pro⁠の
+24H2⁠は
+2026⁠年⁠10⁠月⁠13⁠日で
+サポートが
+終わっています⁠。
+Windows 11 バージョン⁠23H2⁠・⁠22H2⁠：⁠とうに
+サポートが
+終わっています⁠。
+Windows 10⁠：⁠ESU
+（⁠サポート終了後も
+セキュリティ更新だけを
+受け取れる
+延命措置⁠）⁠に
+登録しているかどうかで
+対応が
+分かれます⁠。
+サポートが
+終わった
+バージョンには⁠、
+毎月の
+セキュリティ更新が
+届きません⁠。
+これは
+証明書とは
+別の
+問題です⁠。
+24H2⁠以前の
+ままの
+方には⁠、
+25H2⁠以降への
+バージョンアップを
+強く
+おすすめします⁠。
+個人向けの
+ESU⁠は
+2027⁠年⁠10⁠月⁠12⁠日まで
+使えます⁠。
+対象は
+Windows 10⁠の
+バージョン⁠22H2⁠で⁠、
+21H2⁠以前は
+対象外です⁠。
+ESU⁠に
+登録していない
+Windows 10⁠には⁠、
+2025⁠年⁠10⁠月より
+後の
+セキュリティ更新が
+届いていません⁠。
+Microsoft⁠が
+求める
+2026⁠年⁠7⁠月以降の
+更新も
+入っていないため⁠、
+2027⁠年⁠6⁠月⁠19⁠日の
+後は⁠、
+途中で
+ESU⁠を
+入れようと
+しても
+Windows Update⁠が
+使えなくなると
+考えられます⁠。
+5⁠月⁠17⁠日の
+期限は⁠、
+法人向けの
+一部の
+Windows⁠と
+サーバーに
+関係する
+ものです⁠。
+ご家庭の
+パソコンなら⁠、
+目安の
+日付は
+6⁠月⁠19⁠日です⁠。
+この
+場面を
+動画で
+見る
+（⁠4:11⁠から⁠）
+ステップ⁠1⁠：⁠Windows⁠の
+種類と
+バージョンを
+確かめる
+まず⁠、
+お使いの
+Windows⁠が
+10⁠か
+11⁠か⁠、
+バージョンが
+いくつかを
+確かめます⁠。
+Windows 11⁠では⁠、
+次の
+手順で
+見られます⁠。
+スタートボタンを
+右クリックし⁠、
+「⁠システム⁠」⁠を
+開きます⁠。
+いちばん下まで
+スクロールします⁠。
+「⁠Windows⁠の
+仕様⁠」⁠の
+欄で⁠、
+Windows 10⁠か
+11⁠かと⁠、
+バージョン
+（⁠例⁠：⁠25H2⁠）⁠を
+確かめます⁠。
+Windows 10⁠でも⁠、
+スタートボタンを
+右クリックして
+「⁠システム⁠」⁠を
+開き⁠、
+下へ
+スクロールすると⁠、
+エディション
+（⁠Home⁠か
+Pro⁠か⁠）⁠と
+バージョンが
+表示されます⁠。
+ESU⁠に
+登録済みかは⁠、
+左側の
+「⁠ホーム⁠」⁠から
+「⁠更新と
+セキュリティ⁠」⁠を
+開くと
+分かります⁠。
+「⁠お使いの
+PC⁠は
+拡張セキュリティ更新プログラムを
+取得する
+ために
+登録されています⁠」⁠と
+出ていれば⁠、
+登録済みです⁠。
+10⁠か
+11⁠かと
+バージョンは⁠、
+この
+後の
+判断に
+使うので
+メモしておいてください⁠。
+この
+場面を
+動画で
+見る
+（⁠7:20⁠から⁠）
+ステップ⁠2⁠：⁠毎月の
+更新が
+止まっていないか
+確かめる
+スタートボタンを
+右クリックし⁠、
+「⁠設定⁠」⁠を
+開きます⁠。
+Windows 11⁠では⁠、
+左下の
+「⁠Windows Update⁠」⁠を
+クリックします⁠。
+Windows 10⁠では⁠、
+「⁠更新と
+セキュリティ⁠」⁠から
+「⁠Windows Update⁠」⁠を
+開きます⁠。
+「⁠更新の
+履歴⁠」⁠を
+クリックし⁠、
+いつ
+何が
+入ったかの
+一覧を
+見ます⁠。
+履歴には
+ドライバーなど
+別の
+種類の
+更新も
+並ぶ
+ため⁠、
+日付だけでは
+判断できません⁠。
+Windows⁠本体の
+セキュリティ更新が⁠、
+ここ⁠1⁠〜⁠2⁠か
+月分まで
+入っていれば⁠、
+毎月の
+更新は
+届いている
+目安になります⁠。
+何か
+月分も
+抜けていたり⁠、
+失敗が
+続いていたりする
+場合は⁠、
+更新が
+うまく
+いっていない
+可能性が
+高いです⁠。
+画面の
+上に
+「⁠最新の
+状態です⁠」⁠と
+出ていても⁠、
+バージョンが
+新しいとは
+限りません⁠。
+毎月の
+更新と⁠、
+バージョンを
+上げる
+ための
+更新は
+別の
+ものです⁠。
+バージョンと
+更新の
+状況を⁠、
+両方
+確かめてください⁠。
+この
+場面を
+動画で
+見る
+（⁠8:59⁠から⁠）
+セキュリティ対策アプリが
+あれば
+大丈夫⁠、⁠は
+誤解です
+「⁠お金を
+払って
+セキュリティ対策アプリを
+入れているから
+大丈夫⁠」⁠と
+思われている方は⁠、
+今も
+少なく
+ありません⁠。
+しかし⁠、
+Windows
+その
+ものに
+見つかった
+弱点を
+ふさぐのは⁠、
+Windows Update⁠の
+役目です⁠。
+例えるなら⁠、
+セキュリティ対策アプリは
+家を
+守る
+番人で⁠、
+Windows Update⁠は
+家の
+扉や
+窓⁠、
+鍵に
+あたります⁠。
+窓が
+割れて
+鍵も
+かかっていない
+家では⁠、
+優秀な
+番人が
+いても
+守り
+切れません⁠。
+役割が
+違うので⁠、
+両方が
+必要です⁠。
+この
+場面を
+動画で
+見る
+（⁠10:28⁠から⁠）
+ステップ⁠3⁠：⁠止まっていたら
+早めに
+直す
+（⁠Windows 11⁠の
+場合⁠）
+更新が
+止まっていた
+方や⁠、
+サポートが
+終わった
+バージョンだった
+方は⁠、
+先延ばしに
+せず
+早めに
+対処しましょう⁠。
+証明書の
+期限への
+備えは⁠、
+2027⁠年⁠5⁠月に
+入る
+前に
+済ませて
+おくと
+安心です⁠。
+作業の
+前に⁠、
+写真や
+書類⁠、
+お仕事の
+データなどは
+必ず
+バックアップを
+取ってください⁠。
+バージョンアップや
+更新の
+適用は⁠、
+パソコンに
+よっては
+長い
+時間が
+かかります⁠。
+途中で
+止まり⁠、
+Windows⁠が
+起動しなくなることもあり得ます⁠。
+Windows 11⁠では⁠、
+スタートボタンを
+右クリックして
+「⁠設定⁠」⁠から
+「⁠Windows Update⁠」⁠を
+開き⁠、
+「⁠更新プログラムの
+チェック⁠」⁠を
+押します⁠。
+25H2⁠や
+26H2⁠など
+新しい
+バージョンへの
+更新が
+出ていれば⁠、
+インストールを
+検討してください⁠。
+26H2⁠は
+2026⁠年⁠9⁠月末から
+順番に
+配信されている
+ため⁠、
+まだ
+表示されない
+パソコンも
+あります⁠。
+25H2⁠に
+なっていれば⁠、
+証明書の
+対策と
+しては
+大丈夫です⁠。
+当店の
+代表の
+意見と
+しては⁠、
+出たばかりの
+大型アップデートは
+何かしらの
+不具合が
+見つかる
+ことが
+多いと
+考えています⁠。
+今⁠25H2⁠の
+方は⁠、
+急いで
+26H2⁠に
+上げず⁠、
+半年ほど
+様子を
+見ても
+よいと
+思います⁠。
+一方⁠、
+24H2⁠以前の
+方は
+セキュリティ更新が
+受けられない
+状態です⁠。
+バックアップを
+取ったうえで⁠、
+早めの
+バージョンアップを
+おすすめします⁠。
+最終的な
+判断は
+ご自身で
+お願いいたします⁠。
+更新が
+何度も
+失敗する
+時は⁠、
+ストレージ
+（⁠データを
+保存する
+部品⁠）⁠の
+空き容量不足が
+よく
+ある
+原因です⁠。
+ストレージ自体の
+不具合も
+考えられます⁠。
+この
+場面を
+動画で
+見る
+（⁠12:21⁠から⁠）
+Windows 10⁠の
+場合と⁠、
+更新が
+うまく
+いかない
+時
+パソコンが
+Windows 11⁠の
+システム要件を
+満たしているなら⁠、
+Windows 11⁠への
+バージョンアップが
+いちばんの
+対策です⁠。
+満たしていない
+場合は⁠、
+ESU⁠に
+登録すれば⁠、
+2027⁠年⁠10⁠月⁠12⁠日まで
+セキュリティの
+更新を
+受け取れます⁠。
+個人向けの
+ESU⁠には⁠、
+条件を
+満たせば
+無料で
+登録できる
+方法も
+あります⁠。
+ESU⁠の
+登録には⁠、
+Windows 10⁠の
+バージョンが
+22H2⁠である
+ことが
+条件です⁠。
+それより
+古い
+場合は⁠、
+先に
+バージョンアップが
+必要です⁠。
+ESU⁠は
+あくまで
+延命措置なので⁠、
+期限までの
+時間で
+買い替えも
+検討しておくのが
+よいでしょう⁠。
+証明書の
+期限が
+切れた
+後でも⁠、
+サポート中の
+Windows⁠なら⁠、
+「⁠Microsoft Update カタログ⁠」⁠と
+いう
+配布サイトから
+更新を
+手作業で
+入れる
+方法が
+あります⁠。
+ただし手間が
+かかる
+ため⁠、
+期限前に
+Windows Update⁠で
+証明書を
+更新しておくのが
+理想です⁠。
+空き容量を
+増やしても
+更新の
+失敗が
+続く
+場合は⁠、
+部品を
+交換して
+容量を
+増やす方法が
+あります⁠。
+当店でも
+部品交換の
+ご依頼を
+承っていますので⁠、
+お気軽に
+お問い合わせ
+ください⁠。
+この
+場面を
+動画で
+見る
+（⁠16:06⁠から⁠）
+気づかないうちに
+更新が
+止まっている
+ことも
+更新は⁠、
+使っている
+ご本人が
+気づかないうちに
+止まっている
+ことがあります⁠。
+当店に
+ご依頼いただいた
+パソコンでも⁠、
+更新が
+止まっていた
+例を
+よく
+見かけます⁠。
+これは
+当店での
+傾向で⁠、
+統計の
+調査結果ではありません⁠。
+また⁠、
+証明書の
+期限は
+まだ
+来ていないため⁠、
+もともと
+更新が
+止まっていた
+例です⁠。
+特に
+気を
+つけたいのは⁠、
+普段
+使わない
+パソコンです⁠。
+押し
+入れに
+しまってある
+古い
+パソコンや⁠、
+お子様が
+たまに
+しか
+使わない
+パソコンには⁠、
+電源を
+入れていない間は
+更新が
+届きません⁠。
+2027⁠年⁠5⁠月より
+前に
+一度
+電源を
+入れ⁠、
+Windows Update⁠を
+最後まで
+済ませて
+おくと⁠、
+証明書も
+更新されて
+安心です⁠。
+この
+場面を
+動画で
+見る
+（⁠19:09⁠から⁠）
+まとめ
+Windows Update⁠の
+証明書は
+2027⁠年⁠5⁠月⁠17⁠日・⁠6⁠月⁠19⁠日に
+期限切れに
+なり⁠、
+ご家庭の
+パソコンの
+目安は
+6⁠月⁠19⁠日です⁠。
+サポート中の
+Windows⁠を
+毎月の
+更新で
+最新に
+していれば⁠、
+多くの
+場合は
+対応不要です⁠。
+Windows 11⁠なら
+25H2⁠以降
+（⁠26H2⁠を
+含む⁠）⁠が
+目安です⁠。
+Windows 11⁠の
+24H2⁠以前と⁠、
+ESU⁠に
+登録していない
+Windows 10⁠は
+注意が
+必要です⁠。
+やる
+ことは⁠、
+バージョンを
+確かめる⁠、
+毎月の
+更新が
+止まっていないか
+確かめる⁠、
+止まっていたら
+2027⁠年⁠5⁠月より
+前に
+直す⁠、
+の
+3⁠つです⁠。
+「⁠最新の
+状態です⁠」⁠と
+出ていても
+バージョンが
+古いことがあります⁠。
+しまってある
+パソコンも
+忘れずに
+更新しましょう⁠。
+パソコンは⁠、
+まだ
+動くから
+使って
+よいとは
+限りません⁠。
+ちゃんと
+動く
+ことと
+安全に
+使える
+ことの
+2⁠つが
+そろっているかを⁠、
+この
+機会に
+確かめてください⁠。
+関係する
+修理メニュー⁠：
+SSD⁠交換サービス
+、
+データ復旧・バックアップ
+次に
+読む
+豆知識ブログの
+一覧に
+戻る

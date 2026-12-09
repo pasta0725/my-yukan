@@ -1,0 +1,395 @@
+===== https://xtech.nikkei.com/atcl/nxt/column/18/03556/111900015/
+(status 200)
+米IBMは量子コンピューターの実用化を見据え、最新の量子プロセッサーやそれらを接続・制御する技術を開発する（出所：IBM）
+[画像のクリックで拡大表示]
+　米IBMは量子コンピューターの実用を見据え、量子ビットの大規模化に道を開く。最新の量子プロセッサーやそれらを接続・制御する技術を開発し、2027年に1000量子ビットを超える実機の構築を目指す。将来の誤り耐性（フォールト・トレランス）実現に向けた開発であり、より大規模で実用的な計算に対応できるようになる。
+この記事は有料会員限定です
+申込は簡単3分！
+お申し込み
+会員の方はこちら
+有料会員（月額プラン）は初月無料！
+詳しくはこちら
+▼日経クロステック有料会員になると…
+オリジナル記事がすべて読める
+専門雑誌7誌の記事も読み放題
+雑誌PDFを月100ページダウンロードできる
+次のページ
+500量子ビットを基本モジュールに
+#IBM
+#量子コンピューター
+#Nighthawk
+
+===== https://arstechnica.com/science/2026/11/ibm-to-offer-access-to-a-dual-processor-quantum-system-in-2027/
+(status 200)
+Text
+        settings
+Story text
+Size
+Small
+Standard
+Large
+Width
+*
+Standard
+Wide
+Links
+Standard
+Orange
+* Subscribers only
+Learn more
+            Minimize to nav
+IBM’s Quantum Developer’s Conference is being held this week, and the company is using the gathering to provide an update to its roadmap: It is aiming to make error-corrected quantum computers before the decade is out.
+The changes greatly expand the scope of its next-generation Nighthawk general-use processors by adding a version with over 500 programmable qubits. At the same time, it’s stepping back a bit on its plan to link multiple Nighthawk processors together, dropping the intended number of linked systems from nine to two.
+The total number of qubits planned for next year will remain the same; how the company is getting there, however, will be different.
+Meanwhile, the company is touting the performance boost achieved via a major change that was made in the generation of Nighthawk processors released in September: hardware-based qubit resets.
+Parallel roadmaps
+IBM’s 
+most recent roadmap
+ to error-corrected quantum computing has two parallel tracks. One is focused on technical development, with the company testing technologies it will need to build error-corrected hardware, but that may not be useful outside of that context. The other is public-facing, focused on delivering high-performance processors for people interested in 
+testing algorithms on quantum systems
+ today.
+The reason for this split is that IBM plans to use an error-correction “code” that requires a specific number of hardware qubits connected in a specific geometry, along with additional hardware qubits needed to perform operations on that code. You could potentially run some algorithms directly on this hardware without error correction, but it wouldn’t necessarily be optimal. So IBM is also offering a more general-purpose processor in parallel, called Nighthawk.
+For past generations of its processors, the company has often developed revisions that improve performance in various ways. So while the roadmap lists only one processor labeled Heron, there were two subsequent revisions to Heron after its release. Throughout 2028, however, the company’s public-facing track will see nothing but revisions to the current generation of processors, called Nighthawk, which started with 120 hardware qubits and the expectation of performing about 5,000 gate operations before errors become too likely to rely on its output.
+The previous roadmap called for each generation to boost that number, with 2027’s version expected to hit 10,000 gate operations while keeping the 120 hardware qubit count. But rather than boosting the number of qubits in the processor, it would raise qubit counts by chaining multiple chips together. That’s something that it will eventually have to do to offer a useful number of error-corrected qubits as well. In fact, the company’s most recent roadmap called for linking three Nighthawk processors together in 2026 to create a 360-qubit machine.
+It doesn’t look like that’s happening this year. Instead, this year’s Nighthawk r2, released in September, is being offered as a single chip. But IBM is saying it provides a big performance boost compared to r1.
+The main reason for the boost is that IBM has dedicated a lot of hardware to resetting qubits to the ground state. This includes physical qubits that aren’t used for computation—the company says there are 458 physical qubits, but only 120 are programmable.
+“This is an extra physical qubit that we include on the chip for each programmable qubit that lets us quickly remove the energy from one of our programmable qubits, returning it to the ground state,” Oliver Dial, a VP of Quantum Systems, said. “That capability lets our users run circuits on this chip faster than was ever before possible.”
+This isn’t necessary for every operation, but it apparently speeds things up considerably—IBM is reporting up to a 19-fold acceleration of some operations.
+(The devices at issue here are physically identical to the programmable qubits but cannot be used as qubits, so the terminology is a bit odd; in some cases, IBM refers to them as “dissipative reset gadgets.”)
+Connections
+The plan for Nighthawk r3 in 2027 is apparently to retain that performance-enhancing technology and combine it with other hardware improvements to further boost the number of operations that can be performed without errors becoming too likely. It will also significantly increase the qubit count, with a target of 520 programmable qubits. Assuming the ratio of programmable qubits to reset devices remains the same as in the r2, that would suggest the company will be making a chip with roughly 2,000 individual qubit-like devices. That’s about double the size of the largest quantum processor the company has offered to date.
+The larger size will keep IBM on its roadmap—sort of. Its existing roadmap promised users access to a single system with 1080 qubits. But it was supposed to get there by linking nine 120-qubit Nighthawk chips. Now, the company plans to offer a 1040-qubit machine (which is close to 1080) but will do so by linking just two chips.
+This would seem to suggest that IBM may be having some difficulty getting chip-to-chip communications sorted out. But if so, its executives gave no indication of that. Dial said that IBM has had success “showing four L-couplers joining two Nighthawk R1 processors in the same refrigerator, reaching state transfer fidelities of up to 99.4 percent, very close to our long-term target of 99.9 percent.”
+Jerry Chow, IBM’s CTO of Quantum-Centric Supercomputing, said that the speed of these connections is comparable to the qubit interconnections on the chip itself.
+Dial acknowledged that the company is still sorting out how many of the couplers would be needed to effectively link chips hosting error-corrected qubits, but that should not impact the current user-facing portion of the roadmap. And the company has already demonstrated a 
+modular dilution refrigerator
+ that will allow it to bring multiple chips and their connectors down to near-absolute-zero temperatures.
+IBM’s long-term plan is to use roughly 300 hardware qubits to host a block of 12 logical, error-corrected qubits. At best, that likely means one or possibly two blocks will be hosted on a single chip. To get to 100+ logical qubits, the point where some interesting and useful algorithms can be run, would require IBM to do two things: boost the size of the chip relative to Nighthawk r2 and connect five or more of these chips together. With the changes to its roadmap, it will need to do both by the end of next year to stay on track.
+                  John Timmer
+Senior Science Editor
+                  John Timmer
+Senior Science Editor
+      John is Ars Technica's science editor. He has a Bachelor of Arts in Biochemistry from Columbia University, and a Ph.D. in Molecular and Cell Biology from the University of California, Berkeley. When physically separated from his keyboard, he tends to seek out a bicycle, or a scenic location for communing with his hiking boots.
+    10 Comments
+
+===== https://www.ibm.com/quantum/blog/qdc-2026
+(status 200)
+Quantum Research
+Blog
+The year of advantage—and what comes next
+IBM Quantum Developer Conference 2026 brings advances in hardware, software, and applications for turning quantum advantage into real-world impact.
+Date
+11 Nov 2026
+Authors
+IBM Quantum
+Topics
+Algorithms
+Community
+Error Correction & Mitigation
+Software
+Systems
+Share this blog
+Was this blog post helpful?
+Yes
+No
+Key takeaways:
+The research community reached quantum advantage in 2026, running computations beyond classical methods with results that can be rigorously verified.
+IBM Quantum Nighthawk r2, its fastest processor yet, supports accurate circuits with more than 7,500 quantum operations on 120 programmable qubits, and delivers up to 100,000 samples per second, a 25x gain over Heron.
+Progress toward 100 million operations and IBM Quantum Starling, the fault-tolerant computer IBM plans to deliver in 2029, is backed by detailed plans guiding parallel co-design of memory, l-couplers, decoders, and cryogenics.
+The directed execution model and new managed workflows on IBM Quantum Functions scale hybrid quantum-classical workloads across billions of samples.
+New tools—Qiskit Fermions, Qiskit Bosons, optimization mappers—and 39 client projects turn verified advantage into practical applications.
+Two years ago, we predicted that the first demonstrations of quantum advantage would arrive by the end of 2026, if the quantum and high-performance computing communities worked together. This year, together, 
+we did it
+. Researchers ran computations beyond purely classical methods, and did so with results that can be rigorously verified. That combination of performance and trust makes this the year of advantage.
+But advantage is a milestone, not a destination. We’ve shown quantum computers can outperform classical methods, and now the race is on to make them useful. We build these tools to solve challenging problems in fields ranging from sustainable energy and materials science to drug discovery and financial optimization—problems that demand far more than a single benchmark-beating result.
+That’s why, at 
+IBM Quantum Developer Conference 2026
+ (QDC 2026), we’re tracking our progress across the four pathways that carry us from advantage to useful applications: (1) advantage with frontier circuits, (2) the path to IBM Quantum Starling, (3) the path to integrations, and (4) the path to practical applications.
+Progress across these pathways gets us to our ultimate goal: a quantum computing platform informed by real workflows. Below, we look at each in turn, starting with the foundation: processors built for speed.
+Advantage with frontier circuits
+The foundation of a useful quantum supercomputing platform is hardware built for speed, making frontier circuits not just possible, but also cost efficient.
+This year, we introduced 
+IBM Quantum Nighthawk r2
+, our most advanced processor yet, built to run accurate circuits with more than 7,500 quantum operations. Its square-lattice connectivity across 120 programmable qubits (458 physical qubits) allows it to run circuits that are far more challenging for classical methods to simulate. And, as our fastest processor yet, its high-speed qubit reset architecture reaches up to 100,000 samples per second—a 25x throughput gain over IBM Quantum Heron.
+We’ve already begun using Nighthawk r2 to replicate this year’s advantage demonstrations, and users are 
+putting it to work as well.
+Run frontier circuits with our hands-on tutorials, which include a 64-qubit ergodicity experiment and a 96-qubit classical shadows analysis. Explore the tutorials: 
+Onset of ergodicity
+ and 
+Classical shadows
+.
+In fact, clients and partners including E.ON, Algorithmiq, and Q-CTRL have now run more than 34 billion circuits on Nighthawk r2 according to our team’s calculations, reporting performance improvements of up to 19x beyond previous IBM Quantum processors.
+The IBM team saw the same pattern in its own research. One simulation experiment studying real magnetic materials run earlier this year with Oak Ridge National Laboratory delivered a 12x speedup, producing outputs consistent with neutron scattering experiments. Meanwhile, an Algorithmiq experiment simulating the quantum dynamics of a heterogeneous material, first demonstrated on IBM Quantum Heron as part of this year's quantum advantage results, now executes 8x faster on 
+Nighthawk r2.
+Read the full 
+Nighthawk r2
+ announcement on the IBM Quantum blog.
+By taking advantage of Nighthawk r2's square-lattice connectivity, the extended Algorithmiq experiment also enables circuits that are significantly more demanding for leading classical tensor-network methods to simulate. At fixed accuracy, those classical methods would require an estimated 240x more memory than for the original heavy-hex implementation, even as the quantum computation itself runs 8x faster.
+The pattern is consistent: gains in processor throughput and connectivity can simultaneously accelerate quantum workloads and extend them deeper into regimes that challenge classical computation.
+The speed and quality of Nighthawk r2 have enabled important progress on the IBM Quantum Roadmap. The processor’s increased throughput brought us to a 100 kHz reset rate. Doing so, without sacrificing quality, enabled us to reliably execute circuits with more than 7,500 quantum operations using 
+probabilistic error amplification
+. With that, two key milestones come off our 
+Development Roadmap.
+See where these milestones sit within the broader 
+IBM Quantum Development Roadmap
+.
+Since deployment, AI-driven tuning of our devices has further enhanced device quality, improving high-error two-qubit gates by up to 7x. These newer advances will extend the reach of demonstrations on Nighthawk r2.
+Nighthawk is also proving to be an exceptional testbed for error correction. By pairing the pulse-level capabilities this research depends on—mid-circuit measurement, fast classical feedback, real-time control—with its speed and square-lattice connectivity, Nighthawk r2 lets researchers exercise those capabilities at the scale real codes demand. Early demonstrations are already running many rounds of syndrome measurement end to end using Qiskit’s loop functionality 
+via IBM Quantum Platform.
+For a deeper look at how you can get started exploring Nighthawk r2’s error correction capabilities on IBM Quantum Platform, read the 
+QDC practitioner blog
+.
+To accelerate that research, we're co-locating Nighthawk r2 with Oak Ridge National Laboratory's Umbra system, a high-performance computing platform powered by AMD Instinct™ MI355X GPUs and 5th Gen AMD EPYC™ CPUs.
+Bringing the two systems together lets researchers co-design quantum error correction algorithms across quantum and classical resources rather than in isolation, working toward capabilities that will ultimately enable valuable applications in fields like chemistry and materials science. We built this new 
+co-design platform for quantum error correction
+ in collaboration with AMD and the U.S. Department of Energy’s Quantum Science Center headquartered at 
+Oak Ridge National Laboratory.
+Read the full ORNL, IBM, and AMD 
+co-design platform announcement
+ on the IBM Quantum blog.
+This work aligns with the broader goals of the U.S. Department of Energy's Genesis Mission, which aims to reach 100 logical qubits running 100,000 hard operations by late 2028.
+Taken together, these advances show that speed is more than a specification. It is an essential capability that makes frontier circuits cost-efficient and turns Nighthawk into a proving ground for the error correction to come.
+The path to Starling
+Reaching quantum circuits at the scale of 100 million operations will require a fault-tolerant quantum computer—one that runs valuable circuits in minutes, not months. The first such computer will be 
+IBM Quantum Starling
+, 
+targeted for 2029.
+Get a more detailed breakdown of this year's progress towards IBM Quantum Starling in our 
+Path to Starling
+ blog post.
+Building a first-of-its-kind system means co-designing its components in parallel, where a lesson learned on one component reshapes the design of another. For Starling, that co-design effort is taking place across six essential areas: device physics, QPUs, modular decoders, inter-module connectivity, modular cryogenics and wiring, and modular control electronics.
+No matter how we go about the journey, however, our destination remains the same: modular logical memories paired with logical processing units, joined by l-couplers and incorporating magic states to realize design that needs roughly 10x fewer physical qubits than other fault-tolerant architectures.
+Let’s start with the memory that will store Starling’s logical qubits. Our 
+IBM Quantum Loon
+ processor, first showcased at QDC 2025, now brings the ingredients of an error-correcting qLDPC processor together on a single chip, with measured performance comparable to Nighthawk r2.
+The hardest-to-yield elements of our modular qLDPC processor are its Josephson junctions.  Design improvements will let us cut the number of Josephson junctions in each module of Starling by more than half compared to our original plans, from about 5,000 to 2,000. The decrease was enabled by an improved qLDPC code that needs only five qubit connections instead of six, as well as new coupler innovations. Fewer components mean a simpler chip that is easier to build and less prone to error, thanks in large part to denser on-chip connections known as 
+c-couplers.
+Explore the device physics behind c-couplers and our fault-tolerant architecture in our 
+video
+ on the IBM Research YouTube channel.
+Just as important is joining these modules together reliably, since Starling will need more than 100 chip-to-chip interconnects, which we call 
+l-couplers
+, working in concert. A recent demonstration showcases our ability to now reliably link two Nighthawk processors using four l-couplers at 99% average state transfer fidelity, with a best result of 99.3%. This is a level of repeatability that makes modular scaling realistic, and it’s an early proof point for 
+the connectivity Starling will depend on.
+Read more
+ about the recent l-coupler demonstration.
+The rest of our error correction stack has kept pace. Decoding algorithms that catch and correct errors now meet the performance Starling needs, and we're developing a dedicated decoder chip to do so in real time. On the control side, our latest cryogenic control ASICs now match the gate performance of room-temperature electronics.
+Underpinning it all is a new design built on 
+modular cryogenics
+ that keeps the whole system cold enough to operate and now forms the backbone of future systems. This year, we connected two cryogenic modules into a single system for the first time, reaching operating temperature in under five days and 
+cooling below 15 millikelvin.
+Discover our 
+modular cryogenic architecture
+, which forms the backbone of future quantum systems.
+Progress on each component shapes the design of the others, which is why building Starling in parallel—not as a sequential checklist—is the right approach for a system this complex.
+The path to integrations
+Scaling advantage to practical applications means moving beyond a landscape of single circuits. The workloads ahead require hundreds of millions if not billions of samples spread across quantum and classical resources.
+Demonstrations like 
+operator Loschmidt echo estimation
+ on Nighthawk r2 illustrate this point. Their sample counts and runtime show that running one circuit at a time is nowhere near enough. The challenge is to give researchers more control over how a workload runs without giving up the speed that makes it viable. In other words, we need to move beyond single circuits.
+Our answer is the 
+directed execution model
+, the foundation of the integrations pathway. Rather than treating a quantum computer as a black box that runs one circuit and returns a result, it gives researchers more control and transparency over the whole computation without sacrificing performance. It achieves this through a seamless, composable set of 
+open-source Qiskit tools.
+Read the recent 
+directed execution blog
+ to get the full picture of how workloads scale and explore related tools for directed execution.
+Two advances build on that model for developers. First, 
+Backend v3
+—coming in 2027—evolves the backend interface to express a full quantum program. It frames classical pre-processing, quantum execution, and classical post-processing as a coherent unit rather than focusing on isolated circuit runs.
+We’re also introducing new 
+profiling tools
+ that let developers estimate a workload’s cost and usage before they run it, inspect its timing, and analyze noise locally. Better visibility means better optimization and lower cost, checking another 
+roadmap milestone off our list.
+Our 
+practitioner blog
+ discusses the new profiling tools in more detail. To see them in action, work through the 
+profiling tools tutorial
+, which estimates usage, inspects circuit timing, and previews error mitigation before committing QPU time.
+Giving developers control also means meeting them in the tools they already use. This year we opened an official, open-source repository of 
+Qiskit agent skills
+—packaged instructions that ground an AI coding assistant in the latest Qiskit best practices.
+The first skills take on exactly the kind of work that slows developers down, covering tasks like code migration and selection of error mitigation techniques for a given circuit. And an open repository means the community can 
+build on these skills and contribute their own.
+Explore and contribute to the open-source Qiskit agent skills repository 
+on GitHub
+.
+All of this comes together in the pathway’s headline release: 
+managed workflows
+, a new capability in the 
+IBM Quantum Functions
+ (formerly Qiskit Functions) 
+technology stack.
+Explore pre-built functions from across the ecosystem in the 
+IBM Quantum Functions catalog
+.
+Instead of stitching together compute environments by hand, teams can now run and reuse their quantum-classical workflows on managed infrastructure. That infrastructure delivers high-memory and GPU-accelerated classical compute, parallelism to run parameter sweeps from a single deployment, persistent storage that outlives any one workflow, and usage-based billing in the platform.
+These capabilities underpin the large-scale hybrid workflows we’re exploring with our partners today, including experiments involving millions of samples and distributed execution across quantum and HPC resources. Together, they turn a bespoke pipeline into a reusable resource, something a team can deploy repeatedly and scale without rebuilding it each time, while laying the groundwork for a more collaborative workflow experience over time. They also bring us to another checkpoint on our 
+Development Roadmap.
+Deploy your first managed workflow with this 
+step-by-step walkthrough
+ on IBM Quantum Platform.
+The impact is already visible at scale. Our quantum-classical workflows for 
+sample-based quantum diagonalization (SQD)
+ have evolved from open-loop execution to closed-loop, parallel, and distributed workflows designed for large-scale hybrid computing environments.
+For example, IBM and RIKEN scientists executed their original SQD workflow roughly 
+5x faster
+ while performing 100x more computations than in 
+the original study
+. Cleveland Clinic and RIKEN also leveraged these integrated platform capabilities to automatically process approximately 608 million samples for 
+modeling biologically relevant structures
+, around 33x faster 
+than without workflow automation.
+Put workflow automation to work with 
+this SQD tutorial
+, which combines quantum and distributed classical computing to find a molecule’s ground-state energy. Alternatively, try our 
+QCSC Prefect tutorial
+, which orchestrates an SQD workflow across quantum and classical HPC resources.
+Composed together, these pieces form a single, high-performance layer for hybrid quantum-classical workflows—the integration story behind running billions of samples at speed.
+The path to practical applications
+This is where advantage meets the real world. The same verifiability that made this year’s quantum advantage demonstrations credible is also what transforms a quantum result into something businesses can act on.
+That transition is already underway across chemistry, materials, energy, and finance. In 2026 alone, we have 39 projects active or completed with industry clients. Many of those projects now operate at scales measured in millions of samples, reflecting a shift from proof-of-concept demonstrations toward workflows designed around 
+real computational demands.
+Discover real-world client explorations and results via our 
+case studies page
+.
+To make that progress systematic rather than anecdotal, we ground it in the application areas where quantum computing can provably help: Hamiltonian simulation, optimization, quantum machine learning, and partial differential equations. Each is motivated by algorithms with provable guarantees, and heuristic quantum methods let us start exploring the white space between today’s hardware and those algorithms now, across all four computational areas.
+Optimization is the clearest test case, with well-defined problems and solutions that are easy to verify. Last year the Quantum Optimization Working Group—one of several 
+community-led research groups
+ we’re proud to take part in—produced the open-source 
+Quantum Optimization Benchmarking Library
+. That work has since matured into a peer-reviewed paper in Nature Computational Science and a 
+public tracker.
+Browse the Quantum Optimization Benchmarking Library and contribute via its 
+public repository
+.
+Increasingly, these benchmarking efforts are being complemented by large-scale industry experiments. For example, E.ON reported a 15x speedup on Nighthawk r2 over the previous-generation Heron processor in experiments applying quantum machine learning to energy grid optimization. In 
+separate work
+, E.ON and Qoro distributed a 1,710-variable optimization problem across multiple quantum processors using spectral partitioning and circuit packing, a workflow that consumed roughly 20 million samples.
+Experiments at this scale highlight just how large practical optimization problems can get, and show why throughput, cost per sample, and workflow orchestration are becoming essential measures of progress.
+Rigorous, community-driven benchmarking like this is what we hope to see take hold across the less-mature computational domains. New working groups for 
+Hamiltonian simulation
+, 
+quantum machine learning
+, 
+partial differential equations
+ and more are 
+doing exactly that.
+Explore the 
+quantum working groups
+ and find out how to get involved.
+To turn targets into results, we’re expanding our application tooling. Our 
+Qiskit optimization mapper
+ is now in use by clients like Allstate, with more optimization tools 
+on the way.
+In the meantime, try the optimization mapper yourself in our 
+Warm-start QAOA tutorial
+, which maps a max-cut problem to a quantum Hamiltonian and solves it with warm-start QAOA.
+On the simulation side, these methods are already tackling industrially relevant chemistry. To simulate protein-ligand complexes of up to 12,635 atoms relevant to drug-protein interaction, for example, Cleveland Clinic, RIKEN, and IBM ran circuits generating 
+1.75 billion samples in 139 hours.
+Read the full protein-ligand study from Cleveland Clinic, RIKEN, and IBM 
+on arXiv
+.
+Sample-based quantum diagonalization keeps evolving to support work at this scale, and a new pair of Qiskit agent skills now guides the hardest design choices involved in simulating fermionic systems. These include a skill for Qiskit Fermions, which helps you choose an encoding and validate it with ffsim, as well as a skill for Qiskit SQD, which chooses the classical eigensolver best suited to your problem. Togethe
+
+===== https://newsroom.ibm.com/2026-11-11-ibm-quantum-nighthawk-demonstrates-new-levels-of-speed-and-quality%2C-with-plans-to-scale-beyond-1%2C000-qubits-in-2027
+(status 200)
+All press releases
+IBM Quantum Nighthawk Demonstrates New Levels of Speed and Quality, with Plans to Scale Beyond 1,000 Qubits in 2027
+New Nighthawk r3 processor will be built to execute 10,000 quantum operations, enabling larger and more complex computations as IBM advances its roadmap toward fault tolerance
+Clients and partners including E.ON, Algorithmiq, and Q-CTRL have run more than 34 billion circuits on Nighthawk r2, reporting speedups of up to 19x beyond previous IBM quantum processors
+Enhanced IBM Quantum Platform unites quantum with classical computing in one environment
+Nov 11, 2026
+YORKTOWN HEIGHTS, NY, November 11, 2026 — 
+IBM (NYSE: 
+IBM
+) today announced IBM Quantum Nighthawk r3, its next-generation processor, will be built to accurately execute 10,000 quantum operations across 520 qubits to tackle larger, more complex problems while maintaining the speed and quality demonstrated by the current generation Nighthawk available today.
+In 2027, IBM plans to link two Nighthawk r3 processors into a single system with more than 1,000 qubits.
+To be at the frontier of quantum computing, industry-relevant applications demand both computational quality and speed. Speed matters because a quantum computer delivers its answer in samples: each run of a quantum circuit returns one result. Applications increasingly require circuits executing thousands of quantum operations on approximately 100 qubits or more, generating millions to billions of samples. Scale and quality enable increasingly complex computations, but speed determines whether these demanding workloads can be completed in practical timeframes and at a reasonable cost.
+“Useful quantum computing hinges on whether results can be delivered with accuracy and speed, both are fundamental,” said 
+Jay Gambetta, Director of IBM Research and IBM Fellow
+. “Nighthawk is already showing us what that looks like today. As we scale this architecture to larger and more powerful quantum computers, the capabilities of quantum computation will reach new levels as we integrate more closely with classical resources and march ahead to fault tolerance.”
+Nighthawk r2: Delivering Speed for Real-World Workloads
+Introduced in September, IBM Quantum Nighthawk r2 delivers up to 100,000 samples per second while supporting accurate computations with more than 7,500 quantum operations on 120 qubits. Its high-speed qubit reset technology 
+dramatically
+ reduces the time between circuit executions, enabling applications to collect the millions or billions of samples needed for complex computations far more efficiently.
+Clients and partners including E.ON, Algorithmiq, and 
+Q-CTRL
+ have executed 34 billion circuits on Nighthawk r2 to date, 
+reporting
+ performance improvements of up to 19x while maintaining the quality needed for scientific computation.
+The results are already demonstrating value across industries. E.ON 
+reported
+ a 15x speedup on Nighthawk r2 in quantum machine learning for energy grid optimization. IBM used Nighthawk r2 for a 
+12x speedup
+ of an experiment ran earlier this year with Oak Ridge National Laboratory, which simulated real magnetic materials and produced results consistent with neutron scattering experiments. Both of these speedups were achieved over previous work on IBM Quantum Heron. 
+Quantum Elements and ParityQC
+ are also among the partners reporting significant performance improvements on their own Nighthawk r2 workloads.
+The 
+quantum advantage
+ experiments IBM and its partners published in July were first run on IBM Quantum Heron, with circuits and results openly available for independent testing through the community-led 
+Quantum Advantage Tracker.
+ An 
+experiment
+ with Algorithmiq to simulate a heterogeneous quantum material has now been extended to Nighthawk r2, leveraging its speed and connectivity to execute circuits 8 times faster than the original experiment on Heron. At the same time, the 
+new circuits
+ are significantly more challenging for classical computers to simulate, requiring an estimated 240 times more memory to achieve comparable accuracy when using leading classical tensor-network methods.
+Nighthawk r3: Scaling to More Than 1,000 Qubits
+Building on the performance demonstrated by Nighthawk r2, Nighthawk r3 will extend the same high-speed architecture to larger quantum computers. The new processor is designed to support 10,000 quantum operations on 520 programmable qubits, with 2,034 total physical qubits. It retains r2's square-lattice connectivity and fast operations while introducing 10 chip-to-chip interconnects, called l-couplers, designed to connect processors into larger systems.
+IBM has already demonstrated two critical technologies that enable this modular approach. This year, IBM 
+connected
+ Nighthawk r1 processors using four l-couplers, achieving 99.3 percent quantum state transfer fidelity and progressing toward its 99.9 percent target. IBM also 
+connected two cryogenic modules
+ into a single system for the first time, reaching operating temperature in under five days and cooling below 15 millikelvin.
+Together, these advances demonstrate critical progress in modularity and provide confidence in IBM's ability to scale Nighthawk to larger quantum computers. In 2027, IBM plans to connect two Nighthawk r3 processors into a single 1,040-qubit system, extending its high-performance architecture to larger and more complex computations.
+Quantum Meets Classical on the IBM Quantum Platform
+Advancing quantum computers requires continued progress in how they work alongside classical compute to handle errors. Industry-relevant workloads will demand layers of quantum error correction and error mitigation techniques alongside noise learning and post-processing. As quantum workloads scale, they will call for more classical resources, and the challenge now is how to best scale this integration.
+To unite these paradigms, IBM Quantum Platform is bringing high-performance (HPC) classical and quantum computing together into a single managed environment. Users can now integrate quantum workflows directly with a range of classical compute – whether from their laptop or a powerful supercomputer – or with the HPC and classical resources that are newly available on the platform.
+Users are seeing promising results from these integrations. For example, using the new environment, IBM and RIKEN* scientists 
+executed
+ their original sample-based quantum diagonalization (SQD) workflow roughly 5 times faster while performing 100 times more computations than in the original 
+study
+. Cleveland Clinic and RIKEN also 
+leveraged
+ the platform to automatically process 608 million samples for modeling biologically relevant structures, 33 times faster than without workflow automation.
+Enhanced capabilities will also fuel breakthroughs in quantum error correction. IBM Quantum Platform offers pulse-level capabilities to give researchers precise control over how they can detect, understand, and better correct errors within quantum and classical architectures. This helps them better time operations, reset qubits faster, and extract more information from quantum measurements – giving researchers the visibility to improve error correction at its most fundamental levels.
+IBM recently 
+launched
+ a new co-design platform for quantum error correction with Oak Ridge National Laboratory and AMD that physically co-locates Nighthawk with ORNL’s Umbra High-Performance Computing (HPC) system, powered by AMD Instinct™ MI355X GPUs and 5th Gen AMD EPYC™ CPUs.
+About IBM
+IBM is a leading global hybrid cloud and AI, and business services provider, helping clients in more than 175 countries capitalize on insights from their data, streamline business processes, reduce costs and gain the competitive edge in their industries. Thousands of governments and corporate entities in critical infrastructure areas such as financial services, telecommunications and healthcare rely on IBM's hybrid cloud platform and Red Hat OpenShift to affect their digital transformations quickly, efficiently and securely. IBM's breakthrough innovations in AI, quantum computing, industry-specific cloud solutions and business services deliver open and flexible options to our clients. All of this is backed by IBM's long-standing commitment to trust, transparency, responsibility, inclusivity and service.
+For more information, visit 
+https://research.ibm.com
+.
+Media contacts:
+Brittany Forgione
+IBM
+Brittany.forgione@ibm.com
+Erin Angelini
+IBM
+edlehr@us.ibm.com
+* This project is supported by NEDO (New Energy and Industrial Technology Development Organization), an organization under the jurisdiction of Japan's Ministry of Economy, Trade and Industry (METI)'s "Research and Development of Quantum-Supercomputers Hybrid Platform for Exploration of Uncharted Computable Capabilities" (Project Leader: Mitsuhisa Sato) as part of the "Project for Research and Development of Enhanced Infrastructures for Post 5G Information and Communications Systems (JPNP20017)."
+Renders of IBM Quantum Nighthawk r3 (L), and IBM Quantum Nighthawk r2 (R), IBM’s most powerful processors designed to support 10,000 quantum operations in 2027. (Credit: IBM)
+Photo of IBM Quantum Nighthawk r2, the processor capable of speedups up to 19x beyond previous IBM quantum processors. (Credit: IBM)
+Photo of IBM Quantum Nighthawk r2, angle in hand, the processor capable of speedups up to 19x beyond previous IBM quantum processors. (Credit: IBM)
+Subscribe to email
+Release Categories
+Research and innovation
+more articles
+Artificial intelligence
+Consulting 
+ | 
+Dec 8, 2026
+From the Lab to the Kitchen Cupboard: How Nestlé and IBM Are Reimagining Work with AI
+Artificial intelligence
+Research and innovation
+Security 
+ | 
+Dec 7, 2026
+Five Forces Business Leaders Will Navigate in 2027
+Research and innovation
+ | 
+Dec 7, 2026
+IBM Accelerates Efforts to Help Businesses and Governments Transition to Post-Quantum Cryptography
+Subscribe to email
+Assets
