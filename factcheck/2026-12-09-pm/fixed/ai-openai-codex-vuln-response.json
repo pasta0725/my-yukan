@@ -1,0 +1,130 @@
+{
+ "id": "ai-openai-codex-vuln-response",
+ "category": "ai",
+ "title": "OpenAI、Codexで.NETの欠陥が及ぶ範囲を調査",
+ "summary": "ExchangeとSharePointに共通する欠陥を、AIで調べて防御策も試しました。",
+ "visual": {
+  "icon": "lock",
+  "kicker": "AIで守る"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "OpenAIは、Windowsでソフトを動かす土台「.NET」の欠陥をAIで調べました。",
+    "メール用と社内サイト用の2製品で、攻撃を受ける条件が違いました。",
+    "企業の担当者は、Windows環境全体で更新が必要な機器を確認します。"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "OpenAIは12月8日、AIのCodexで.NETの欠陥の影響を調べたと発表しました。企業のサーバーやWindows環境に関わる問題です。"
+  },
+  {
+   "type": "h",
+   "text": "見つかった欠陥と調べ方"
+  },
+  {
+   "type": "p",
+   "text": "欠陥の名前は「NemesIIS」です。セキュリティ会社Searchlight Cyberの研究者、Adam Kuesさんが見つけました。発見にはOpenAIのAI「Codex」と「Daybreak」を使いました。"
+  },
+  {
+   "type": "p",
+   "text": "対象はメール用のExchange Serverと社内サイト用のSharePoint Serverです。2製品が共有するソフトで、複数の処理の誤りが重なっていました。OpenAIはCodexで両製品のプログラムを調べました。その結果を、自社で管理する試験環境で改めて確かめました。"
+  },
+  {
+   "type": "h",
+   "text": "製品ごとの危険の違い"
+  },
+  {
+   "type": "p",
+   "text": "OpenAIが試したExchange Serverでは、ログインなしで攻撃者が命令を実行できました。SharePoint Serverでは、サイトの内容を追加・編集できる権限を持つアカウントが必要でした。共通ソフトの使い方が違うため、管理者が優先して守る機器も変わります。"
+  },
+  {
+   "type": "h",
+   "text": "修正までの対応と更新"
+  },
+  {
+   "type": "p",
+   "text": "OpenAIとSearchlight Cyberは、判明した内容をMicrosoftに報告しました。米国のCISA（サイバー対策を担う政府機関）にも知らせました。OpenAIは、欠陥の公表前に研究者や開発元が修正を準備できるよう調整しています。"
+  },
+  {
+   "type": "p",
+   "text": "Microsoftが修正を用意する間、OpenAIはCodexで一時的な防御策を作りました。自社の試験環境でその対策を試しました。組織によっては、すべての機器に更新を入れる前に動作確認の時間が必要です。"
+  },
+  {
+   "type": "p",
+   "text": "Microsoftは修正を公開し、影響はExchangeとSharePoint以外にも及ぶと明らかにしました。.NET Frameworkは、Windowsでソフトを動かす土台です。OpenAIは、影響を受ける版が入った機器を確かめるよう企業に求めています。該当する機器は、Microsoftの案内に沿って早めに更新するよう呼びかけました。"
+  },
+  {
+   "type": "h",
+   "text": "対応を急ぐ理由と前例"
+  },
+  {
+   "type": "p",
+   "text": "OpenAIは、古いソフトの弱点もAIで見つけやすくなるとみています。攻撃する側にもAIが広がると予想しています。その分、守る側に残る時間は短くなるという見立てです。今回、AIで対応にかかる時間がどれだけ変わったかは公表していません。"
+  },
+  {
+   "type": "p",
+   "text": "OpenAIは10月、Califの研究者が同社のAIでPHPの重大な欠陥を見つけた事例を公表しました。PHPは、ウェブサイト作りに広く使われるプログラミング言語です。PHPの管理者が修正を主導し、OpenAIはWizやCloudflareと対応を調整しました。同社は修正の確認に協力し、影響を受けるおそれがある版を探す道具も公開しました。"
+  },
+  {
+   "type": "h",
+   "text": "研究者に広がるAI利用"
+  },
+  {
+   "type": "p",
+   "text": "OpenAIは、信頼できるセキュリティ研究者やセキュリティ企業などにDaybreakの利用を広げました。中身が公開されたソフト（オープンソース）の管理者も対象です。社会に欠かせないサービスを守る組織も含まれます。Dispatch 2170によると、申請者は身元と利用目的の審査を受けます。"
+  },
+  {
+   "type": "p",
+   "text": "料金は発表されていません。日本での提供や日本語対応も明らかにしていません。"
+  },
+  {
+   "type": "p",
+   "text": "「Patch the Planet」では、OpenAIがオープンソースの管理者を支援します。欠陥の調査から、修正を作って試すところまで手伝います。OpenAIは市販ソフトの開発元などとも、欠陥の公表に向けて調整しています。修正を利用者に早く届けるためです。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "2製品",
+     "label": "最初に確認した製品"
+    },
+    {
+     "value": "10月",
+     "label": "PHPの先行事例を公表した月"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "サーバーの担当者は、すぐにMicrosoftの案内で欠陥の番号と対象の版を確かめます。",
+    "Windowsの管理者は、影響を受ける版の.NET Frameworkが入った機器を洗い出します。",
+    "対象機器の管理者は、Microsoftの案内に沿って早めに更新します。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "会社で使うソフトを守るには、欠陥が見つかった後の研究者と開発元の連携も欠かせません。その連携で、修正が職場に届くまでをどれだけ早められるかを見たいです。"
+  }
+ ],
+ "source_name": "OpenAI",
+ "source_url": "https://openai.com/index/vulnerability-response-with-ai",
+ "published": "2026-12-08",
+ "refs": [
+  {
+   "name": "OpenAI",
+   "url": "https://openai.com/index/vulnerability-response-with-ai"
+  },
+  {
+   "name": "Dispatch 2170",
+   "url": "https://dispatch2170.com/networks-infrastructure/openai-codex-nemesiis-exchange-sharepoint-vulnerability/"
+  },
+  {
+   "name": "OpenAI",
+   "url": "https://openai.com/index/vulnerability-response-with-ai/"
+  }
+ ]
+}
