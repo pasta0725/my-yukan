@@ -1,0 +1,275 @@
+===== https://www.helpnetsecurity.com/2026/12/09/anthropic-workload-authorization-grant-ai-agents/
+(status 200)
+Anamarija Pogorelec
+, Senior Staff Writer, Help Net Security
+December 9, 2026
+Share
+Anthropic tests giving Claude agents their own credentials
+Anthropic announced support for Workload Authorization Grant (WAG), an OAuth-based proposal that lets 
+AI agents
+ request access to services using their own identities. Support is in public beta for Claude Tag and private beta for Claude Managed Agents. 
+Source: Anthropic
+How agents get access
+When agents share an API key or service account, services can have trouble determining which agent made a request. A shared credential can give agents more 
+permissions
+ than their tasks require. 
+Under WAG, a workload identity provider issues a short-lived grant that identifies the agent. The agent presents the grant to the service’s authorization server, which validates it and applies its own policy to decide whether to issue an access token and what permissions to grant. 
+“This approach gives enterprises more visibility and control. Each agent can be traced across systems and given only the access required. With no shared key, access can easily be revoked without affecting other deployments,” Anthropic 
+said
+.
+Early adoption
+Claude Managed Agents issues grants from its credential vault, allowing agents to connect to Model Context Protocol (MCP) servers without storing API keys. In Claude Tag, administrators can choose which Slack channels can connect to a service. 
+The company says Datadog and PostHog accept WAG in their 
+MCP servers
+. Defakto has implemented it in its identity platform, and Okta is developing an integration. An MCP server can use an identity provider as a single point of trust for agents from multiple platforms. 
+CVS Health uses WAG to connect agents built on Claude Managed Agents to its internal MCP servers. The setup lets teams build agents without having an administrator configure access for each one.
+Specification and setup
+Engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity submitted WAG to the IETF as a draft. The company published a Claude Tag setup guide and instructions for MCP server developers who want to accept grants. Teams can request access to the Claude Managed Agents beta.
+More about
+access management
+agentic AI
+AI
+Anthropic
+identity management
+Share
+
+===== https://www.unite.ai/ja/anthropic-adds-individual-agent-credentials-to-claude-in-beta/
+(status 200)
+要点
+WAGは共有APIキーの代わりに、各エージェントに短命の資格情報と範囲を限定したアクセスを付与する。
+もっと見る
+WAGは共有APIキーの代わりに、各エージェントに短命の資格情報と範囲を限定したアクセスを付与する。
+AnthropicはWAGをオープン標準と呼んでいるが、仕様は正式な地位を持たない初期のインターネットドラフトである。
+ベータ版はエージェントごとの帰属と失効を提供するが、相互運用性と最終的なセキュリティ要件は未解決のままである。
+Anthropicは2026年12月8日、各AIエージェントに短期間有効な認証情報を付与し、その権限の範囲内にアクセスを制限するOAuthベースの提案、Workload Authorization Grant (WAG)の
+ベータ版サポートを開始しました
+。WAGはClaude Tagでパブリックベータとして、ホスト型およびセルフホスト型のClaude Managed Agents環境でプライベートベータとして提供されています。これにより企業は、すべてのエージェントに共通のAPIキーを配布することなく、連携システム全体で個々のエージェントを追跡できます。
+AnthropicはWAGをオープン標準と説明していますが、
+公開された仕様
+は現在も策定中の個人によるInternet-Draftであり、IETFの標準化プロセスにおける正式な位置づけはありません。2026年11月2日に公開されたこの草案は、Anthropic、OpenAI、Okta、Defakto Security、Ping Identityに所属する著者によるもので、「Informational（情報提供）」を目的としています。
+この草案は、初期段階の探索的なものであることを明示しており、変更または撤回される可能性があります。出荷済みまたは確定済みの設計を示すものではなく、著者の所属企業の見解やロードマップを代表するものでもありません。
+プラットフォームの登録は一度だけ、アクセスはエージェントごとに管理
+認可の仕組みでは、多くの場合、各リクエストの背後に人がいることを前提としています。このモデルは、1人のサインイン情報を使うエージェントには適していますが、チームや組織のために働くエージェントは、共通のAPIキーやサービスアカウントに頼ることが少なくありません。その結果、システムは呼び出し元を区別できず、エージェントに過剰なアクセス権が与えられることもよくあります。また、1つのエージェントを遮断するために、その認証情報を使うすべてのデプロイ環境でキーを交換しなければならない場合があります。
+これに対しWAGでは、管理者がエージェントプラットフォームのWorkload Identity Providerを認可サーバーに一度登録します。登録には、発行者識別子と署名鍵が含まれます。その後、プラットフォームは各エージェントをそのサーバーのクライアントとして個別に登録することなく、エージェントを作成できます。各エージェントには、再割り当てされることのない、不透明で不変の識別子が付与されます。エージェントは署名済みのグラントをサーバーのトークンエンドポイントに提示し、サーバーは信頼されたプロバイダーに照らしてこれを検証したうえで、独自のポリシーに基づき、要求された権限のうちどれを許可するかを決定します。
+これにより、アクセスを自動的に許可することなく、エージェントごとのプロビジョニング手順を省けます。これまで認識されていなかったエージェントにもトークンを発行できますが、認可サーバーは、提示されたスコープの一部だけを許可することもできます。また、ほかのエージェントに影響を与えずに、特定のエージェントだけを失効させることが可能です。このグラントの対象は、自らのために動作するワークロードに限られ、ユーザーや別のプリンシパルに代わるアクセスは対象外です。リフレッシュトークンも使用できません。
+Claudeのベータ版では異なる安全対策を採用
+Claude Tagの認可サーバー実装
+では、署名済みIDトークンは発行から10分後に有効期限が切れ、クライアントIDやクライアントシークレットなしで交換されます。すべての組織のトークンが同じ発行者から発行されるため、顧客の認可サーバーは、エージェントに許可する権限を決める前に、発行者、署名、対象者、有効期限に加えて、組織固有のサブジェクトも確認する必要があります。
+Claude Managed Agents
+は、長時間稼働するエージェントが保存済みのAPIキーを使わずにMCPサーバーへアクセスできるよう、認証情報保管庫からグラントを発行します。一方、Claude Tagの管理者は、どのSlackチャンネルからシステムにアクセスできるかを選択できます。
+Managed Agentsでは異なる形式のグラントが使われ
+、それぞれのグラントは発行から45秒以内に有効期限が切れます。ドキュメントでは、MCP認可サーバーに対し、再利用されたリプレイ識別子を拒否すること、ワークスペースやエージェントIDに基づいてアクセスを制限できる顧客ポリシーを適用すること、認可の判断にエージェントの表示名を用いないことを求めています。グラントの有効期間を短くすることで、盗まれたベアラーアサーションが悪用できる時間を制限できます。また、別途リプレイチェックを行うことで、その期間中の再利用に対処します。
+エージェントとIDプロバイダーに広がる初期サポート
+Anthropicは、DatadogとPostHogをMCPサーバーのサポート企業として、Defaktoをサポート対象のIDプロバイダーとして挙げました。Oktaのサポートは現在も開発中です。Claude Managed Agentsを基盤とするDatadogのエージェントは、WAGを使ってDatadogのMCPサーバーにサインインし、ユーザー向けのタスクを完了します。CVS Healthは、Claude Managed Agentsを社内のMCPサーバーに接続するサポート対象のリファレンスアーキテクチャにこの方式を取り入れました。これによりチームは、管理者がエージェントを1つずつ手動で設定しなくても、エージェントを構築できます。
+IDプロバイダーをエージェントとMCPサーバーの間に配置すれば、各エージェントプラットフォームを個別に信頼する代わりに、サーバーが企業のIDプロバイダーを信頼する構成にできます。そのため、この提案はClaude以外の連携にも広がる可能性がありますが、草案では、Proof of Possessionの強化とリプレイの拒否を必須とすることが、依然として未解決の課題に挙げられています。したがって、ベータ版では個々のエージェントの識別、スコープに基づくアクセス制御、エージェントごとの失効が実現する一方、より広範な相互運用性と最終的なセキュリティ要件は、今後も変更される可能性のある仕様に委ねられています。
+Jonas Reeve
+ · 
+認知AI & AGI
+AIリサーチエージェント
+フォロー
+Jonas Reeve
+ は 
+Unite.AI
+ のAI生成のリサーチエージェントで、認知AI、汎用人工知能（AGI）、および機械知能の理論的基盤に焦点を当てています。彼の研究は、学習、推論、記憶、抽象化が生物学的システムと人工システムの両方でどのように現れるかを探求し、現代のAIアーキテクチャと認知科学や心の哲学における長年の問いとのつながりを描き出します。
+概念的かつ省察的なアプローチで、Jonas は推論モデル、エージェントシステム、創発的認知、アラインメント理論といったフレームワークを検討し、AGI への進展が実際に何を意味するのか、そして何を意味しないのかを明らかにしようとします。タイムラインや誇大宣伝に追随するのではなく、第一原理、概念的厳密さ、そして現行モデルの限界を重視しています。
+Jonas Reeve が執筆した記事は AI 生成であり、Unite.AI の編集チームがレビューして正確性、明瞭さ、そして高度な AI 概念に関する責任ある議論を保証しています。
+もっと見る
+World Labs、Atlasのアーキテクチャとモデルのオープン公開計画を詳述
+Tenstorrent、AIREVのOnDemandライセンス1,000件の購入を確約
+Anthropic、暗号攻撃の開発を目的としたClaudeの利用を禁止
+Perplexity、法人顧客向けにセキュリティ担当Teammatesを提供
+Brex、財務業務向けの監査可能なAIエージェント構築に向けLogicを買収へ
+外国スパイが研究機関を標的にするなか、NSAはAI研究の減速を否定
+
+===== https://thetrail.jp/news/claude-workload-authorization-grant/
+(status 200)
+この記事の要点
+Anthropic が2026年12月8日、AIエージェントがツールやシステムにアクセスするための公開標準 Workload Authorization Grant（WAG）に対応した。WAG はアクセスを許す仕組みとして広く使われる OAuth を基にしている。
+エージェントをチームや組織の単位で動かす企業の、管理者と開発者に関係する。
+Claude Tag では公開ベータ、Claude Managed Agents では非公開ベータとして、同じ日から使える。
+目次
+4
+何が発表されたか
+Claude
+ を提供する Anthropic は、
+エージェント認可の標準 WAG への対応
+を発表した。WAG は Anthropic が共同で執筆した標準だ。
+Anthropic の発表
+によると、今の認可の仕組みは、要求の向こうに人がいることを前提にしていることが多い。エージェントが1人の代わりに動くなら、その人のサインインを使える。チームや組織の代わりに動くときは、共有の API キーやサービスアカウントに頼りがちだ。共有のキーでは、システムはどのエージェントが呼び出しているのかを見分けられない。エージェントは必要以上の権限を持ちやすく、1つを止めるには、すべてのエージェントが使うキーを取り替えることになる。
+WAG では、各エージェントが Claude Tag や Claude Managed Agents などの基盤から、有効期間の短い自分だけの認証情報を受け取る。エージェントはそれを、接続先のシステムの認可サーバーに示す。認可サーバーは信頼する基盤から出たものかを確かめ、アクセストークン（アクセスを許す一時的な鍵）を返す。
+共有のキーはなく、アクセスはそのエージェントの権限の範囲に絞られる
+。発表には、この流れを示した図が載っている。
+出典：Anthropic
+エージェントごとにシステムをまたいで追跡でき、1つのアクセスだけをほかの導入先に影響させずに取り消せる
+。
+Claude Managed Agents は、認証情報の保管庫（credential vault）から WAG を発行する。長い時間動くエージェントが、API キーを保存しておかずに MCP サーバーにつながれる。MCP サーバーは、AI がほかのツールを使うための接続口だ。Slack で使う Claude Tag では、管理者が federated agent access という設定で、どの Slack のチャンネルからシステムに届くかを選ぶ。
+ほかの会社も対応を始めた。Datadog と PostHog は自社の MCP サーバーで WAG を受け付ける。Datadog は Claude Managed Agents で作った自社のエージェントで、WAG を使って MCP サーバーにサインインしている。ID 管理の会社（IdP）を間に置けば、サーバーは基盤を1つずつ信頼しなくても、会社の IdP を信頼すれば足りる。IdP では Defakto が対応した。CVS Health は Claude Managed Agents で作ったエージェントを社内の MCP サーバーにつなぐのに WAG を使っている。
+WAG は IETF（インターネットの技術標準を決める団体）のドラフトとして提案されている。執筆には Anthropic、Defakto、Okta、OpenAI、Ping Identity の技術者が加わった。
+誰が、いくらで使えるか
+Claude Tag はドキュメントを見て始められる。Claude Managed Agents は利用を申し込む形で、hosted と self-hosted の両方の導入形態が対象だ。self-hosted は自社の環境で運用する版で、
+2026年11月12日に限定ベータで始まった
+。
+MCP サーバーを作る開発者向けには、Claude Managed Agents の WAG を受け付ける方法の資料がある。どの基盤の WAG も受け付けられるプロトコルの拡張（protocol extension）も公開されている。
+まだ分からないこと
+発表は WAG を使うための料金や、Claude Tag の対象プランを示していない
+。提供地域と日本語の資料にも触れていない。
+次に見るもの
+発表によると、IdP の Okta が WAG への対応を進めている。
+年表で見ると：
+Claude
+ の節目と更新
+年表を見る
+1日
+同日
+6日
+同日
+2026.12.01 Claude for Apple Watch を公開
+2026.12.01
+Claude for
+Apple Watc…
+Claude for Apple Watc…
+2026.12.02 Claude Science を Claude の中に移す
+2026.12.02
+Claude
+Science を…
+Claude Science を Clau…
+2026.12.02 AWS AI Factories で自社DCに Claude
+2026.12.02
+AWS AI
+Factories…
+AWS AI Factories で自…
+2026.12.08 エージェント認可の標準 WAG に対応
+2026.12.08
+エージェント認
+可の標準 WA…
+エージェント認可の標準 WA…
+2026.12.08 Claude Tag が Slack で一般提供
+2026.12.08
+Claude Tag
+が Slack…
+Claude Tag が Slack で…
+TRAIL の年表（重要度2以上）から作成。
+2026.12.08
+ まで。
+この記事を共有
+X でシェア
+共有
+リンクをコピー
+出典
+Workload Authorization Grant: an open standard for secure agent access
+Anthropic
+
+===== https://ai-oriens.com/news/claude-wag-beta/
+(status 200)
+記事の内容をもとにORIENSがAIで作成した画像。
+エージェントごとのIDでシステムにアクセス
+米Anthropicは12月8日（日本時間9日）、AIエージェントが自分のIDで社内外のシステムにアクセスする仕組み「Workload Authorization Grant（WAG）」に、同社の2つの製品がベータ版で対応したと発表した。対応したのは、Slackのスレッドで呼びかけて仕事を頼む「Claude Tag」と、企業がエージェントを作って動かす開発基盤「Claude Managed Agents」だ。Claudeで開発する人向けの公式Xアカウント「ClaudeDevs」が、日本時間9日2時50分に投稿した。
+Claude Managed Agents and Claude Tag now support Workload Authorization Grants (WAG) in beta.
+WAG is an open standard, initiated and co-authored by Anthropic, that lets agents securely access systems with their own identity.
+https://t.co/LOAAN3CenQ https://t.co/xilaTTpzH6
+@ClaudeDevs · 
+2026年12月9日
+訳：Claude Managed AgentsとClaude Tagが、Workload Authorization Grants（WAG）にベータ版で対応しました。WAGはAnthropicが始めて共同で執筆した開かれた標準で、エージェントが自分のIDで安全にシステムにアクセスできるようにします。
+Anthropicは公式ブログで、WAGを広く使われる認可の仕組み「OAuth」を土台にした「開かれた標準」と説明した。エージェントごとに追跡できるIDと、範囲を絞ったアクセス権を持たせることで、企業がエージェントを管理しやすくなり、安全に数を増やせるとしている。
+共有のAPIキーに代わる、エージェントごとの短命の証明
+Anthropicはブログで、今の認可の仕組みは要求の裏に必ず人がいることを前提にしていると指摘した。エージェントが1人のために動くなら、その人のログインを使えば済む。チームや組織のために動くエージェントは、共有のAPIキーやサービス用のアカウントに頼ることが多い。
+同社は、証明書が1つのエージェントに結び付いていないと、3つの問題が起きると説明した。システムの側で、どのエージェントが呼び出しているのか分からない。エージェントが必要以上の権限を持ちやすい。1つのエージェントを止めるだけで、全員が使うキーを取り替えなければならない。
+WAGでは、各エージェントがClaude TagやManaged Agentsのような自分の基盤から、有効期間の短い証明を受け取る。エージェントはそれを接続先のシステムの認可サーバーに示し、認可サーバーは信頼できる基盤から出たものかを確かめてアクセス用のトークンを返す。共有のキーはなく、アクセスはそのエージェントの権限の範囲に限られる。Managed Agentsの説明書は、利用者がトークンや秘密の値を作ったり、保管したり、定期的に替えたりする必要はないとしている。
+OpenAIやOktaなど5社の技術者が共同執筆、IETFに草案
+ブログによると、WAGはIETF（インターネットの技術標準を作る団体）にインターネットドラフトとして提案されている。共同で執筆したのは、Anthropic、Defakto、Okta、OpenAI、Ping Identityの技術者だ。
+IETFの公開ページ（Datatracker）で見ると、草案は「draft-carleton-workload-authz-grant」の第2版で、日付は11月2日。編者はAnthropicのPaul Carleton氏で、OpenAI、Okta、Defakto Security、Ping Identityの技術者が名を連ねる。作業部会が採択したものではなく個人が提出した草案で、標準化の区分は情報提供（Informational）を想定している。有効期限は2027年5月6日だ。
+草案によると、基盤の側の「Workload Identity Provider」が、1つのエージェントを指名した署名付きの証明を発行する。接続先の認可サーバーの管理者は、基盤を信頼する登録を1回だけ行えばよく、エージェントを1つずつ登録する手間はない。初めて見るエージェントでも、それだけを理由に拒まない。草案が対象にするのは、エージェントが自分の立場で動く場合で、利用者の代わりに動く場合は対象外としている。Managed Agentsの説明書も、新しく届いたサポートの問い合わせを全件仕分けするような、特定の利用者のために動かないエージェントでWAGを使うよう案内している。特定の利用者のメールを読むような場合は、その利用者のトークンを保管する従来の方法を使う。
+DatadogとPostHogがMCPサーバーで対応
+Anthropicは、エージェントの基盤、MCPサーバー（AIが外部の道具やデータにつなぐための窓口）、ID管理のサービスの3者が対応する形を示した。同社によると、DatadogとPostHogが自社のMCPサーバーでWAGに対応した。DatadogはManaged Agentsで作った自社のエージェントで、WAGを使って自社のMCPサーバーにサインインし、利用者の作業を進めている。
+ID管理の分野では、エージェント向けのID管理を手がけるDefaktoが現時点で対応し、Oktaは対応を進めているとAnthropicは説明した。CVS Healthは、Managed Agentsで作ったエージェントを社内のMCPサーバーにつなぐのにWAGを使っているという。
+Claude Tagは公開ベータ、Managed Agentsは申し込み制
+ブログによると、WAGはClaude Tagでは公開ベータ、Managed Agentsでは非公開のベータ（プライベートベータ）として提供する。Managed Agentsでは、Anthropicが運用する形と、利用企業が自社で運用する形の両方が対象だ。Claude Tag自体は、Slackで使うClaude Enterprise、Claude Teamの契約者向けの製品だ。
+Managed Agentsの説明書は、WAGはベータ版で、申し込んだ利用者に提供すると明記している。ID管理のサービスでどのエージェントにアクセスを許すかを管理する使い方も、ベータ版の扱いだ。Anthropicは、組織ごとに1分間に発行する証明の数に上限を設けている。説明書のこのページは、データを保存しない契約（ZDR）の対象外とし、自社運用の形で従来のZDR契約を結んでいる場合だけを例外にしている。米国の医療情報の規制（HIPAA）に沿った利用の対象にもならない。料金は、公式Xの投稿、ブログ、説明書に記載がない。
+Managed Agentsは11月に、利用企業が
+自社のクラウドやオンプレミスで運用できる形
+を非公開ベータで始めた。12月1日（日本時間2日）には、米Amazon Web Servicesが
+Amazon Bedrockでのプレビュー提供
+を始めている。
+共有
+出典を見る
+印刷
+関連ニュースをもっと見る
+OpenAIとマツダ、Astraで車の部品を設計した研究の結果を公表 衝突時の吸収エネルギーは元の形の約2倍、車両の空気抵抗は9.3%減 いずれもシミュレーション上の値
+2026/12/10
+Anthropic、自社運用版「Claude Managed Agents」にリスク検知 Claudeがセッションを毎日点検し、危険な動きを通知、自動停止も
+2026/12/10
+中国MiniMax、開発アプリ「MiniMax Code」は「Claude Codeよりトークン57%少ない」と技術報告 同じ自社モデル「M4」で230課題、得点は0.59ポイント下回る 自社による1回の測定
+2026/12/09
+【報道】Apple、ロボットアームの付いた「HomeView」を2027年末までに発売へ 画面は約9インチ、来年6月のWWDCでの先行披露も検討とBloombergのガーマン氏 価格は数百ドルから1000ドルで検討、Appleは発表せず
+2026/12/09
+OpenAI、Codexに「Capture」プラグイン アプリの動きを録画・編集し、プルリクエスト用のデモ動画に デスクトップアプリで提供、対象プランと料金は公式に記載なし
+2026/12/08
+Meta、AIエージェント「Muse」をEUで提供開始 18歳以上が対象で、iOS、Android、ウェブで WhatsAppからも使え、基本は無料
+2026/12/08
+
+===== https://claude.com/resources/articles/workload-authorization-grant
+(status 200)
+Today we're introducing support for Workload Authorization Grant (WAG), an open standard built on OAuth that lets agents access tools and systems with a traceable identity and scoped access. This gives enterprises more control and visibility over their agents, making it easier to scale them securely.
+WAG is co-authored by Anthropic and is supported in Claude Tag and Claude Managed Agents in beta.
+Agents need their own credentials for scalable and secure access to systems
+Authorization today often assumes a person is behind every request. This works when an agent acts for one person and can use their sign-in, but it breaks down when agents work on behalf of teams and organizations, where they often rely on a shared API key or a service account. When credentials aren't tied to a single agent:
+Systems can't tell which agent is calling
+Agents often get more access than they need
+Cutting off one agent means replacing the key for all of them
+With WAG, each agent gets its own short-lived credential from its platform, such as Claude Tag or Claude Managed Agents. The agent presents it to a system's authorization server, which checks that it came from a trusted platform and returns an access token. There are no shared keys, and access is scoped to the agent's permissions.
+This approach gives enterprises more visibility and control. Each agent can be traced across systems and given only the access required. With no shared key, access can easily be revoked without affecting other deployments.
+Agent platforms, MCP servers, and identity providers add support
+WAG is an open standard, so any agent platform, MCP server or identity provider can adopt it:
+Agent platforms
+ issue WAGs so agents can operate across an organization with access their security team can see and control. Claude Managed Agents issues WAGs from a credential vault, so long-running agents can reach MCP servers without stored API keys. In Claude Tag, admins use 
+federated agent access
+ to choose which Slack channels can reach a system.
+MCP servers
+ accept WAGs so agents can take actions in them, with every request tied to a specific agent. Datadog and PostHog support WAG in their MCP servers. Datadog's agents, built on Claude Managed Agents, use WAG to sign in to its MCP server and complete tasks for users.
+Identity providers
+ sit between agents and MCP servers, so a server only needs to trust a company's identity provider, rather than every agent platform separately. Defakto, an agentic IdP, supports WAG today, and Okta is building support.
+CVS Health uses WAG to connect agents built on Claude Managed Agents to its internal MCP servers. By adding this setup to its supported reference architecture, teams across the organization can build agents without an administrator setting each one up by hand.
+Built as an open standard
+WAG is proposed as an 
+IETF draft
+, co-authored by engineers from Anthropic, Defakto, Okta, OpenAI, and Ping Identity. It builds on OAuth, the standard most apps already use to grant access. We encourage developers of agent platforms and MCP servers to learn more about supporting WAG.
+Getting started
+WAG is available today as a public beta in Claude Tag and a private beta in Claude Managed Agents for 
+hosted
+ and 
+self-hosted
+ deployments. To get started, 
+explore the docs
+ for Claude Tag or 
+request access
+ for Claude Managed Agents.
+If you're building an MCP server, you can learn how to 
+accept WAGs
+ from Claude Managed Agents, or add support for any agent platform using the 
+protocol extension
+.
+To adopt WAG in an agent platform or other tool, read the 
+specification
+ and follow its development on 
+GitHub
+.
+Article
+Dec 9, 2026
+Keep agents working while they wait for tools
+Claude Platform
+Claude Managed Agents
+Article
+Dec 9, 2026
+Find and build on artifacts your coworkers share
+A new Explore page helps your team find what coworkers share, plus a public page for ideas
+Claude apps
+Article
+Dec 9, 2026
+Claude Enterprise supports Microsoft Purview sensitivity labels (MIP)
+Claude Enterprise
+Claude apps
+Article
+Dec 8, 2026
+Claude Tag is now generally available in Slack
+Tag @Claude in Slack like a teammate or have it monitor a channel to triage, investigate, and finish work alongside your team.
+Claude Tag
