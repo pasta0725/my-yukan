@@ -1,0 +1,53 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2163433.html
+TITLE: Webサーバー「Apache 2.4.72」が公開 ～「mod_http2」に致命的なリモートコード実行の問題／14件の脆弱性を修正
+SITE: 窓の杜
+PUBLISHED: 2026-12-10 14:45 (page: 2026-12-10T14:45:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2163/433/apache_httpd.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/433/image1_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4774150363.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+Webサーバー「Apache 2.4.72」が公開 ～「mod_http2」に致命的なリモートコード実行の問題
+14件の脆弱性を修正
+樽井 秀人
+2026年12月10日 14:45
+「Apache HTTP Server 2.4.72」が公開
+The Apache Software Foundation（ASF）は12月9日（協定世界時）、「Apache HTTP Server 2.4.72」を公開した。14件の脆弱性に対処したセキュリティアップデートとなっている。
+脆弱性の深刻度の内訳は、4段階中もっとも高い「Critical」が1件、「Important」が4件、「Moderate」が4件、「Low」が5件。
+CVE-2026-137827
+：mod_http2 RCE via host name lookups（Critical）
+CVE-2026-121991
+：mod_ssl: use after free affecting ssl_callback_SSLVerify with per-directory SSLVerifyClient（Important）
+CVE-2026-130807
+：mod_ssl UAF in connection shutdown with HTTP/2（Important）
+CVE-2026-138782
+：mod_http2 method pseudo-header NULL pointer dereference（Important）
+CVE-2026-141404
+：mod_http2 assertion in stream setup（Important）
+CVE-2026-106165
+：mod_ssl HTTP/2 per-location authentication bypass（Moderate）
+CVE-2026-128881
+：mod_authn_socache race conditions（Moderate）
+CVE-2026-136280
+：event MPM defer_linger_chain UAF（Moderate）
+CVE-2026-137884
+：mod_http2 mmap() use-after-free（Moderate）
+CVE-2026-58577
+：mod_http2 Use-After-Free in nghttp2 user_data（Low）
+CVE-2026-130902
+：htcacheclean escalation of privileges（Low）
+CVE-2026-135118
+：mod_authnz_ldap incorrect authorization with "AuthLDAPCompareDNOnServer ON" and "Require ldap-dn"（Low）
+CVE-2026-138785
+：mod_http2 race condition in allocator（Low）
+CVE-2026-140065
+：mod_ssl per-directory SSLVerifyDepth bypass（Low）
+なかでも注意したいのは、深刻度が「Critical」と評価された「CVE-2026-137827」だ。「mod_http2」の同期処理に不備があり、リモートから子プロセスをクラッシュさせられたり、コードを実行されたりするおそれがある。
+影響を受けるのはv2.4.17からv2.4.71まで。ただし、HTTP/2を有効化しており、かつ「Require host」や「HostnameLookups On」のようにクライアントアドレスの逆引きを行う構成のサーバーに限られる。また、「GitHub」で公開されているHTTP/2モジュール「mod_http2」も、すべてのリリースが影響を受けるとのこと。ASFは、旧版の利用者にv2.4.72への更新を推奨している。
+そのほかにも、本バージョンには「mod_ssl」や「mod_proxy_balancer」、「mod_session」などのモジュールにおける不具合修正が含まれている。「OpenSSL 4.0」環境で「mod_md」をビルドできない問題や、「mod_ssl」で読み取りタイムアウト後にTLS接続が失敗する問題も修正された。
+「Apache HTTP Server」（Apache HTTPD）は、オープンソースの定番Webサーバー。ライセンスは「Apache License 2.0」で、現在「httpd.apache.org」から無償でダウンロードできる。
+Amazonで購入
+「Apache」関連商品
+Amazonで購入

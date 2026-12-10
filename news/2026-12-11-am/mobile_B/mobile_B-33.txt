@@ -1,0 +1,65 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2163430.html
+TITLE: 「Node.js」にセキュリティ更新 ～17件の脆弱性に対処、TLS関連で修正多数／v22.24.0、v24.24.0、v26.15.0へのアップデートを
+SITE: 窓の杜
+PUBLISHED: 2026-12-10 11:05 (page: 2026-12-10T11:05:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2163/430/nodejs.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/430/image1_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4873119235.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+「Node.js」にセキュリティ更新 ～17件の脆弱性に対処、TLS関連で修正多数
+v22.24.0、v24.24.0、v26.15.0へのアップデートを
+樽井 秀人
+2026年12月10日 11:05
+「Node.js」のセキュリティアップデート
+「Node.js」のセキュリティアップデートが12月9日（協定世界時）に実施された。今回リリースされたバージョンは、以下の通り。できるだけ早い更新が望ましい。
+Node.js 22.24.0 (LTS)
+Node.js 24.24.0 (LTS)
+Node.js 26.15.0 (LTS)
+v20系やv25系など、すでにサポートが終了したバージョンを利用している場合は、サポート中のLTS版への移行が推奨される。
+セキュリティ告知に掲載された脆弱性は17件。同告知によると、影響範囲はv26系が17件、v24系が16件、v22系が14件となっている。深刻度の内訳は「High」が4件、「Medium」が12件、「Low」が1件。
+「High」の4件はいずれもv26/v24/v22系に影響する。HTTP/2サーバーがリモートからクラッシュさせられる問題や、TLSで証明書の検証が適切に行われない問題などが修正された。
+CVE-2026-143941
+：HTTP/2: use-after-free of an in-flight file read when a respondWithFD() stream is reset (remote crash)（High）
+CVE-2026-143942
+：TLS clients who renegotiate to switch their client certificate leave authorized: true even if unauthorized（High）
+CVE-2026-143943
+：Incomplete fix for CVE-2026-106072: a bracketed IPv6 literal skips IP SAN matching, so a DNS-name certificate authenticates an IPv6 endpoint（High）
+CVE-2026-143948
+：crypto: PEM public key with Proc-Type/DEK-Info headers makes OpenSSL read a pass phrase from stdin/TTY, blocking the event loop（High）
+CVE-2026-143884
+：Http2Session::HasStreamsAbandonedByNghttp2 Session Hang & Error Bypasses（Medium）
+CVE-2026-143936
+：Http2Session OnStreamAfterWrite, Pull-Mode & ReadStart maxSessionMemory Bypasses（Medium）※v26/v24のみ
+CVE-2026-144275
+：Potential Incomplete Remediation of CVE-2026-123871: Proxy Credential Disclosure in ERR_PROXY_INVALID_CONFIG（Medium）
+CVE-2026-143937
+：Node.js v26.13.1 PSK ticket crosses distinct per-TLSSocket authentication realms after CVE-2026-123872（Medium）
+CVE-2026-143938
+：ca: [] SNI context inherits the default mTLS CA（Medium）
+CVE-2026-143940
+：BindSessionsToServerName and CertCbDone mTLS Resumption & SNI CRL Revocation Bypasses（Medium）
+CVE-2026-143946
+：Node.js Permission Model: fs.readFile/writeFile check a second copy of a Buffer path, so a race reads/writes outside grants（Medium）※v26のみ
+CVE-2026-144276
+：Incomplete fix for CVE-2026-58040: the per-request checkServerIdentity reuse exemption is skipped for http.request() with an https.Agent（Medium）
+CVE-2026-144277
+：TLS session wrap binds claimed servername after CSI failure; secure resume skips hostname verification（Medium）
+CVE-2026-143947
+：Node.js TLS external session cache resumes mTLS identities across SNI trust policies（Medium）
+CVE-2026-143949
+：net.Server blockList silently dropped on Worker transfer leads to inbound authorization bypass（Medium）※v26/v24のみ
+CVE-2026-144283
+：An https or http2 server that refuses a client with socket.destroy() in a 'secureConnection' listener still runs that client's request handler（Medium）
+CVE-2026-123873
+：Permission Model Bypass: v8.setHeapSnapshotNearHeapLimit() Writes Heap Snapshots Outside --allow-fs-write（Low）
+また、依存ライブラリにも以下の更新が含まれる。
+llhttp（9.5.0）：v26/v24/v22
+OpenSSL（3.5.10）：v26/v24/v22
+undici：8.14.1（v26系）、7.30.4（v24系）、6.29.2（v22系）
+zstd（1.6.0）：v26/v24/v22
+Amazonで購入
+「Node.js」関連商品
+Amazonで購入
