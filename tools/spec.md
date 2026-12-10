@@ -29,7 +29,7 @@ Before writing, group your candidates by event and write at most one story for e
   法律・規制・政策は、技術やネットサービスに直接関わる話を選ぶ。
   "Notable" (lowered on 2026-11-08 at the user's request — they want more of these) = at least one of: covered by 2 or more news sites; about a company or service many people in Japan know or use (e.g. NTT docomo, KDDI/au, SoftBank, Rakuten Mobile, LINEヤフー, Google, Apple, Microsoft, Amazon, Sony, Nintendo, NVIDIA, TSMC); affects people in Japan (any leak or outage at a well-known company or service, any carrier price/plan change, a new rule or guideline); a deal of about 10 billion yen or more; quarterly results of a major tech company with a clear headline (record high/low, big rise/fall, new outlook); a CEO/top change or layoffs at a well-known company; a new chip factory, big investment or export rule.
   Skip only: thin press releases, small companies' routine personnel or partnership news, rumors without a reliable source. Aim for 4 stories per worker.
-- One story goes to exactly one category. Pick the category of its main point.
+- 記事は主題に合うカテゴリ1つだけに入れる。`build_edition.py` は担当外の記事を除く。候補が足りないときは、担当内で条件を満たした本数だけ出す。
 - Who writes what (2026-11-11 Issue #8: Claude/Gemini/ChatGPT stories were written by 3-4 workers at once). Several workers read the same sites, so before writing a story check that it belongs to YOUR worker:
   - 新しいAIモデルや、ChatGPT・Claude・Gemini・Copilot・GrokなどのAIサービスの機能が主題なら、ai が担当する。ITmedia が報じていれば ai_A、ITmedia の報道がなく Impress・Publickey・日経クロステックが報じていれば ai_B。報道がまだない日本語の公式発表は ai_C。英語だけの発表は ai_D が担当するが、同じ出来事を上の日本語の媒体が報じていると分かれば、ai_A・ai_B の担当順に従う。
   - A phone/PC update (Pixel Drop, iOS, Windows) is mobile even if it includes AI features, unless the AI feature is the whole point.
@@ -38,20 +38,20 @@ Before writing, group your candidates by event and write at most one story for e
   - Rules or bans about AI made by a non-AI company (an airline, a bank, a school banning AI agents or AI use) are ai, not service or other. If the main source is English, ai_D takes it; otherwise ai_A (2026-11-12, Issue #14: ai_D, service_A and other_A all wrote the same airline story).
   - AIの開発や公開の安全対策を求める発言は、行政機関の発言でも AI が主題。ITmedia が報じた英MI6長官の開発企業への要請は ai_A が担当する。
   - A new phone, tablet or PC model (e.g. a new iPad mini) is mobile_A's if it is on ITmedia Mobile/ケータイ Watch/Apple Newsroom, otherwise mobile_B's. mobile_B never writes a model that mobile_A's sites also cover; hands-on reviews of the same model are part of that one story.
-  - A change to a service or app feature or availability (a support forum closing, a feature ending) is service.
+  - サービスやアプリの機能・提供の変更は service が担当する。サービス運営会社の人員削減や組織再編が主題なら、企業の動きとして other_B が担当する。
   - ソフトやサービスの欠陥の報告や、その修正が主題なら、パソコン向けのソフトでも「その他」の other_A が担当する。
   - フリマアプリのアカウント復旧機能など、取引や決済のルールとは別のアプリ機能の変更は service が担当する。
   - 携帯会社の料金や通信容量など、回線契約の変更や通信障害は「その他」の other_A が担当する。
   - 情報漏えい・不正アクセスと、それに伴う見舞金などの被害者への対応は、サービスやアプリに関するものも other_A が担当する。
-  - ec_A covers EC trade media and public agencies. ec_B covers online shops' and payment services' own announcements. When both workers find the same store or payment service announcement, ec_B takes it.
-  - The same AI feature or API from one company is ONE story even if ITmedia, Impress and the official blog all cover it: ai_A takes it if ITmedia has it, else ai_B, and ai_C only when no news site covers it yet.
+  - EC・決済が主題の記事のうち、業界メディアの記事や公的機関の発表は ec_A、通販・フリマ・決済サービスの公式発表は ec_B が担当する。同じ公式発表を両方の担当が見つけたら ec_B が書く。
+  - 同じ会社の同じAI機能やAPIの発表は、いくつの媒体が報じても1本にまとめる。担当は上のAIの決まりに従う。
   - A story that continues something in used.txt from another angle (a new outlet or detail on the same event) is the same story: skip it unless there is a real new development.
 
 ## Personal-interest topics (the user's request, 2026-11-09 — cover these actively)
 The user is personally interested in: Apple, Google (Gemini, Android, Pixel, Chrome, Gmail), Xiaomi, Anker (Soundcore, eufy, Nebula), Dreame, 任天堂 (Nintendo, Switch), SONY (PlayStation, Xperia, audio, cameras), GeForce NOW, ChatGPT (OpenAI), Claude (Anthropic), Grok (xAI), Muse (Meta's AI app).
 - Besides your assigned sites, do 2–4 WebSearch queries for the topics that fit your category (e.g. "<topic> 新機能", "<topic> 発表", "<topic> 発売", "<topic> アップデート", "<topic> 値下げ"). Period rules stay the same.
 - Search tips (2026-11-10, Issue #3: searches returned mostly 2025 or older articles): use brand + current product/service name (e.g. "Pixel 10 アップデート", "Switch 2 新作"), not the brand alone. Ignore results older than the period rule; if a search gives only old results, look for the topic in your news folder instead of searching again.
-- Before writing, compare each candidate's source_url with used.txt (stories already published); skip it if it is there - build_edition.py drops those anyway (2026-11-11, Issue #5: 3 of 4 EC stories were dropped).
+- 書く前に、候補のURLと見出しを used.txt と照らし合わせる。URLの一致は `build_edition.py` でも除く。見出しの言い方が違うときも、製品名や機能名と何が起きたかを見比べ、同じ出来事は「Avoid repeats」に従って外す。
 - When choosing between stories, prefer these. Never drop a real news item about them for a weaker story. Still: no rumors without a reliable source, no repeats, and the category follows the story's main point.
 - Which worker looks for what: ai → ChatGPT, Claude, Grok, Gemini, Muse, Apple Intelligence/Siri / mobile → iPhone, iPad, Mac, iOS/macOS, Pixel, Android, Xiaomi phones, Xperia / gadget → Anker, Dreame, Xiaomi home products, Sony audio and cameras, Apple Watch, AirPods / service → Google services and apps, new non-AI features of the ChatGPT/Claude/Grok apps / game → Nintendo, PlayStation, GeForce NOW / ec → sales and campaigns of these brands, Apple Pay, Google Pay / future → Xiaomi cars, Sony Honda Mobility, Google Waymo / other → results, leadership, lawsuits, regulation and leaks of these companies.
 - tools/build_edition.py keeps stories about these first and allows up to 2 over the daily limit per category.
