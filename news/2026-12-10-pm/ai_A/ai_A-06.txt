@@ -1,0 +1,166 @@
+URL: https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news072.html
+TITLE: AnthropicやOpenAIらが共同策定 エージェント認可の新標準「WAG」が解決する3つの課題
+SITE: ITmedia AI+
+PUBLISHED: 2026-12-10 08:00 (page: )
+OG_IMAGE: https://image.itmedia.co.jp/ait/articles/2612/09/cover_news072.jpg
+IMAGES:
+- https://image.itmedia.co.jp/ait/articles/2612/09/0072_01.png | 
+- https://image.itmedia.co.jp/ait/articles/2611/02/news018.jpg | 「REST API→MCP化」で何が問題に？ オリックスが探った“認証・認可とトークン消費”への対処法
+- https://image.itmedia.co.jp/ait/articles/2611/17/news003.jpg | なぜ「非人間アイデンティティー」が使われ始め、なぜ危険になった？ AIエージェント時代のID基礎
+- https://image.itmedia.co.jp/ait/articles/2612/04/news044.jpg | AIエージェントが増えるのに「人間向けAPIのまま」では何が問題か 約9000人調査で見えた実態
+- https://image.itmedia.co.jp/ait/articles/2611/13/news036.jpg | AIエージェントを「追えない、止められない」 約半数が経験する“暴走”、浮上する3つの盲点
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook1__1_1787481479.jpg | AIに「絶対するな」は通じない、Anthropicが明かすClaude Code使いこなし術まとめ
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook2__1_1787481479.png | 5大コーディングエージェントを検証 バイブコーディング時代のリスクと対策
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook3__1_1787481479.jpg | “応用情報が消える”って本当？ 「生成AIパスポート」って何？ IT資格の今を読む
+- https://image.itmedia.co.jp/ait/images/htmlgen/parts_top_rightAitEbook4__1_1787481479.jpg | 「光ファイバーはもう古い」「2035年宇宙の旅」 実運用へ向かうデータセンター新技術
+
+TEXT:
+メディア
+連載一覧
+連載まとめ読み＠IT eBook
+記事ランキング
+＠IT Special
+セミナー
+ホワイトペーパー
+クラウド
+AI IoT
+アジャイル/DevOps
+セキュリティ
+キャリア&スキル
+Windows
+初・中級者向けAI
+その他
+Server & Storage
+HTML5 + UX
+Smart & Social
+Coding Edge
+Java Agile
+Database Expert
+Linux ＆ OSS
+Master of IP Network
+Security & Trust
+Test & Tools
+Insider.NET
+ブログ
+情報漏えい“その先の危機”
+AIを作り動かし守り生かす
+クラウドネイティブ
+Microsoft&Windows
+その他の特集
+＠IT
+AI IoT
+Smart & Social
+AnthropicやOpenAIらが共同策定　エージェント認可の新標準「WAG」が解決する3つの課題
+：
+従来の認可はリクエストの背後に「人」がいる
+Anthropicは、AIエージェントをアクセス制御するOAuthベースのオープン標準「WAG」のサポートを発表した。共有APIキーを不要にし、エージェント単位の追跡や権限管理を可能にする。
+»
+2026年12月10日 08時00分 公開
+[
+＠IT
+]
+この記事は会員限定です。
+会員登録（無料）
+すると全てご覧いただけます。
+Anthropicは2026年12月8日（米国時間）、追跡可能なIDと制限された権限によってAIエージェントがシステムにアクセスできるようにするオープン標準「Workload Authorization Grant」（WAG）のサポートを発表した。
+WAGは認可フレームワーク「OAuth」を基盤とする標準で、AnthropicやOpenAI、OktaなどID管理ベンダーらのエンジニアが共同策定した。
+AIエージェントの管理性と可視性を高め、安全に規模を拡大できるという。同日から、「Slack」上でClaudeを使う機能「
+Claude Tag
+」ではパブリックβ版、AIエージェント実行のマネージドサービス「
+Claude Managed Agents
+」ではホステッド／セルフホステッドインフラのプライベートβ版として提供を開始した。
+共有APIキーやサービスアカウントが抱える3つの課題
+従来の認可はリクエストの背後に「人」がいることを前提とする。エージェントが1人のユーザーの代理として動作する場合は問題ないが、チームや組織全体の代理となる場面では、共有のAPIキーや単一のサービスアカウントに依存しやすい。
+認証情報（クレデンシャル）が個々のエージェントにひも付かない場合、次の3つの課題が生じる。
+システムが「どのエージェントの呼び出しか」を判別できない
+エージェントに必要以上のアクセス権限が付与されやすい
+1つのエージェントを遮断するために、全エージェントが使う共有キーの差し替えが必要になる
+WAGの仕組み
+WAGは各エージェントに専用の短命なクレデンシャルを割り当てる。エージェントは「Claude Tag」「Claude Managed Agents」から短命なクレデンシャルを取得し、認可サーバに提示する。認可サーバは信頼された基盤からの発行かどうかを検証し、アクセストークンを返却する。
+WAGによるエージェント認可の仕組み（提供：
+Anthropic
+）
+共有キーを排し、アクセス範囲を各エージェントの権限に限定できる。企業は動作を追跡して最小限の権限を付与できる他、他の環境に影響を与えずに特定のエージェントの権限だけを即座に失効させることも可能だ。
+MCPサーバやIdPが採用、DatadogやCVS Healthも導入
+WAGは標準化団体IETF（Internet Engineering Task Force）に
+IETFドラフト
+として提案されている。
+全てのエージェントプラットフォーム、MCP（Model Context Protocol）サーバ、IdP（IDプロバイダー）が採用可能だという。各役割と対応状況は次の通り。
+エージェントプラットフォーム
+セキュリティチームが制御できる権限付きでWAGを発行する。Claude Managed AgentsはクレデンシャルボールトからWAGを発行し、保存されたAPIキーなしでMCPサーバへ到達させる。Claude Tagでは、管理者がフェデレーションエージェントアクセス（Federated agent access）を使って「Slackの、どのチャンネルからシステムに到達できるか」を選択できる。
+MCPサーバ
+WAGを受け入れ、全リクエストを特定のエージェントにひも付ける。DatadogやPostHogが自社MCPサーバでサポートした。DatadogがClaude Managed Agentsに構築したエージェントは、WAGで同社のMCPサーバにサインインしてタスクを完了させているという。
+IdP
+エージェントとMCPサーバの間に位置し、サーバ側が企業のIdPだけを信頼すれば済むように構成する。Defaktoがサポート済みで、Oktaも対応中だ。
+ヘルスケア企業CVS HealthはClaude Managed Agentsのエージェントを社内MCPサーバに接続するためにWAGの接続設定をサポート対象のレファレンスアーキテクチャに追加した。管理者が個別に設定しなくても、各チームがエージェントを構築できるようになったとしている。
+AnthropicはMCPの
+プロトコル拡張
+やIETFの
+仕様書
+、「
+GitHub
+」のリポジトリを通じて開発者にWAGへの対応を呼び掛けている。
+関連記事
+「REST API→MCP化」で何が問題に？　オリックスが探った“認証・認可とトークン消費”への対処法
+既存のREST APIをMCPサーバ化する際、利用者ごとのアクセス制御や、ツールの呼び出し回数に伴うトークン消費が課題となる。オリックスはAWSのサービスを使った検証で、既存APIを改修せずにこれらの課題に対処する方法を探った。
+なぜ「非人間アイデンティティー」が使われ始め、なぜ危険になった？　AIエージェント時代のID基礎
+AIエージェントが業務システムやデータにアクセスし、自律的に処理を実行する時代、従来のID管理にはどのような課題が生じるのでしょうか。AIエージェントを安全に活用する上で欠かせない「非人間アイデンティティー」の基本と、認証情報やアクセス権限を管理するための考え方を解説します。
+AIエージェントが増えるのに「人間向けAPIのまま」では何が問題か　約9000人調査で見えた実態
+Postmanは年次調査レポート「2026 State of the API Report」を発表した。4社に1社がAIエージェントを本番運用する一方、ID管理や専用セキュリティ対策の遅れが浮き彫りになった。
+AIエージェントを「追えない、止められない」　約半数が経験する“暴走”、浮上する3つの盲点
+APIセキュリティベンダーSalt Securityの調査では、約半数の組織がAIエージェントによる意図しない行動を確認していることが分かった。一方で組織は、AIエージェントの想定外の行動を自動的に止められていない。対策として何が求められるのか。
+関連リンク
+Workload Authorization Grant: an open standard for secure agent access | Claude by Anthropic
+Copyright © ITmedia, Inc. All Rights Reserved.
+Special
+PR
+アイティメディアからのお知らせ
+キャリア採用の応募を受け付けています
+スポンサーからのお知らせ
+PR
+Special
+PR
+＠IT eBook
+AIに「絶対するな」は通じない、Anthropicが明かすClaude Code使いこなし術まとめ
+5大コーディングエージェントを検証　バイブコーディング時代のリスクと対策
+“応用情報が消える”って本当？　「生成AIパスポート」って何？　IT資格の今を読む
+「光ファイバーはもう古い」「2035年宇宙の旅」　実運用へ向かうデータセンター新技術
+»
+一覧ページへ
+注目のテーマ
+システム開発ノウハウ 【発注ナビ】
+PR
+あなたにおすすめの記事
+PR
+@ITについて
+お問い合わせ
+広告について
+採用広告について
+利用規約
+著作権・リンク・免責事項
+サイトマップ
+RSSについて
+＠ITのRSS一覧
+アイティメディアIDについて
+アイティメディアIDとは
+メールマガジン登録
+＠ITのメールマガジンは、 もちろん、すべて無料です。ぜひメールマガジンをご購読ください。
+申し込みページへ
+ITmediaはアイティメディア株式会社の登録商標です。
+メディア一覧
+|
+公式SNS
+|
+広告案内
+|
+お問い合わせ
+|
+プライバシーポリシー
+|
+RSS
+|
+運営会社
+|
+採用情報
+|
+推奨環境
