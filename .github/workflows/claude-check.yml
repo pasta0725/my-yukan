@@ -1,0 +1,43 @@
+name: claude-check
+# 2026-12-11 (the user's request: Claude does what Codex did). Tries the Claude login (secret CLAUDE_CODE_OAUTH_TOKEN, made on
+# the user's PC with `claude setup-token`) with the three models of tools/ai_models.json: each reads a small picture and
+# answers in a fixed JSON shape. The job summary starts with RESULT: OK | RESULT: FAILED (then one line per model).
+# Run it by hand after the secret is saved or renewed (the token lasts about one year).
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/codex-setup
+        with: { claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}", auth: "${{ secrets.CODEX_AUTH }}" }
+      - name: try the three models
+        run: |
+          python3 -c "import PIL" 2>/dev/null || pip install -q pillow
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "tools")
+          import claude_run
+          from PIL import Image, ImageDraw
+          lines, good = [], True
+          if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and claude_run.pick("check")):
+              lines, good = ["- Claude のログイン（CLAUDE_CODE_OAUTH_TOKEN）が無いか、Claude Code を入れられませんでした"], False
+          else:
+              schema = {"type": "object", "properties": {"number": {"type": "string"}}, "required": ["number"]}
+              for i, m in enumerate(sorted({j["model"] for j in json.load(open("tools/ai_models.json"))["jobs"].values()})):
+                  d = f"/tmp/cc{i}"; os.makedirs(d, exist_ok=True)
+                  im = Image.new("RGB", (640, 240), "white"); ImageDraw.Draw(im).text((40, 60), "4 7 1 9", fill="black", font_size=120); im.save(d + "/a.png")
+                  r = claude_run.run(d, "Read the picture ./a.png and answer with the four digits in it, without spaces, in the field number.",
+                                     m, "high", "look", 300, schema, ["a.png"])
+                  ok = r["ok"] and (r["data"] or {}).get("number", "").replace(" ", "") == "4719"
+                  good &= ok
+                  lines.append(f"- {'OK' if ok else 'FAILED'} {m}（実際のモデル {r['model']}・{r['secs']}秒・答え {json.dumps(r['data'], ensure_ascii=False)}）")
+                  if not ok: print(r["log"])
+          rep = "RESULT: " + ("OK" if good else "FAILED") + "\n" + "\n".join(lines) + "\n"
+          print(rep); open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8").write(rep.replace("\n", "  \n"))
+          sys.exit(0 if good else 1)
+          PY

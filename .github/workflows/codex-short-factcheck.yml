@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/codex-setup
-        with: { auth: "${{ secrets.CODEX_AUTH }}" }
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
       - name: collect the video's text and the references
         env: { R: "${{ inputs.refs }}", S: "${{ inputs.script }}", M: "${{ inputs.meta }}", T: "${{ inputs.srt }}", X: "${{ inputs.extra }}", TX: "${{ inputs.text }}" }
         run: |
@@ -54,7 +54,7 @@ jobs:
         if: env.NOREF != '1'
         run: |
           python3 tools/codex_run.py tools/codex/short_factcheck.md /tmp/fj --parallel 1 --timeout 1500 \
-            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}" || true
+            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}" --job short_factcheck || true
       - name: report
         id: rep
         if: always()

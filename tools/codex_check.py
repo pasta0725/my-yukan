@@ -255,7 +255,7 @@ def collect(mode, jobs, out):
     open(f"{out}/report.md", "w", encoding="utf-8").write("\n".join(rep) + "\n")
     if mode == "fact":
         open(f"{out}/changes.md", "w", encoding="utf-8").write(
-            "# 事実の点検で直したところ（Codex）\n\n" + ("\n".join(changes) if changes else "直したところはありません。\n"))
+            "# 事実の点検で直したところ（自動）\n\n" + ("\n".join(changes) if changes else "直したところはありません。\n"))
     print("\n".join(rep))
 
 

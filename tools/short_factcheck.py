@@ -139,7 +139,7 @@ def report(job, name, out):
     if res is None:
         L.append("RESULT: FAILED")
         L.append("")
-        L.append("Codex から正しい答え（result.json）が返りませんでした。従来どおり、作った本人ではない Claude Sonnet のサブエージェントで事実確認をしてください。")
+        L.append("AI（Claude も予備の Codex も）から正しい答え（result.json）が返りませんでした。従来どおり、作った本人ではない Claude Sonnet のサブエージェントで事実確認をしてください。")
     else:
         items = [x for x in res.get("items", []) if isinstance(x, dict)]
         ok = res["result"] == "OK" and not items

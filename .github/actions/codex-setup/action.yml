@@ -1,7 +1,8 @@
 name: codex-setup
-description: Installs the Codex CLI and signs in with the ChatGPT plan (CODEX_AUTH), the same way as codex-research.yml (2026-11-14).
+description: Installs Claude Code (CLAUDE_CODE_OAUTH_TOKEN, 2026-12-11, runs the jobs first) and the Codex CLI (CODEX_AUTH, the ChatGPT plan, spare and pictures). At least one login is needed.
 inputs:
-  auth: {description: "secrets.CODEX_AUTH", required: true}
+  auth: {description: "secrets.CODEX_AUTH", required: false, default: ""}
+  claude: {description: "secrets.CLAUDE_CODE_OAUTH_TOKEN (empty = Codex does everything, as before 2026-12-11)", required: false, default: ""}
 runs:
   using: composite
   steps:
@@ -9,11 +10,22 @@ runs:
       with: { node-version: "22" }
     - shell: bash
       run: (npm i -g @openai/codex --include=optional >/dev/null 2>&1 && codex --version) || (npm i -g @openai/codex@0.167.2 --include=optional >/dev/null 2>&1 && codex --version)  # 2026-11-13: the newest version lacked its linux part (Issue #19); fall back to the last version that worked
+    - name: claude
+      shell: bash
+      env: { CLAUDE_TOKEN: "${{ inputs.claude }}" }
+      run: |
+        if [ -z "$CLAUDE_TOKEN" ]; then echo "no CLAUDE_CODE_OAUTH_TOKEN: Codex does the work" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+        if npm i -g @anthropic-ai/claude-code >/dev/null 2>&1 && claude --version; then
+          echo "CLAUDE_CODE_OAUTH_TOKEN=$CLAUDE_TOKEN" >> "$GITHUB_ENV"
+          echo "### Claude Code $(claude --version 2>/dev/null)" >> "$GITHUB_STEP_SUMMARY"
+        else echo "::warning::Claude Code could not be installed: Codex does the work"; fi
     - name: auth
       shell: bash
-      env: { CODEX_AUTH: "${{ inputs.auth }}" }
+      env: { CODEX_AUTH: "${{ inputs.auth }}", CLAUDE_TOKEN: "${{ inputs.claude }}" }
       run: |
-        test -n "$CODEX_AUTH" || { echo "CODEX_AUTH is empty"; exit 1; }
+        if [ -z "$CODEX_AUTH" ]; then
+          [ -n "$CLAUDE_TOKEN" ] && { echo "::warning::CODEX_AUTH is empty: no spare for Claude"; exit 0; }
+          echo "CODEX_AUTH and CLAUDE_CODE_OAUTH_TOKEN are both empty"; exit 1; fi
         export CODEX_HOME="$RUNNER_TEMP/codexhome"; mkdir -p "$CODEX_HOME"
         printf '%s' "$CODEX_AUTH" > "$CODEX_HOME/auth.json"; chmod 600 "$CODEX_HOME/auth.json"
         printf 'cli_auth_credentials_store = "file"\n' > "$CODEX_HOME/config.toml"
@@ -24,6 +36,7 @@ runs:
     - name: list models
       shell: bash
       run: |
+        [ -n "$CODEX_HOME" ] || exit 0
         { echo "### Codex $(codex --version 2>/dev/null)"; echo "models offered to this account:"; echo '```'
           codex debug models 2>/dev/null | python3 -c "import json,sys;[print(m['slug'],'-',m.get('visibility'),'-',','.join(e['effort'] for e in m.get('supported_reasoning_levels',[]))) for m in json.load(sys.stdin)['models']]" || echo "(could not list)"
           echo '```'; } | tee -a "$GITHUB_STEP_SUMMARY"

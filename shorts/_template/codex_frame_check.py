@@ -218,7 +218,7 @@ def secs(s):
 
 def report(wd, name, out):
     run = os.environ.get("GITHUB_RUN_ID", "local")
-    head = f"# 画面の確認（Codex）{name}\n\nrun {run}・{os.environ.get('MODEL', '')}\n\n"
+    head = f"# 画面の確認 {name}\n\nrun {run}・{os.environ.get('MODEL', '')}\n\n"
     try:
         d = json.load(open(os.path.join(wd, "last.json"), encoding="utf-8")); assert d["result"] in ("OK", "LOOK")
     except Exception as e:

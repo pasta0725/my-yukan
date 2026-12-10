@@ -46,12 +46,12 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: fact-jobs, path: /tmp/jobs }
       - uses: ./.github/actions/codex-setup
-        with: { auth: "${{ secrets.CODEX_AUTH }}" }
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
       - name: check with codex
         run: |
           mkdir -p "/tmp/jobs/${{ matrix.k }}"
           python3 tools/codex_run.py tools/codex/factcheck.md "/tmp/jobs/${{ matrix.k }}" --files tools/style.md \
-            --parallel 2 --timeout 900 --model "${{ inputs.model }}" --effort "${{ inputs.effort }}"
+            --parallel 2 --timeout 900 --model "${{ inputs.model }}" --effort "${{ inputs.effort }}" --job factcheck
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: "fact${{ matrix.k }}", path: "/tmp/jobs/${{ matrix.k }}" }

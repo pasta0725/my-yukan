@@ -46,7 +46,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: fix-input, path: /tmp/in }
       - uses: ./.github/actions/codex-setup
-        with: { auth: "${{ secrets.CODEX_AUTH }}" }
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
       - name: fix with codex
         run: |
           mkdir -p /tmp/fx /tmp/out
@@ -54,7 +54,7 @@ jobs:
           mkdir -p /tmp/fx/repo/_fix && cp -r /tmp/in/issues /tmp/in/todo.json /tmp/fx/repo/_fix/
           git -C /tmp/fx/repo rev-parse HEAD > /tmp/out/base.txt
           python3 tools/codex_run.py tools/codex/fix_issues.md /tmp/fx --parallel 1 --timeout 2400 \
-            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}"
+            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}" --job fix_issues --tools shell
           cp /tmp/fx/repo/codex.log /tmp/fx/repo/last.txt /tmp/out/ 2>/dev/null || true
           cp /tmp/fx/repo/_fix/result.json /tmp/out/result.json 2>/dev/null || true
       - name: safety limits and checks
@@ -89,7 +89,7 @@ jobs:
             BASE=$(cat /tmp/out/base.txt); git fetch -q --depth=1 origin "$BASE"; git checkout -q "$BASE"
             git apply --index /tmp/out/patch.diff   # made against the same commit, so it always applies; rebased below
             NUMS=$(python3 -c "import json;print(' '.join('#%d'%d['number'] for d in json.load(open('$D'))['decisions'] if d['decision'] in ('fixed','partial')))")
-            python3 -c "import json;print('AI報告の自動修正（Codex）：$NUMS');print();[print('#%d %s'%(d['number'],d['summary'])) for d in json.load(open('$D'))['decisions'] if d['decision'] in ('fixed','partial')]" > /tmp/msg.txt
+            python3 -c "import json;print('AI報告の自動修正：$NUMS');print();[print('#%d %s'%(d['number'],d['summary'])) for d in json.load(open('$D'))['decisions'] if d['decision'] in ('fixed','partial')]" > /tmp/msg.txt
             git commit -q -F /tmp/msg.txt
             ok=""
             for i in 1 2 3 4 5; do git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main && { ok=1; break; }; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
@@ -102,7 +102,7 @@ jobs:
           import json, os, subprocess, sys
           d, commit = json.load(open(sys.argv[1])), sys.argv[2]
           repo = os.environ["REPO"]
-          foot = "\n\n---\n_自動の保守（Codex・GitHub Actions）" + (f"　修正 {commit}" if commit != "-" else "") + f"　{os.environ['RUN']}_"
+          foot = "\n\n---\n_自動の保守（GitHub Actions）" + (f"　修正 {commit}" if commit != "-" else "") + f"　{os.environ['RUN']}_"
           for x in d["decisions"]:
               if x["decision"] not in ("fixed", "partial", "hold") or not x["comment"]: continue
               open("/tmp/c.txt", "w", encoding="utf-8").write(x["comment"] + foot)
