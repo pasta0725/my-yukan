@@ -40,13 +40,13 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: official-images, path: /tmp/oi }
       - uses: ./.github/actions/codex-setup
-        with: { auth: "${{ secrets.CODEX_AUTH }}" }
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
       - name: choose with codex
         run: |
           test -f /tmp/oi/candidates.json || { echo "no candidates"; exit 0; }
           python3 tools/codex_pick.py prep /tmp/oi /tmp/pj
           python3 tools/codex_run.py tools/codex/pick.md /tmp/pj --image story.jpg --parallel 4 --timeout 420 \
-            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}"
+            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}" --job pick
           python3 tools/codex_pick.py collect /tmp/oi /tmp/pj /tmp/picks
           for d in /tmp/pj/*/; do cp "$d/story.jpg" "/tmp/picks/story_$(basename "$d").jpg" 2>/dev/null || true; done
           cat /tmp/picks/report.md >> "$GITHUB_STEP_SUMMARY"

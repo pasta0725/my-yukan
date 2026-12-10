@@ -1,4 +1,6 @@
 name: codex-research
+# 2026-12-11 (user: Claude does what Codex did): Claude Code searches first (tools/ai_models.json, job research; the question
+# is tools/codex/research.md); Codex is the spare.
 # 2026-11-10: lets Codex (ChatGPT plan, CODEX_AUTH secret) do the web searching for the 号づくり workers, so Claude's
 # per-session search limit is not reached. For each story it finds other outlets' articles on the same event and the
 # official page/images, then fetches their text. Output: branch "research", research/<edition>/<story id>.{json,txt}.
@@ -34,33 +36,22 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
         with: { name: shards, path: /tmp/sh }
-      - uses: actions/setup-node@v4
-        with: { node-version: "22" }
-      - run: (npm i -g @openai/codex --include=optional >/dev/null 2>&1 && codex --version) || (npm i -g @openai/codex@0.167.2 --include=optional >/dev/null 2>&1 && codex --version) && pip install -q requests beautifulsoup4  # 2026-11-13: the newest version lacked its linux part (Issue #19); fall back to the last version that worked
-      - name: auth
-        env: { CODEX_AUTH: "${{ secrets.CODEX_AUTH }}" }
-        run: |
-          test -n "$CODEX_AUTH" || { echo "CODEX_AUTH is empty"; exit 1; }
-          export CODEX_HOME="$RUNNER_TEMP/codexhome"; mkdir -p "$CODEX_HOME"
-          printf '%s' "$CODEX_AUTH" > "$CODEX_HOME/auth.json"; chmod 600 "$CODEX_HOME/auth.json"
-          printf 'cli_auth_credentials_store = "file"\n' > "$CODEX_HOME/config.toml"
-          echo "CODEX_HOME=$CODEX_HOME" >> "$GITHUB_ENV"
-      - name: search with codex
+      - uses: ./.github/actions/codex-setup
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+      - run: pip install -q requests beautifulsoup4
+      - name: search (Claude, spare Codex)
         run: |
           [ "$(python3 -c "import json;print(len(json.load(open('/tmp/sh/shard_${{ matrix.k }}.json'))))")" = 0 ] && { mkdir -p /tmp/out; exit 0; }
           mkdir -p /tmp/w && cp /tmp/sh/shard_${{ matrix.k }}.json /tmp/w/stories.json && cd /tmp/w
           start=$(date +%s)
-          timeout 2400 codex --search exec --skip-git-repo-check -s workspace-write -m "${{ inputs.model }}" -c 'model_reasoning_effort="${{ inputs.effort }}"' "You are a news research assistant.
-          Read ./stories.json. Each item is a tech news story (Japanese title and summary, the article it came from in source_url,
-          and URLs we already have in have). For EVERY story, use web search to find:
-          1) up to 4 MORE articles from OTHER outlets (not in have, not the same site as source_url) that report this same event,
-             published within a few days of it. Prefer major outlets and the company's own blog/press release. Japanese or English.
-          2) the official page for it (company press release, blog post, product page, paper, or government notice) and, if that
-             page has them, up to 3 direct URLs of official images (og:image or figures shown on that page; real image files).
-          Only include URLs you actually saw in search results or opened. Never guess or build URLs.
-          Write ./found.json as one JSON object: {\"<story id>\": {\"refs\": [{\"url\": \"...\", \"site\": \"outlet name\", \"title\": \"...\"}],
-          \"official\": {\"url\": \"...\", \"images\": [\"...\"]}}} with every story id as a key (empty lists if nothing found).
-          Work through the stories one by one and rewrite found.json after each story so partial work is kept." 2>&1 | tail -15 || true
+          P="$GITHUB_WORKSPACE/tools/codex/research.md"
+          ok() { python3 -c "import json;assert json.load(open('found.json'))" 2>/dev/null; }
+          # 2026-12-11: Claude searches first (model of tools/ai_models.json, job research); Codex is the spare
+          python3 "$GITHUB_WORKSPACE/tools/claude_run.py" --job research --dir . --prompt-file "$P" --tools web --timeout 2400 --log claude.log || true
+          tail -5 claude.log 2>/dev/null || true
+          if ! ok && [ $(( $(date +%s) - start )) -lt 600 ] && command -v codex >/dev/null && [ -f "$CODEX_HOME/auth.json" ]; then  # the spare only when Claude failed early (job limit 50 min)
+            timeout 2400 codex --search exec --skip-git-repo-check -s workspace-write -m "${{ inputs.model }}" -c 'model_reasoning_effort="${{ inputs.effort }}"' "$(cat "$P")" 2>&1 | tail -15 || true
+          fi
           echo "seconds $(( $(date +%s) - start ))"
           test -f found.json || echo '{}' > found.json
           python3 -c "import json;json.load(open('found.json'))" || echo '{}' > found.json

@@ -31,7 +31,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: ./.github/actions/codex-setup
-        with: { auth: "${{ secrets.CODEX_AUTH }}" }
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
       - name: prepare the worker folder
         env: { ED: "${{ inputs.edition }}", W: "${{ matrix.worker }}" }
         run: |
@@ -57,7 +57,7 @@ jobs:
         env: { W: "${{ matrix.worker }}" }
         run: |
           python3 tools/codex_run.py "/tmp/task_$W.md" /tmp/jobs --parallel 1 --timeout 2100 \
-            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}"
+            --model "${{ inputs.model }}" --effort "${{ inputs.effort }}" --job write
       - name: check
         if: always()
         env: { ED: "${{ inputs.edition }}", W: "${{ matrix.worker }}" }
@@ -65,7 +65,7 @@ jobs:
           J="/tmp/jobs/$W"; mkdir -p /tmp/out
           { echo "# $W（Codex、$ED）"; echo; echo '```'
             python3 tools/codex_check.py writer "$J/$W.json" "$J/news/$ED/$W" "$J/used.txt" "$ED" "/tmp/out/$W.json" || true
-            echo '```'; echo; echo "Codexの返事: $(cat "$J/last.txt" 2>/dev/null)"; } > "/tmp/out/${W}_report.md"
+            echo '```'; echo; echo "AIの返事: $(cat "$J/last.txt" 2>/dev/null)"; } > "/tmp/out/${W}_report.md"
           cat "/tmp/out/${W}_report.md" >> "$GITHUB_STEP_SUMMARY"
           cp "$J/codex.log" "/tmp/out/${W}_codex.log" 2>/dev/null || true
       - uses: actions/upload-artifact@v4

@@ -22,8 +22,8 @@ on:
       longcat_wait: {description: "minutes to retry Colab before Modal", default: "20"}
       longcat_fallback: {description: "Modal when Colab gives no clip (yes/no)", default: "yes"}
       facts: {description: "run the fact check (yes/no)", default: "yes"}
-      fact_model: {description: "Codex model for the fact check", default: "gpt-6.2-sol"}
-      frame_model: {description: "Codex model for the screen check", default: "gpt-6.2-sol"}
+      fact_model: {description: "Codex model for the fact check (spare; Claude checks first, tools/ai_models.json)", default: "gpt-6.2-sol"}
+      frame_model: {description: "Codex model for the screen check (spare; Claude checks first, tools/ai_models.json)", default: "gpt-6.2-sol"}
       effort: {description: "Codex reasoning effort", default: "high"}
 permissions:
   contents: write
@@ -257,7 +257,7 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { name: video, path: /tmp/v }
       - uses: ./.github/actions/codex-setup
-        with: { auth: "${{ secrets.CODEX_AUTH }}" }
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
       - name: pictures
         run: |
           bash tools/ci_install.sh
@@ -265,18 +265,23 @@ jobs:
           git fetch -q origin "+work:refs/remotes/origin/work" || true
           T=""; git show "origin/work:channel/thumbs/$NM.jpg" > /tmp/thumb.jpg 2>/dev/null && [ -s /tmp/thumb.jpg ] && T=/tmp/thumb.jpg
           python3 shorts/_template/codex_frame_check.py prep /tmp/v/short.mp4 /tmp/fc --script "shorts/$NM/work/spec_ci.json" --plan "shorts/$NM/plan.js" ${T:+--thumb "$T"}
-      - name: Codex looks at the pictures (same as codex-frame-check.yml)
+      - name: Claude (spare Codex) looks at the pictures (same as codex-frame-check.yml)
         env: { M: "${{ inputs.frame_model }}", E: "${{ inputs.effort }}" }
         run: |
           cd /tmp/fc
+          run_claude() {  # 2026-12-11: Claude looks first (model of tools/ai_models.json, job frames); Codex below is the spare
+            rm -f last.json log.txt
+            python3 "$GITHUB_WORKSPACE/tools/claude_run.py" --job frames --dir . --prompt-file prompt.txt --tools look \
+              --schema schema.json --images 'sheets/*.png' --out last.json --log log.txt --timeout 1200 || return 1
+            python3 -c "import json;assert json.load(open('last.json'))['result'] in ('OK','LOOK')" 2>/dev/null; }
           run() {
             rm -f last.json log.txt
             timeout 1500 codex exec --skip-git-repo-check -s read-only ${1:+-m "$1"} -c model_reasoning_effort="\"$E\"" \
               --output-schema schema.json -o last.json "$(cat prompt.txt)" -i sheets/*.png > log.txt 2>&1
             echo "codex exit $?"; tail -3 log.txt
             python3 -c "import json;assert json.load(open('last.json'))['result'] in ('OK','LOOK')" 2>/dev/null; }
-          run "$M" || run "" || true
-          used=$(grep -m1 -E '^model:' log.txt | sed 's/model: *//'); echo "MODEL=${used:-?} (effort $E, asked $M)" >> "$GITHUB_ENV"
+          run_claude || { command -v codex >/dev/null && [ -f "$CODEX_HOME/auth.json" ] && { run "$M" || run ""; }; } || true
+          used=$(grep -m1 -E '^model:' log.txt | sed 's/model: *//'); echo "MODEL=${used:-?} (effort $E)" >> "$GITHUB_ENV"
       - name: report
         if: always()
         run: |
