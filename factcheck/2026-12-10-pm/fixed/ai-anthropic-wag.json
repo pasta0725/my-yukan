@@ -1,0 +1,189 @@
+{
+ "id": "ai-anthropic-wag",
+ "category": "ai",
+ "title": "AnthropicがAIの権限を管理するWAGに対応",
+ "summary": "会社で働くAIに必要な権限だけを渡し、どのAIが何をしたか追えます。",
+ "image": {
+  "src": "https://image.itmedia.co.jp/ait/articles/2612/09/cover_news072.jpg",
+  "kind": "ogp",
+  "credit": "ITmedia @IT",
+  "page": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news072.html"
+ },
+ "visual": {
+  "icon": "lock",
+  "kicker": "AI認可標準"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "Anthropicが、会社で動くAIごとに権限を管理する仕組み「WAG」に対応しました",
+    "AIの身元を示す情報は、Slackで使う版で10分、開発基盤では45秒以内に期限が切れます",
+    "Slackで使う版は公開の試用版で、開発基盤で試すには申し込みが必要です"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "Anthropicは12月8日（米国時間、日本時間9日）、AIの権限を管理する「WAG」への対応を発表しました。同日、2つのサービスで試用版を出しました。"
+  },
+  {
+   "type": "img",
+   "src": "https://image.itmedia.co.jp/ait/articles/2612/09/0072_01.png",
+   "kind": "ogp",
+   "credit": "Anthropic（ITmedia @IT掲載）",
+   "caption": "WAGによるエージェント認可の仕組み",
+   "page": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news072.html"
+  },
+  {
+   "type": "h",
+   "text": "会社で働くAIの権限を管理"
+  },
+  {
+   "type": "p",
+   "text": "Anthropicは、WAGを誰でも採用できる公開標準と説明しました。仕事を任せて動かすAI（AIエージェント）が、接続先に自分の身元を示せる仕組みです。正式名を「Workload Authorization Grant」といいます。アプリにデータの利用を許す共通の仕組み「OAuth」が土台です。"
+  },
+  {
+   "type": "p",
+   "text": "WAGは、AIが自分のIDで会社の仕事を進めるときの仕組みです。たとえばAnthropicは、新しく届いた問い合わせをまとめて仕分ける使い方を挙げています。特定の人のメールを代わりに読むには、従来どおりその人のログイン情報を使います。"
+  },
+  {
+   "type": "h",
+   "text": "共有キーが抱える3つの課題"
+  },
+  {
+   "type": "p",
+   "text": "従来の仕組みは、人がシステムへの接続を求める前提で作られています。1人のために働くAIなら、その人のログイン情報を使えます。部署全体の仕事を任せると、接続用の鍵（APIキー）や共用アカウントに頼りがちです。"
+  },
+  {
+   "type": "p",
+   "text": "鍵を共用すると、AIごとの権限を管理しにくくなります。会社にとって困ることは3つあります。\n・どのAIが接続を求めたか、接続先が見分けにくい\n・AIに仕事で必要な範囲を超える権限が渡りやすい\n・1つのAIの権限を止めるのに、すべてのAIが使う鍵を取り替える必要がある"
+  },
+  {
+   "type": "h",
+   "text": "接続先が権限を決める流れ"
+  },
+  {
+   "type": "p",
+   "text": "WAGでは、AIを動かすサービスが、AIごとに有効期間の短い認証情報を発行します。接続先の管理者は、その発行元を1回登録すれば、AIを個別に登録する手間を省けます。"
+  },
+  {
+   "type": "p",
+   "text": "AIが認証情報を示すと、接続先は発行元を確かめます。どこまで権限を渡すかは、接続先のルール次第です。許可した場合は、利用券にあたるデータ（アクセストークン）をAIに渡します。"
+  },
+  {
+   "type": "p",
+   "text": "Anthropicは、WAGでAIの動きを複数のシステムにまたがって追えると説明しました。会社は作業に必要な範囲だけ、各AIに権限を渡せます。特定のAIの権限は、ほかの環境に影響を与えずにすぐ取り消せます。"
+  },
+  {
+   "type": "p",
+   "text": "Unite.AIは、認証情報の有効期間がサービスによって異なると報じました。Claude Tagでは発行から10分で期限が切れます。Claude Managed Agentsでは発行から45秒以内です。"
+  },
+  {
+   "type": "h",
+   "text": "試せるサービスと利用条件"
+  },
+  {
+   "type": "p",
+   "text": "SlackでAIに仕事を頼めるClaude Tagでは、WAGを公開の試用版として使えます。管理者は、AIがシステムに接続できるSlackのチャンネルを指定できます。ORIENSによると、Claude TagはClaude EnterpriseとClaude Team向けです。"
+  },
+  {
+   "type": "p",
+   "text": "AIを作って動かすClaude Managed Agentsでは、WAGは申し込み制の試用版です。Anthropicが運用する版と、利用企業が自社で運用する版の両方が対象です。"
+  },
+  {
+   "type": "p",
+   "text": "Claude Managed Agentsは、専用の保管庫から認証情報を発行します。長時間動くAIも、接続用の鍵を保存せずにMCPサーバーへつなげます。MCPサーバーは、AIを外部の道具やデータにつなぐための窓口です。Anthropicは、1分間に発行できる認証情報の数に、組織ごとの上限を設けています。"
+  },
+  {
+   "type": "p",
+   "text": "Anthropicは、Claude Managed AgentsでWAGを使う際のデータの扱いに条件を設けています。データを保存しない契約は、従来からその契約で自社運用している企業に限って適用されます。米国の医療情報保護の規則（HIPAA）に沿った利用は対象外です。"
+  },
+  {
+   "type": "p",
+   "text": "TRAILによると、WAGの料金は発表されていません。日本で使えるかどうかや、日本語の手順書についても案内はありません。"
+  },
+  {
+   "type": "h",
+   "text": "採用企業と標準化の行方"
+  },
+  {
+   "type": "p",
+   "text": "Anthropicによると、DatadogとPostHogは自社のMCPサーバーでWAGを受け付けています。Datadogがこの連携に使うAIは、Claude Managed Agentsで作ったものです。そのAIはWAGで同社のMCPサーバーに入り、利用者から頼まれた作業をこなします。"
+  },
+  {
+   "type": "p",
+   "text": "社内のIDを管理するサービスを間に置けば、接続先はそのサービスだけを信頼先として登録できます。AIを動かす基盤が複数あっても、接続先で別々に登録する手間は不要です。ID管理を手がけるDefaktoは対応済みで、Oktaも準備を進めています。"
+  },
+  {
+   "type": "p",
+   "text": "ヘルスケア企業のCVS Healthは、WAGでAIを社内のMCPサーバーにつないでいます。Claude Managed Agentsで作るAIのために、この方式を社内の推奨構成に加えました。管理者はAIごとに接続の設定をしなくて済みます。"
+  },
+  {
+   "type": "p",
+   "text": "WAGの草案は11月2日に公開されました。次の5社の技術者が共同で書きました。\n・Anthropic\n・Defakto\n・Okta\n・OpenAI\n・Ping Identity"
+  },
+  {
+   "type": "p",
+   "text": "草案は、インターネットの技術標準を扱うIETFに技術者が個人として提出しました。IETFの作業部会は、まだ正式な案として受け入れていません。"
+  },
+  {
+   "type": "p",
+   "text": "Anthropicは、接続先を作る開発者に対応を呼びかけています。接続先が複数の基盤のWAGを受け付けられるよう、追加仕様も公開しました。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "12月8日",
+     "label": "発表日（米国時間）"
+    },
+    {
+     "value": "10分",
+     "label": "Claude Tagの認証情報の有効期間"
+    },
+    {
+     "value": "45秒以内",
+     "label": "Claude Managed Agentsの認証情報の有効期間"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "会社でAIを管理する人は、接続用の鍵を複数のAIで共用していないか確認できます。",
+    "Slackの管理者は、Claude Tagの手順書を見て、接続を許すチャンネルを選べます。",
+    "Claude Managed Agentsで試したい企業は、Anthropicに利用を申し込めます。",
+    "AIの接続先を作る開発者は、Anthropicの手順書でWAGの受け入れ方を確認できます。"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "個人でClaudeを使うなら、普段の使い方を変える必要はなさそうです。会社でAIを増やすなら、問題が起きたときに、そのAIの権限だけを取り消せる点が役立ちます。"
+  }
+ ],
+ "source_name": "ITmedia AI+",
+ "source_url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news072.html",
+ "published": "2026-12-10",
+ "refs": [
+  {
+   "name": "ITmedia AI+（＠IT）",
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2612/09/news072.html"
+  },
+  {
+   "name": "Anthropic",
+   "url": "https://claude.com/resources/articles/workload-authorization-grant"
+  },
+  {
+   "name": "ORIENS",
+   "url": "https://ai-oriens.com/news/claude-wag-beta/"
+  },
+  {
+   "name": "Unite.AI",
+   "url": "https://www.unite.ai/ja/anthropic-adds-individual-agent-credentials-to-claude-in-beta/"
+  },
+  {
+   "name": "TRAIL",
+   "url": "https://thetrail.jp/news/claude-workload-authorization-grant/"
+  }
+ ]
+}
