@@ -1,0 +1,191 @@
+URL: https://news.mynavi.jp/techplus/article/zeropython-145/
+TITLE: ゼロからはじめるPython 第145回 ExcelアンケートをローカルLLMで処理しよう ― StrataをPythonから使おう
+SITE: マイナビニュース
+PUBLISHED: 2026-12-11 13:50 (page: 2026-12-11T13:50:15+09:00)
+OG_IMAGE: https://news.mynavi.jp/techplus/article/zeropython-145/index_images/index.jpg
+IMAGES:
+- https://news.mynavi.jp/techplus/article/zeropython-145/images/001.jpg | ローカルLLMでアンケートを数値化しよう|
+- https://news.mynavi.jp/techplus/article/zeropython-145/images/002.jpg | 処理対象のアンケートのサンプル
+- https://news.mynavi.jp/techplus/article/zeropython-145/images/003.jpg | 集計結果をグラフで出力したもの
+- https://news.mynavi.jp/techplus/article/zeropython-145/images/004.jpg | macOSでStrataのターミナル版を実行したところ
+- https://news.mynavi.jp/techplus/article/zeropython-145/images/005.jpg | StrataにPythonからアクセスしたところ
+- https://news.mynavi.jp/techplus/article/zeropython-145/images/006.jpg | 集計結果のExcelファイル
+- https://news.mynavi.jp/techplus/article/zeropython-145/images/007.jpg | アンケート結果を数値に直してグラフを描画したところ
+
+TEXT:
+顧客アンケートの自由記述欄には数字だけでは分からない「生の声」が詰まっているものの、そのままでは集計できない。これまでは、アンケートが好意的かどうかを集計するために、人間が内容を読んで判断する必要があった。しかし、AIを使えば文章を数値化することができる。とは言え顧客の声は機密データなので、外部のAIを避けたい場面も多い。そこで、今回は、手元のPCで動くローカルLLMを使って、アンケートを数値化するプログラムを作ってみよう。
+ローカルLLMでアンケートを数値化しよう
+今回処理するExcelアンケートについて
+今回作るのは、Excel形式のアンケートファイル（survey.xlsx）を読み取り、感想の一つひとつをAIに評価させて、結果を新しいExcelファイル（survey_result.xlsx）に書き出すプログラムだ。処理対象とするアンケートには、次のようなサンプルを用意した。このサンプルを読み出して、自由記述のアンケートを集計してみよう。なお、このファイルは、
+こちら
+からダウンロードできる。
+処理対象のアンケートのサンプル
+評価の内容は次の2つに絞った。アンケートの自由記述を元にこれら2つの情報をAIに生成してもらう。そして、平均スコアとカテゴリ別の件数を表示し、グラフを描画するところまで行う。
+項目
+説明
+満足度
+1（不満）から5（大満足）までの整数
+カテゴリ
+「味」「接客」「価格」「待ち時間」「その他」から1つ選ぶ
+それで、サンプルデータをLLMに与えて評価を行う「analyze_survey.py」と評価済みデータをレポートにまとめる「report_survey.py」の2本のプログラムを作ってみよう。そして、アンケート結果が一目で分かるように、次のようなグラフを作成してみよう。
+集計結果をグラフで出力したもの
+その際、AIの呼び出しには、手軽にLLMのAPIを呼び出せるPythonライブラリ「llm-ai-api」を使う。そして、AIの実体は、
+姉妹連載
+で紹介したローカル推論エンジン「Strata」上で動く「Qwen4-35B-A3B」だ。その記事では「自宅PCで話題のモデルを動かす」ところまでだったが、今回はそれを実務の集計作業に使ってみよう。
+ローカルLLMを活用するメリットを確認
+ローカルLLMを利用するには、それなりに高性能なマシンが必要だ。一方、クラウドのAIサービスは高性能でありながら、それほど利用料が高いわけではない。それでは、なぜ敢えてローカルLLMを使いたいのだろうか。
+クラウドのAIサービスは高性能で手軽だが、入力した文章は外部のサーバーへ送信される。公開情報や一般的な質問なら問題ないが、顧客アンケートのように「誰が・いつ・何を買って・どう感じたか」が含まれるデータでは、社内ルールで外部送信が禁止されていることも珍しくない。この点、ローカルLLMなら、処理はすべて自分のPC（あるいは社内LAN内の閉じたネットワーク内のマシン）の中で完結する。アンケートのデータが社外に出ることはない。
+しかも、ローカルLLMを動かすマシンの要求性能が、以前とは状況が変わってきている。新しいオープンモデル「Qwen4-35B-A3B」と、Strataのような高速な推論エンジンの組み合わせなら、短い文章の判定作業は十分実用的な速度でこなせる。参考までに、筆者が執筆に利用しているマシン(MacBook Pro M4/メモリ32GB)で30 tok/sの速度で、機械学習用途で利用しているGPUマシン(RTX 4070 Ti Super/VRAM:16GB/メモリ64GB)では、120 tok/sの速度で動かすことができた。
+Strata APIをPythonから呼び出そう
+まず、必要なライブラリをインストールしよう。ターミナル（WindowsならPowerShell、macOSならターミナル.app）で次のコマンドを実行する。
+pip install llm-ai-api openpyxl pandas matplotlib
+ここでインストールするパッケージだが、「llm-ai-api」は、各種AIサービスやローカルLLMを、同じ書き方で呼び出すための薄いラッパーライブラリだ。「openpyxl」は、Excelファイル（.xlsx）を読み書きするための定番ライブラリである。そして、「pandas」はデータ分析ライブラリで、「matplotlib」はグラフ描画を行うライブラリだ。
+次に、Strataを起動して、モデル（今回はQwen4-35B-A3B、モデル名はqwen4-35b-a3b-compact）を読み込んでおこう。Strataの導入とモデルの読み込み方法は、先述の姉妹連載で紹介した手順のとおりだ。なお、GUI版(アプリ版)ではなくターミナル版をインストールした場合は、「strata launch」コマンドを実行して、モデルをセットアップしよう。基本的に見栄えが少し違うだけで同じように使える。
+macOSでStrataのターミナル版を実行したところ
+そして、Pythonライブラリの「llm-ai-api」を使ってStrataのAPIにアクセスするには、次のように書くと接続できる。
+from llm_ai_api import llm
+
+client = llm("strata:qwen4-35b-a3b-compact")
+print(client.ask("こんにちは"))
+上記のプログラムを「hello.py」という名前で保存して「python hello.py」を実行すると、次のような画面が表示される。
+StrataにPythonからアクセスしたところ
+コードを見ると分かるが「strata:」の後ろには、Strataに読み込まれているモデル名を指定する（モデル名はStrataの画面で確認できるものに合わせよう）。何も設定しなければ、同じPCで動いているStrata（既定ではhttp://127.0.0.1:47831/v1）に接続しに行く。ただし、WindowsとmacOSなど環境によってデフォルトのポート番号（47831や8080など）が異なるため、別のポートや別マシンで動いている場合は、環境変数「STRATA_BASE_URL」に接続先を指定できる。
+あるいは、下記のように、base_url引数を追加することでURLを指定できる。うまく接続できないときは、ポート番号を含めURLが異なっていることが多い。StrataのモニターでAPIのURLを確認すると良いだろう。ターミナル版では「[7] Connect」を押すと、各クライアントの接続例が表示されるので、それを参考にできる。
+from llm_ai_api import llm
+
+client = llm(
+    "strata:qwen4-35b-a3b-compact",       # Strataのモデルを指定
+    base_url="http://127.0.0.1:8080/v1/"  # Strata APIのURLを指定
+)
+print(client.ask("こんにちは"))
+なお、先ほどの実行画面を見ると気付くが、翻訳の「訳」が中国語の簡体字「译」となっている。これは、Qwenが中国で作成されたモデルであることに由来しており、SNSなどでも日本語に中国語が混ざる点が指摘されている。ただし、この点を改良したモデルなども登場している。オープンモデルであることのメリットだ。
+アンケートを数値化するプログラム
+それでは、Excelファイル「survey.xlsx」を読み込んで、LLMを用いてアンケートのテキストを数値化・カテゴライズした情報を追加するプログラム「analyze_survey.py」を見てみよう。このプログラムは
+こちら
+にアップロードしてある。
+import json
+import re
+from collections import Counter
+
+from llm_ai_api import llm
+from openpyxl import load_workbook
+
+# ----------------------------------------
+# LLMモデルと入出力ファイルの設定
+# ----------------------------------------
+# 以下Strataに読み込まれているモデル名に合わせて変更
+MODEL = "qwen4-35b-a3b-compact"
+INPUT = "survey.xlsx"
+OUTPUT = "survey_result.xlsx"
+# ----------------------------------------
+# 評価用のプロンプト(指示) --- (※1)
+PROMPT = """次の飲食店アンケートの感想を評価してください。
+JSONだけを返してください。説明は不要です。
+{{"score": 1から5の整数(1が悪く、5が良い), "category": "味/接客/価格/待ち時間/その他 のいずれか"}}
+
+感想: {text}"""
+
+def parse_result(text):
+    """応答から最初の {...} を取り出して辞書にする。失敗したら None"""  # --- (※2)
+    m = re.search(r"\{.*?\}", text, re.DOTALL)
+    if not m:
+        return None
+    try:
+        return json.loads(m.group())
+    except json.JSONDecodeError:
+        return None
+
+# ----------------------------------------
+# Excelファイルを作成する
+# ----------------------------------------
+wb = load_workbook(INPUT)
+ws = wb.active
+ws["F1"] = "満足度"
+ws["G1"] = "カテゴリ"
+
+scores = []
+categories = Counter()
+# LLMと接続するクライアントを生成
+client = llm(f"strata:{MODEL}")
+# 繰り返しExcelファイルのデータを推論する
+for row in range(2, ws.max_row + 1):
+    comment = ws.cell(row=row, column=5).value
+    # LLMの呼び出し
+    result = parse_result(client.ask(PROMPT.format(text=comment)))
+    if result is None:
+        continue  # パース失敗行は空欄のまま
+    # 結果をExcelファイルに書き出す
+    score = result.get("score")
+    category = result.get("category")
+    print(f"- {score}: {category}: {comment}")
+    ws.cell(row=row, column=6, value=score)  # --- (※3)
+    ws.cell(row=row, column=7, value=category)
+    scores.append(result.get("score"))
+    categories[result.get("category")] += 1
+wb.save(OUTPUT)  # 保存
+
+# ----------------------------------------
+# 結果の概要を表示
+valid = [s for s in scores if isinstance(s, (int, float))]
+if valid:
+    print(f"平均スコア: {sum(valid) / len(valid):.2f}")
+for name, count in categories.items():
+    print(f"{name}: {count}件")
+プログラムのポイントは次の3つだ。1つ目は、上記(※1)の部分のプロンプトだ。ここでは、「JSONだけを返してください」と明示し、返してほしい形（scoreとcategory）を示している。自由な文章で返されるとプログラムで扱いづらいが、JSON形式に限定すれば、そのまま集計に使えるようになる。
+2つ目は、(※2)の応答の取り出し方だ。モデルによっては、JSONの前後に短い説明文が付くことがある。そこで parse_result 関数を用意し、正規表現で最初の「{...}」の部分だけを取り出してから json.loads で変換している。変換に失敗した行は無理に埋めず、空欄のまま残す。後から人間がその行だけ確認できるようにするためだ。
+3つ目は、Excelの扱いだ。openpyxlでファイルを読み、F列とG列に見出しを付けたうえで、(※3)で各行の分析結果を追加し、別名で保存している。元のファイルには手を付けないので、失敗してもやり直せるようにしている。
+ターミナルで「python analyze_survey.py」を実行すると、1件ずつ分析が進み、処理が終わると次のようなExcelファイル「survey_result.xlsx」が生成される。
+集計結果のExcelファイル
+閉じる
+レポートを出力しよう
+アンケートの数値化ができたら、次は集計結果をグラフにして視覚的に確認できるようにしよう。ここでは、データ分析ライブラリの「pandas」とグラフ描画ライブラリの「matplotlib」を使って、評価ごとの件数とカテゴリ別の平均満足度をグラフ化するプログラム「report_survey.py」を作成する。
+続いて、以下のプログラムを「report_survey.py」という名前で保存しよう。
+import matplotlib.pyplot as plt
+import pandas as pd
+
+# 日本語フォントの設定（macOS / Windows対応）
+plt.rcParams["font.family"] = ["Hiragino Sans", "Yu Gothic", "Meiryo"]
+
+df = pd.read_excel("survey_result.xlsx")
+
+fig, axes = plt.subplots(1, 2, figsize=(10, 4))
+
+# 1. 評価(1-5)ごとの件数
+counts = df["満足度"].value_counts().reindex([1, 2, 3, 4, 5], fill_value=0)
+counts.plot(kind="bar", ax=axes[0], title="評価ごとの件数", xlabel="満足度", ylabel="件数", rot=0)
+
+# 2. カテゴリごとの平均満足度
+means = df.groupby("カテゴリ")["満足度"].mean()
+means.plot(kind="bar", ax=axes[1], title="カテゴリ別の平均満足度", xlabel="カテゴリ", ylabel="平均", ylim=(0, 5), rot=0)
+
+plt.tight_layout()
+plt.savefig("survey_graph.png")
+plt.show()
+このプログラムでは、「pd.read_excel」を使って先ほど生成した「survey_result.xlsx」を読み込み、「plt.subplots(1, 2, ...)」で2つの棒グラフを横に並べて描画している。
+1つ目のグラフでは、value_counts()で満足度ごとの件数を集計し、reindex([1, 2, 3, 4, 5], fill_value=0)を指定することで、回答が0件のスコアがあっても1〜5の順番通りに並ぶようにしている。2つ目のグラフでは、「groupby("カテゴリ")["満足度"].mean()」によってカテゴリごとの平均満足度を求めている。また、グラフ内の日本語が文字化けしないように、「plt.rcParams["font.family"]」にmacOSとWindowsの標準日本語フォントを指定している点もポイントだ。
+ターミナルで「python report_survey.py」を実行すると、下記のような画面にグラフが表示される。そして同時に「survey_graph.png」として画像ファイルに保存される。
+アンケート結果を数値に直してグラフを描画したところ
+このようにグラフにすることで、Excelの表を眺めるだけでは気付きにくい「どのカテゴリの満足度が低いか」といった傾向も、一目で把握できるようになる。もちろん、LLMによる数値化なので、完全に正確というわけではないが、傾向を見るのには十分だろう。
+クラウドAPIとの速度差と使い分け
+ここで気になるのが、クラウドのAPIと比べたときの速度差だろう。実際に筆者の手元のMacBook Pro M4で計測してみたところ、100件を処理するのに、Strata（Qwen4-35B-A3B Compact）では7分45秒かかった。OpenAIのクラウドAPI(gpt-6-luna)では2分22秒なので、3.3倍ほどの時間がかかったことになる。なお、ローカル推論ではPCのメモリ帯域がそのまま速度の上限になりやすく、入力する文脈が長くなれば速度はさらに落ちる。一方、OpenAIのようなクラウド側は、大規模なGPUクラスタを使い、バッチ処理や投機的デコーディングといった高速化手法まで駆使しているため、一般的なノートPCでは純粋な速度勝負でクラウドに及ばない。
+ただし、筆者の手元にあるGPUマシン(RTX 4070 Ti Super搭載)では、OpenAI（2分22秒）の約半分となる1分16秒で処理できた。専用GPUを搭載したマシンと軽量なローカルモデルの組み合わせなら、通信のオーバーヘッドがないぶん、短い文章の反復処理ではクラウドAPIを上回る速度を出すこともできる。もちろん、賢さはgpt-6-lunaの方が上なので、単純に処理時間でモデルの良さが決まるわけではない。とは言え、どの程度の作業をローカルLLMに任せるのかの指標にできるだろう。
+以下は、モデルとマシン構成と今回のプログラムを実行するのにかかった時間を表にしたものだ。
+環境
+処理時間
+MacBook Pro M4 + Strata + Qwen4-35B-A3B Compact
+7:45
+OpenAI gpt-6-luna
+2:22
+NVIDIA RTX 4070 Ti Super(VRAM:16GB) + Strata + Qwen4-35B-A3B Compact
+1:16
+ここから、高い品質を優先したい処理や、専用GPUのない環境で外部に出しても問題ないデータを手早く処理したい場合はクラウドAPIを使い、外に出せないデータや、量を気にせず回したいバッチ処理、課金や利用枠を気にせず動かしたい自動化にはローカルLLM（Strata）を使うという、使い分けができることが分かるだろう。
+まとめ
+以上、今回は、外に出せない顧客アンケートを、ローカルLLMのStrata＋Qwen4で数値化するプログラムを作った。Excelから感想を読み取り、満足度とカテゴリを付けて書き戻し、平均や件数まで集計できた。処理はPCの中で完結し、データは外に出ていない。
+そもそも、AIに読ませたいが、外には出せないデータには、アンケート以外にも、社内の議事録や問い合わせ履歴など、身の回りにたくさんある。ローカルLLMの性能が上がってきた今、そうしたデータの活用方法として、今回のような小さなプログラムが効いてくるはずだ。ローカルLLMの実用性が高まってきた今だからこそ、上手に活用したい。
+自由型プログラマー。
+くじらはんど
+にて、プログラミングの楽しさを伝える活動をしている。代表作に、日本語プログラミング言語「
+なでしこ
+」 、テキスト音楽「
+サクラ
+」など。2001年オンラインソフト大賞入賞、2004年度未踏ユース スーパークリエータ認定、2010年 OSS貢献者章受賞。技術書も多く執筆している。直近では、「実践力をアップする Pythonによるアルゴリズムの教科書(マイナビ出版)」「シゴトがはかどる Python自動処理の教科書(マイナビ出版)」「すぐに使える!業務で実践できる! PythonによるAI・機械学習・深層学習アプリのつくり方 TensorFlow2対応(ソシム)」「マンガでざっくり学ぶPython(マイナビ出版)」など。
