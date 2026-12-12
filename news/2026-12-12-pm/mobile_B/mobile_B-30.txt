@@ -1,0 +1,79 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2163868.html
+TITLE: Microsoft、Webサーバー「IIS」の緊急パッチを公開 ～すでに脆弱性を悪用した攻撃も／「Windows Update」経由で自動配信
+SITE: 窓の杜
+PUBLISHED: 2026-12-11 09:05 (page: 2026-12-11T09:05:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2163/868/microsoft.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/868/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/868/image2_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B06W5GM7BP.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+Microsoft、Webサーバー「IIS」の緊急パッチを公開 ～すでに脆弱性を悪用した攻撃も
+「Windows Update」経由で自動配信
+樽井 秀人
+2026年12月11日 09:05
+「Windows message center」におけるアナウンス
+米Microsoftは12月10日（現地時間、以下同）、
+定例外（OOB）
+のセキュリティ更新プログラムをリリースした。「Internet Information Services」（IIS）の脆弱性「CVE-2026-105519」で悪用が確認されたとして、できるだけ早いパッチの適用を強く呼びかけている。なお、パッチの適用を完了させるにはOSの再起動が必要だ（
+「Windows Hotpatch」
+の場合は不要）。
+「Windows Update」から自動でダウンロード・インストールされる。パッチの適用を完了させるには、OSの再起動が必要
+今回リリースされたパッチは、以下のとおり。更新プログラムはこれまでの修正も含んだ“累積的”なもので、「Windows Update」から自動でダウンロード・インストールされるほか、「Microsoft Update カタログ」からも入手可能。
+Windows 11 バージョン 26H2：
+KB5143579
+（ホットパッチ対象：
+KB5143587
+）
+Windows 11 バージョン 26H1：
+KB5143578
+Windows 11 バージョン 25H2：
+KB5143579
+（ホットパッチ対象：
+KB5143587
+）
+Windows 11 バージョン 24H2（Enterprise/Education）：
+KB5143579
+（ホットパッチ対象：
+KB5143587
+）
+Windows 11 Enterprise LTSC 2024：
+KB5143579
+Windows 10 バージョン 22H2（ESU）：
+KB5143583
+Windows 10 Enterprise LTSC 2021：
+KB5143583
+Windows 10 IoT Enterprise LTSC 2021：
+KB5143583
+Windows 10 Enterprise LTSC 2019：
+KB5143582
+Windows 10 LTSB 2016（ESU）：
+KB5143581
+Windows Server 2025：
+KB5143580
+（ホットパッチ対象：
+KB5143588
+）
+Windows Server 2022：
+KB5143584
+Windows Server 2019：
+KB5143582
+Windows Server 2016：
+KB5143581
+12月の月例Windowsセキュリティ更新プログラム
+が未適用なら、代わりにこのOOB更新プログラムをインストールすればよい。ただし、別の脆弱性「CVE-2026-142748」に対処する「.NET Framework」の更新は、該当する環境で別途適用する必要がある。
+「IIS」は、Windows/Windows Serverに搭載されているWebサーバー機能。「CVE-2026-105519」は、細工されたリクエストを送ることで、認証なしでアプリケーションのアクセス制限の一部をバイパスできてしまうという問題で、アプリケーションの構成によっては機密情報の漏洩や保護された機能へのアクセス、サービス拒否（DoS）、最悪の場合はリモートコード実行（RCE）につながる恐れがある。
+深刻度は同社基準で4段階中最高の「緊急」（Critical）、「CVSS 3.1」のベーススコアは「8.1」。脆弱性の情報はすでに一般に公開されており、悪用も確認されているとのこと。
+なお、悪用には対象のアプリケーションが「ASP.NET」のフォーム認証を使用し、保護されたエンドポイントに構成ベースのアクセス制限を設定している必要があり、攻撃条件の複雑さは「高」と評価されている。
+Microsoft has released an out-of-band security update for CVE-2026-105519, a Critical vulnerability affecting Internet Information Services (IIS).
+We’re aware of active exploitation and strongly recommend that customers install the update as soon as possible and complete any required restarts.
+Read our blog for more details: https://t.co/kjqHIgiuC5
+— Microsoft Security Response Center (@msftsecresponse)
+December 10, 2026
+同社は、インターネットに公開されているIISサーバーや、機密性の高いアプリケーション・業務上重要なアプリケーションをホストしているシステムから優先して適用するよう推奨している。構成の変更や境界のセキュリティ対策は更新プログラムの代わりにはならないが、すぐに適用できない場合の暫定策として、「Azure Front Door」のWebアプリケーションファイアウォール（WAF）でカスタムルールを追加し、攻撃をブロックする方法が案内されている。
+また、従来の「ASP.NET」（.NET Framework）で動作しているサーバーで侵害が疑われる場合は、ASP.NETのマシンキーなどの機密情報が漏洩していないかを調査し、漏洩したマシンキーをローテーションするよう求めている。攻撃者は盗んだマシンキーを使い、更新プログラムの適用後もアクセスを維持する可能性があるためだ。
+Amazonで購入
+「IIS」関連商品
+Amazonで購入
