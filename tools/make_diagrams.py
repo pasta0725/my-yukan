@@ -1,19 +1,22 @@
 """Make a diagram picture (図解) for stories that have no official picture.
 
-usage: python3 tools/make_diagrams.py data/<edition>.json [--specs specs.json] [--force] [--ids id1,id2]
+usage: python3 tools/make_diagrams.py data/<edition>.json [--specs specs.json] [--force] [--ids id1,id2] [--redo]
 
 The user's choice (2026-11-09): stories without an official image get a diagram made from the
 story's own facts (not an AI-drawn picture), in the site's colors.
 
 - Target: stories with no official ("press") picture, unless --force / --ids.
-- A spec says what to draw. Without one, it is made automatically:
-    "stat" block (1-3 numbers) -> type "number"; otherwise the "keys" block -> type "points".
+- A spec says what to draw. Without one, it is made automatically as type "text" (the user's choice 2026-12-13,
+  案G: no numbers cards, no character, just big words that make you want to click, readable as a small list thumbnail):
+    two lines on navy = who/what the story is about (white) + a short hook (orange).
+    Taken from the story's visual.who / visual.hook (written with the story, tools/spec.md), else cut from the title.
 - specs.json (optional, written by Claude for a better fit): {"<story id>": spec}
     {"type":"number",  "title":"...", "items":[{"value":"約3億7600万件","label":"2026年の累計"}, ...]}   1-3 items
     {"type":"timeline","title":"...", "items":[{"when":"11月4日","what":"発表"}, ...]}                    2-5 items
     {"type":"compare", "title":"...", "left":"今まで", "right":"これから", "rows":[{"label":"料金","left":"…","right":"…"}]}  1-4 rows
     {"type":"who",     "title":"...", "items":[{"label":"対象","text":"…"}, ...]}                        2-4 items
     {"type":"points",  "title":"...", "items":["…","…","…"]}                                             2-3 items
+    {"type":"text",    "who":"JTB", "hook":"決済が止まる？|3社で見張る"}   who 全角10字以内, hook 2 lines split by "|", each 全角9字以内
   Every number in a spec must appear in the story text, or the spec is rejected and the automatic one is used.
 - Output: data/diagrams/<edition>/<story id>.png (1200x675) and story["diagram"] = {src, caption, credit}.
   The app and the public site show it when the story has no official picture.
@@ -58,15 +61,21 @@ def has_press(a):
     return False
 
 
+def title_spec(t):
+    """who/hook cut from the title: 「A、B」 or 「AがB」「AはB」 (A short) -> who A, hook B"""
+    t = re.sub(r"\s+", " ", str(t or "")).strip()
+    m = re.match(r"^(.{2,12}?)(?:、|　|が|は)(.{4,})$", t)
+    if m: return {"type": "text", "who": m.group(1).strip(), "hook": m.group(2).strip()}
+    return {"type": "text", "who": "", "hook": t}
+
+
 def auto_spec(a):
-    stat = next((b for b in a.get("body", []) if b.get("type") == "stat" and b.get("items")), None)
-    title = a.get("title", "")
-    if stat:
-        items = [{"value": i.get("value", ""), "label": i.get("label", "")} for i in stat["items"][:3] if i.get("value")]
-        if items: return {"type": "number", "title": title, "items": items}
-    keys = next((b for b in a.get("body", []) if b.get("type") == "keys" and b.get("items")), None)
-    if keys: return {"type": "points", "title": title, "items": [str(x) for x in keys["items"][:3]]}
-    return {"type": "points", "title": title, "items": [a.get("summary", "")]}
+    v = a.get("visual") or {}
+    if v.get("who") and v.get("hook"):
+        return {"type": "text", "who": v["who"], "hook": v["hook"]}
+    sp = title_spec(a.get("title", ""))
+    if not sp["who"] and v.get("kicker"): sp["who"] = v["kicker"]   # e.g. 「決済対策」 above the whole title
+    return sp
 
 
 def valid(spec):
@@ -76,6 +85,7 @@ def valid(spec):
     if t == "compare": return 1 <= len(spec.get("rows", [])) <= 4 and spec.get("left") and spec.get("right")
     if t == "who": return 2 <= len(spec.get("items", [])) <= 4
     if t == "points": return 1 <= len(spec.get("items", [])) <= 3
+    if t == "text": return bool(str(spec.get("hook") or "").strip()) and len(str(spec.get("who") or "")) <= 16 and len(str(spec.get("hook"))) <= 40
     return False
 
 
@@ -154,9 +164,44 @@ def title_html(t):
     return "<br>".join(E(x) for x in parts) if 1 < len(parts) <= 2 else E(t)
 
 
+TEXT_CSS = """
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:675px;overflow:hidden}
+body{font-family:"Noto Sans CJK JP","Noto Sans JP",sans-serif;background:#0B1F4D;position:relative}
+.side{position:absolute;right:0;top:0;bottom:0;width:60px;background:var(--c)}
+.chip{position:absolute;left:110px;top:48px;background:var(--c);color:#fff;font-weight:900;font-size:32px;padding:6px 22px;transform:skewX(-12deg)}
+.chip span{display:inline-block;transform:skewX(12deg)}
+.txt{position:absolute;left:110px;right:110px;top:120px;bottom:50px;display:flex;flex-direction:column;justify-content:center}
+.who{color:#fff;font-weight:900;white-space:nowrap;font-size:150px;line-height:1.1;align-self:flex-start;max-width:100%}
+.hook{color:#FFB074;font-weight:900;line-height:1.15;font-size:170px;margin-top:18px;font-feature-settings:"palt";word-break:auto-phrase;text-wrap:balance}
+.hook span{display:block;white-space:nowrap}
+"""
+# 16:10 list thumbnails cut ~60px on each side, the article list cuts a square: the words stay inside 110..1090
+TEXT_FIT = """
+<script>
+(()=>{const w=e=>{let z=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>e.clientWidth+1&&z>40){z-=2;e.style.fontSize=z+'px'}};
+document.querySelectorAll('.who').forEach(w);const t=document.querySelector('.txt'),h=document.querySelector('.hook');
+const lines=()=>Math.round(h.getBoundingClientRect().height/parseFloat(getComputedStyle(h).lineHeight));
+let z=parseFloat(getComputedStyle(h).fontSize);
+while((h.scrollWidth>h.clientWidth+1||t.scrollHeight>t.clientHeight+1||(!h.querySelector('span')&&lines()>3))&&z>40){z-=2;h.style.fontSize=z+'px'}
+document.body.dataset.done='1'})();
+</script>"""
+
+
+def text_page(a, spec):
+    lab, color = CAT.get(a.get("category"), CAT["other"])
+    hook = str(spec.get("hook") or "")
+    hook_html = "".join(f"<span>{E(x)}</span>" for x in hook.split("|") if x) if "|" in hook else E(hook)
+    who = f'<div class="who">{E(spec.get("who"))}</div>' if spec.get("who") else ""
+    return (f'<!doctype html><html lang="ja"><head><meta charset="utf-8"><style>{TEXT_CSS}</style></head><body style="--c:{color}">'
+            f'<div class="side"></div><div class="chip"><span>{E(lab)}</span></div>'
+            f'<div class="txt">{who}<div class="hook">{hook_html}</div></div>{TEXT_FIT}</body></html>')
+
+
 def page(a, spec):
     lab, color = CAT.get(a.get("category"), CAT["other"])
     t = spec["type"]
+    if t == "text": return text_page(a, spec)
     if t == "number":
         n = len(spec["items"])
         main = f'<div class="nums n{n}" style="display:contents">' + "".join(f'<div class="card n{n}"><div class="val{" o" if i == 0 and n > 1 else ""}">{bignum(x.get("value"))}</div><div class="lab">{E(x.get("label"))}</div></div>'
@@ -183,6 +228,7 @@ def main():
     ap.add_argument("--specs", default="")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--ids", default="")
+    ap.add_argument("--redo", action="store_true", help="draw again only the stories that already have a diagram (new design)")
     a = ap.parse_args()
     path = a.edition
     ed = json.load(open(path, encoding="utf-8"))
@@ -193,7 +239,9 @@ def main():
     jobs = []
     for s in ed["articles"]:
         if only and s["id"] not in only: continue
-        if not only and not a.force and (has_press(s) or s.get("diagram")): continue
+        if a.redo:
+            if not s.get("diagram"): continue
+        elif not only and not a.force and (has_press(s) or s.get("diagram")): continue
         spec = specs.get(s["id"])
         note = "auto"
         if spec:
@@ -201,7 +249,11 @@ def main():
             if not valid(spec): note = "spec rejected (shape)"; spec = None
             elif bad: note = f"spec rejected (numbers not in story: {bad})"; spec = None
             else: note = "spec"
-        jobs.append((s, spec or auto_spec(s), note))
+        if not spec:
+            spec = auto_spec(s)
+            if spec.get("who") is not None and numbers_ok(spec, story_text(s)):  # visual.who/hook with a number not in the story
+                spec, note = title_spec(s.get("title", "")), "auto (visual numbers not in story -> title)"
+        jobs.append((s, spec, note))
     if not jobs:
         print("nothing to draw"); return
     os.makedirs(outdir, exist_ok=True)
@@ -215,7 +267,7 @@ def main():
             fn = re.sub(r"[^a-z0-9-]", "-", s["id"].lower()) + ".png"
             pg.screenshot(path=os.path.join(outdir, fn))
             rel = f"data/diagrams/{edid}/{fn}"
-            cap = {"number": "数字で見る", "timeline": "時系列で見る", "compare": "比べて見る", "who": "誰に関係するか", "points": "要点"}[spec["type"]]
+            cap = {"number": "数字で見る", "timeline": "時系列で見る", "compare": "比べて見る", "who": "誰に関係するか", "points": "要点", "text": "ひとことで"}[spec["type"]]
             s["diagram"] = {"src": rel, "kind": "diagram", "caption": f"図解：{cap}", "credit": "星餓りなのテックニュース", "type": spec["type"]}
             print(f'{s["id"]}: {spec["type"]} ({note})')
         b.close()
