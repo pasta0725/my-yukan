@@ -107,7 +107,8 @@ Always: easy Japanese for a non-engineer, YOUR OWN WORDS only (never copy senten
 ## Output: a JSON array, each item:
 {"id":"<category>-<short ascii slug>","category":"ai|mobile|gadget|service|game|ec|future|other","title":"見出し30字前後","summary":"一言要約50字以内",
  "image":{"src":"https://...","kind":"press|ogp","credit":"提供元","page":"https://found-on page"},   ← best thumbnail (official product image preferred); omit if none
- "visual":{"icon":"one of: ai, chip, phone, pc, tv, appliance, camera, audio, game, cart, yen, box, globe, chart, doc, lock, car, spark","kicker":"全角8字以内"},
+ "visual":{"icon":"one of: ai, chip, phone, pc, tv, appliance, camera, audio, game, cart, yen, box, globe, chart, doc, lock, car, spark","kicker":"全角8字以内",
+           "who":"誰・何の話か 全角8字以内（例 JTB／Gakken ID／SNSの買い物）","hook":"続きが気になるひとこと 2行を|で区切る 各全角9字以内（例 決済が止まる？|3社で見張る）"},
  "body":[{"type":"keys","items":["3行でわかる1（何が起きた）","2（一番大事な数字・条件）","3（読者への影響）"]},
          {"type":"p","text":"リード：1〜2文、80字以内"},
          {"type":"img","src":"https://...","kind":"press|ogp","credit":"...","caption":"何が写っているか","page":"https://..."},   ← the 2nd-best image, if any
@@ -122,6 +123,7 @@ Always: easy Japanese for a non-engineer, YOUR OWN WORDS only (never copy senten
  "source_name":"サイト名","source_url":"https://article","published":"YYYY-MM-DD",
  "refs":[{"name":"サイト名","url":"https://..."}],   ← every article you read for this story (max 5, source_url first), URLs exactly as fetched
  "shop":[{"name":"商品名（公式の表記）","query":"Amazon・楽天で探す語"}]}   ← optional, 0–3 items (see "Shop links")
+Thumbnail words (2026-12-13, the user's choice): a story with no official picture gets a picture of only these big words (tools/make_diagrams.py, navy, who in white + hook in orange). Write who/hook so a reader scanning the small list thumbnail knows at a glance what the story is about and wants to click: who = the company, product or thing (not a category word); hook = the surprising or useful point, a question or a short phrase is fine. Only facts in the story; any number must appear in the body exactly; no exaggeration, no clickbait that the story does not answer; do not repeat the title word for word.
 Shop links (2026-11-20, the user's request: もしもアフィリエイト): add "shop" only for products the story is about that an ordinary person in Japan can buy now in shops or online (on sale or taking pre-orders): devices, accessories, game titles, consoles. Never for apps, AI services, subscriptions, rumors, products not sold in Japan, or companies. "query" = maker + exact model name (e.g. "SwitchBot ハブ3"), so the search finds that product. The site shows the box only after the user's affiliate number is set, and adds the 「PR」 notice automatically; do not write about the links in the body.
 Write source_url and refs with https:// (if a page gives http://, change it to https://).
 Blocks: one keys, a lead p, 3–5 h each followed by 1–2 p, one stat, one point, one rina at the very end (see tools/style.md). No image URL may appear twice in one story. News-site (ogp) images ≤ 2 per story counting image+img+gallery.
