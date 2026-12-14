@@ -1,0 +1,56 @@
+# Codexの事実の点検：0本を採用（52本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-chatgpt-skydive-mac | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gemini-agent-live-1215 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gemini-gem-to-skill | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-ninout-mcp | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-marvel-tokon-update | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-fractal-torrent-2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-toray-nir-wafer-inspection | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-accenture-agent-governance | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-base-invoice-factoring | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-apple-health-redesign | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-google-store-holiday-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-ios-27-3-siri-safari | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-mouse-daiv-z6-i9g70sr | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-dormen | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-jdslabs-atom-dac2plus | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-potafes-moondrop-final | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-rohm-bd34353mwv | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-telepath-silent-glasses | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-poe2-958k | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-meti-ai-ready-data | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-tsmc-us-chip-curbs | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-genai-wage-effects-us | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-stsd-design-docs | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-yagi-ttime-acquisition | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-amazon-family | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-icoca-miseru-teiki | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-muse-instagram-outage | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-faceless | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-babymetal-fortnite | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-famima-minecraft | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-netabare-rpg-switch | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-satori-chunibyo-full | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-windows11-kb5135566-0x800f081f | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sumitomo-gan-hemt-6g | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-fai-designagent | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-makuake-zeczec-mou | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-meikip-clothes-return-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-paypay-chatgpt-coupon | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-zozocosme-awards-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-neet-to-peak | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-meerkat-galactic-center | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-vay-austin | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-yakumo-renewable | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-sakatsuku2027-ver3 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-asrock-pg34qsr | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-nissen-breach | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-meta-project-vellum | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-paypay-yearend-payout | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-jalan-suspicious | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sourcenext-cause | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-wantedly-breach | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-film-lab | 未処理 | Codex wrote no out.json (timeout or error) |
