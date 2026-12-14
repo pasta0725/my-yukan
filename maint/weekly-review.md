@@ -1,19 +1,8 @@
-RESULT: OK PARAMS=unchanged PUSHED=yes DRY_RUN=no
+RESULT: ERROR PARAMS=unchanged PUSHED=no DRY_RUN=no
 自動の調整：-
-問題：-
-週報：tools/learning/reports/2026-W50.md（全文はブランチ maint の maint/weekly-report.md）
-実行：https://github.com/pasta0725/my-yukan/actions/runs/47744867413
+問題：週報（report.md）が無い・短すぎる
+週報：tools/learning/reports/2026-W51.md（全文はブランチ maint の maint/weekly-report.md）
+実行：https://github.com/pasta0725/my-yukan/actions/runs/49207774552
 
-登録者が増え、マイ夕刊は参考記事が充実しました。ショートの組み立てと音声の失敗が続いています。
-伸びた他のショートは、話題が分かる絵をすぐ見せていました。この型は先週も上位にありました。
-短い文字を切り替えながら、理由や結末まで進む作りが参考になります。
-今週は自動で変えたものはありません。夕方の予定どおりに公開できず、同じ日数で比べる数字もまだありません。
-1. ショートの失敗箇所を残し、音声と台本を照らす
-2. マイ夕刊の記事の取り方と重複確認を見直す
-3. 話す動画の待ち時間と有料への切り替えを見直す
-4. 実物を最初に見せる短いショートを試す
-5. 公開時刻とショート・サイトの数字を記録し直す
-6. 公式画像は途中までの選択を保存する
-7. 朝刊のXの声がどこで止まるか調べる
-提案は番号で『1をやって』のように Claude に言ってください
-run_id: 47744867413
+（通知文がありません）
+run_id: 49207774552
