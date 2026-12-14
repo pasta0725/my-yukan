@@ -14,6 +14,5 @@ RESULT: OK
 - s10: narration/rina_amazon_family_fix1/split/s1.wav
 - s11: narration/rina_amazon_family_fix1/split/s2.wav
 - s12: narration/rina_amazon_family_fix1/split/s3.wav
-- s13: narration/rina_amazon_family_fix1/split/s4.wav
-- s14: narration/rina_amazon_family_fix1/split/s5.wav
-- s15: narration/rina_amazon_family/split/s14.wav
+- s13: narration/rina_amazon_family_fix1/split/s5.wav
+- s14: narration/rina_amazon_family/split/s14.wav
