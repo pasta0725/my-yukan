@@ -213,7 +213,7 @@ function sofaBg(z,dim){const i=IMG.sofa;g.fillStyle='#0B1222';g.fillRect(0,0,W,H
   const gt=g.createLinearGradient(0,170,0,330);gt.addColorStop(0,'rgba(11,18,34,1)');gt.addColorStop(1,'rgba(11,18,34,0)');g.fillStyle=gt;g.fillRect(0,0,W,330);if(dim){g.fillStyle=`rgba(0,0,0,${dim})`;g.fillRect(0,0,W,H);}}
 const S={
  open(u,d,L){abs(()=>{const t1=telHas(L,'30歳'),t2=telHas(L,'26.1');
-      const A=[653,900,1.12],B=[745,1440,2.1],D=[435,1440,2.1],E2=[653,700,1.5];const mix=(p,q,k)=>p.map((v,i)=>v+(q[i]-v)*ease(k));
+      const A=[653,900,1.12],B=[745,1440,2.1],D=[435,1440,2.1],E2=[653,600,1.95];const mix=(p,q,k)=>p.map((v,i)=>v+(q[i]-v)*ease(k));
       let c=A.slice();c[2]+=0.05*u;if(u>t1)c=mix(c,B,(u-t1)/0.3);if(u>t2)c=mix(B,D,(u-t2)/0.3);if(u>t2+1.1)c=mix(D,E2,(u-t2-1.1)/0.35);
       cam('age',c[0],c[1],c[2],540,760);
       const ring=(x,y,rx,ry,k)=>{if(k<=0)return;g.save();g.globalAlpha*=clamp(k);g.strokeStyle=C.acc;g.lineWidth=16;g.beginPath();g.ellipse(x,y,rx,ry,0,0,7);g.stroke();g.restore();};
@@ -236,7 +236,7 @@ const S={
    const box=(x,lab,n,col,k)=>withEnter(k,()=>{card(x,930,310,220,28);text(lab,x+155,980,46,C.sub,'center',900,280);text(n,x+155,1080,92,col,'center',900,280);});
    box(220,'ヘルス年齢','26.1歳',C.acc,enter(u,0.5));if(u>t1)box(550,'実年齢','30歳',C.text,enter(u,t1));},
  calc(u,d,L){bg(u);mini(u);const ts=[telHas(L,'最大酸素'),telHas(L,'安静時'),telHas(L,'睡眠')];
-   for(const y of[400,650,900])withEnter(enter(u,0),()=>card(190,y,700,210,36));const row=(y,lab,ic,k)=>withEnter(k,()=>{ic(310,y+105);text(lab,420,y+108,62,C.text,'left',900,440);});
+   for(const y of[400,650,900])withEnter(enter(u,0),()=>card(190,y,700,210,36));g.save();g.globalAlpha*=0.3*enter(u,0);lungs(310,505,0);heart(310,755,62,0,1);moon(310,1005,60,1);g.restore();const row=(y,lab,ic,k)=>withEnter(k,()=>{ic(310,y+105);text(lab,420,y+108,62,C.text,'left',900,440);});
    if(u>ts[0])row(400,'最大酸素摂取量',(x,y)=>lungs(x,y,u),enter(u,ts[0]));if(u>ts[1])row(650,'安静時の心拍数',(x,y)=>heart(x,y,62,u,1),enter(u,ts[1]));if(u>ts[2])row(900,'睡眠',(x,y)=>moon(x,y,60,1),enter(u,ts[2]));},
  study(u,d,L){bg(u);mini(u);const t1=telHas(L,'20万');
    g.save();for(let j=0;j<7;j++)for(let i=0;i<9;i++){const k=ease((u-0.04*(i+j))/0.25);if(k<=0)continue;g.globalAlpha=k*(0.35+0.25*((i*7+j*5)%3));g.fillStyle=C.brand;const x=220+i*80,y=430+j*95;g.beginPath();g.arc(x,y-14,17,0,7);g.fill();g.beginPath();g.ellipse(x,y+34,28,28,0,Math.PI,0);g.fill();}g.restore();
