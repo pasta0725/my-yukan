@@ -1,0 +1,55 @@
+# Codexの事実の点検：0本を採用（51本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-apple-siri-recap-delay | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-chatgpt-chat-work-merge | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-claude-partner-reseller-jp | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-claude-widget | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-liris-clm-mcp | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-sakana-code | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-kandao-focus-webcam | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-fenestra-0107 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-galaxywatch-oneui9 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-iphoneduo-case-edge | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-lenovo-thinkcentre-x-ultra | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-recycled-memory-phones | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-softbank-5gsa-event-logo | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sumitomo-knn-optical | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-openai-mixi-codex | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-anker-nano-power-bank-maggo-air | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-eearphone-fukumimi-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-huawei-watch-d3 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-maxwin-heated-handle-cover | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-sanko-fireproof-pouch | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-ebara-tata-india | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-muse-voice-japan | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-sth-special-show | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-akeome-stamp-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-googlemeet-web-darkmode | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-googlephotos-web-grouping | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-linegift-chanel | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-base-youtube-9m | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-divinity-paxeast-gameplay | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-nintendo-classics-1215 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-onimusha-wots-free-dlc-1215 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-palworld-v11-side-by-side | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-xppen-artist-pro19-touch | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-amazon-staffstart | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-genai-shopping-compare | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-zozo-dynamic-thumbnail | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-zozo-tokuten | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-soundbar-arashi-review | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-wsts-autumn-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-openai-norad-santa-chatgpt | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-artemis-accords-79 | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-kodiak-driverless-trucking | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-satnet-leo-g31 | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-ussf-321 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-fortnite-reload-doom | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-powertoys-dev-v0103 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-gmo-rental-server-resume | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-hashicorp-intrusion | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-justsystem-myshop-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-kakuyasu-net-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-resonac-ai-chip-outlook | 未処理 | Codex wrote no out.json (timeout or error) |
