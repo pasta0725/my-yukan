@@ -1,0 +1,77 @@
+URL: https://news.mynavi.jp/techplus/article/natonakucommand-128/
+TITLE: なんとなくコマンド 第128回 OpenOfficeでファイルを変換する(1) [ワードファイルの変換]
+SITE: マイナビニュース
+PUBLISHED: 2026-12-15 14:20 (page: 2026-12-15T14:20:32+09:00)
+OG_IMAGE: https://news.mynavi.jp/techplus/article/natonakucommand-128/index_images/index.jpg
+IMAGES:
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/000.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/001.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/002.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/002a.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/003.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/003a.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/004.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/004a.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/005.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/006b.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/006c.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/006d.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/006e.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/007.jpg | 
+- https://news.mynavi.jp/techplus/article/natonakucommand-128/images/007a.jpg | 
+
+TEXT:
+今回からOpenOfficeでファイルを使って各種ファイル形式に変換してみます。
+前回
+のInkScapeと同じようにコマンドラインを利用して各種ファイルを変換することができます。アプリケーションはメジャーなLibreOfficeを使います。
+LibreOffice
+https://ja.libreoffice.org/
+今回もこれまでのようにサンプルで利用するファイル・ディレクトリはデスクトップのsampleディレクトリとしています。デスクトップにsampleディレクトリがない場合は作成しておいてください。（コマンド入力ならmkdir ~/Desktop/sampleとして作成することができます）
+また、カレントディレクトリも上記の場所になります。cd ~/Desktop/sampleのようにコマンドを入力してカレントディレクトリを変更しておけばよいでしょう。
+今回と次回はワード、エクセル、パワーポイントのデータを変換するため、それぞれのデータがsampleディレクトリ内の以下のディレクトリに格納されています。
+ワード：wordディレクトリ
+エクセル：excelディレクトリ
+パワーポイント：powerpointディレクトリ
+LibreOfficeのダウンロード
+LibreOfficeは以下の公式サイトからダウンロードできます。
+https://ja.libreoffice.org/download/
+ダウンロードしたら指示に従ってインストールしてください。インストールが完了したら起動します。
+　起動すると以下のような画面になります。無事に起動すれば準備は完了です。
+ワードファイルをODT形式に変換
+それではワードファイルをODT(OpenDocument Text)形式に変換してみます。ここで変換するワードファイルはsampleディレクトリのwordディレクトリに入っていますので、以下のようにcdコマンドを使ってwordディレクトリ内に移動します。ここがカレントディレクトリになります。
+cd word
+pwd
+このディレクトリとファイルの内容は以下のようになっています。
+まず、word.docxファイルだけをODT形式に変換してみます。この場合は、以下のようになります。コマンドを入力するとword.docxと同じディレクトリに変換されたword.odtファイルが生成されます。
+・macOS
+/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to odt word.docx
+・Windows
+"C:\Program Files\LibreOffice\program\soffice.exe" --headless --convert-to odt word.docx
+変換されたファイル内容はレイアウトがワードと違って崩れてしまうことがあります。これは仕方ない部分もあるので変換できるだけよしとしておきます。
+閉じる
+次に複数のワードファイルがある場合は以下のコマンドでまとめてODT形式に変換できます。*.docxとすることでワイルドカードでカレントディレクトリのすべての.docxの拡張子を持つワードファイルが対象になります。
+・macOS
+/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to odt *.docx
+・Windows
+"C:\Program Files\LibreOffice\program\soffice.exe" --headless --convert-to odt *.docx
+ODT形式をまとめてワードファイル(.docx)にするには以下のコマンドになります。--convert-toの後にワード形式を示すdocxを指定します。変換対象となるファイルは*.odtと指定します。なお、同じディレクトリに元となるワードファイルがあるので、このままでは上書きされて消えてしまいます。そこで変換したワードファイルはconvディレクトリに入れることにします。
+・macOS
+/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to docx --outdir conv *.odt
+・Windows
+"C:\Program Files\LibreOffice\program\soffice.exe" --headless --convert-to docx --outdir conv *.odt
+ワードに変換されたか確認すると図のようになります。ワードで読み込めているのでよしとしましょう。
+ワードファイルをPDF形式に変換
+最後にワードファイルをPDF形式に変換してみます。ここで注意しないといけないのはワードファイルは一旦LibreOfficeに読み込まれレイアウトされた結果をPDFに出力するということです。つまりワードでのレイアウトは保持されません。レイアウトまで保持するなら、やはりワードでPDF形式で保存するのが妥当です。
+　ワードファイルをPDFにするには以下のように入力します。この場合、word.docxファイルがword.pdfとして保存されます。
+・macOS
+/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to pdf word.docx
+・Windows
+"C:\Program Files\LibreOffice\program\soffice.exe" --headless --convert-to pdf *.docx
+ワードファイル(.docx)をまとめてPDFにする場合は以下のようにワイルドカードを利用します。
+・macOS
+/Applications/LibreOffice.app/Contents/MacOS/soffice --headless --convert-to pdf *.docx
+・Windows
+"C:\Program Files\LibreOffice\program\soffice.exe" --headless --convert-to pdf *.docx
+では、また次回。
+著者　仲村次郎
+いろいろな事に手を出してみたものの結局身につかず、とりあえず目的の事ができればいいんじゃないかみたいな感じで生きております。

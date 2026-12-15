@@ -1,0 +1,44 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2163853.html
+TITLE: 「Zed」エディターのUIフレームワーク「GPUI」が独立、高速な「Rust」アプリを開発可能／Windows/macOS/Linux/Webで動作、ライセンスは「Apache 2.0」
+SITE: 窓の杜
+PUBLISHED: 2026-12-15 06:45 (page: 2026-12-15T06:45:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2163/853/image_top.png
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2163/853/image1_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B0CVNPPR3Z.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+「Zed」エディターのUIフレームワーク「GPUI」が独立、高速な「Rust」アプリを開発可能
+Windows/macOS/Linux/Webで動作、ライセンスは「Apache 2.0」
+樽井 秀人
+2026年12月15日 06:45
+「GPUI」の「GitHub」リポジトリ
+米Zed Industriesは12月9日（現地時間、以下同）、UIフレームワーク「GPUI」を独自のリポジトリへ移したと発表した。これまでコードエディター「Zed」の一部として開発されてきたが、今後は専用リポジトリで開発される。コアの保守と変更を取り込む権限は、引き続き同社が担う。
+「GPUI」は、プログラミング言語「Rust」を用いたユーザーインターフェイス（UI）フレームワーク。「Zed」の共同創業者であるNathan Sobo氏らがゼロから開発したもので、キー入力のたびに1フレーム以内で反応するエディターを目指して作られたという。
+おもな特徴は、以下のとおり。
+クロスプラットフォーム
+：Windows/macOS/Linuxでネイティブに動作するほか、WebAssemblyを介してWebブラウザーでも動く。iOSも試験的にサポート
+GPUアクセラレーションを活用
+：描画には各プラットフォームのグラフィックスAPI（Metal、DirectX 11、wgpu）を直接利用する仕組みで、120fpsでの描画を謳う
+宣言的なUI記述
+：「React」のように状態から要素ツリーを組み立てる宣言的なスタイル。ただし、仮想DOMやフックは使わず、「Rust」の構造体を更新して「cx.notify()」を呼び出すと、「GPUI」が次のフレームを描画する仕組み。レイアウトはFlexboxで、余白や色、枠線、ホバー時の状態といったスタイルは「Tailwind CSS」のクラスのように「Rust」のメソッド呼び出しで書ける
+OS機能との統合
+：メニューやショートカットキー、ファイルダイアログ、クリップボード、IMEが利用可能
+アクセシビリティ
+：アクセシビリティライブラリ「AccessKit」を通じて、「ナレーター」や「VoiceOver」「Orca」といったスクリーンリーダーにも対応
+Sobo氏は「Atom」エディターの開発を通じて「Electron」の誕生にも関わったが、その反省が生かされているようだ。
+最近は「Zed」以外でも採用が進んでおり、公式サイト「gpui.rs」では、画面録画ツール「Cap」やGitクライアント「GitComet」などが例として挙げられている。弊誌で取り上げたアプリのなかにも、オフィススイート
+「ibisOffice」
+や圧縮・解凍アプリ
+「CoZip」
+など、「GPUI」ベースのアプリは少なくない。また、
+「Discord」も「Rust」言語と「GPUI」でデスクトップクライアントを書き直す計画
+を明らかにしている。
+「GPUI」のソースコードは
+「GitHub」
+でホストされており、ライセンスは「Apache 2.0」。新しいリポジトリには、コーディングエージェントが「GPUI」を扱うのに必要なコンテキストを与える「AGENTS.md」と一連のスキルも含まれる。
+新リポジトリからは「GPUI」v0.3.0が「crates.io」で公開された。なお、「GPUI」はまだ1.0に達していない段階にあり、リリースによってはAPIに互換性のない変更が含まれることもあるので注意したい。
+Amazonで購入
+「エディター」関連商品
+Amazonで購入
