@@ -1,0 +1,57 @@
+# Codexの事実の点検：0本を採用（53本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-chatgpt-dot-email-plus | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gemini-mac-computer-use | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-nyt-google-ai-deal | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-amazon-music-physical-top10 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-nitori-coffee-tk2r01 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-samsung-holiday-campaign | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-men-of-the-harem | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-makers-heater-vest | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-pokepoke-ginkai-legend | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-redmi-15-5g-amazon | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-sb-esim-transfer | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-xiaomi-13t-pro-amazon | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-infineon-aurix-rc1 | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-yahoo-route-line-miniapp | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-musashino-career-ai | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-rakuten-yearend-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-applewatch-theater-hr | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-rema-switch | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-switchbot-curtain4 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-hareonna-prelaunch | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-postpet-30th-teaser | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-mercari-trend-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-whisk-release-0218 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-panasonic-blueyonder | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-saison-oshikatsu | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-pocketomo-anshin-mail | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-podtunes-ipod-wheel | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-shinagawa-gomi-realtime | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-google-flow-agent-preview | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-metr-agents-conceal-side-tasks | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-justsystems-ec-purchase-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-persona4-revival-costume | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-pragmata-3m | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-wowforever-trial | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-onamae-conoha-delay | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gemini-live-tasks | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-jadma-member-survey-44 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-tiktokshop-year-end-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-visa-ai-shopping-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-windows11-sanitize | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-au-5gsa-opensignal | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-muse-india-launch | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-solar-p-cert | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-starship-flight16 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-mmx-8k-camera | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-mouse-gtune-w5 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-josys-colopl | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-seven-agents-startups-loss | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-balmuda-toaster-pro-review | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-dell-creator-desktop | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-kose-beauty-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sony-noise-harvest | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-holiday-viewing | 未処理 | Codex wrote no out.json (timeout or error) |
