@@ -1,0 +1,56 @@
+# Codexの事実の点検：0本を採用（52本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-dragonai-personal | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-google-schools-ai-off | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-iga-city-kuroinuri-ai | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-meta-muse-smart-glasses | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-openai-japan-cyber-mou | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-paypay-binance-1yr | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-kioxia-eg8-ssd | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-qommonsai-kobayashi | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-supra-sword-isl | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-foldable-dont-five | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-huion-kamvas12-gen3 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-motorola-new-foldable-teaser | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-oppo-find-x10-pro-max-review | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-nidec-halfyear-report | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-adobe-generative-ai-off | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-zeirishi-claudecode-tool | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-geo-retro-arcade-dock2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-hobonichi-pocke-disney | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-insta360-toast | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-sanwa-ad-alchddp | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-ea-savvy-entertainment | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-marubeni-theia-2d-to-3d | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-amazon-vpoint | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-acer-pe160-oled-monitor | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-jr-baggage-reserve | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-emily-in-paris-final | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-netflix-joshua-fury-audience | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-youtube-music-foundry-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-bandai-namco-eshop-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-hello-pikmin-04 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-mecchamele-switch2-package | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-switch2-hajimete-guide | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-utamacross-award | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-seibu-member-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gartner-governance-41pct | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-caa-wingrow-seafood | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-jppost-nenmatsu-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-soda-flema-gakkari | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-staffstart-amazon | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-omdia-q3-semiconductor | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-stockmark-nikkei-apology | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-hera-didymos-shadow | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-ispace-bridgestone-tire | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-kinetica1-sea-launch2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-asus-proart-p14-p16-24gb | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-kddi-5g-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-states-sue-ai-giants | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-ridge-racer2-arcade-archives | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-chrome159-update | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-ios273-vulns | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-park24-president-change | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sony-lofic-pixel-iedm | 未処理 | Codex wrote no out.json (timeout or error) |
