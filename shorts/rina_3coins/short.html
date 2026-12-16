@@ -215,7 +215,7 @@ function ox(x,y,r,ok,k){if(ok){if(k<=0)return;const sc=back(k);g.save();g.transl
 const S={
  open(u,d,L){abs(()=>{const t1=telHas(L,'4日前'),t2=telHas(L,'16種類'),t3=telHas(L,'発売中止');
    if(u<t2){const A=[540,745,1.22],B=[850,1090,2.0];let c=A.slice();c[2]+=0.06*u;if(u>t1-0.5){const k=ease((u-t1+0.5)/0.35);c=c.map((v,i)=>v+(B[i]-v)*k);}heroCam(c[2],c[0],c[1],540,690);}
-   else{pinkBg();grid(40,330,235,210,20,u,t2,0.035);if(u>t3)stamp('発売中止',CX,790,(u-t3)/0.22,C.warn,170,-0.1);}
+   else{pinkBg();grid(75,335,220,205,16,u,t2,0.035);if(u>t3)stamp('発売中止',CX,790,(u-t3)/0.22,C.warn,170,-0.1);}
    darkBottom();creditAt(CP,1000,305);
    const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
    const kk=u-t0;const sc=u<0.05?1:0.9+0.1*back(kk/0.18);g.save();g.translate(CX,1400);g.scale(sc,sc);g.translate(-CX,-1400);bigTelopS(last,1400,128);g.restore();});},
