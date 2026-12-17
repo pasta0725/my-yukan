@@ -1,0 +1,24 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2165732.html
+TITLE: MicrosoftがChromium系ブラウザーにWebアプリの導入を容易にする「Web Install API」を導入／
+SITE: 窓の杜
+PUBLISHED: 2026-12-17 18:41 (page: 2026-12-17T18:41:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2165/732/01.png
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/732/01_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/732/03_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/732/02_l.png | 
+
+TEXT:
+ニュース
+MicrosoftがChromium系ブラウザーにWebアプリの導入を容易にする「Web Install API」を導入
+吉田 幸生
+2026年12月17日 18:41
+米Microsoftは12月10日、「Microsoft Edge」およびその他のChromium系ブラウザーに、Webアプリケーションの検出とインストールを容易にする新機能「Web Install API」が利用可能になったと発表した。本機能はChromiumのオープンソースコミュニティおよびGoogleのChromeチームとの協力により実装されており、Windows/macOS/Linux/ChromeOS上の「Microsoft Edge」や「Google Chrome」のバージョン158以降（および同等のバージョンをベースとした他のChromium系ブラウザー）で利用可能だ。
+従来のブラウザー環境では、Webアプリを端末にインストール可能であることがユーザーに気づかれにくいという課題があった。また、開発者側にとっても、自身のアプリのインストールをどのタイミングでどのように提示するかを制御する手段が限られていた。
+「Web Install API」の導入により、開発者は自社のWebページ内にインストールボタンを直接配置できるようになる。ユーザーがそのボタンを押すと、ブラウザーがインストール処理を引き継ぎ、信頼性の高い標準的なインストールダイアログを表示可能。Webサイト側がユーザーの許可なく無断でアプリをインストールすることはできず、ブラウザー側がセキュリティとユーザーの意思を担保する仕組みが維持されている。
+インストールボタンの例
+さらに、同APIは自身のWebアプリだけでなく、別のWebサイトから第三者のWebアプリをインストールすることも可能。これにより、アプリストアのようなカタログサイトやおすすめ紹介ページから、ページを離れることなく目的のWebアプリを直接端末へインストールできる。
+Webアプリのカタログサイトの例
+インストールされたWebアプリは、スタートメニューやタスクバーに独自のアイコンが追加され、独立したウィンドウで起動可能。動作の裏側では引き続き「Microsoft Edge」が稼働するため、Webプラットフォームのプライバシーやセキュリティ保護の恩恵を受けられるほか、企業や組織が設定している既存の管理ポリシー（ユーザー主導のインストールを無効化する「WebAppInstallByUserEnabled」ポリシーなど）もそのまま適用される。
+開発者向けには2つの実装方法が用意されている。1つはブラウザーが提供するインストールボタンをHTMLに配置する宣言的な要素であり、見た目のカスタマイズも可能。もう1つはJavaScriptの「navigator.install() API」を使用する方法で、HTMLやCSSを用いて独自のインストールUIを柔軟に設計可能。ただし、後者の独自UIを構築する方法では、ユーザーへの権限確認が必要となる。
+そのほか、「GitHub Copilot CLI」などのAIコーディング支援ツール向けに、Googleと共同開発中のAIコーディングスキルセット「Modern Web Guidance」を通じて、同APIの実装サポートも提供される。
