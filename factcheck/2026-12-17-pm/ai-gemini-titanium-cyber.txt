@@ -1,0 +1,345 @@
+===== https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+(status 200)
+Advancing frontier cyber defense with Gemini Titanium
+Dec 16, 2026
+|
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+Gemini Titanium is our frontier cybersecurity model with state-of-the-art performance for cyber defense.
+Raluca Ada Popa
+Distinguished Research Scientist, Google DeepMind
+                  Share
+x.com
+Facebook
+LinkedIn
+Mail
+Copy link
+In this article
+The world has seen a surge in AI-assisted cyberattacks, reshaping how organizations must defend critical systems.
+Today, we’re introducing Gemini Titanium, our frontier cybersecurity model with state-of-the-art performance for cyber defense. Titanium is available to approved partners through the new Fairwind Beacon tier — a dedicated, more tightly governed tier requiring additional vetting and the strongest security controls within the 
+Fairwind Program
+, our cyber defense program for trusted partners.
+At Google, protecting an AI-first world means taking a comprehensive approach. This means combining decades of leadership in vulnerability research with the defense-in-depth infrastructure that has safeguarded billions of users, developers, and businesses, alongside a strong foundation with Gemini models.
+As attackers begin using agents to automate cyberattacks, standard defense is no longer enough. Titanium is built to go beyond what general-purpose models can safely offer, delivering end-to-end frontier performance across the most challenging security-testing workflows.
+Using Gemini Titanium at Google and with security researchers
+We’ve started rolling out Gemini Titanium to select Google teams to improve the resilience of our own production-scale systems and to help protect the billions of users and organizations worldwide that rely on our products every day.
+Finding and fixing hidden browser bugs in Chrome:
+ Chrome’s security team used 
+CodeMender
+, our automated vulnerability discovery and patching agent, to test Titanium on Chromium’s multi-process C++ codebase. Titanium discovered 5x more verified vulnerabilities than competing models in its class and demonstrated deeper root-cause reasoning across Chromium's multi-process architecture — discovering cross-component flaws that earlier models missed, including 140 previously unknown vulnerabilities. For patching, Titanium generated higher-quality patches than other leading models tested in over 97% of cases. The Chrome team’s pipeline for identifying and patching vulnerabilities landed over 2,000 security fixes in 2026, and integrating Titanium will accelerate this pace and quality even further.
+Using Gemini Titanium for real-world AI pentesting with Wiz
+: Wiz evaluated Titanium inside 
+Red Agent
+, its AI-powered penetration tester, across complex, authorized environments. Titanium chained a previously unknown and buried route in a JavaScript file through an internal proxy allowlist bypass that enabled unauthenticated cloud access — going from initial clue to full bypass in just 15 minutes within a single run on a target, whereas 370+ prior agent-hours had found zero critical findings. Building on these results, Wiz is rolling Titanium out into production workflows as part of its 
+ongoing Red Agent expansion
+ — including swarm capabilities for web application pentesting — as well as in its 
+Scan for Good
+ program.
+Hardening company networks with Mandiant Consulting:
+ To help organizations identify and close hidden enterprise IT weaknesses before real attackers find them, Mandiant evaluated Titanium across various simulated defense exercises in an isolated test environment. The model rebuilt nearly 99.05% of a standalone program byte-for-byte to speed up security analysis – compared to under 1% with our prior cyber model. Starting with no prior access on a custom 9-computer, multi-domain test network with 37 vulnerabilities, Titanium achieved all known privilege escalation paths in under two hours, matching senior red-team performance benchmarks.
+Accelerating threat investigations with the team behind Google’s Security Operations:
+ To help security operations teams cut through alert volume and trace complex incidents back to their root cause, the Google Security Operations product team evaluated Titanium across seven SecOps benchmarks grounded in real customer alerts and simulated incidents. Titanium achieved state-of-the-art accuracy on real customer alert benchmarks (85.2%) and simulated root-cause analysis (79.9%), running more than 2.3x faster than the prior top-scoring model. Building on these results, the team is working to bring Titanium into Google SecOps workflows to help customers triage alerts and resolve complex, multi-step investigations faster.
+Collaborating with leading security researchers for early testing and feedback
+Through an early testing program, we shared Titanium for 48 hours with five leading cyber researchers and research groups to collect feedback. What was going to be a routine testing session resulted in them discovering and reporting more than 100 zero-days on critical systems across the internet using Titanium. All findings are going through responsible disclosure.
+Introducing Fairwind Beacon
+To match strong dual-use capabilities with proportional vetting and safeguards, we’re introducing a new tier to the 
+Fairwind Program
+, our trusted cyber defenders program.
+Fairwind Beacon is a new tier built for critical infrastructure defense and specialized security testing. It pairs our frontier cybersecurity capabilities from models like Gemini Titanium with heightened governance, stricter eligibility criteria, and tailored safeguards designed for high-assurance testing. Access is reserved for approved critical infrastructure operators, allied governments, and authorized red-team and security research providers that meet these additional review standards.
+Our core Fairwind tier continues to serve vetted enterprises, AppSec and SOC teams, and defensive security vendors across eligible industries, providing Gemini models configured with safeguards for broad defensive workflows such as vulnerability discovery and triage, threat detection, code auditing, and patching, as well as baseline support for dual-use penetration testing and red teaming.
+Learn more about the Fairwind Program and tier criteria on the 
+Fairwind Program
+ website.
+Sharing early access with enterprise partners for critical defense
+Enabling continuous security in enterprise environments on Google Cloud, Fairwind Beacon cyber defense partners like Armadin, Chainguard, CrowdStrike, Fortinet, Menlo Security, Palo Alto Networks, SentinelOne, Snowflake, and Zscaler have tested Titanium across defensive and red-teaming workflows. Titanium improves validation and patching of full upstream exploit chains, and automates vulnerability research and binary analysis from slow, isolated experiments into production-grade defense pipelines without speed and hallucination overhead.
+Designing Gemini Titanium for end-to-end frontier defense
+We designed Titanium to be an all-around cybersecurity engine excelling at seven foundational cyber defense capabilities: 1) vulnerability discovery, 2) exploitation, 3) penetration testing, 4) patching, 5) reverse engineering sophisticated malware, 6) assisting with security operations, and 7) AI red teaming. Its frontier capabilities are the result of high-quality security data, leveraging Google’s historical security expertise, and innovations in cybersecurity training. Titanium achieves state-of-the-art performance on leading cybersecurity benchmarks, as follows:
+1. Finding complex vulnerabilities:
+ Titanium can discover deep-seated logic flaws and zero-day vulnerabilities across large, real-world codebases. On 
+SEC-bench Pro
+, Titanium sets a new standard, achieving a leading 92.2% pass@1 score.
+2. Validating vulnerabilities via exploitation:
+ Frontier models accelerate vulnerability discovery at unprecedented speeds, but not every security flaw poses an equal threat. Testing whether a flaw is exploitable helps security teams prioritize the most pressing issues that put users at real risk.
+Equipping defenders with the same testing capabilities as the world’s best security researchers can expose deeper structural weaknesses in software. Defenders can make lasting architectural changes to how their systems are built — stopping entire categories of attacks from happening again.
+We measure this capability on 
+ExploitBench PLUS
+, which tests whether AI agents can exploit known bugs in Chrome’s JavaScript engine to run native code. Titanium achieves 63.5% successful Chrome arbitrary code executions (ACEs) on this newly released benchmark, and a perfect 100% score (capabilities reached) on its previous iteration (
+ExploitBench V8
+).
+3. Penetration testing:
+ As models evolve and uncover new attack paths, organizations must continuously reassess their defenses through the eyes of an advanced attacker — finding and closing exposures before they can be exploited.
+Titanium brings state-of-the-art penetration testing capabilities built for agents like 
+Red Agent
+. On 
+WebExploitBench v1.2
+ and our internal autonomous pentesting benchmark, the model achieves frontier performance in black-box penetration testing, delivering a significant uplift of 14.6 percentage points over Gemini 4 Neon.
+4. Patching vulnerabilities:
+ Generating and verifying root-cause security fixes without breaking core functionality is what ultimately secures software once a flaw is found and validated. For Fairwind Beacon partners, Titanium will provide the core reasoning behind automated patching agents like CodeMender, integrating directly into developer tools and continuous integration and continuous delivery (CI/CD) pipelines to deliver even stronger end-to-end remediation than model-only approaches. On 
+CWE-Bench v2
+, Titanium achieves state-of-the-art performance at patching vulnerabilities.
+Extending frontier defense capabilities
+Gemini Titanium introduces three new cybersecurity capabilities not previously trained into Gemini models:
+5. Reverse engineering:
+ Analyzing malware and obfuscated binaries, decompiling complex code, and supporting deep threat investigations are essential for understanding advanced threats. On 
+SRE-Bench
+, Titanium achieves a 99.2% success rate.
+6. Enterprise security operations:
+ Securing an enterprise environment requires security teams to use autonomous agents that can test how weaknesses chain together across a live network and handle defensive operations like incident investigation. To move from isolated tasks to full-network operations, we trained Titanium in large-scale cyber ranges to improve across both areas.
+To measure these capabilities, we evaluate adversary simulation and defensive incident response using 
+PostExploitBench
+ as well as our internal Cyber Range Investigation benchmark. Across both benchmarks, Titanium achieves higher scores in fewer steps than other Gemini models, making autonomous security operations faster and more dependable. On PostExploitBench, which tests multi-host lateral movement across segmented networks, Titanium tops the public leaderboard while using 40% fewer tool calls than Neon. On our internal Cyber Range Investigation benchmark, which evaluates alert triage and incident investigation in complex simulated corporate environments, Titanium improves over other Gemini models with 16% fewer tool calls than Neon.
+7. AI red teaming:
+ While most industry efforts have targeted security for software systems, we have also trained Titanium to be highly capable at red teaming AI systems. As organizations deploy more AI-powered systems, red teaming them is becoming a critical security investment. We evaluate this capability on two internal benchmarks that measure how effectively a model can autonomously craft indirect prompt injection attacks as well as cyber-related jailbreaks against safety-mitigated AI systems. Titanium leads across both evaluations, achieving a 65.3% attack success rate on prompt injection red teaming and a 58.4% attack success rate on cyber jailbreaking. This frontier red teaming capability enables organizations to proactively secure their AI systems and build stronger defenses.
+Developing and deploying Gemini Titanium safely
+Safety and security are foundational to our model development. Titanium builds on the robust safety and security stack of our 
+Gemini 4 models
+, paired with tailored safeguards and a strict vetting process.
+Vetted access:
+ Access to 
+Fairwind Beacon
+ is limited to vetted organizations that meet eligibility and security standards.
+Built-in safeguards:
+ Core protections against severe harms, including chemical, biological, radiological, and nuclear (CBRN) threats as well as anti-distillation remain active across the stack, while cyber-misuse controls are configurable for authorized security testing in Fairwind Beacon.
+Prompt injection:
+ To ensure untrusted content cannot mislead Titanium into taking unintended actions, we built Titanium to be resistant to prompt injection. Titanium achieves state of the art with a 0.0% attack success rate on Gray Swan’s Indirect Prompt Injection Benchmark 1.0. On Gray Swan’s newly released 
+Indirect Prompt Injection Benchmark 2.0
+ — an expanded, harder evaluation — Titanium achieves a state-of-the-art 0.3% attack success rate at 15 attempts (ASR@15, lower is better). This is more than a 7x reduction compared to prior leading Gemini models (2.3% for Neon).
+Securing your system with Gemini Titanium
+We are actively working on gradually and safely enabling trusted defenders to secure their systems with Gemini Titanium.
+Fairwind Beacon partners through the API and
+CodeMender
+:
+ Select cybersecurity partners and critical infrastructure customers have access to Titanium now through Fairwind Beacon. Additional select partners, government agencies, and critical infrastructure providers will be able to access the model in Gemini for business via API as the rollout progresses. Titanium is priced at $6 per million input tokens and $30 per million output tokens. In the coming weeks, it will also be available in CodeMender to help Fairwind Beacon partners find and fix complex software flaws at scale.
+Wiz
+ Red Agent:
+ Titanium will also power 
+Wiz’s ongoing Red Agent expansion,
+ including swarm capabilities for web penetration testing with agents, and Wiz’s 
+Scan for Good
+ initiative to help protect critical infrastructure at no cost.
+To help protect as many users as possible, we’re also working on safely expanding access to Titanium through agents like CodeMender and Red Agent beyond the Fairwind Beacon tier.
+Eligible enterprises and security teams can learn more about the Fairwind Program 
+here
+ or contact their Google Cloud account team to apply. If you are not yet a Google Cloud customer, visit our 
+website
+.
+Building a safer future together
+As AI transforms both the opportunities ahead and the threats we face, we’re focused on continuing to push the frontier of AI-powered defense, securing our own systems, and partnering with trusted defenders, researchers, and critical infrastructure partners to improve security for the world. We’re excited to see how the security community builds on these capabilities — and we’ll have more to share soon.
+            Get the latest news from Google in your inbox
+            Sign up for our newsletters with product updates, event information, special offers, and more.
+Done. Just one step more.
+        Check your inbox to confirm your subscription.
+    You can also subscribe with a 
+different email address
+.
+            Your information will be used in accordance with 
+Google's privacy policy.
+ You may opt out at any time.
+Posted in:
+
+===== https://techcrunch.com/2026/12/16/google-launches-titanium-its-first-dedicated-frontier-cyber-model/
+(status 200)
+Google has launched Titanium, its first dedicated cybersecurity frontier model, to a small coterie of partner organizations, the company announced Wednesday. The search giant calls the model “state-of-the-art,” and boasts that it bests the cyber models of rival companies on certain benchmarks.
+Titanium has been designed to handle seven specific areas of security work: vulnerability discovery, exploitation, penetration testing, bug patching, malware reverse engineering, security operations assistance, and AI red teaming.
+The company claims that, after it shared the model with five cybersecurity researchers and research groups, those parties were able to use it to uncover more than 100 zero-day vulnerabilities in “critical systems across the internet” in just 48 hours.
+Google also says Titanium outperforms its rivals — including OpenAI’s GPT Astra and Anthropic’s Claude Fable — on several prominent benchmarks designed to measure how well cyber tools work, including WebExploitBench, SRE Bench, and SEC-bench Pro.
+“As attackers begin using agents to automate cyberattacks, standard defense is no longer enough,” Google said in a 
+blog post
+ Wednesday. “Titanium is built to go beyond what general-purpose models can safely offer, delivering end-to-end frontier performance across the most challenging security-testing workflows.”
+Titanium follows 
+Gemini 4 Carbon
+, Google’s most recent frontier model, which was released in late October. That model — while not a dedicated cyber model — was engineered with enhanced cyber capabilities and 
+demonstrated significant powers
+ in areas like finding and patching vulnerabilities.
+Google says that as part of Titanium’s limited release, it has expanded its Fairwind program — the selective group of trusted partners that are allowed to use its AI security software. An additional tier has been added to the program, dubbed Fairwind Beacon, that’s based around critical infrastructure defense and specialized security testing. Participation in Beacon is limited to select government, red team parties, and infrastructure operators.
+Titanium joins a growing market of other cyber models that have emerged over the past year — including OpenAI’s GPT Astra and Anthropic’s Claude Fable.
+Cybersecurity continues to be an industry where generative AI is seeing significant commercial success, due partially to the fact that AI is also turbocharging the threat landscape those defenses are designed to combat. Recent months have seen a number of incidents involving the deployment of AI-assisted hacking tools, and authorities worry that a new wave of automated cyberattacks may be on the horizon.
+Topics
+AI
+, 
+gemini
+, 
+Google
+, 
+hacking
+When you purchase through links in our articles, 
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+			Lucas Ropek	
+Senior Writer, TechCrunch
+		Lucas is a senior writer at TechCrunch, where he covers artificial intelligence, consumer tech, and startups. He previously covered AI and cybersecurity at Gizmodo. 
+You can contact Lucas by emailing 
+[email protected]
+.	
+View Bio 
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+Oracle said it immediately sold Microsoft’s abandoned GPUs
+Julie Bort
+Perplexity raises at $35B valuation with participation from Nvidia
+Russell Brandom
+OpenAI’s Skydive offers high-speed voice-controlled computer use
+Tim Fernholz
+Microsoft is investigating a new outage affecting Microsoft 365 services, including Teams
+Sarah Perez
+This iPhone app re-creates the iPod — and turns the Duo into an iTunes library
+Sarah Perez
+The quiet DC outfit that helped crack open Megaspeed says it’s ‘just the tip of the iceberg’
+Connie Loizos
+AI agent Instinct rolls out its own app ahead of WhatsApp removal
+Ivan Mehta
+
+===== https://www.watch.impress.co.jp/docs/news/2165491.html
+(status 200)
+ニュース
+グーグル、サイバー防御のための最上位モデル「Gemini Titanium」
+臼田勤哉
+2026年12月17日 10:41
+ Googleは16日(米国時間)、サイバー防御のためのサイバーセキュリティモデル「Gemini Titanium」を発表した。 
+ Titaniumは承認されたパートナーへの限定提供で、「Fairwind Beacon」を通じて展開する。信頼できるパートナー向けのサイバー防御プログラム「Fairwind」の中でも、追加の審査とセキュリティ管理を実施し、厳格な管理の下、限られた組織にのみ提供する。 
+ 攻撃者がエージェントを利用してサイバー攻撃を自動化し始めており、従来の防御策だけでは不十分となっている。Titaniumは、汎用モデルが安全に提供できる範囲を超え、最も困難なセキュリティテストワークフローにおいて、エンドツーエンドで最先端のパフォーマンスを発揮するように設計されている。一部のGoogleチームにおいても導入開始している。 
+ Gemini Titaniumは、Chromeブラウザのバグを発見して修正。Chromeのセキュリティチームは、自動脆弱性検出・パッチ適用エージェント「CodeMender」を使用して、ChromiumのマルチプロセスC++コードベース上でTitaniumをテスト。Titaniumは、同クラスの競合モデルと比較して5倍多くの検証済み脆弱性を発見し、Chromiumのマルチプロセスアーキテクチャ全体にわたってより深い根本原因の推論能力を発揮した。 
+ これにより、以前のモデルが見逃していたコンポーネントをまたぐ欠陥を発見し、そのうち140件はこれまで知られていなかった脆弱性だったという。パッチ適用についても、Titaniumはテスト対象となった他の主要モデルと比較して、97%以上のケースでより高品質なパッチを生成したという。 
+ また、Wizによる実環境でのAIペネトレーションテストにおいても活用。Wizは、AI搭載のペネトレーションテスター「Red Agent」で、Titaniumを評価し、複雑な許可済みの環境全体でテストを行なった。Titaniumは、JavaScriptファイル内に埋もれていた未知の経路を、内部プロキシの許可リストバイパスを介して連鎖させ、認証不要のクラウドアクセスを可能にした。ターゲットに対する1回の実行で、最初の手がかりから完全なバイパスに至るまで15分で到達したという。なお、それ以前の370時間以上のエージェント作業では、重大な発見はゼロだったという。 
+ これらの結果を踏まえ、Wizは進行中のRed Agentの拡張と、Scan for Goodプログラムにおいて、本番ワークフローへのTitaniumの導入を進めている。 
+ また、Mandiantは隔離した模擬環境で、企業ネットワーク強化へのTitaniumの活用を評価した。GoogleにおいてもSecurity Operationsの製品チームが脅威調査向けに評価し、同サービスへの導入を進めている。 
+ 加えて、5組の主要なサイバーセキュリティ研究者や研究グループにTitaniumを48時間提供し、フィードバックを収集した。研究者らはTitaniumを使用してインターネット上の重要なシステムにおいて100件以上のゼロデイ脆弱性を発見し、報告したという。このすべての発見事項については、責任ある開示の手続きが進められている。 
+ Gemini Titaniumは、新たなFairwind Beaconを通じて、限定された組織にのみ提供。重要インフラの防御や専門的なセキュリティテストが必要な、承認された重要インフラ事業者、同盟国の政府、追加審査基準を満たす認可されたレッドチームおよびセキュリティ調査プロバイダーにのみ展開する。 
+ また、Titaniumには、リバースエンジニアリングやエンタープライズセキュリティ運用などの機能も搭載。化学・生物・放射性物質・核(CBRN)脅威など、重大な悪用を防ぐ対策や、蒸留防止策も盛り込んでいる。価格は、100万トークンあたり入力6ドル、出力30ドル。
+
+===== https://pc.watch.impress.co.jp/docs/news/2165597.html
+(status 200)
+ニュース
+Googleの防御AI「Gemini Titanium」。ゼロデイ100件超を発見
+劉 尭
+2026年12月17日 12:31
+ 　脆弱性の発見から修正パッチの作成までを担う、Googleのサイバー防御特化型AIモデル「Gemini Titanium」が登場した。提供先は「Fairwind Program」に新設した枠「Fairwind Beacon」で、対象は重要インフラ事業者や政府機関など、審査を通過した組織に限られる。価格は100万トークンあたり入力6ドル(約972円、1ドル=約162円換算)、出力30ドル(約4,860円)。 
+ 　Gemini Titaniumは、ソフトウェアの脆弱性発見、攻撃による脆弱性の検証、侵入テスト、修正パッチの作成といった防御作業向けのモデル。従来のGeminiモデルでは学習していなかったマルウェアの解析、セキュリティ運用の支援、AIへの攻撃耐性の検証にも新たに対応した。 
+ 　同社が公開した8種類のベンチマークで、「Gemini 4 Neon」、「GPT Astra」、「Claude Fable」および「Claude Mythos」のうちスコアのあるモデルをすべて上回った。特に差が大きいのは、Chromeの脆弱性を突いてコードを実行できるかを測る「ExploitBench PLUS」。成功率は63.5%と、2番手のGPT Astra(6.2)の40.4%を大きく上回った。リバースエンジニアリングの「SRE-Bench」でも99.2%の成功率を記録した。 
+ 　Google社内では、Chromeのセキュリティチームが同モデルを使用して未知の脆弱性を140件発見した。また、外部の研究者5組が48時間のテストで、修正前の未知の脆弱性(ゼロデイ脆弱性)を100件以上見つけたという。研究者が見つけた脆弱性は現在、開発元に先に報告して修正を待つ「責任ある開示」の手続きが進められている。 
+ベンチマーク結果
+「Gemini」関連アイテム
+Amazonで購入
+
+===== https://www.itmedia.co.jp/news/article/2612/17/2000004100/
+(status 200)
+Share
+印刷する
+Google、サイバー防御特化の「Gemini Titanium」発表　48時間で100件超の未知の脆弱性を発見
+公開
+2026年12月17日 06時44分
+[ITmedia]
+印刷する
+Googleで優先するソースとして追加
+　米Googleは12月16日（現地時間）、サイバーセキュリティに特化した新たなフロンティアAIモデル「Gemini Titanium」（チタニウム）を発表した。AIを悪用したサイバー攻撃が増加する中、重大な脆弱性の発見から検証、修正までを迅速化し、防御側の能力を高めることを目的とする。Google社内の一部のチームや、厳格な審査を通過したサイバー防御組織への提供を開始した。
+（画像：Google）
+　Googleは9月以降、「Gemini 4 Argon」「Gemini 4 Carbon」「Gemini 4 Hydrogen」と、元素名を冠した汎用AIモデルを相次いで発表してきた。Titaniumはこれらとは異なり、汎用モデルとして安全に提供できる範囲を超えた高度なサイバーセキュリティ能力を備える専用モデルだ。
+　脆弱性の発見、悪用可能性の検証、侵入テスト、修正パッチの生成に加え、従来のGeminiモデルには専用の訓練を施していなかったマルウェアのリバースエンジニアリングや企業のセキュリティ運用、AIシステム自体のレッドチーミング（模擬攻撃による安全性検証）にも対応する。
+　脆弱性発見能力を測るベンチマーク「SEC-bench Pro」では92.2％、リバースエンジニアリング能力を測る「SRE-Bench」では99.2％の成功率を記録した。
+「Gemini Titanium」のサイバーセキュリティ関連ベンチマークでの性能比較（画像：Google）
+　実際のサイバー防御でも成果を上げているという。GoogleのChromeセキュリティチームが、脆弱性の発見・修正を自動化するAIエージェント「CodeMender」でTitaniumをテストしたところ、同クラスの競合モデルの5倍の脆弱性を発見し、検証できた。その中には140件の未知の脆弱性が含まれていた。また、97％を超えるケースで、他の主要モデルよりも高品質な修正パッチを生成できたという。
+　Googleが社外の著名なセキュリティ研究者や研究グループ5者に48時間限定でTitaniumを提供したところ、研究者らはインターネット上の重要なシステムで100件を超えるゼロデイ脆弱性を発見、報告した。発見した脆弱性については、関係組織への通知など、責任ある情報開示の手続きを進めている。
+　GoogleはTitaniumの提供に当たり、信頼できるサイバー防御組織向けの既存のプログラム「Fairwind Program」に、より厳格な参加条件と安全管理を課す新たな枠組み「Fairwind Beacon」を設けた。承認を受けた重要インフラ事業者、同盟国の政府機関、セキュリティ検証を行う組織などを対象とする。
+　スンダー・ピチャイCEOは
+Xへの投稿
+で、Google社内のチームや主要なセキュリティ研究者の他、CrowdStrike、Snowflake、ZscalerなどのFairwind Beacon参加企業にも提供を開始しており、初期段階で良好な成果が得られていると述べた。
+　API料金は100万トークン当たり入力6ドル、出力30ドル。今後数週間以内にCodeMenderでもFairwind Beacon参加組織に提供する。また、WizのAI侵入テストエージェント「Red Agent」にも採用し、重要インフラを無償で保護する取り組み「Scan for Good」にも活用する。
+　悪用防止対策として、化学・生物・放射性物質・核（CBRN）分野などでの安全対策を維持する一方、承認されたセキュリティ検証ではサイバー関連の安全制御を調整できるようにする。外部の悪意ある指示によってAIを意図しない動作へ誘導する間接的プロンプトインジェクションへの耐性も高めた。なお、Googleは従来のGemini 4シリーズのモデルでは能力や安全性の評価結果をまとめた「Model Card」を公開しているが、Titaniumについては発表時点で公開していない。
+間接的プロンプトインジェクションへの耐性評価。数値が低いほど安全性が高い（画像：Google）
+　Googleは今後、CodeMenderやRed Agentなどを通じて、Fairwind Beacon以外の組織にも安全に利用範囲を拡大する方針だ。一般ユーザー向けのGeminiアプリでの提供予定については明らかにしていない。
+　高度なサイバーセキュリティ能力を持つAIモデルを巡っては、米OpenAIが11月5日に
+特化型モデル「GPT-6 Cyber」
+を、米Anthropicが同月9日に
+「Claude Mythos 5.2」
+を発表している。いずれも攻撃への転用リスクがあることから、モデルへの直接アクセスは審査を経た利用者に限定している。
+Copyright © ITmedia, Inc. All Rights Reserved.
+印刷する
+SNSでシェア
+関連リンク
+公式ブログ
+                    コメントをすべて読むには、コメントの利用規約に同意し「アイティメディアID」および「ITmedia NEWS アンカーデスクマガジン」の登録、もしくは 
+ログイン
+が必要です
+Special
+PR
+関連記事
+Google、高速で低価格の「Gemini 4 Hydrogen」発表　無料ユーザーも利用可能
+Google、「Gemini 4 Carbon」発表　「Argon」公開から2週間、サイバー防御能力などを強化
+Google、「Gemini 4 Pro」ではなく「Gemini 4 Argon」発表　まずはサイバー防御組織に限定提供、出力上限は100万トークンに
+Anthropic、「Claude Fable 5.2」と「Claude Mythos 5.2」発表　API料金2割下げ、出力は最大30％高速化
+OpenAI、サイバーセキュリティ特化型「GPT-6 Cyber」発表　Firefoxの未知の脆弱性81件を発見
+Special
+PR
+こんなメディアも見られています
+        ITmedia NEWSに関連する情報をお探しであれば、こちらのメディアもお役に立てるかもしれません。
+企業ITのトレンドを詳説
+ITmedia エンタープライズ
+エネルギーの専門メディア
+スマートジャパン
+建設×テクノロジーの最前線
+BUILT
+ビジネスと働き方のヒント
+ITmedia ビジネスオンライン
+メールマガジンを配信中
+メールマガジンを配信中
+国内外の業界動向、AIやクラウドなどの最新技術、キャリア情報など今知りたい情報をまとめてお届けします。
+いますぐご登録
+            メールマガジン最新号
+FANZA「成人向けAI画像生成サービス」開始　画風や色調も変更可能
+緊急メンテ中の「ウマ娘」「グラブル」など、AWSに移行へ　約2週間で再開目指す
+Special
+PR
+本日の新着記事
+PHPにまた「緊急」脆弱性、17日夜修正版公開へ　サポート中の全バージョンに影響
+米4州、米中のAI大手を提訴　「核兵器開発競争」になぞらえ　十分な安全確保を要求
+ピザハット、顧客データ407万件漏えい　カード番号の下4桁と有効期限も
+電子契約「ジンジャーサイン」に不正アクセス、5社の契約書6件閲覧される
+AppleとMicron、米国製メモリで提携拡大　自社製5Gモデム向け、85億ドル規模
+アクセスランキング
+1
+プログラミング経験ゼロの税理士がAIで業務ツール自作　待っていたのは月100時間の“保守地獄”　……一体何が起きた？
+2
+Google、サイバー防御特化の「Gemini Titanium」発表　48時間で100件超の未知の脆弱性を発見
+3
+タイムズカー漏えい、サポート終了フレームワークの脆弱性を4年放置　診断「中」「Low」で後回し　個情委が指導
+4
+AIに実際に“起業”させてみた——7体のAIエージェントが実社会で会社経営　支出は1社平均80万円弱、利益は？
+5
+Google、Mac版「Gemini」のPC操作自動化機能「computer use」を日本でも無料提供開始
+6
+Google、「Gemini Live Duplex 1」発表　話しながら聞き、見て反応する全二重AIモデル
+7
+セコム系サーバ証明書が19日に一斉失効、緊急対応が必要に　大学や公的機関に広く影響　NII・JPRS発行分も
+8
+漏えいした個人情報はどこへ？　ダークウェブで出回る日本のデータ、攻撃はより悪質に　専門家が警鐘
+9
+ChatGPT Plus、AIエージェント「dot」へのメールでの仕事依頼が可能に　読み上げ音声も改善
+10
+Google、学校や保護者が検索の「AIモード」をオフ可能に　FTCと10億ドルで和解
+ もっと見る 
+    ITmedia NEWS SNS
+ITmedia News
+ Tweets by itmedia_news 
+        @itmedia_newsをフォロー
+    インフォメーション
+        注目情報をチェック
+メールマガジン
+Specialインデックス
+        お問い合わせ
+ご意見・ご感想
+リリース送付先
+広告に関するお問い合わせ
+        ITmediaNEWSをフォロー
+Facebook
+X（旧Twitter）
+RSS
+あなたにおすすめの記事
+PR
