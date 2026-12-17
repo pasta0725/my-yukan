@@ -1,0 +1,23 @@
+URL: https://pc.watch.impress.co.jp/docs/news/2165629.html
+TITLE: DeNA、日本語TTS「Irodori-TTS」の蒸留モデルを公開。最大7.4倍高速化
+SITE: PC Watch
+PUBLISHED: 2026-12-17 13:33 (page: 2026-12-17T13:33:20+09:00)
+OG_IMAGE: https://pc.watch.impress.co.jp/img/pcw/list/2165/629/1.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/pcw/docs/2165/629/1_l.jpg | 
+- https://asset.watch.impress.co.jp/img/pcw/docs/2165/629/2_l.jpg | 
+- https://images-na.ssl-images-amazon.com/images/P/B0BSN9HJB8.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+DeNA、日本語TTS「Irodori-TTS」の蒸留モデルを公開。最大7.4倍高速化
+劉 尭
+2026年12月17日 13:33
+DeNAは12月16日、Aratako氏が公開しているオープンウェイト(モデルの重み)の日本語音声合成モデル「Irodori-TTS」を蒸留し、生成を高速にしたモデルをHugging Faceで公開した。ライセンスは元モデルと同じMITライセンス。Hugging Face Spacesではデモも公開しており、声のクローンや、テキストによる声の指定を試せる。
+蒸留したのはv4.1-Small(0.8B)と、12月7日に公開された最新のv5-Small(1B)。それぞれに4ステップ版と2ステップ版がある。4ステップ版は、拡散/フローマッチングモデル向けの蒸留手法「PDD(Parallel Decoding Distillation)」で蒸留した。2ステップ版は、その4ステップ版をさらに蒸留して作った。
+v5-Smallの場合、40ステップの教師モデルは1回の生成に609～777msかかるが、4ステップ版は109～203ms(約3.8～5.6倍)、2ステップ版は82～174ms(約4.5～7.4倍)で生成できる。計測にはRTX 6000 AdaとPyTorchを使った。
+品質面では、読み誤り率は4ステップ版が4.57%、2ステップ版が4.70%。音声品質の指標であるUTMOSは4ステップ版が3.642で、2ステップ版が3.526だった。いずれもオリジナルと比較して遜色ないスコアとなっている。
+このほか、デコーダを小型化した「Semantic-DACVAE-Japanese-32dim-Distilled-Decoder」も公開した。チャネル数と出力の異なる4種類があり、最も小さいモデルのパラメータ数は教師の65.33Mに対して6.15Mで、出力は24kHz。v4.1の2ステップ版と組み合わせると、教師モデルと元のデコーダの組み合わせより10.4～11.7倍速くなるという。
+推論にはAratako氏のIrodori-TTSのランタイムを使う。ただし、公式ランタイムは蒸留モデルの出力層とサンプラーに対応していないため、モデルカードに記載されたコードで一部を差し替える必要がある。
+「GeForce」関連アイテム
+Amazonで購入

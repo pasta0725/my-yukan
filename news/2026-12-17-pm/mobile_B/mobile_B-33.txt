@@ -1,0 +1,43 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2165128.html
+TITLE: Windows版「Chrome」の動画エンコードが「Direct3D 12」ベースに、対応形式も拡充／「Chrome 158」以降の対応環境で「WebCodecs」「WebRTC」「MediaRecorder」に自動適用
+SITE: 窓の杜
+PUBLISHED: 2026-12-17 06:45 (page: 2026-12-17T06:45:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2165/128/google_chrome.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/128/image0_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/128/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/128/image2_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B0BPM2LR7C.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+Windows版「Chrome」の動画エンコードが「Direct3D 12」ベースに、対応形式も拡充
+「Chrome 158」以降の対応環境で「WebCodecs」「WebRTC」「MediaRecorder」に自動適用
+樽井 秀人
+2026年12月17日 06:45
+「Google Chrome」チームによるアナウンス
+窓の杜から
+ダウンロード
+米Googleは12月11日（現地時間）、Windows版「Google Chrome」でハードウェアアクセラレーションによる動画エンコードに「Direct3D 12」（D3D12）の動画エンコードAPIを用いるようになったと発表した。
+「Chrome 158」
+以降、安定（Stable）版ユーザーへの段階展開を経て、対応環境で既定有効となる。
+これまでWindows版「Chrome」は、GPUベンダーがドライバーに同梱している「Media Foundation」変換（MFT）を介して動画をエンコードしていた。しかし、MFTはビットストリームの構築や参照フレームの管理、ビットレートの調整をそれぞれ独自に行うため、GPUごとに動作が異なるほか、ベンダーのMFTが公開していない機能は利用できないという制約があった。
+そこで、GPUのエンコードハードウェアをより低いレベルで扱える「D3D12」の動画エンコードAPIをWindows版「Chrome」で採用。参照フレームの管理やレート制御、コーデックヘッダーの書き込みといった処理は「Chrome」自身が担い、負荷の高いフレームのエンコードはGPUに任せる。GPU上にあるフレームは、システムメモリに戻さずに形式を変換できる。
+HDR動画のトランスコードに使うフレーム参照関係の設定例
+これにより、GPU間でエンコードの挙動をそろえやすくなったほか、ベンダーのMFT対応を待たなくても新機能を追加できるようになる。あわせて、Windows版「Chrome」ではこれまで利用できなかった以下のハードウェアエンコードが可能になった。
+10bitの「HEVC Main 10」「AV1 Main」（BT.2020、PQ、HLGなどの色情報を記録でき、入力にHDR10静的メタデータがあれば出力にも引き継ぐ）
+「AV1 High」の4:4:4（8bit/10bit）と、「HEVC Range Extensions」の4:2:2/4:4:4（いずれも10bit）
+GPUが対応していれば、固定/可変ビットレート、フレームごとの量子化器、「L1T2」時間スケーラビリティ
+Windows版「Chrome」で「D3D12」エンコーダーが使われるのは、以下の条件をすべて満たす場合だ。
+「Windows 11 バージョン 24H2」（ビルド 26100.2033）以降で「Chrome 158」以降を利用している
+GPUが「Gen11」（Ice Lake）から「Xe3」（Core Ultra シリーズ3）までのIntel製、または「GeForce RTX 5090」までのNVIDIA製で、最新のドライバーが導入されている
+GPUが要求されたコーデックとプロファイルをサポートしている
+AMD/Qualcomm製GPUでは、引き続き「Media Foundation」のエンコーダーが用いられる。また、「D3D12」の動画エンコードAPIは「VP9」をカバーしていないため、「VP9」のハードウェアエンコードも、利用可能な環境では引き続き「Media Foundation」が担う。加えて、既知の問題がある古いドライバーでは、「D3D12」エンコーダーや個々のコーデックが無効化される。
+この変更は「WebCodecs」「WebRTC」「MediaRecorder」で動画をエンコードするWebアプリに自動で適用される。Webサイト・アプリの開発者側でコードを変更する必要はない。
+「WebCodecs」では『chrome://media-internals』で、［kVideoEncoderName］が『D3D12VideoEncodeAccelerator』、［kIsPlatformVideoEncoder］が『true』かを確認する。「WebRTC」では『chrome://webrtc-internals』で、送信映像の［encoderImplementation］が『D3D12VideoEncodeAccelerator』になっていればよい。対応プロファイルは『chrome://gpu』の［Video Acceleration Information］セクションに一覧表示される。
+従来の動作と比べたい場合は、『--disable-features=D3D12VideoEncodeAccelerator』フラグを付けて「Chrome」を起動すれば「Media Foundation」エンコーダーに戻せる。
+HEVC Main 10でのトランスコード結果。5フレームの出力は91.4KB、平均PSNRは40.6dBだった
+なお、新しいエンコーダーはIntelのWebエンジニアリングチームや「Chrome」のメディアチーム、Microsoftの協力で開発されたとのこと。機能を試せるデモサイトも公開されている。「Chrome 158」でフレームの参照関係を手動設定するには、『chrome://flags/#enable-experimental-web-platform-features』を有効にして再起動する必要がある。
+Amazonで購入
+「GPU」関連商品
+Amazonで購入
