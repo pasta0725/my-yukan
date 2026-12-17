@@ -1,0 +1,55 @@
+# Codexの事実の点検：0本を採用（51本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-anthropic-agent-readiness | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-claude-voice-quickwrite | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-meta-muse-realtime-voice | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-mistral-nano-flash5 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-gge-seiatsusen-season1 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-docomo-replace-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-mercari-notion-ai-leak-final | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-smarthr-talent-ai | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-denon-dht-s900ne | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-edge-web-install-api | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-nextorage-nx-dkt08pro | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-pixel-notification-organizer | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-safari-tips | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-superhotel-higashihiroshima | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-techtouch-ai-fatigue-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-vereach-geo-research | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-amazon-best-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-anker-solix-s2000 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-komeri-sponge-mop | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-zojirushi-rice-beer | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-lycorp-ai-ethics-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-squadron42-release-date | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-buffalo-ssd-pricecut | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-appletv-mls-cup | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-gmail-send-as-stays | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-google-finance-ios | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-line-mainichi-riup | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-sony-walkman-developers | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-appstore-2026-ranking | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-ehon-usotsuki-waruiou-set | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-stranger-than-heaven-demo | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-tetsuman-bunny-garden | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-mitsui-chem-euv-pellicle | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-idc-agent-identity-blockchain | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-aruru-discount-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-bcg-agentic-market | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-nexer-store-vs-net | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-note-bought-ranking-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-psplus-2026-review | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-humble-robotics-permit | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-realta-wham-2kev | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-tieriv-suzuyo-trailer | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-oppo-findx10-rakuten | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-mufg-bizmo | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-penguin-ddr4-reuse | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-astra-surveillance-viral | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-weathernews-ai-nowcast | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-tap-ring-aupay | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-ctc-stagecrew-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-qualcomm-aimotive-done | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sonybank-unauth-access | 未処理 | Codex wrote no out.json (timeout or error) |
