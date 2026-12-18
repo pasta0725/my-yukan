@@ -1,0 +1,54 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2165955.html
+TITLE: 「VMware Workstation」の新版「26H2」がリリース、『Critical』含む脆弱性を多数修正／「Windows 11 26H2」「Fedora 45」をサポート、「Fusion」も同時公開
+SITE: 窓の杜
+PUBLISHED: 2026-12-18 14:36 (page: 2026-12-18T14:36:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2165/955/vmware.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/955/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/list/2002/377/list.jpg | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/955/image2_l.png | 
+
+TEXT:
+ニュース
+「VMware Workstation」の新版「26H2」がリリース、『Critical』含む脆弱性を多数修正
+「Windows 11 26H2」「Fedora 45」をサポート、「Fusion」も同時公開
+樽井 秀人
+2026年12月18日 14:36
+「VMware Workstation 26H2」がリリース
+窓の杜から
+ダウンロード
+米Broadcomは12月17日（現地時間）、「VMware Workstation 26H2」および「VMware Fusion 26H2」を公開した。
+2026年5月リリースの「26H1」
+に続く半期アップデートだ。
+「VMware Workstation Pro」は、Windows（x64）環境やLinux環境で複数の仮想マシン（VM）を作成・実行できるデスクトップ型ハイパーバイザー。VMの状態を保存・復元できるスナップショット機能、Windows 11などの最新OSに必要なセキュリティ機能［vTPM］［セキュアブート］（Secure Boot）などをサポートする。「VMware Fusion」は「Workstation」のMac版に相当する製品だ。
+現在は個人用途・教育目的・商用での利用が無償化されており、プロダクトキーなしでも利用可能。ダウンロードまでの手順は少し煩雑だが、以前に掲載したレビュー記事が参考になれば幸いだ。
+関連記事
+システム・ファイル
+システム
+Windows
+無償で使えるPC仮想化アプリ「VMware Workstation Pro」のダウンロード方法攻略
+「VMware Workstation 26H2」では、ホストOS・ゲストOSとして「Windows 11 バージョン 26H2」「Fedora 45」をサポート。以下の脆弱性が修正された。
+CVE-2026-149556
+：SVGAデバイスにおけるヒープ領域の境界外アクセスの脆弱性（CVSS 基本値 9.3、Critical）※
+CVE-2026-149557
+：9PFSの共有フォルダー機能におけるヒープオーバーフローの脆弱性（CVSS 基本値 9.3、Critical）※
+CVE-2026-149558
+：VMXNET3仮想ネットワークアダプターにおける境界外書き込みの脆弱性（CVSS 基本値 9.3、Critical）※
+CVE-2026-149568
+：境界外書き込みの脆弱性（CVSS 基本値 8.8、Important）※
+CVE-2026-149559
+：HGFSの共有フォルダー機能におけるリパースポイント悪用の脆弱性（CVSS 基本値 8.1、Important）
+CVE-2026-149560
+：「VMware Authorization Service」における権限昇格の脆弱性（CVSS 基本値 7.8、Important）
+CVE-2026-149561
+：「VMware Authorization Service」における信頼できない環境変数による権限昇格の脆弱性（CVSS 基本値 7.8、Important）
+CVE-2026-149562
+：VMXファイルのログパス処理におけるディレクトリトラバーサルの脆弱性（CVSS 基本値 7.3、Important）
+CVE-2026-149563
+：9PFSの共有フォルダー機能におけるNULLポインター参照の脆弱性（CVSS 基本値 6.0、Moderate）※
+CVE-2026-149564
+：「hcmon」ドライバーにおける境界外読み取りの脆弱性（CVSS 基本値 4.4、Moderate）
+影響範囲は「Workstation」のバージョン「26H1」「26H1u1」（※印は「Fusion」にも影響）。なお、「CVE-2026-149568」は「26H1u1」で修正済み。
+セキュリティアドバイザリ「VMSA-2026-0012」
+とくに深刻度『Critical』と評価された3件は警戒が必要で、VM上でローカル管理者権限を持つ攻撃者が悪用すると、ホスト上でコードを実行される恐れがある。ただし、「CVE-2026-149556」は3Dグラフィックスアクセラレーションが有効なVM、「CVE-2026-149558」はVMXNET3仮想アダプターを使うVMが対象。「CVE-2026-149557」の9PFSは既定で無効になっている。
+また、「VMware Fusion 26H2」では「macOS 27」（Appleシリコンのみ）のホストもサポートされた。ただし、次のメジャーリリースからIntel搭載Macのサポートを終了し、AppleシリコンMac専用になるとのこと。

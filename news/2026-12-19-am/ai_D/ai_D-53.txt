@@ -1,0 +1,162 @@
+URL: https://blogs.nvidia.com/blog/developers-simulation-frontier-ai-agents/
+TITLE: Into the Omniverse: How Developers Turn Ideas Into Simulations With Frontier AI Agents
+SITE: NVIDIA
+PUBLISHED: 2026-12-18 02:00 (page: 2026-12-17T17:00:35+00:00)
+OG_IMAGE: https://blogs.nvidia.com/wp-content/uploads/2026/10/Copy-of-nvidia-ov-x-astra-4up-KV-r1-press-4k-r2-1680x945.png
+IMAGES:
+
+TEXT:
+Turning a simulation idea into a working application means assembling assets, connecting physics and rendering, and checking that the scene behaves as intended. Developers are combining frontier AI models with
+NVIDIA Omniverse libraries
+to help carry out that work — building applications for exploring scenarios, investigating failures and improving designs.
+Developers direct AI agents through natural-language instructions, review results and guide changes. Omniverse libraries provide GPU-accelerated physics, rendering and sensor simulation capabilities.
+Explore the projects below to see frontier AI models such as GPT-6 Astra at work, and check back for new examples from NVIDIA teams and developers across the ecosystem.
+Bring a Microduck Choir to Life in Simulation
+🔗
+https://blogs.nvidia.com/wp-content/uploads/2026/12/Microduck_Choir_Omniverse.mp4
+Getting a robot choir to sing and move in sync means coordinating sound and motion. High school developer Connor Secrist turned that challenge into a holiday project: four simulated Microducks singing Christmas carols on a snowy stage.
+Secrist asked Claude Code, using Claude Opus 5.5, to build a browser-based Microduck synthesizer and have the robots sing “Silent Night.” He then directed the agent to build a custom extension for
+NVIDIA Isaac Sim
+and a browser-based studio for coordinating the choir’s sound and motion. Pollen Robotics’ Microduck model and control software provided the foundation for the simulated robots. The studio let him arrange songs and time the robots’ head and beak movements to the music.
+Early renders revealed a timing problem: The ducks’ beaks and heads drifted out of sync with the music because rendering ran slower than the song played. To fix the issue, Secrist recorded the song’s audio and the robots’ motion commands together as a single take. Within Isaac Sim, the NVIDIA Omniverse Kit timeline kept the motion commands aligned with the song as each frame rendered. To verify that the beak movements matched the words, Secrist checked short rendered sequences at specific times in the song.
+Isaac Sim provided physics simulation and RTX rendering, while the browser studio let Secrist adjust cameras, snowfall and lighting. Next steps include improving balance and testing a physical Microduck.
+Secrist estimates he spent about two days on the original singing demo and another three on the Isaac Sim version and video. He ran Isaac Sim on his PC with an NVIDIA GeForce RTX 3090 GPU and used his Claude subscription.
+Watch Secrist’s project walkthrough,
+then
+explore his open source demo
+to create a Microduck choir.
+Turn a Holiday Image Into 300,000 Simulated Dominoes
+🔗
+https://blogs.nvidia.com/wp-content/uploads/2026/12/Simulated_Dominoes_Omniverse.mp4
+A field of falling dominoes gives developers a way to test how well a simulation handles thousands of interacting objects. After seeing a GPU-powered simulation with more than 2 million dominoes, developer Chungmin Liu used a holiday image to see how far he could scale his own
+NVIDIA Isaac Sim
+extension, which previously handled roughly 2,000 dominoes.
+Using Claude Haiku 5.5 through GitHub Copilot in Visual Studio Code, Liu directed the agent through small tasks and measurable milestones. He reviewed each change and required benchmark results before accepting performance claims.
+The investigation identified a bottleneck: Updating each domino’s movement separately slowed the simulation. Liu switched to OpenUSD’s PointInstancer, which lets the scene update the dominoes’ positions together while each domino still responds to physics independently.
+The agent wrote code and ran automated tests without opening the graphical interface. Liu then checked runs of up to 100,000 dominoes for physics errors, fallen-domino counts and overlapping objects. Next, he inspected the larger scenes visually and guided further layout changes. In one of the larger scenes, some dominoes remained standing, leaving Liu with a new problem to investigate: where the chain reaction stopped and why.
+The project shows how AI-assisted development can help tackle a simulation bottleneck, with benchmarks and visual checks guiding the work. Liu said the improvements used roughly $40 in GitHub Copilot AI credits.
+Explore Liu’s community project repository
+to turn an image into a domino scene and test it in Isaac Sim.
+Shake Up a Snow Globe in Simulation
+🔗
+https://blogs.nvidia.com/wp-content/uploads/2026/12/Snow_Globe_Simulation_Omniverse.mp4
+Falling snow brings a winter scene to life, but getting its movement and appearance right takes experimentation. NVIDIA technical artist Richard Yarlett directed GPT-6 Astra through Codex to help build a simulated snow globe scene featuring Microducks, a snowman and snowfall.
+Building on an original concept and scene from NVIDIA colleague Johnny Nuñez, Yarlett rebuilt the globe and directed the agent to create the snowman, snow effects and animation. His initial instructions focused on developing a detailed snow particle system using
+Newton
+, so the snowfall would interact with the globe and animated ducks.
+Working in Codex with the
+Omniverse Kit MCP connection
+, Yarlett directed the agent to modify the OpenUSD scene and inspected the results in his Kit-based application. Newton supported the snow simulation, while
+ovrtx
+provided rendered previews for inspection.
+The main challenge was artistic: balancing particle size and snowfall density so the snow looked convincing. Yarlett used the previews to judge whether the particles looked like snow and whether the snowfall was too sparse or too dense. Then he directed the agent to adjust the effect.
+The same approach can help developers prototype particle effects in other environments. They can use an agent to build a simulation, inspect rendered previews and adjust how particles move and interact with the scene.
+Explore NVIDIA Newton
+to experiment with physics simulation, using Yarlett’s snow globe as inspiration.
+Build a Virtual Coffee Contraption for a Microduck
+🔗
+https://blogs.nvidia.com/wp-content/uploads/2026/12/Quack-Cafe-Omniverse.mp4
+Testing how everyday objects roll, fall and collide gives developers a way to explore physical interactions in simulation. Software developer Sparsha Srinath built Quack Café, a virtual kitchen where a Microduck sets off a chain reaction of household objects — each one rolling, falling or bumping into the next — to drop a sugar cube into a cup of coffee.
+Srinath used GPT-6 Astra through Codex, connected to a cloud GPU through
+NVIDIA Brev
+, to refine the contraption’s design, write simulation code and test interactions.
+When the AI model began creating custom parts, she redirected it to use existing
+SimReady
+assets and
+household-object collections on Hugging Face
+, adapting the contraption to the available objects. She also corrected the placement of objects that passed through one another in simulation and then reran collision checks to test the revised layout.
+NVIDIA Omniverse libraries
+connected the experience:
+ovnewton
+supported the physics behind the recorded run,
+ovstage
+managed the scene and recorded motion,
+ovrtx
+rendered it and
+ovstream
+streamed the scene for users to explore the café.
+The project took Srinath about five days from idea to execution. She spent roughly $40 over 22 hours on an NVIDIA L40S GPU through NVIDIA Brev, not counting her Codex subscription.
+Follow the launch instructions in Srinath’s community project repository
+to explore the café, replay individual interactions and browse its asset catalog.
+Design and Test a Robotic Amusement Ride
+🔗
+Industrial robot arms are built to move heavy loads, but carrying people introduces different demands for motion, comfort and safety. In a virtual amusement-ride experiment, Michael LaFleche, a member of PTC’s Onshape team, explored how AI could help design and test a robot arm carrying two riders.
+LaFleche asked Claude Code, using Opus 5.5, to
+design a virtual two-seat ride in Onshape
+and test its motion in simulation. He directed the agent to create linked computer-aided design (CAD) features for the robot arm, seats and mounting connection, with checks for rider loads and robot limits. His instructions also called for simulation testing and a rendered video of the ride in motion.
+Through the Onshape Labs MCP server and API, the agent generated CAD features, checked model errors and measurements, and revised the code. The workflow used
+Onshape’s SimReady Publisher
+to export the CAD assembly to OpenUSD. Claude-generated scripts then adjusted physical properties and joint settings for simulation in
+NVIDIA Isaac Sim
+.
+MuJoCo provided fast checks of motor loads and simulated rider forces. LaFleche ran the same motion program in Isaac Sim and found that the two simulators agreed on rider acceleration. Isaac Sim also rendered the ride from the operator and rider viewpoints.
+The checks prompted two revisions. Emergency-stop loads on the gondola mount led LaFleche to lighten the seat structure. When the first ride sequence approached the project’s acceleration design limit, he smoothed the arm’s movements, reducing peak simulated rider acceleration from about 2x the Earth’s gravity to 1x.
+LaFleche said the simulation experiment took about three days of development and, excluding software subscriptions, cost approximately $20 in rented GPU compute through NVIDIA Brev.
+Explore the project’s scripts and setup notes
+to examine and adapt the CAD-to-simulation workflow.
+Physical AI Paves the Path to Autonomous Industrial Operations
+🔗
+https://blogs.nvidia.com/wp-content/uploads/2026/11/Nyhamna_footage_take5_30s.mp4
+AI agents powered by frontier models pave the way to autonomous operations. They use industrial tools and engineering data to help engineers build
+digital twins
+that test plans and processes and evaluate operational decisions.
+Falkor, a KONGSBERG company, shows how this works in practice. The company’s Falkor Surface platform lets customers turn their computer-aided design and engineering data into facility-scale digital twins using the GPT-6 Astra model. The platform uses NVIDIA Omniverse libraries and NVIDIA RTX PRO 6000 Server Edition GPUs on Microsoft Azure to enable advanced physics simulation.
+AI agents built on Falkor’s agentic engine understand dense technical documentation, spatial relationships and real-world physics. Engineers can create and test plans in simulation before traveling on site, reducing costly delays and mistakes. They can also inspect equipment and check clearances in a shared view.
+Read
+Falkor’s article
+and
+watch the livestream
+f
+or a closer look at how the company builds these tools and checks the agents’ work.
+Build a Robot Pick-and-Place Simulation With SimReady Assets
+🔗
+Getting a robot model into a scene is only the start. Developers also need to assemble its components, add controls and check whether it can complete a task.
+NVIDIA developers Dillon Bailey and Rishabh Chadha used 3D assets from the
+SimReady Central
+library to build a pick-and-place simulation of a robot moving a can using the
+NVIDIA Isaac Sim
+framework. They directed an agent equipped with GPT-6 Sol and Isaac Sim skills to assemble the scene and generate pick-and-place controls.
+Testing the assembled scene shows how the assets work together, from joint movement and contact behavior to the gripper’s ability to hold, move and release the can. With that baseline in place, developers can adjust object positions and motion paths and repeat the tests to evaluate how each change affects the task.
+Follow the walkthrough
+to assemble and test a pick-and-place simulation in Isaac Sim, with sample agent prompts and checks for robot movement and grasp behavior.
+Build a Voice-Controlled VR Simulation With SimReady Assets
+🔗
+Bringing 3D assets into virtual reality (VR) requires more than rendering a scene. Objects need to respond to controllers and behave as expected when grabbed, moved or released.
+NVIDIA Omniverse community developer Michael Wagner took on this challenge. He directed GPT-6 Astra to use
+Blender
+software to model a study environment from two reference images, balancing visual quality with efficient performance in VR.
+He then used Claude Code to build an application that lets users find SimReady Central assets by voice and interact with them in an immersive VR scene. The Claude Code agent worked for about eight hours, and Wagner built the application over a weekend using an NVIDIA RTX 6000 Ada workstation and a Meta Quest 3 VR headset.
+The application ran on
+NVIDIA Omniverse libraries
+:
+ovstage
+shared the OpenUSD scene,
+ovrtx
+rendered it,
+ovxr
+enabled VR and
+ovphysx
+ran physics. Wagner later built a second version with
+ovnewton
+, which integrates with ovstage, to compare the physics libraries.
+The biggest challenge for Wagner was checking what happened inside the headset. Automated tests missed problems he could feel, including objects shaking when grabbed. Wagner reported the symptoms, guided the agent through changes and verified the interaction himself. Updating the grab control once per frame resolved the shaking. His takeaway: Give agents renders and logs to inspect, then check the experience directly.
+Explore his
+open source demo
+f
+or build instructions, a starting prompt and reusable agent skills.
+Send Microducks on Rounds in a Simulated Hospital
+🔗
+https://blogs.nvidia.com/wp-content/uploads/2026/11/microducks-icu-pathtraced-16x9-1920x1080-1.mp4
+Before adapting a robot to a new environment, developers need to test whether its walking policy — the AI that controls how it moves — can keep it stable in that setting.
+AI developer Maziyar Panahi directed Claude Code, using Claude Opus 5.5, to assemble an intensive care unit from 13
+NVIDIA SimReady
+hospital assets and test Microduck robots inside it. The assets came with
+Newton physics
+settings, so Panahi didn’t have to model the furniture or create collision geometry from scratch. The Newton physics engine also helped replicate the ward so hundreds of copies could run together on one NVIDIA RTX PRO 6000 GPU.
+When the cloud containers lacked graphics support, Panahi and the Claude Code agent separated simulation from rendering, recording robot poses in the cloud and rendering them locally. They also treated the furniture as static collision objects, which enabled larger runs within the solver’s limits.
+The robots walked using AI they had already been trained on and followed preset points along a route. Panahi checked how many robots remained upright: In a 256-ward run, 766 of 768 Microducks were still standing after 14 simulated seconds. He said the agent’s work took about two hours.
+Explore the open source demo
+for a starter prompt, checks and instructions to begin with one ward on a CPU, then scale to hundreds on an NVIDIA GPU.
+Create Editable 3D Assets With Houdini and AI Agents
+🔗
+Creating animated 3D content requires connecting modeling, simulation, materials and rendering. Nick Scarcella, a senior technical artist
