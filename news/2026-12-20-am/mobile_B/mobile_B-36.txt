@@ -1,0 +1,55 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2165916.html
+TITLE: Meta、「Muse Realtime Voice」を開発者に開放 ～「Muse」とのおしゃべり機能を支えるモデル／話しながら裏でAIエージェントに仕事を任せられる
+SITE: 窓の杜
+PUBLISHED: 2026-12-18 13:08 (page: 2026-12-18T13:08:21+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2165/916/meta.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/916/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/916/image3_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2165/916/image2_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4798198080.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+Meta、「Muse Realtime Voice」を開発者に開放 ～「Muse」とのおしゃべり機能を支えるモデル
+話しながら裏でAIエージェントに仕事を任せられる
+樽井 秀人
+2026年12月18日 13:08
+Meta、「Muse Realtime Voice」を開発者向けに提供開始
+米Metaは12月17日（現地時間）、音声から音声へ直接応答するリアルタイム音声モデル
+「Muse Realtime Voice」
+の開発者向け提供を「Meta Model API」で開始した。同社のパーソナルAIエージェント「Muse」の音声会話機能で採用されており、すでに数百万件もの会話で実際に使われているとのこと。
+Muse Realtime Voice, the speech-to-speech system that powers voice in
+@Muse
+, is now available to developers via the Meta Model API.
+It pairs a conversational voice model with a reasoning and agentic text backend. When a request needs tools or more intelligence, it delegates the work to a Muse model or your own agent, and keeps the conversation going while the task runs in the background.
+Compared with other realtime voice models, Muse Realtime Voice delivers top-tier performance on agentic voice tasks at a much lower cost.
+Learn more on our research blog:
+https://t.co/9O7Bmm7SzS
+pic.x.com/rHed8GdzZj
+— AI at Meta (@AIatMeta)
+December 17, 2026
+「Muse Realtime Voice」の特徴は、会話を担当する音声モデルと、推論やエージェント処理を担当するテキストモデルを組み合わせていること。ツールの実行や深い推論が必要な依頼は、「Muse」のテキストモデルや開発者が自前で用意したエージェントへ非同期で引き渡す（委任）。音声モデルはその間もユーザーとの会話を続け、処理の結果は次の応答のタイミングで会話に取り込まれるため、ユーザーの話を遮ってしまうこともない。
+公式ブログでは、航空会社のサポート窓口を想定したデモが紹介されている。音声モデルが電話の相手と話し続けている間に、別のエージェントがフライトを検索して運賃規定を確認し、その結果をもとに音声モデルが別の便を提案するという流れだ。
+また、話し始める前に簡単な推論を行う「Fast Thinking」も備えており、応答の速さを保ちつつ賢さを底上げしているという。
+開発者が調整できる項目は、以下のとおり。
+開発者指示
+：性格や話し方、アプリのポリシーを定義できる。以前のセッションの会話履歴を読み込んで、会話を引き継ぐことも可能
+音声
+：200種類以上のプリセット音声から選択できる
+委任
+：音声モデルが自分で答える質問と、バックエンドへ引き渡す質問（アカウントの照会や、条件の多い計画づくりなど）を指定できる
+応答タイミング
+：ユーザーが話し終えてから応答するまでの間合いを数段階から選べる。素早い応答と、考えながら話すユーザーのための“間”を両立させる
+学習には70以上の言語が用いられており、そのうち日本語を含む11言語は重点的に検証済み。初期リリースでは、この検証済みの言語での利用が推奨されている。
+ベンチマークでは、音声対話モデルを評価する「Artificial Analysis」の「Speech-to-Speech Index」で87を記録（バックエンドは
+「Muse Ember 1.0」
+のMax設定）。トップの
+「Gemini Live Duplex 1」
+の91には及ばないものの、入力音声1時間あたりのコストは1.41米ドル（音声1.20米ドル＋「Muse Ember」のトークン代0.21米ドル）で、同スコアの「Gemini 4 Live」（設定High）の4.15米ドルに対して3分の1程度に抑えられている。
+「Artificial Analysis」の「Speech-to-Speech Index」（Meta公表資料より）
+音声対話モデルのスコアと入力音声1時間あたりのコストを比較（Meta公表資料より）
+「Meta Model API」での料金は1分あたり0.02米ドル（秒単位で計算、モデル名：muse-realtime-voice-1.0）。無音の時間を含む接続時間に対して課金され、バックエンドの「Muse」モデルに処理を委任した場合は、トークン利用料に加え、Web検索を実行した分の料金も別途かかる。提携する音声AIエージェント開発フレームワーク「LiveKit」「Pipecat」からも利用できる。
+Amazonで購入
+「生成AI」関連商品
+Amazonで購入

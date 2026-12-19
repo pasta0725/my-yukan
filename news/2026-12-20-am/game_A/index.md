@@ -1,0 +1,26 @@
+# game_A の候補（2026-12-20-am、GitHub で取得済み。ページを開かずにこのフォルダのファイルを読む）
+id | 公開 | サイト | 見出し | URL
+game_A-01 | 2026-12-19 21:32 | 4Gamer.net | 「ブルーアーカイブ -Blue Archive-」，新イベント「ENGAGE! トリニティ・フォレストに潜む謎」が12月23日にスタート | https://www.4gamer.net/games/519/G051983/20261219012/
+game_A-02 | 2026-12-19 15:02 | 4Gamer.net | クッキングアクションにレストラン経営を組み合わせたローグライト「プレートアップ！」，Epic Games Storeで無料配布中 | https://www.4gamer.net/games/649/G064931/20261219011/
+game_A-03 | 2026-12-19 14:23 | 4Gamer.net | AI VTuber“ゆめみなな”を支える技術を大公開。ゆめかいろプロダクションの裏側が語られたメディア向け発表会レポート | https://www.4gamer.net/games/983/G098383/20261219004/
+game_A-04 | 2026-12-19 13:04 | 4Gamer.net | エスカレーターの手すりで指を走らせる“あの遊び”がリズムアクションに。「フィンガーパルクール」，Steamストアページを公開 | https://www.4gamer.net/games/068/G106861/20261219010/
+game_A-05 | 2026-12-19 12:51 | 4Gamer.net | 正体を隠し，血への飢えにあらがう。TRPG「ヴァンパイア：ザ・マスカレード第5版 日本語版」の“物理書籍”が予約受付スタート | https://www.4gamer.net/games/810/G081022/20261219009/
+game_A-06 | 2026-12-19 12:26 | 4Gamer.net | 米サンソフトの元副社長が残した約1万ページの資料が無料公開。小売チェーン別の販売本数やタイトルごとの販促費の明細まで | https://www.4gamer.net/games/999/G999905/20261219007/
+game_A-07 | 2026-12-19 12:00 | 4Gamer.net | ゲームが完成しなくてもいいゲームジャムを。インディーゲームの文化祭「MIxJAM SHIBUYA」が本気で作る“目的のない場所”とは［インタビュー］ | https://www.4gamer.net/games/991/G999110/20261216003/
+game_A-08 | 2026-12-19 12:00 | 4Gamer.net | 「ちいかわぽけっと」公式グッズ第5弾のテーマは白雪姫とサーカス！ 今回も池袋のPOP UP STOREをひと足先に見てきたゾーイ | https://www.4gamer.net/games/991/G999106/20261219005/
+game_A-09 | 2026-12-19 12:00 | 4Gamer.net | 世界に残された13人の魔法使いの1人となり，王座奪還を目指せ！ デッキ構築とローグライク探索を組み合わせたRPG「ミリアサンズ」発表。CBT参加者を本日から募集 | https://www.4gamer.net/games/067/G106788/20261216054/
+game_A-10 | 2026-12-19 11:00 | 4Gamer.net | 「Pokémon Champions」いわなだれ＆ヘイラッシャの調整意図，星野氏が掲げる「ずるいはダメ」，今回のバランス調整はまだ“氷山の一角”［インタビュー］ | https://www.4gamer.net/games/886/G088682/20261216055/
+game_A-11 | 2026-12-19 11:00 | 4Gamer.net | 「チェンクロ」，聖夜衣装の「エレッタ」が登場する支援フェスを開催 | https://www.4gamer.net/games/223/G022384/20261218052/
+game_A-12 | 2026-12-19 10:30 | 4Gamer.net | ソーセージのVRゲームが，じわじわ熱くなっている。年明けの世界配信に向けた「Made in Japan XR Project」お披露目イベントレポート | https://www.4gamer.net/games/991/G999101/20261214012/
+game_A-13 | 2026-12-20 00:00 | GAME Watch | カプセルトイ「アンダーテイル つまんでつなげてマスコット2」が12月第3週に発売ボールチェーンver.とカニカンver.の全10種がラインナップ | https://game.watch.impress.co.jp/docs/news/2165108.html
+game_A-14 | 2026-12-19 21:15 | GAME Watch | 【ブルアカ】新キャラ・マミ＆イクミの実装やASMRなど2026年ラストの「ブルアカらいぶ」新情報まとめいい匂いがしそうなアスナ・セイア・カスミのシャンプーも | https://game.watch.impress.co.jp/docs/news/2166324.html
+game_A-15 | 2026-12-19 21:06 | GAME Watch | 「ブルアカ」6周年イベントのグッズ＆フード情報が公開。ペロロやムツキのイヤホンケースも！ねんどろいどのパッケージ風ケースなど様々な商品がラインナップ | https://game.watch.impress.co.jp/docs/news/2166323.html
+game_A-16 | 2026-12-19 20:58 | GAME Watch | 「LoL」ルネサンス高等学校「KVmax」が前回王者N高「N1」を破り総合優勝！【第4回 NASEF JAPAN全日本高校eスポーツ選手権】 | https://game.watch.impress.co.jp/docs/kikaku/2166321.html
+game_A-17 | 2026-12-19 20:42 | GAME Watch | 「ブルアカ」ASMRがこのタイミングに!? ニコとナグサのASMRが明日12月20日に配信決定 | https://game.watch.impress.co.jp/docs/news/2166322.html
+game_A-18 | 2026-12-19 19:43 | GAME Watch | ケモミミ姿の新キャラ・イクミが「ブルアカ」に実装決定！マミと同じくトリニティの新生徒 | https://game.watch.impress.co.jp/docs/news/2166320.html
+game_A-19 | 2026-12-19 19:30 | GAME Watch | 「ブルアカ」にジト目＆泣きぼくろのマミが実装決定！2026年を締めくくるトリニティの新生徒 | https://game.watch.impress.co.jp/docs/news/2166318.html
+game_A-20 | 2026-12-19 00:05 | GAME Watch | 【Amazonセール】Secretlabのゲーミングチェア「TITAN Evo Black」がお買い得！耐久性と快適性に優れたエルゴノミクスチェア | https://game.watch.impress.co.jp/docs/news/2166116.html
+game_A-21 | 2026-12-19 00:00 | GAME Watch | もうすぐ終了のセール情報まとめ 「ゴースト・オブ・ツシマ ディレクターズカット」67%オフで2,504円！【12月19日更新】「アストロニーア」や「ギルティギア」は300円以下 | https://game.watch.impress.co.jp/docs/news/2166010.html
+game_A-22 | 2026-12-19 00:00 | GAME Watch | 【特集】「超かぐや姫！」の無料VRライブ「ツクヨミ感謝祭」参戦ガイド【年末特集】 | https://game.watch.impress.co.jp/docs/feature/2164118.html
+game_A-23 | 2026-12-18 23:11 | GAME Watch | 【ニンダイ】映画「ゼルダの伝説」ダイレクトが12月22日配信予告編の情報などに期待。映画は2027年4月30日上映予定 | https://game.watch.impress.co.jp/docs/news/2166247.html
+game_A-24 | 2026-12-18 18:19 | GAME Watch | 【ちいかわ】「ちいぽけ」ポップアップと第5弾グッズ撮り下ろし！ ピクニックなシール帳とシール新登場白雪姫/サーカスな姿のちいかわも | https://game.watch.impress.co.jp/docs/news/2166183.html
