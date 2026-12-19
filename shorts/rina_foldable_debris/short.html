@@ -25,7 +25,7 @@ const CH={};function charImg(f){return new Promise(r=>{if(CH[f])return r(CH[f]);
 let CUR=null;
 function origT(t){const W=P.warp;if(!W||!W.length)return t;if(t>=P.voice_end)return P.orig_voice_end+(t-P.voice_end);
   if(t<=W[0][0])return W[0][1]-(W[0][0]-t);for(let i=1;i<W.length;i++){if(t<=W[i][0]){const[a,b]=W[i-1],[c,d]=W[i];return c>a?b+(t-a)*(d-b)/(c-a):d;}}return W[W.length-1][1];}
-window.ready=(async()=>{await Promise.all([...['silver','box','apple2','pro18','p18','p18f','p6','p6f'].map(k=>load(k,'img/'+k+'.jpg')),...['rose','black'].map(k=>load(k,'img/'+k+'.png')),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
+window.ready=(async()=>{await Promise.all([...['ra','rb','ta','tb','dot','duo','duo2','logo'].map(k=>load(k,'img/'+k+'.jpg')),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
 const telAt=(txt)=>P.tel.find(x=>x.text===txt);
 const telHas=(L,txt)=>{const t=P.tel.find(x=>x.start>=L.start-0.01&&x.text.includes(txt));return t?t.start-L.start:0;};  // start of the caption chunk containing txt, relative to the line
 // ---------- helpers ----------
@@ -198,82 +198,96 @@ function vidCard(x,y,w,h,sx,sy,sw,sh){noteBox(x,y,w,h);g.save();g.beginPath();g.
   if(VIDF){const i=VIDF;sx=sx??0;sy=sy??0;sw=sw??i.width;sh=sh??i.height;const s=Math.max(w/sw,h/sh);g.drawImage(i,sx,sy,sw,sh,x+w/2-sw*s/2,y+h/2-sh*s/2,sw*s,sh*s);}g.restore();rrect(x,y,w,h,28,null,C.bar);}
 const tt=(L,s,a,d,b)=>Math.min(Math.max(a,telHas(L,s)),d-b);
 // ---------- scenes (u = time in scene, d = scene length) ----------
-// ---- scenes for rina_iphone7 (2026-12-18 auto) ----
-const CW='写真：MichalPL（CC BY-SA 4.0）',CW2='写真：IM3847（CC BY-SA 4.0）',CA='画像：Apple',CI='写真：ITmedia Mobile';
+// ---- scenes for rina_foldable_debris (2026-12-19 auto) ----
+const CK='写真：国民生活センター',CKR='再現テストの写真：国民生活センター',CA='画像：Apple',CI='写真：ITmedia Mobile';
 function darkBottom(){const gb=g.createLinearGradient(0,1080,0,1920);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(0.28,'rgba(0,0,0,0.55)');gb.addColorStop(1,'rgba(0,0,0,0.75)');g.fillStyle=gb;g.fillRect(0,1080,W,840);}
-function dev(k,cx,cy,h,rot=0,al=1){const i=IMG[k];if(!i||al<=0)return;const w=h*i.width/i.height;g.save();g.globalAlpha*=al;g.translate(cx,cy);g.rotate(rot);g.drawImage(i,-w/2,-h/2,w,h);g.restore();}
-// the same view, drawn twice: processed (blue sky, clear ground) / raw (sky blown to white, grainy dark ground)
-function view0(x,y,w,h,raw,cut=1){g.save();g.beginPath();g.roundRect(x,y,w,h,28);g.clip();g.beginPath();g.rect(x,y,w*cut,h);g.clip();
-  const sky=g.createLinearGradient(0,y,0,y+h*0.62);if(raw){sky.addColorStop(0,'#F4F6F6');sky.addColorStop(1,'#FFFDF4');}else{sky.addColorStop(0,'#2F8FE8');sky.addColorStop(1,'#A9DBFF');}g.fillStyle=sky;g.fillRect(x,y,w,h);
-  g.fillStyle=raw?'#FFFFFF':'#FFE27A';g.beginPath();g.arc(x+w*0.76,y+h*0.2,h*(raw?0.17:0.085),0,7);g.fill();
-  if(!raw){g.fillStyle='#FFFFFF';for(const[a,b,s]of[[0.2,0.2,1],[0.5,0.33,0.75]]){for(const[dx,dy,r]of[[-0.07,0.01,0.05],[0,-0.02,0.07],[0.07,0.01,0.05]]){g.beginPath();g.arc(x+w*(a+dx*s),y+h*(b+dy*s),h*r*1.15*s,0,7);g.fill();}}}
-  g.fillStyle=raw?'#8C9A93':'#4FA67A';g.beginPath();g.moveTo(x,y+h*0.62);g.quadraticCurveTo(x+w*0.3,y+h*0.38,x+w*0.6,y+h*0.6);g.quadraticCurveTo(x+w*0.8,y+h*0.46,x+w,y+h*0.58);g.lineTo(x+w,y+h);g.lineTo(x,y+h);g.fill();
-  g.fillStyle=raw?'#2E3433':'#2F7B57';g.fillRect(x,y+h*0.72,w,h*0.3);
-  g.fillStyle=raw?'#23282A':'#E8825A';g.fillRect(x+w*0.16,y+h*0.56,w*0.2,h*0.24);g.fillStyle=raw?'#1B1F21':'#A84A3A';g.beginPath();g.moveTo(x+w*0.13,y+h*0.57);g.lineTo(x+w*0.26,y+h*0.43);g.lineTo(x+w*0.39,y+h*0.57);g.fill();
-  if(raw){let q=7;for(let j=0;j<1500;j++){q=(q*16807)%2147483647;const a=q/2147483647;q=(q*16807)%2147483647;const b=q/2147483647;g.fillStyle=j%2?'rgba(255,255,255,0.20)':'rgba(0,0,0,0.28)';g.fillRect(x+a*w,y+h*(0.5+0.5*b),6,6);}}
-  g.restore();g.save();g.beginPath();g.roundRect(x,y,w,h,28);g.strokeStyle=C.bar;g.lineWidth=5;g.stroke();g.restore();}
-function finder(x,y,w,h,k,col){if(k<=0)return;g.save();g.globalAlpha*=Math.min(1,k);g.strokeStyle=col||C.acc;g.lineWidth=16;g.lineCap='round';const r=90;for(const[a,b,sx,sy]of[[x,y,1,1],[x+w,y,-1,1],[x,y+h,1,-1],[x+w,y+h,-1,-1]]){g.beginPath();g.moveTo(a+sx*r,b);g.lineTo(a,b);g.lineTo(a,b+sy*r);g.stroke();}g.restore();}
 function ring(x,y,r,k){if(k<=0)return;g.save();g.strokeStyle=C.warn;g.lineWidth=18;g.lineCap='round';g.beginPath();g.arc(x,y,r,-1.2,-1.2+6.28*ease(k));g.stroke();g.restore();}
-function comment(s,y,k){if(k<=0)return;withEnter(k,()=>{noteBox(150,y,780,190);rrect(150,y,780,190,40,'#FFFFFF',C.brand);text(s,CX,y+97,66,C.text,'center',900,700);});}
+// a generic clamshell phone, no maker: half of it (body + screen), the hinge side at y=0
+function half(w,h,mode,up){const r=w*0.15,m=w*0.05,s=up?-1:1;const R=up?[r,r,10,10]:[10,10,r,r];
+  g.fillStyle='#8E97AB';g.beginPath();g.roundRect(-w/2-7,up?-h-7:0,w+14,h+7,R.map(v=>v?v+5:0));g.fill();
+  g.fillStyle='#1A2030';g.beginPath();g.roundRect(-w/2,up?-h:0,w,h,R);g.fill();
+  g.save();g.beginPath();g.roundRect(-w/2+m,up?-h+m:0,w-2*m,h-m,up?[r*0.8,r*0.8,0,0]:[0,0,r*0.8,r*0.8]);g.clip();
+  if(mode==='black'){g.fillStyle='#05070C';g.fillRect(-w/2,-h,w,2*h);}
+  else{const q=g.createLinearGradient(0,-h,0,h);q.addColorStop(0,'#5BA8F5');q.addColorStop(1,'#B9DCFF');g.fillStyle=q;g.fillRect(-w/2,-h,w,2*h);g.fillStyle='rgba(255,255,255,0.35)';g.beginPath();g.arc(w*0.1,h*0.05,w*0.62,0,7);g.fill();
+    if(up){g.font=`900 ${w*0.2}px ${FONT}`;g.textAlign='center';g.textBaseline='middle';g.fillStyle='#FFFFFF';g.fillText('10:24',0,-h*0.62);}
+    if(mode==='flash'){g.fillStyle='rgba(255,255,255,0.92)';g.fillRect(-w/2,-h,w,2*h);}}
+  g.restore();if(up){g.fillStyle='#05070C';g.beginPath();g.arc(0,-h+m*2.3,w*0.026,0,7);g.fill();}}
+function flip(cx,cy,h,mode,fold=0,rot=0){const w=h*0.46,hh=h/2;g.save();g.translate(cx,cy);g.rotate(rot);half(w,hh,mode,false);
+  const s=Math.cos(Math.PI*fold);g.save();g.scale(1,Math.abs(s)<0.02?0.02:s);
+  if(s>0)half(w,hh,mode,true);else{const r=w*0.15;g.fillStyle='#C9D0DF';g.beginPath();g.roundRect(-w/2-7,-hh-7,w+14,hh+7,[r,r,10,10]);g.fill();g.fillStyle='#1A2030';g.beginPath();g.roundRect(-w*0.4,-hh*0.9,w*0.8,hh*0.5,24);g.fill();}
+  g.restore();g.fillStyle='#8E97AB';g.fillRect(-w/2-9,-9,w+18,18);g.restore();}
+function stone(x,y,r){g.save();g.translate(x,y);g.fillStyle='#7A6A58';g.strokeStyle='#4A3F34';g.lineWidth=6;g.lineJoin='round';g.beginPath();[[-1,0.35],[-0.75,-0.55],[-0.1,-0.95],[0.65,-0.65],[1,0.1],[0.6,0.8],[-0.45,0.85]].forEach(([a,b],i)=>g[i?'lineTo':'moveTo'](a*r,b*r));g.closePath();g.fill();g.stroke();
+  g.fillStyle='rgba(255,255,255,0.28)';g.beginPath();g.moveTo(-0.6*r,-0.4*r);g.lineTo(-0.05*r,-0.75*r);g.lineTo(0.2*r,-0.2*r);g.closePath();g.fill();g.restore();}
+// side view of the closed phone: two slabs, hinge on the left, opened by angle a
+function side(x,y,w,th,a){const slab=(up)=>{g.save();g.translate(x,y);g.rotate(up?-a:0);rrect(0,up?-th-5:5,w,th,[10,th*0.45,th*0.45,10],'#8E97AB');rrect(14,up?-17:5,w-40,12,5,'#2F6FD0');g.restore();};slab(false);slab(true);g.fillStyle='#5B6784';g.beginPath();g.arc(x,y,th*0.95,0,7);g.fill();noteBox(x,y-th,w,th*2);}
+function weight(cx,by,k){const w=330,h=230;g.save();g.fillStyle='#3A455E';g.strokeStyle='#3A455E';g.lineWidth=30;g.beginPath();g.arc(cx,by-h-28,50,Math.PI*0.95,Math.PI*2.05);g.stroke();noteBox(cx-w/2,by-h,w,h);g.beginPath();g.moveTo(cx-w*0.36,by-h);g.lineTo(cx+w*0.36,by-h);g.lineTo(cx+w/2,by);g.lineTo(cx-w/2,by);g.closePath();g.fill();text('約2kg',cx,by-h*0.46,88,'#FFFFFF','center',900,w*0.8);g.restore();}
+const CY20=u=>Math.abs(Math.sin(u*5));
 const S={
-  open(u,d,L){abs(()=>{const t1=telHas(L,'女子中高生'),t2=telHas(L,'4位');
-    if(u<t1)fullPic('silver',1.0+0.06*u,0.5,0.45);
-    else if(u<t1+1.2){fullPic('silver',2.1+0.12*(u-t1),0.5,0.28);}
-    else if(u<t2)fullPic('apple2',1.2+0.04*(u-t1),0.62,0.42);
-    else fullPic('silver',1.15+0.05*(u-t2),0.5,0.42);
-    darkBottom();creditAt(u>=t1+1.2&&u<t2?CA:CW,1000,340);
+  open(u,d,L){abs(()=>{const t2=telHas(L,'画面が');
+    if(u<t2)fullPic('rb',1.0+0.12*u,0.56,0.45);
+    else{const v=u-t2,m=v<0.12?'on':v<0.24?'flash':v<0.36?'black':v<0.48?'flash':v<0.58?'on':'black';const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#DCE6F5');q.addColorStop(1,'#9FB4D6');g.fillStyle=q;g.fillRect(0,0,W,H);flip(CX,860,1180*(1+0.03*v),m,0,-0.07);}
+    darkBottom();creditAt(u<t2?CKR:'図：イメージ',1000,340);
     const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
-    const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1400);g.scale(sc,sc);g.translate(-CX,-1400);bigTelopS(last,1400,140);g.restore();});},
-  tease(u,d,L){bg(u);mini(u);const t1=telHas(L,'写真');
-    withEnter(enter(u,0),()=>{noteBox(240,380,600,760);dev('rose',CX,750,700,-0.06);});finder(220,370,640,780,(u-t1)/0.2);creditAt(CA,860,1190);
-    if(u>t1+0.35&&u<t1+0.55){g.save();g.globalAlpha*=0.75*(1-(u-t1-0.35)/0.2);rrect(220,370,640,780,20,'#FFFFFF');g.restore();}},
-  hook(u,d,L){abs(()=>{fullPic('apple2',1.25+0.05*u,0.62+0.02*u,0.45);g.fillStyle='rgba(11,18,34,0.42)';g.fillRect(0,0,W,H);creditAt(CA,1000,340);bigRina(HOOK_R);});},
-  when(u,d,L){bg(u);mini(u);const t1=telHas(L,'モノ'),t2=telHas(L,'iPhone 7');
-    withEnter(enter(u,0),()=>text('モノ部門',CX,415,72,C.brand));
-    for(let j=0;j<3;j++)withEnter(enter(u,0.1+j*0.12),()=>{card(150,480+j*135,780,112,26);text((j+1)+'位',250,538+j*135,58,C.sub);rrect(350,520+j*135,[440,340,400][j],34,17,C.bar);});
-    withEnter(enter(u,t1),()=>{noteBox(130,895,820,260);rrect(130,895,820,260,34,'#FFFFFF',C.acc);text('4位',290,1025,140,C.acc,'center',900,270);});
-    if(u>t2)withEnter(enter(u,t2),()=>{text('iPhone 7',640,1025,86,C.text,'center',900,360);dev('rose',880,1025,210,0.08);});},
-  what(u,d,L){bg(u);mini(u);const t1=telHas(L,'撮影用'),t2=telHas(L,'2台目');
-    withEnter(enter(u,t1),()=>{crop('pro18',190,90,930,1640,130,400,360);});withEnter(enter(u,t1),()=>text('ふだん用',310,1215,58,C.sub,'center',900,330));
-    withEnter(enter(u,0),()=>{noteBox(540,390,380,760);dev('rose',730,770,745,0);});
-    if(u>t2)withEnter(enter(u,t2),()=>text('撮影用',730,1215,66,C.acc));finder(520,380,420,780,(u-t2)/0.2);},
-  why(u,d,L){bg(u);mini(u);const t1=telHas(L,'粗く'),t2=telHas(L,'エモい');
-    withEnter(enter(u,0),()=>{g.save();g.translate(CX,720);g.rotate(-0.035);noteBox(-400,-330,800,700);rrect(-400,-330,800,690,14,'#FFFFFF',C.bar);const i=IMG.p6f;if(i)g.drawImage(i,-365,-295,730,547);g.restore();});
-    withEnter(enter(u,0),()=>text('iPhone 6で撮影',CX,1020,46,C.sub));creditAt(CI,900,1150);
-    if(u>t2)tagI('エモい',770,440,(u-t2)/0.3,C.acc,'#FFFFFF',92);},
-  auto(u,d,L){bg(u);mini(u);const t1=telHas(L,'撮った'),t2=telHas(L,'画質');
-    withEnter(enter(u,0),()=>{view0(150,400,780,600,true);});const k=ease((u-t2)/0.7);if(k>0){view0(150,400,780,600,false,k);if(k<1)rrect(150+780*k-8,385,16,630,8,C.acc);}
-    if(u>t1&&u<t1+0.22){g.save();g.globalAlpha*=0.9*(1-(u-t1)/0.22);rrect(150,400,780,600,28,'#FFFFFF');g.restore();}
-    if(u>t2)tagI('自動で補正',CX,1085,(u-t2)/0.3,C.brand,'#FFFFFF',80);withEnter(enter(u,0),()=>text('※仕組みのイメージ図',CX,1190,34,C.sub,'center',700));},
-  raw(u,d,L){bg(u);mini(u);const t1=telHas(L,'補正');
-    withEnter(enter(u,0),()=>{noteBox(330,370,420,720);dev('black',CX,730,710,0);});creditAt(CA,900,1060);
-    if(u>t1)tagI('補正 控えめ',CX,1150,(u-t1)/0.3,C.acc,'#FFFFFF',92);},
-  look(u,d,L){bg(u);mini(u);const t1=telHas(L,'空が'),t2=telHas(L,'暗い');
-    withEnter(enter(u,0),()=>view0(150,400,780,690,true));withEnter(enter(u,0),()=>text('※仕組みのイメージ図',CX,1145,34,C.sub,'center',700));
-    ring(745,540,125,(u-t1)/0.35);if(u>t1)tagI('白く飛ぶ',400,500,(u-t1-0.15)/0.3,C.card2,'#FFFFFF',66);
-    if(u>t2)tagI('ザラザラ',640,1000,(u-t2)/0.3,C.card2,'#FFFFFF',66);},
-  comp(u,d,L){bg(u);mini(u);const t1=telHas(L,'iPhone 6'),t2=telHas(L,'18 Pro');
-    withEnter(enter(u,0),()=>{crop('p6f',0,330,1600,790,150,370,780);});if(u>t1)tagI('iPhone 6',330,430,(u-t1)/0.3,C.acc,'#FFFFFF',56);
-    withEnter(enter(u,t2-0.25),()=>{crop('p18f',0,330,1600,790,150,775,780);});if(u>t2)tagI('18 Pro',300,835,(u-t2)/0.3,C.brand,'#FFFFFF',56);
-    creditAt(CI+'（フラッシュ撮影）',915,1130);},
-  price(u,d,L){bg(u);mini(u);const t1=telHas(L,'8000円'),t2=telHas(L,'家族');
-    withEnter(enter(u,0),()=>{crop('box',0,0,1600,1120,150,380,780,1+0.04*u/d);creditAt(CW2,900,885);});
-    if(u>t1)bigNum('8000','円台から',CX,1035,(u-t1)/0.3,C.acc,180);withEnter(enter(u,0.1),()=>text('中古・32GB・保証つき',CX,1170,50,C.text,'center',900,760));},
-  korea(u,d,L){bg(u);mini(u);const t2=telHas(L,'人気');
-    withEnter(enter(u,0),()=>{noteBox(200,380,680,660);dev('black',400,700,600,-0.16);dev('rose',680,700,600,0.14);});creditAt(CA,930,1075);
-    if(u>t2-0.2)tagI('韓国でも人気',CX,1160,(u-t2+0.2)/0.3,C.brand,'#FFFFFF',84);},
-  twist(u,d,L){bg(u);mini(u);const t1=telHas(L,'50人');stamp('ただし',CX,420,u/0.25,C.warn,78);
-    const n=Math.min(50,Math.floor(50*ease((u-0.15)/(t1+0.15))));for(let j=0;j<50;j++){const x=186+(j%10)*78.5,y=560+Math.floor(j/10)*96;g.save();g.fillStyle=j<n?C.brand:C.bar;g.beginPath();g.arc(x,y-16,17,0,7);g.fill();g.beginPath();g.roundRect(x-26,y+6,52,40,[24,24,6,6]);g.fill();g.restore();}
-    if(u>t1)withEnter(enter(u,t1),()=>bigNum('50','人に聞いた結果',CX,1120,1,C.acc,150));},
-  ios(u,d,L){bg(u);mini(u);const t2=telHas(L,'使う前');
-    withEnter(enter(u,0),()=>{noteBox(340,370,400,720);rrect(340,370,400,720,60,C.card2);rrect(364,450,352,540,10,'#FFFFFF');g.save();g.strokeStyle='#8794AB';g.lineWidth=6;g.beginPath();g.arc(CX,1040,32,0,7);g.stroke();g.restore();});
-    if(u<t2){withEnter(enter(u,0.1),()=>text('最新iOS',CX,590,74,C.text,'center',900,320));cross(CX,790,85,(u-0.4)/0.3);}
-    else{g.save();g.translate(CX,690);g.rotate((u-t2)*2.2);g.strokeStyle=C.brand;g.fillStyle=C.brand;g.lineWidth=26;g.lineCap='round';g.beginPath();g.arc(0,0,90,0.3,5.3);g.stroke();g.beginPath();g.moveTo(90*Math.cos(5.3)+46,90*Math.sin(5.3)+14);g.lineTo(90*Math.cos(5.3)-34,90*Math.sin(5.3)+26);g.lineTo(90*Math.cos(5.3)+14,90*Math.sin(5.3)-50);g.closePath();g.fill();g.restore();withEnter(enter(u,t2),()=>text('更新を確認',CX,900,60,C.text,'center',900,320));}},
-  voice(u,d,L){bg(u);mini(u);const t1=telHas(L,'お小遣い'),t2=telHas(L,'電池');
-    withEnter(enter(u,0),()=>{crop('silver',0,330,1440,1440,150,380,780,1+0.04*u/d);creditAt(CW,915,1135);});
-    comment('お小遣いでも買える',520,enter(u,t1));comment('電池がすぐ切れる',770,enter(u,t2));
-    withEnter(enter(u,0),()=>pill('ネットの声（要約）',CX,440,50,C.card2));},
-  verdict(u,d,L){abs(()=>{fullPic('silver',1.15-0.1*u/d,0.5,0.42);g.fillStyle='rgba(11,18,34,0.22)';g.fillRect(0,0,W,H);creditAt(CW,1000,340);bigRina(VERD_R);});},
+    const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1440);g.scale(sc,sc);g.translate(-CX,-1440);bigTelopS(last,1440,140);g.restore();});},
+  tease(u,d,L){bg(u);mini(u);const t1=telHas(L,'約3');
+    withEnter(enter(u,0),()=>{crop('ta',0,0,1096,924,150,390,780,1.0+0.12*u/d);creditAt(CK,905,1020);});ring(480,700,150,(u-0.25)/0.35);
+    if(u>t1)tagI('約3mm',CX,1130,(u-t1)/0.3,C.acc,'#FFFFFF',92);},
+  hook(u,d,L){abs(()=>{fullPic('ra',1.1+0.06*u,0.5+0.02*u,0.5);g.fillStyle='rgba(11,18,34,0.42)';g.fillRect(0,0,W,H);creditAt(CKR,1000,340);bigRina(HOOK_R);});},
+  when(u,d,L){bg(u);mini(u);const t1=telHas(L,'国民'),t2=telHas(L,'調べた');
+    withEnter(enter(u,0),()=>{noteBox(260,380,560,420);rrect(260,380,560,420,40,'#FFFFFF',C.bar);rrect(260,380,560,120,[40,40,0,0],C.brand);text('11月',CX,442,72,'#FFFFFF');text('25',CX,655,230,C.acc);});
+    if(u>t1)withEnter(enter(u,t1),()=>{noteBox(170,840,740,200);rrect(170,840,740,200,34,'#FFFFFF',C.bar);const i=IMG.logo;if(i)g.drawImage(i,215,858,650,650*i.height/i.width);});
+    if(u>t2)tagI('テスト結果を公表',CX,1130,(u-t2)/0.3,C.brand,'#FFFFFF',66);},
+  what(u,d,L){bg(u);mini(u);const t0=telHas(L,'開く'),t1=telHas(L,'点滅'),t2=telHas(L,'真っ黒');
+    const f=1-ease((u-t0+0.2)/0.45);const m=u<t1?'on':u<t2?(Math.floor((u-t1)/0.13)%2?'flash':'black'):'black';
+    noteBox(350,380,380,680);flip(CX,720,680,m,f*0.97);
+    if(u>t2)tagI('真っ黒',CX,1145,(u-t2)/0.3,C.warn,'#FFFFFF',84);else if(u>t1)tagI('点滅',CX,1145,(u-t1)/0.3,C.warn,'#FFFFFF',84);},
+  marks(u,d,L){bg(u);mini(u);const t1=telHas(L,'細かい'),t2=telHas(L,'折る');const f=ease((u-t2)/0.6)*0.97;
+    noteBox(150,380,330,760);flip(325,760,740,'black',f);const rx=325+740*0.46/2-38,ty=760-370+58;
+    ring(rx,f>0?760-(312)*Math.cos(Math.PI*f):ty,52,(u-0.15)/0.3);ring(rx,760+312,52,(u-0.35)/0.3);
+    if(u>t1-0.3){withEnter(enter(u,t1-0.3),()=>crop('ta',160,120,740,660,560,390,370));withEnter(enter(u,t1-0.1),()=>crop('tb',120,90,740,660,560,790,370));withEnter(enter(u,t1-0.1),()=>creditAt(CK,930,1165));}
+    },
+  ans(u,d,L){bg(u);mini(u);const t1=telHas(L,'挟んで');const a=0.42-0.2*ease((u-t1)/0.4);
+    side(190,900,690,90,a);withEnter(enter(u,0.1),()=>stone(690,900-58+4,58));
+    if(u<t1)withEnter(enter(u,0.2),()=>text('？',690,700,120,C.acc));
+    ring(690,846,120,(u-t1)/0.35);if(u>t1)tagI('何かを挟んだ',CX,1120,(u-t1)/0.3,C.warn,'#FFFFFF',80);},
+  test(u,d,L){bg(u);mini(u);const t1=telHas(L,'2キロ'),t2=telHas(L,'開け閉め');
+    const op=u>t2?0.22*CY20(u-t2):0;const a=(u<t1?0.3:0.3-0.17*ease((u-t1)/0.3))+op;
+    side(190,980,690,78,a);stone(680,980-48,48);
+    if(u>t1){const k=ease((u-t1)/0.3);const lift=op*430;weight(560,845-lift-260*(1-k),1);}
+    withEnter(enter(u,0.1),()=>text('約3mmの小石',680,1130,62,C.text,'center',900,480));},
+  result(u,d,L){bg(u);mini(u);const t1=telHas(L,'約20'),t2=telHas(L,'そっくり');
+    withEnter(enter(u,0),()=>{crop('rb',300,0,1640,1380,150,380,780,1+0.06*u/d);creditAt(CKR,905,1000);});ring(590,600,190,(u-t2)/0.35);
+    const n=Math.max(1,cnt(u,0,t1+0.25,20));withEnter(enter(u,0),()=>bigNum('約'+n,'回',CX,1130,1,C.acc,190));},
+  bag(u,d,L){bg(u);mini(u);const t1=telHas(L,'カバン');
+    withEnter(enter(u,0),()=>{g.save();g.strokeStyle='#6B4F3A';g.lineWidth=34;g.beginPath();g.arc(CX,560,150,Math.PI,0);g.stroke();noteBox(170,540,740,560);rrect(170,540,740,560,70,'#A9805E');rrect(215,590,650,470,44,'#F3E7DA');g.restore();
+      [['#3B6FB5',250,90],['#D9772F',340,80],['#4E9A6B',420,100]].forEach(([q,x,w],i)=>rrect(x,640+i*22,w-8,400-i*22,10,q));});
+    const push=Math.max(0,Math.sin(u*6))*12;flip(690-push*0.2,860,0.1+360,'black',0.97);
+    for(const [x,dir]of[[565,1]]){g.save();g.translate(x-30+push,900);g.fillStyle=C.warn;g.beginPath();g.moveTo(-60,-22);g.lineTo(0,-22);g.lineTo(0,-55);g.lineTo(62,0);g.lineTo(0,55);g.lineTo(0,22);g.lineTo(-60,22);g.closePath();g.fill();g.restore();}
+    tagI('数kgの力',CX,1150,(u-0.1)/0.3,C.warn,'#FFFFFF',80);},
+  weak(u,d,L){bg(u);mini(u);const t1=telHas(L,'いってん')||0.9,t=telHas(L,'1点');
+    withEnter(enter(u,0),()=>{crop('dot',420,0,996,1060,150,370,780,1+0.06*u/d);creditAt('別の破損例：ITmedia Mobile 筆者の端末',905,1170);});
+    const q=1+0.06*u/d;const X=CX+((950-420)-498)*780/996*q,Y=370+415+((650)-530)*780/996*q;ring(X,Y,80,(u-t)/0.35);if(u>t)tagI('1点の力',CX,1030,(u-t-0.1)/0.3,C.warn,'#FFFFFF',80);},
+  duo(u,d,L){bg(u);mini(u);const t2=telHas(L,'36万');
+    withEnter(enter(u,0),()=>{if(u<t2)crop('duo',60,60,1300,794,130,420,820,1+0.04*u/d);else crop('duo2',60,70,1296,740,130,420,820,1+0.04*u/d);creditAt(CA,915,u<t2?890:858);});
+    withEnter(enter(u,0),()=>text('iPhone Duo',CX,985,84,C.text));
+    if(u>t2)bigNum('36万4800','円から',CX,1115,(u-t2)/0.3,C.acc,124);},
+  cost(u,d,L){bg(u);mini(u);const t1=telHas(L,'画面の'),t2=telHas(L,'8万');
+    withEnter(enter(u,0),()=>{noteBox(250,380,580,500);const o=ease(u/0.5);for(const s of[-1,1]){g.save();g.translate(CX,620);g.scale(s*(0.35+0.65*o),1);rrect(0,-230,290,460,[0,50,50,0],'#1A2030');rrect(0,-212,270,424,[0,38,38,0],u>t1?'#05070C':'#8CC4FB');g.restore();}
+      if(u>t1){g.save();g.strokeStyle='#DCE6F5';g.lineWidth=7;g.lineJoin='round';for(const A of[[0,0,-60,-70,-150,-60],[0,0,70,-60,90,-150],[0,0,60,50,170,60],[0,0,-40,70,-30,150],[0,0,-90,30,-190,90]]){g.beginPath();g.moveTo(640+A[0],560+A[1]);g.lineTo(640+A[2],560+A[3]);g.lineTo(640+A[4],560+A[5]);g.stroke();}g.restore();}});
+    if(u>t2)bigNum('8万','円以上が多め',CX,990,(u-t2)/0.3,C.acc,190);withEnter(enter(u,0.1),()=>text('横開き型の画面修理（ITmedia 4月27日）',CX,1140,42,C.sub,'center',800,780));},
+  twist(u,d,L){bg(u);mini(u);const t1=telHas(L,'真っ黒'),t2=telHas(L,'奥まで');stamp('ただし',CX,420,u/0.25,C.warn,78);
+    const ys=[560,730,900],hs=[120,120,180],nm=['保護フィルム','パネルの表層','パネルの内層'],cl=['#CFE3FA','#8CC4FB','#2F6FD0'];
+    for(let j=0;j<3;j++)withEnter(enter(u,0.1+j*0.08),()=>{rrect(150,ys[j],780,hs[j],22,j===2&&u>t2+0.35?'#05070C':cl[j]);text(nm[j],190,ys[j]+hs[j]/2,54,j===2?'#FFFFFF':C.text,'left',900,420);});
+    const k=u<t2?0.33*ease((u-t1)/0.3):0.33+0.67*ease((u-t2)/0.35);if(u>t1){const y1=550+(1010-550)*k;g.save();g.strokeStyle=C.warn;g.lineWidth=20;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(760,550);const n=6;for(let j=1;j<=n;j++)g.lineTo(760+(j%2?26:-26),550+(y1-550)*j/n);g.stroke();g.restore();}
+    if(u>t2+0.3)tagI('真っ黒に',CX,1160,(u-t2-0.3)/0.3,C.warn,'#FFFFFF',76);},
+  tips(u,d,L){bg(u);mini(u);const t1=telHas(L,'カード'),t2=telHas(L,'小銭'),t3=telHas(L,'鍵'),t4=telHas(L,'禁止');
+    const it=[[CX,480,t1,'カード'],[CX,745,t2,'小銭'],[CX,1010,t3,'鍵']];
+    it.forEach(([x,y,t,s],i)=>{if(u<t-0.01&&i)return;withEnter(enter(u,t),()=>{card(170,y-115,740,230,36);text(s,640,y,84,C.text,'center',900,330);
+      if(i===0){rrect(235,y-65,210,130,18,C.brand);rrect(235,y-38,210,28,0,'#1A2030');rrect(255,y+16,80,20,8,'#FFFFFF');}
+      if(i===1){g.fillStyle='#B8893B';g.beginPath();g.arc(305,y+12,62,0,7);g.fill();g.fillStyle='#D9DEE8';g.strokeStyle='#8E97AB';g.lineWidth=8;g.beginPath();g.arc(385,y-8,62,0,7);g.fill();g.stroke();g.fillStyle='#8E97AB';text('100',385,y-8,44,'#5B6784');}
+      if(i===2){g.save();g.strokeStyle='#E0A526';g.fillStyle='#E0A526';g.lineWidth=24;g.beginPath();g.arc(280,y,44,0,7);g.stroke();g.beginPath();g.moveTo(324,y);g.lineTo(450,y);g.moveTo(405,y);g.lineTo(405,y+40);g.moveTo(440,y);g.lineTo(440,y+46);g.stroke();g.restore();}});});
+    if(u>t4)for(const[x,y]of it)cross(340,y,62,(u-t4)/0.25);},
+  verdict(u,d,L){abs(()=>{fullPic('rb',1.14-0.12*u/d,0.56,0.45);g.fillStyle='rgba(11,18,34,0.30)';g.fillRect(0,0,W,H);creditAt(CKR,1000,340);bigRina(VERD_R);});},
 };
 // ---------- pictures: a region of an official picture, a camera over it, small icons ----------
 function cam(k,fx,fy,s,X,Y){const i=IMG[k];g.fillStyle='#FAFBFD';g.fillRect(0,0,W,H);if(i)g.drawImage(i,X-fx*s,Y-fy*s,i.width*s,i.height*s);}
@@ -318,6 +332,6 @@ window.render=async function(t){BOXES=[];
   if(L.scene==='open')return;  // 0 s: the huge telop is the caption, no bubble
   let last=null;for(const tl of P.tel){if(tl.start<=t)last=tl;else break;}if(!last)last=P.tel[0];
   if(BIGS.includes(L.scene)){if(last&&last.start>=L.start-0.01)caption(last.text,1330,t<last.start?1:(t-last.start),false);}
-  else{bubble();if(last)bubbleText(last.text,t<last.start?1:(t-last.start),['twist'].includes(L.scene));}
+  else{bubble();if(last)bubbleText(last.text,t<last.start?1:(t-last.start),['twist','tips'].includes(L.scene));}
 };
 </script></body></html>
