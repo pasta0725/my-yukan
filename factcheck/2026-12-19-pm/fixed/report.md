@@ -1,0 +1,57 @@
+# Codexの事実の点検：0本を採用（53本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-box-claude-plugin | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-chatgpt-skydive-windows | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-eff-just-the-links | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gemini-runaway-lawsuit | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-forza-horizon6-dlc | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-foldable-debris-ncc | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-utokyo-intmosaic-memory | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-pagerduty-outage-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-cambridge-cxn100se | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-aulumu-dune-case | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-benq-inftylab-mac | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-qtmobile-iphone18pro | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-xiaomi15-amazon-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-vmware-broadcom-advisories | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-japan-datacenter-export | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-physical-ai-japan-trio | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-double-window | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-emtb-used-giant | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-hisense-ces2027-multiprimary | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-vacuum-two-way | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-romasaga3-du | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-llm-weight-space-programming | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-askul-palleta | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-vampire-party-free | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-motteru-reel-usbc | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-chatgpt-applewatch-dot | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-chatgpt-intelmac-end | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-que-invite-sns | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-llm-pretraining-reaccel | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-card-leak-cost | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-fiio-ka11-type-c-red | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-homm-olden-era | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-myriasands-cbt | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-warcraft-tv | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-hokuriku-souhaiden-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-jeita-digital-report | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-fedex-crossborder | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-rakuten-travel-onsen-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-wafuu-gmv-186 | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-robot-practice | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-famitsu-dengeki-award-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-e2e-driving-map | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-skyfall-rotor-test | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-ussf-491-launch | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-nzxt-kraken-v3 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-mynapoint-jimukyoku-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-panasonic-appliance-margin | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-anthropic-ai-research-blocks | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-mitsubishi-iso42001 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-maestraudio-mapro2000-types | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-famima-netprint-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-m3-overseas-breach | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-macos-27-3-security | 未処理 | Codex wrote no out.json (timeout or error) |
