@@ -241,10 +241,10 @@ const S={
     const f=1-ease((u-t0+0.2)/0.45);const m=u<t1?'on':u<t2?(Math.floor((u-t1)/0.13)%2?'flash':'black'):'black';
     noteBox(350,380,380,680);flip(CX,720,680,m,f*0.97);
     if(u>t2)tagI('真っ黒',CX,1145,(u-t2)/0.3,C.warn,'#FFFFFF',84);else if(u>t1)tagI('点滅',CX,1145,(u-t1)/0.3,C.warn,'#FFFFFF',84);},
-  marks(u,d,L){bg(u);mini(u);const t1=telHas(L,'細かい'),t2=telHas(L,'折る');const f=ease((u-t2)/0.6)*0.97;
+  marks(u,d,L){bg(u);mini(u);const t1=telHas(L,'細かい'),t2=telHas(L,'折る')+0.75;const f=ease((u-t2)/0.6)*0.97;
     noteBox(150,380,330,760);flip(325,760,740,'black',f);const rx=325+740*0.46/2-38,ty=760-370+58;
     ring(rx,f>0?760-(312)*Math.cos(Math.PI*f):ty,52,(u-0.15)/0.3);ring(rx,760+312,52,(u-0.35)/0.3);
-    if(u>t1-0.3){withEnter(enter(u,t1-0.3),()=>crop('ta',160,120,740,660,560,390,370));withEnter(enter(u,t1-0.1),()=>crop('tb',120,90,740,660,560,790,370));withEnter(enter(u,t1-0.1),()=>creditAt(CK,930,1165));}
+    if(u>t1-0.3){withEnter(enter(u,t1-0.3),()=>crop('ta',160,120,740,660,560,390,370));withEnter(enter(u,t1-0.1),()=>crop('tb',108,54,740,660,560,790,370));withEnter(enter(u,t1-0.1),()=>creditAt(CK,930,1165));}
     },
   ans(u,d,L){bg(u);mini(u);const t1=telHas(L,'挟んで');const a=0.42-0.2*ease((u-t1)/0.4);
     side(190,900,690,90,a);withEnter(enter(u,0.1),()=>stone(690,900-58+4,58));
@@ -254,7 +254,7 @@ const S={
     const op=u>t2?0.22*CY20(u-t2):0;const a=(u<t1?0.3:0.3-0.17*ease((u-t1)/0.3))+op;
     side(190,980,690,78,a);stone(680,980-48,48);
     if(u>t1){const k=ease((u-t1)/0.3);const lift=op*430;weight(560,845-lift-260*(1-k),1);}
-    withEnter(enter(u,0.1),()=>text('約3mmの小石',680,1130,62,C.text,'center',900,480));},
+    withEnter(enter(u,0.1),()=>text('約3mmの小石',650,1130,62,C.text,'center',900,480));},
   result(u,d,L){bg(u);mini(u);const t1=telHas(L,'約20'),t2=telHas(L,'そっくり');
     withEnter(enter(u,0),()=>{crop('rb',300,0,1640,1380,150,380,780,1+0.06*u/d);creditAt(CKR,905,1000);});ring(590,600,190,(u-t2)/0.35);
     const n=Math.max(1,cnt(u,0,t1+0.25,20));withEnter(enter(u,0),()=>bigNum('約'+n,'回',CX,1130,1,C.acc,190));},
@@ -282,7 +282,8 @@ const S={
     if(u>t2+0.3)tagI('真っ黒に',CX,1160,(u-t2-0.3)/0.3,C.warn,'#FFFFFF',76);},
   tips(u,d,L){bg(u);mini(u);const t1=telHas(L,'カード'),t2=telHas(L,'小銭'),t3=telHas(L,'鍵'),t4=telHas(L,'禁止');
     const it=[[CX,480,t1,'カード'],[CX,745,t2,'小銭'],[CX,1010,t3,'鍵']];
-    it.forEach(([x,y,t,s],i)=>{if(u<t-0.01&&i)return;withEnter(enter(u,t),()=>{card(170,y-115,740,230,36);text(s,640,y,84,C.text,'center',900,330);
+    if(u<t1)withEnter(enter(u,0),()=>{noteBox(250,400,580,700);rrect(250,400,580,700,30,'#FFFFFF',C.brand);rrect(250,400,580,170,[30,30,0,0],C.brand);text('取扱説明書',CX,487,80,'#FFFFFF','center',900,500);flip(CX,800,330,'on',0);stone(CX+20,800,26);});
+    it.forEach(([x,y,t,s],i)=>{if(u<t-0.01)return;withEnter(enter(u,t),()=>{card(170,y-115,740,230,36);text(s,640,y,84,C.text,'center',900,330);
       if(i===0){rrect(235,y-65,210,130,18,C.brand);rrect(235,y-38,210,28,0,'#1A2030');rrect(255,y+16,80,20,8,'#FFFFFF');}
       if(i===1){g.fillStyle='#B8893B';g.beginPath();g.arc(305,y+12,62,0,7);g.fill();g.fillStyle='#D9DEE8';g.strokeStyle='#8E97AB';g.lineWidth=8;g.beginPath();g.arc(385,y-8,62,0,7);g.fill();g.stroke();g.fillStyle='#8E97AB';text('100',385,y-8,44,'#5B6784');}
       if(i===2){g.save();g.strokeStyle='#E0A526';g.fillStyle='#E0A526';g.lineWidth=24;g.beginPath();g.arc(280,y,44,0,7);g.stroke();g.beginPath();g.moveTo(324,y);g.lineTo(450,y);g.moveTo(405,y);g.lineTo(405,y+40);g.moveTo(440,y);g.lineTo(440,y+46);g.stroke();g.restore();}});});
