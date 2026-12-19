@@ -1,0 +1,886 @@
+===== https://forest.watch.impress.co.jp/docs/serial/usecopilotpc/2166137.html
+(status 200)
+使ってわかるAI PC
+ 第125回 
+窓の杜の歌が10秒で完成！ 日本語で歌うローカル作曲AI「ACE Music v1 Flash」
+石田 賀津男
+2026年12月18日 19:24
+「ACE Music v1 Flash」のGitHub公開ページ
+ローカルAIで歌付きの音楽を生成
+ 　ローカルで動作可能な音楽生成AI「ACE Music v1 Flash」が公開された。先に商用モデルの「ACE Music v1」が公開されているが、これとは別のAIモデル。ローカルでの音楽生成に向けたバランスで作られ、オープンソースで公開されている。 
+ 　生成される音楽の品質が高いだけでなく、GUI搭載のWindows用アプリも用意されており使いやすい。音楽生成AIとは何かを体験するのにも大変良い素材だ。 
+WindowsのGUI版ソフトも用意
+ 　Windows版を利用するには、
+最新リリース
+のページから、「ACE-Music-Windows-x64-setup.exe」または「ACE-Music-Windows-x64.msi」をダウンロードする。 
+ 　インストールして起動すると、コンピューターの構成の確認と、モデルの実行方法が提示される。実行方法はおそらくユーザーの環境ごとに適切なものを選んでくれるはずなので、そのまま進める。 
+コンピューターの構成を確認
+モデルの実行方法。基本的にはそのままで問題ないはずだ
+ 　その次に『モデルファイルはどこですか？』という画面になる。［モデルフォルダーのパス］は、AIモデルをダウンロードする場所なので、好みの場所を指定。その下の［ACE Music］の項目では、最初から［V1 Flash］が選択されているはずなので、そのまま下へスクロールする。 
+ 　最下段に［モデルをダウンロード］の項目があるので、［ダウンロード］ボタンを押す。AIモデルなどのダウンロードが始まるので、終わるまで待とう。筆者の環境では約8.63GBだった。終わったら右下の［開始］ボタンをクリックする。これで準備は完了だ。 
+［モデルをダウンロード］をクリック
+ダウンロードが終わったら［開始］をクリック
+ 　しばらくすると「ACE Music」のウインドウが開く。まずは［説明］の部分に、どんな曲にするのかという指示を書く。続いて［歌詞］の部分には、曲で歌わせたい歌詞をそのまま伝える。書き終えたら下にスクロールして、［生成］をクリック。 
+これがメイン画面。［説明］と［歌詞］の内容を書く
+ 　あとは待っていれば楽曲が生成される。画面下部に再生ボタンが出たら、生成した音楽が再生される。GeForce RTX 4080搭載のZOTAC製ビデオカード「ZOTAC GAMING GeForce RTX 4080 16GB AMP Extreme AIRO」が搭載されている筆者のPCだと、およそ10秒で1分程度の曲が生成された。生成時間よりも楽曲の再生時間の方が長い。なおCPU処理にも対応しており、GPUは必須ではない。 
+窓の杜の歌も簡単に作れる
+ 　では実行結果を見ていこう。［説明］には『オーケストラの演奏に合わせて、男性たちが低音で力強い声で歌う』と書き、歌詞を適当に入れてみた。いったいどんな曲が生成されるのか。 
+こんな指示を入れた
+【こんな曲が生成された】
+楽曲生成AIツール「ACE Music」で作成した曲 その1 - 窓の杜
+ 　1発目からこの品質の曲が出てきて驚いた。曲調の指示はほぼ無視されているように感じるが、曲としてはなかなかよくできている。さらに指示を一切変えずにもう一度生成すると、さっきとは違う曲が作られる。指示した日本語の歌詞は指定したとおりに入っており、違和感がないどころか、かなり上手に歌ってくれている。 
+【もう一度同じ指示で生成した曲】
+楽曲生成AIツール「ACE Music」で作成した曲 その2 - 窓の杜
+ 　歌える言語は30種類あるそうなので、指示を英訳してお願いすると、きちんと英語の歌も歌ってくれた。日本語の歌よりも、もっとこなれた感じの歌声に聞こえる。 
+指示を英語に翻訳した
+【指示と歌詞を英語にして生成した曲】
+楽曲生成AIツール「ACE Music」で作成した曲 その3 - 窓の杜
+ 　英語の歌を生成して気づいたが、どうやら［説明］の指示は日本語だとほとんど受け入れられず、英語ならよく伝わるようだ。そこで［説明］の内容を英語にして内容を調整していくと、筆者が想定したイメージにかなり近づいてきた。さらに［ストリーミング］の設定をOFFにすると、1曲全体としての作りがより良くなった。 
+【指示は英語、歌詞を日本語にして生成した曲】
+楽曲生成AIツール「ACE Music」で作成した曲 その4 - 窓の杜
+ 　こんな曲が簡単な指示で次々生成できる。特に日本語の歌が入った状態で生成されるのが意外に面白く、同じ歌詞でも違うメロディが出てくるのが癖になる。絵心がない筆者には、画像生成より音楽生成の方がインパクトが強いように感じられる。 
+ 　生成した楽曲は、FLAC、MP3、WAVの各形式で保存できる。画面右側の［ダウンロード］に付随するタブで保存形式を選び、［ダウンロード］をクリックする。 
+ 　楽曲そのものを評価すると、メロディの一貫性が足りないのは明らかだ。もっと長い曲を作り、細かい指示を出して、サビのメロディを固定するなどしたら、それっぽい曲になるのかもしれない。このあたりは画像生成と同じくプロンプトを上手に書けるかどうかにかかっているだろう。 
+ 　そんな難しいことは置いておくとしても、誰でも簡単に歌付きの曲が生成できるというのは、とにかく面白い。特にWindowsアプリとして気軽に試せるのがありがたい。ぜひ皆様も、窓の杜の曲を作ってみてはいかが？ 
+著者プロフィール：石田賀津男（いしだ かつお）
+ 1977年生まれ、滋賀県出身。金沢工業大学 工学部情報工学科卒。 
+ ゲーム専門誌『GAME Watch』（インプレス）の記者を経てフリージャーナリスト。ゲーム等のエンターテイメントと、PC・スマホ・ネットワーク等のIT系にまたがる分野を中心に幅広く執筆中。1990年代からのオンラインゲーマー。窓の杜で連載『
+石田賀津男の『酒の肴にPCゲーム』
+』（
+AKIBA PC Hotline!に移動
+）、『
+使ってわかるCopilot+ PC
+』などを執筆。 
+ ・著者Webサイト：
+https://ougi.net/
+Amazonで購入
+「音楽生成」関連商品
+Amazonで購入
+
+===== https://mer.vin/news/ace-music-v1-flash-open-weight-songs-streamed-on-an-8-gb-gpu/
+(status 200)
+ACE Music V1 Flash
+ is a new open-weight model that writes a full song with vocals on your own computer and starts playing it within seconds, while the rest is still being written.
+%%{init: {"theme": "base", "themeVariables": {"background": "transparent", "lineColor": "#000000"}}}%%
+graph TD
+    A[Description and lyrics] --> B[Looped language model]
+    B --> C[Plan with tempo and key]
+    C --> D{Write a score first}
+    D -->|Yes| E[Score in ABC notation]
+    D -->|No| F[Music tokens at 25 per second]
+    E --> F
+    G[DSpark draft model] --> F
+    F --> H[Diffusion transformer]
+    H --> I[Audio decoder]
+    I --> J[Streamed 48 kHz stereo song]
+    classDef hook fill:#189AB4,color:#fff
+    classDef agent fill:#8B0000,color:#fff
+    classDef decision fill:#444,color:#fff
+    class A,B,J agent
+    class C,E,F,G,H,I hook
+    class D decision
+%%{init: {"theme": "base", "themeVariables": {"background": "transparent", "lineColor": "#000000"}}}%%
+graph TD
+    A[Description and lyrics] --> B[Looped language model]
+    B --> C[Plan with tempo and key]
+    C --> D{Write a score first}
+    D -->|Yes| E[Score in ABC notation]
+    D -->|No| F[Music tokens at 25 per second]
+    E --> F
+    G[DSpark draft model] --> F
+    F --> H[Diffusion transformer]
+    H --> I[Audio decoder]
+    I --> J[Streamed 48 kHz stereo song]
+    classDef hook fill:#189AB4,color:#fff
+    classDef agent fill:#8B0000,color:#fff
+    classDef decision fill:#444,color:#fff
+    class A,B,J agent
+    class C,E,F,G,H,I hook
+    class D decision
+Official chart from the project repository: quality score (higher is better) against the wait before the first sound (left is better). Hollow dots are models you can download, solid dots are paid web services. Every figure is measured or collected by the vendor.
+What is ACE Music V1 Flash?
+It is a music generator you download and run yourself. You type what the song should sound like, optionally paste lyrics, and it produces a finished track with singing and instruments. Nothing is sent to a cloud service, and there is no per-song fee.
+The unusual part is speed. Most downloadable music models make you wait for the whole song before you hear a note. Flash plays the opening while it is still writing the ending, in the same way a video starts before the full file has arrived.
+Question
+Answer
+What does it make?
+Whole songs up to 10 minutes long, sung in 30 languages or purely instrumental
+What do I give it?
+A description such as “warm jazz piano, brushed drums” and, if you want singing, lyrics
+Where does it run?
+On your own machine: a recent Mac, a gaming PC with a graphics card, or a server
+How long do I wait?
+A few seconds before the first sound on fast hardware. A 3 minute 40 second song finished in 55 seconds on a high-end Mac in the vendor’s tests
+Who made it?
+The ACE Music team at TimeDomain, Inc., which also runs the hosted ACE Music service
+Is it free?
+The program is open source. The model files are free to download under a licence with commercial limits, covered later in this article
+When did it appear?
+The model files were published on 11 December 2026
+What it looks like
+Old way
+Pay a web service per song and accept its rules, or run a downloadable model and wait a minute or more in silence for the whole file
+New way
+Run one program locally, hear the song begin after a few seconds, and edit the written melody before the audio is made
+Everyday analogy
+A chef who plates the starter while the main course is still cooking, instead of holding everything back until the full meal is ready
+A downloadable song generator that streams, edits and scores close to the paid services, according to its makers’ own measurements.
+Three terms appear throughout the rest of the article. 
+Open weights
+ means the trained model files are public. A 
+token
+ is one small unit the model writes, here a tiny slice of music. 
+Time to first audio
+ is how long you wait before playback starts.
+Release facts at a glance
+These are the load-bearing facts, read from the model repository, its file listing and its commit history rather than from the announcement text.
+Item
+Value
+Weights published
+11 December 2026 (first commit: “Release ACE Music V1 Flash model weights”)
+Latest change to the weights
+12 December 2026, when 4-bit and 8-bit MLX folders were added
+Publisher
+ACE-Music on Hugging Face, licensor TimeDomain, Inc.
+Base model
+Qwen3.5-2B-Base, rebuilt as a looped transformer
+Components
+Looped language model, DSpark draft model, 2B diffusion transformer, convolutional audio decoder
+Output
+48 kHz stereo, up to 10 minutes (requests above 600 seconds count as 600)
+Languages
+30 sung languages, plus instrumentals
+Weights licence
+ACE Music v1 Flash Community License Agreement
+Code licence
+Apache License 2.0
+Disk needed
+About 13 GB for one working set of model folders
+Smallest supported GPU
+8 GB, in a low-memory mode
+Service version in the API docs
+0.1.0
+Hugging Face signals on 13 December 2026
+553 likes, 3,428 downloads, trending score 489
+The project links a code repository, a hosted demo Space, a ModelScope mirror and a project page. It does not link a paper: a commit on release day removed the paper links from the model card “for now”, so the architecture claims below rest on the documentation alone.
+From prompt to audio: three models in a chain
+Flash is not one network. Three models run one after another, and the hand-off between them is what makes streaming possible.
+Stage
+Model
+What it produces
+Key numbers
+1. Plan
+Looped language model (2B)
+Tempo, key, metre, length and language, decided from your description
+Sampling defaults: temperature 1.0, top-k 30, top-p 0.9
+2. Score (optional)
+Same language model
+Melody and chords in ABC notation that you can read and edit
+Temperature 0.7, top-k 30, top-p 0.9, penalty 1.005 over a 100-token window
+3. Music tokens
+Same language model, helped by DSpark
+The song itself as discrete tokens
+25 tokens per second of audio, vocabulary of 32,768, temperature 1.0, top-k 100, top-p 0.95, penalty 1.2 over 50 tokens
+4. Render
+Diffusion transformer (2B, flow matching)
+An audio latent
+128 channels at 25 frames per second, 16 model evaluations per window
+5. Decode
+Convolutional decoder
+Sound
+Predicts a spectrum, inverse STFT to 48 kHz stereo
+Each stage is only allowed to emit its own kind of token, so the model cannot wander from text into music tokens or back again.
+Why you hear it before it is finished
+The renderer starts as soon as 
+768 frames
+ of tokens exist, which is 
+30.72 seconds
+ of music.
+Every later window steps back 
+256 frames
+ so it continues the audio you already heard instead of starting cold.
+Each window therefore adds 
+512 new frames
+, or 
+20.48 seconds
+ of fresh audio.
+Streaming only works if a window finishes rendering before the previous one has finished playing. Slower machines switch to a 
+staged
+ mode that writes the whole song first.
+The looped transformer: 24 layers of weights, 32 layers of work
+The language model keeps the 24 layers of Qwen3.5 2B but runs the middle third more than once, which buys the depth of a bigger model without the memory of one.
+Block
+Layers
+Runs per token (default)
+Role
+Prelude
+8
+1
+Reads the incoming token
+Recurrent block
+8
+2
+The only part that repeats, with the same weights on each pass
+Coda
+8
+1
+Produces the next token
+Passes through the recurrent block
+Layer evaluations per token
+1
+24
+2 (default)
+32
+3
+40
+Before each extra pass an 
+input write
+ mixes the prelude’s output into the state kept from the previous pass, so the second pass refines the first. Three of every four layers use gated linear attention, which keeps a fixed-size state instead of looking back over every earlier token; every fourth layer uses full attention. That is what keeps a song of several thousand tokens cheap to continue.
+Does a third pass buy anything?
+The vendor trained the weights at all three depths and published the comparison on the same 192 prompts. Higher is better except for PER, the share of sung phonemes that are wrong.
+Weights and passes
+SongBench mus.
+SongBench mean
+SongEval mus.
+SongEval mean
+PQ
+MuLan
+AllMusicCaps
+Q3O
+PER ↓
+Fixed 2
+5.5861
+6.4519
+4.2141
+4.2773
+8.1951
+0.4721
+0.4296
+4.7621
+0.0753
+Loop 1
+5.6287
+6.4633
+4.1994
+4.2560
+8.2163
+0.4652
+0.4282
+4.7868
+0.0925
+Loop 2
+5.6584
+6.4840
+4.2337
+4.2859
+8.2067
+0.4712
+0.4309
+4.7409
+0.0838
+Loop 3
+5.6768
+6.5085
+4.2291
+4.2881
+8.2159
+0.4703
+0.4338
+4.7562
+0.0831
+The gains are small. The SongBench mean moves from 6.463 at one pass to 6.484 at two and 6.509 at three, while the vendor’s own reproduction notes say this metric has a standard deviation of about 0.03 across resampled prompts. One pass is actually best on production quality and prompt adherence. “Loop is all you need” is the tagline; the table says the loop is a modest quality dial.
+DSpark: the draft model that doubles token speed
+Writing 25 tokens for every second of music, one at a time, is the slow part of the pipeline.
+A small five-layer draft model, 
+DSpark
+, reads the language model’s internal state and proposes several tokens at once.
+The language model checks the proposals in a single pass.
+It keeps only the tokens it would have sampled itself, so the output follows the same distribution as writing token by token.
+Setup
+Music tokens per second
+Apple M5 Max, C++ backend, no draft model
+81
+Apple M5 Max, C++ backend, with DSpark
+166
+On Apple silicon the draft model is used by default. On NVIDIA cards it is optional and switched on with 
+acemusic setup --with-drafter
+. The proposal count is tunable from 0 to 8 per round with 
+--draft-text
+ and 
+--draft-music
+.
+Install it and make a first song
+One program, 
+acemusic
+, is the desktop app, the web page, the command line and the background service. The one-line installer sets up the program, a Python environment and the right model files for your GPU.
+# macOS (Apple silicon) or Linux (x86-64)
+curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh
+# Windows (PowerShell)
+irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex
+# See what the service would choose for this machine, without loading anything
+acemusic hardware
+# Make a song from a built-in example, then from your own text
+acemusic run --example 009 -o duet.flac
+acemusic run "warm indie folk, fingerpicked acoustic guitar, soft female vocal, 96 BPM" \
+  --lyrics-file lyrics.txt --duration 180 -o folk.flac --json
+The first run starts a background service and opens a local page at 
+http://127.0.0.1:23765
+ that plays the song as it arrives, shows its score and keeps every version. Read an install script before piping it into a shell; the project says its scripts verify the download against a published checksum and leave 
+PATH
+ and shell startup files alone.
+Fetching only the files one machine needs
+# Everything (all precisions)
+hf download ACE-Music/ACE-Music-V1-Flash --local-dir models
+# INT4 for a smaller NVIDIA GPU
+hf download ACE-Music/ACE-Music-V1-Flash --local-dir models \
+  --include config.json "lm-int4/*" "dit/*" "decoder/*"
+# 4-bit on a Mac
+hf download ACE-Music/ACE-Music-V1-Flash --local-dir models \
+  --include config.json "lm-mlx-4bit/*" "drafter/*" "dit/*" "decoder/*"
+acemusic service start --models ./models
+Writing a prompt the model can follow
+The model reads a 
+description
+ and optional 
+lyrics
+ with section tags such as 
+[Verse]
+ and 
+[Chorus]
+.
+Together they may be at most 
+4,096 characters
+.
+Empty lyrics, or lyrics that contain only tags such as 
+[Intro]
+, produce an instrumental.
+The 200 built-in examples have descriptions from about 30 to 600 characters, with a median near 350.
+Words such as “96 BPM” are a hint. To pin tempo, key or metre exactly, set 
+bpm
+, 
+keyscale
+ and 
+timesignature
+.
+Which weights your hardware loads
+The repository is laid out as the models folder the program reads, and you need only one of the seven language-model folders.
+Folder
+Contents
+Used by
+Size
+lm/
+Language model (BF16), tokenizer and loop weights
+AMD, NVIDIA with 24 GB or more; Apple silicon at 16 bits, or when no MLX folder is installed
+3.9 GB
+lm-int8/
+The same language model with INT8 weights (group size 32)
+vLLM on GPUs with 10 to 20 GB
+2.6 GB
+lm-int4/
+The same language model with INT4 weights (group size 32)
+vLLM on GPUs with 8 GB or less
+1.9 GB
+lm-fp8/
+The same language model with FP8 weights
+8 GB RTX 40 series (vLLM)
+2.6 GB
+lm-mxfp8/
+The same language model with MXFP8 weights
+8 GB RTX 50 series (vLLM)
+2.6 GB
+lm-mlx-4bit/
+The same language model quantized by MLX to 4 bits (affine, group size 64)
+Apple silicon at 4 bits
+1.1 GB
+lm-mlx-8bit/
+The same language model quantized by MLX to 8 bits (affine, group size 64)
+Apple silicon at 8 bits
+2.1 GB
+drafter/
+Five-layer DSpark draft model that speeds up the language model
+Apple silicon; optional on NVIDIA
+3.1 GB
+dit/
+DiT weights, config and text tokenizer
+every configuration
+5.9 GB
+decoder/
+Audio decoder weights and description
+every configuration
+0.8 GB
+What the service picks for an NVIDIA card
+The last column matters: most rows are estimates, not measurements, and the small-memory rows were measured on an RTX 3080 with memory deliberately occupied rather than on real 6 GB or 8 GB cards.
+GPU memory
+Language model
+Generation
+Switches
+Known from
+4 GB
+INT4
+staged
+low VRAM, vocabulary split, float16 decoder
+estimate
+6 GB
+INT4
+staged
+the same
+RTX 3080 with memory occupied
+8 GB
+INT4; FP8 on RTX 40, MXFP8 on RTX 50
+streamed
+the same
+RTX 3080 with memory occupied (INT4)
+10 GB
+INT8
+streamed
+the same
+RTX 3080
+12 GB
+INT8
+streamed
+low VRAM, float16 decoder
+estimate
+16 to 20 GB
+INT8
+streamed
+none
+estimate
+24 GB and more
+BF16
+streamed
+none
+estimate
+Measured memory use
+Machine
+Runtime
+Memory as measured by the vendor
+Mac with Apple silicon
+MLX for all three models
+4-bit language model with draft model 7.9 GB; DiT and decoder 17 GB including MLX’s buffer cache (M5 Max, after a song)
+NVIDIA GPU, Linux
+vLLM plus PyTorch
+Both workers stay on the GPU; cache sized to the card
+NVIDIA GPU with 10 GB
+Same, low-VRAM switch, INT8 language model
+4.2 GiB + 4.2 GiB at once on an RTX 3080
+GPU with 8 GB
+Same, 
+--staged
+4.2 GiB, one worker at a time (emulated on an RTX 3080)
+AMD GPU, Windows
+Captured-graph runtime plus PyTorch on ROCm
+Language model 2.5 GiB at 4 bits on an RX 9060 XT
+AMD GPU, Linux
+ROCm build of vLLM plus PyTorch
+2 GiB KV cache and 0.5 memory share on a 16 GiB card
+Moore Threads GPU, Linux
+MUSA build of vLLM plus PyTorch
+Language model 3.95 GiB at bfloat16, 2.49 GiB at FP8, plus a 2.9 GB drafter on an MTT S5000
+Anything else (Vulkan or CPU)
+C++ backend, on request
+On an M5 Max: language model 6.6 GB at F16, 4.9 GB at 8-bit, 4.3 GB at 4-bit; audio models 5.2 GB plus up to 4.5 GB of droppable file pages. Other devices not measured
+Speed on eleven machines
+Every figure below is vendor-reported: ten prompts per machine unless the row says four, one song at a time, streaming, with models already loaded. A real-time factor under 1.0 means the song is written faster than it plays.
+Machine
+Backend and precision
+Score
+First audio, s
+Whole song, s
+Song length, s
+Real-time factor ↓
+Music tokens/s
+Apple M5 Max, 48 GB
+MLX, 4-bit
+with
+10.7 ± 1.4
+55.4 ± 16.4
+220
+0.252 ± 0.022
+122
+Apple M5 Max, 48 GB
+MLX, 8-bit
+with
+13.1 ± 1.8
+64.5 ± 14.0
+220
+0.293 ± 0.022
+105
+Apple M5 Max, 48 GB
+MLX, 16-bit
+with
+16.9 ± 1.3
+72.0 ± 14.4
+217
+0.332 ± 0.018
+93
+Apple M5 Max, 48 GB
+MLX, 4-bit, whole song at once
+with
+—
+42.1 ± 11.4
+220
+0.192 ± 0.007
+321
+RTX 5090, 32 GB
+vLLM, INT4 (4 songs)
+without
+4.4 ± 0.3
+24.1 ± 5.6
+188
+0.127 ± 0.010
+212
+RTX 5090, 32 GB
+vLLM, INT4 (4 songs)
+with
+7.0 ± 1.0
+26.2 ± 5.3
+173
+0.150 ± 0.013
+196
+RTX 4090, 24 GB
+vLLM, INT4 (4 songs)
+without
+5.9 ± 0.5
+35.9 ± 8.0
+202
+0.177 ± 0.012
+151
+RTX 4090, 24 GB
+vLLM, INT4 (4 songs)
+with
+9.2 ± 1.4
+38.2 ± 10.5
+189
+0.201 ± 0.017
+145
+RTX 3080 Ti, 12 GB
+vLLM, INT4 (4 songs)
+without
+6.9 ± 0.7
+52.1 ± 8.9
+185
+0.280 ± 0.020
+98
+RTX 3080 Ti, 12 GB
+vLLM, INT4 (4 songs)
+with
+18.6 ± 0.6
+67.9 ± 8.0
+202
+0.335 ± 0.020
+99
+RTX 5060 Laptop, 8 GB, Windows
+vLLM, INT4, low-memory mode (4 songs)
+without
+12.0 ± 1.5
+103.2 ± 21.8
+182
+0.564 ± 0.060
+49
+RTX 5060 Laptop, 8 GB, Windows
+vLLM, INT4, low-memory mode (4 songs)
+with
+31.5 ± 5.4
+121.7 ± 22.7
+181
+0.668 ± 0.058
+49
+RTX 2080 Ti, 11 GB
+C++ with CUDA, INT4 (4 songs)
+without
+9.4 ± 1.0
+87.6 ± 11.1
+186
+0.469 ± 0.038
+77
+RTX 2080 Ti, 11 GB
+C++ with CUDA, INT4 (4 songs)
+with
+22.7 ± 2.8
+107.5 ± 17.6
+200
+0.535 ± 0.035
+77
+NVIDIA A100, 40 GB
+vLLM, INT4 (4 songs)
+without
+6.9 ± 0.5
+39.3 ± 8.0
+198
+0.198 ± 0.009
+138
+NVIDIA A100, 40 GB
+vLLM, INT4 (4 songs)
+with
+17.3 ± 2.1
+47.9 ± 7.8
+191
+0.251 ± 0.016
+138
+NVIDIA H20
+vLLM, INT4 (4 songs)
+with
+5.9 ± 0.7
+22.7 ± 4.8
+184
+0.123 ± 0.009
+324
+NVIDIA A800, 80 GB
+vLLM, INT4 (4 songs)
+with
+8.0 ± 1.2
+33.2 ± 5.8
+192
+0.172 ± 0.012
+167
+AMD Radeon RX 9070 XT, 16 GB, Linux
+vLLM, INT4, PyTorch on ROCm (4 songs)
+with
+29.1 ± 3.7
+109.3 ± 25.8
+204
+0.532 ± 0.056
+62
+MTT S5000, 80 GB, Linux
+vLLM, BF16, PyTorch on MUSA (4 songs)
+with
+14.2 ± 1.6
+56.1 ± 11.1
+186
+0.301 ± 0.015
+99
+Fastest start: 
+4.4 seconds
+ to first audio on an RTX 5090 without a score.
+Headline Mac figure: 
+10.7 seconds
+ to first audio and a 220-second song finished in 
+55.4 seconds
+ on an M5 Max at 4 bits.
+Slowest listed: the 8 GB RTX 5060 laptop writing a score first, at a factor of 
+0.668
+, which is still about 1.5 times faster than playback.
+Asking for a score first costs time: on a 12 GB RTX 3080 Ti first audio moves from 6.9 to 18.6 seconds.
+For reference the vendor measured ACE-Step 1.5 XL at 40.7 ± 11.0 seconds for a whole song on the same M5 Max with no streaming, and quotes YuE2’s model card at 71.0 seconds for a 215-second song on an RTX 4090, which the vendor did not run.
+One number is missing from that table. On an ordinary Apple M2, a single 768-frame window took 41 to 68 seconds in the DiT and 18 to 33 seconds in the decoder, and first audio arrived after 
+71 seconds
+. That is why every M-series chip that is not a Max or Ultra defaults to staged generation, and the staged configuration has not been timed on an M2 at all.
+Quality scores on WildSongBench and ACE Song Bench
+The headline claim is an overall index of 83.28 on WildSongBench, the highest of any model with public weights. This is the table behind the chart at the top of the article.
+System
+Quality
+Alignment
+Overall
+First audio (s)
+Source of the time
+ACE Music v1 Flash
+80.26
+86.30
+83.28
+6.06
+H100, measured, streaming
+Mureka 9
+90.00
+77.88
+83.94
+16
+web service, measured
+Suno v6
+80.00
+85.07
+82.54
+7.7
+web service, measured
+YuE2
+77.28
+85.10
+81.19
+54.7
+official model card, H800
+Suno v6 Wild
+75.42
+85.41
+80.42
+7.7
+taken equal to Suno v6
+MM Music 2.6
+71.06
+70.41
+70.74
+102
+third-party API report
+MM Music 3
+70.25
+64.40
+67.33
+245
+community report, RTX 4090, FP8, 8 steps
+ACE-Step 1.5
+59.71
+74.07
+66.89
+7.1
+H100, measured, with the 1.7B planner
+Muse
+59.09
+62.32
+60.70
+42
+estimate: 0.6B LM at 25 Hz
+HeartMuLa
+78.14
+38.37
+58.26
+71
+H100, measured
+LeVo 2
+69.68
+41.93
+55.80
+148
+official real-time factor 0.82 on H20
+Read the last column carefully. Three timings were measured by the vendor on a data-centre H100 and two on live web services; the rest are model-card figures, a third-party report, a community report, one value simply copied from Suno v6 and one outright estimate. Flash’s own 6.06 seconds is an H100 figure, not a laptop figure. The index also takes the 
+best of eight measured recipes for each metric
+ for Flash.
+Head to head with YuE2 on 192 prompts
+Column guide: SongBench and SongEval rate musicality and overall quality, PQ is production quality, MuLan, AllMusicCaps and Q3O measure how well the song matches its description, and PER is the phoneme error rate of the sung lyrics, where lower is better.
+Model
+SongBench mus.
+SongBench mean
+SongEval mus.
+SongEval mean
+PQ
+MuLan
+AllMusicCaps
+Q3O
+PER ↓
+Flash
+5.743
+6.582
+4.231
+4.291
+8.205
+0.449
+0.433
+4.791
+0.0949
+Flash, with score
+5.659
+6.517
+4.217
+4.273
+8.218
+0.452
+0.431
+4.729
+0.0812
+YuE2, with score
+5.652
+6.494
+4.194
+4.235
+8.285
+0.496
+0.419
+
+
+===== https://techbytes.app/posts/ace-music-v1-flash-local-open-weight-text-to-song/
+(status 200)
+Tech News
+Ace Music V1 Flash: Local open weight text to song
+ACE Music released ACE Music v1 Flash, an open-weight Qwen3.5 2B looped transformer that streams 48 kHz songs locally in 4.4 seconds on an RTX 5090.
+By 
+Dillip Chowdary
+ ‚Ä¢ Dec 13, 2026 ‚Ä¢ Source: 
+github.com
+Image: github.com
+At a glance
+Product
+ACE Music v1 Flash
+Architecture
+Qwen3.5 2B looped transformer
+Disk space
+About 13 GB
+Minimum GPU
+8 GB VRAM
+Max output
+10 minutes, 48 kHz stereo
+First audio
+4.4 s RTX 5090, 10.7 s M5 Max
+ACE Music has released ACE Music v1 Flash, a local-first, open-weight music generation system built on a modified Qwen3.5 2B looped transformer, according to 
+the ACE Music v1 Flash GitHub repository
+. The free, open-source edition of ACE Music v1 is trained specifically for local inference and streams full 48 kHz stereo songs faster than real time. Readers who prefer not to install software locally can also test the system online at acemusic.ai.
+This article covers the capabilities, installation options, benchmark evaluations, looped transformer architecture, command-line tools, and licensing terms of ACE Music v1 Flash. It is aimed at developers, musicians, and researchers looking to run full-song text-to-audio generation on consumer laptops, desktop GPUs, or local HTTP services without relying on hosted APIs.
+01
+Local audio streaming and editable scores
+ACE Music v1 Flash generates complete songs up to 10 minutes long in 48 kHz stereo from a text description and optional lyrics. The model produces either instrumental tracks or vocals sung in 30 languages. Audio begins playing while the track is still being written, delivering first audio in 4.4 seconds on an RTX 5090 and 10.7 seconds on an M5 Max.
+A 3-minute-40-second song finishes generating in 55 seconds, and the system runs across Apple silicon, NVIDIA, AMD, Vulkan, and CPU backends down to an 8 GB laptop GPU. Users can inspect and edit melody and chords in ABC notation before generation continues, or supply an existing song to cover. ACE Music packages these capabilities as a desktop app, web page, command-line tool, background HTTP API service, and agent skill.
+02
+Desktop installers, terminal setup, and local service
+The latest release provides self-updating desktop installers including a .dmg for macOS on Apple silicon, .exe or .msi for Windows, and .deb, .rpm, or .AppImage packages for Linux. On first launch, the application detects the local GPU configuration and downloads the required models. Terminal users can also deploy the program, its Python environment, and GPU-specific models with a single shell or PowerShell command.
+Run the installer using curl -fsSL https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.sh | sh on macOS or Linux, or irm https://github.com/ACE-Music/ACE-Music-V1-Flash/releases/latest/download/install.ps1 | iex on Windows.
+List or choose prompts from the 200 built-in examples across 30 languages with acemusic examples, or supply a custom description and --lyrics-file flag.
+Start the local web view on the first run, which launches a background service at http://127.0.0.1:23765 showing live audio playback, the musical score, and saved versions.
+Note:
+ Installation requires about 13 GB of disk space and at least 8 GB of GPU memory. Because the macOS app is not yet signed by Apple, users who see a damaged-app warning must move it to Applications and run xattr -cr "/Applications/ACE Music.app" in Terminal before reopening it.
+Advertisement
+Tech Pulse Daily
+Get tomorrow's pulse first
+Join engineers who read Tech Pulse before stand-up. Free, weekday mornings.
+03
+WildSongBench scores and generation speed
+On the WildSongBench benchmark from the YuE2 paper, ACE Music v1 Flash posts an overall index of 83.28, averaging quality and text-alignment indices. That marks the highest overall score and fastest first-audio time among the open-weight models compared on WSB and ASB. Only the hosted system Mureka 9 scores higher overall at 83.94, though it requires 16 seconds to begin playback.
+For audio quality on WildSongBench, Flash achieves a SongBench score of 6.582, outperforming YuE2 at 6.494. On prompt adherence rated by Qwen3-Omni on the Q3O metric, Flash reaches 4.791, ahead of every hosted and open system in the YuE2 paper tables. Every tested machine generates songs faster than real-time playback, ranging from 8 times faster on an RTX 5090 to 1.2 times faster on a 16 GB Radeon.
+04
+Looped transformer layers and three-model pipeline
+The language model modifies Qwen3.5 2B so its 24 layers operate as 32 layers using the prelude, recurrent block, and coda design from Towards Looped Models Done Right. Each token passes through 8 prelude layers, runs through the 8 middle recurrent layers twice by default, and finishes with 8 coda layers. Before each pass, an input write mixes prelude output into the prior pass state, giving the model greater effective depth without extra weights or memory.
+The same weights were trained for one, two, or three passes through the recurrent block, scoring WildSongBench means of 6.463, 6.484, and 6.509 across 192 scored prompts with two candidates each. Audio generation runs as a three-model chain where the looped language model writes a plan, an optional ABC score, and 25 music tokens per second. A draft model called DSpark proposes multiple tokens in parallel, and a 2B DiT plus a convolutional decoder render 30.72-second streaming audio windows.
+05
+Command-line tools, agent skills, and licensing
+Developers can control generation, retakes, exports, and hardware benchmarking directly from the terminal using the acemusic command-line interface. Coding agents can also install and drive the tool through the bundled skills/acemusic package via npx skills add ACE-Music/ACE-Music-V1-Flash, Claude Code plugin commands, or Gemini's skills installer.
+Command
+Function
+acemusic run DESCRIPTION
+Generates a song with optional --lyrics-file, --duration, --seed, --abc, --cover, and -o
+acemusic examples
+Lists 200 example prompts in 30 languages for run --example ID
+acemusic list / show SONG
+Displays the library or a song's plan, lyrics, and score
+acemusic retake SONG --at 30
+Keeps the first 30 seconds and regenerates the remainder
+acemusic export SONG -o song.mp3
+Exports a track as FLAC, MP3, or WAV
+acemusic service start / stop
+Loads models into background memory or releases them
+acemusic profile
+Benchmarks local machine performance
+Repository documentation also covers source builds, HTTP API requests, cover-song transcription, and manual MUSA setup with PyTorch, vLLM, and MATE for Moore Threads GPUs. The source code is licensed under Apache License 2.0, while model weights use the ACE Music v1 Flash Community License Agreement. Authors Junmin Gong, Yulin Song, Wenxiao Zhao, Sen Wang, Shengyuan Xu, Jing Guo, Ruibin Yuan, and Junyan Jiang published the 2026 release building on Qwen3.5, DSpark, YuE2, Œµar-VAE2, SheetSage2, and ACE-Step 1.5.
+Frequently asked questions
+How much disk space and GPU memory does ACE Music v1 Flash need?
+Installing ACE Music v1 Flash requires about 13 GB of disk space and at least 8 GB of GPU memory. It supports Apple silicon, NVIDIA, AMD, Vulkan, and CPU backends.
+How fast does ACE Music v1 Flash start playing and finish a full song?
+First audio arrives in 4.4 seconds on an RTX 5090 and 10.7 seconds on an M5 Max. A 3-minute-40-second song finishes generating in 55 seconds, and tested machines run from 1.2 to 8 times faster than real time.
+How does ACE Music v1 Flash compare to YuE2 and Mureka 9 on benchmarks?
+On WildSongBench, Flash scores 83.28 overall and 6.582 on SongBench quality, beating YuE2 at 6.494, while trailing only hosted Mureka 9 at 83.94 overall. Flash also leads all tested systems on Q3O prompt adherence at 4.791.
+Can users edit the music or run ACE Music v1 Flash without installing it?
+Users can edit generated melodies and chords in ABC notation or cover an existing song locally. Those who prefer not to install the software can try it online at acemusic.ai.
+Sources
+github.com: Ace Music V1 Flash: Local open weight text to song
+Hacker News discussion
+Author
+Dillip Chowdary
+Writes Tech Bytes coverage of AI, engineering, and the tools that actually ship. Editor of Tech Pulse Daily.
+Related on Tech Bytes
+Today's Tech Pulse briefing
+Full briefing ‚Üí
+Cloudflare open-weights Clairic and Clairic-flash models
+Read ‚Üí
+Musicians-Turned-Detectives Hunt Down AI Song Spammers on Streaming
+Read ‚Üí
+Deterministic BitTorrent Infohashes for Open-Weight Models
+Read ‚Üí
+How Far Behind Are Open-Weight Models?: Comments
+Read ‚Üí
+Amazon releases Ergo, its first open-weight model, for AI agent work
+Read ‚Üí
+Advertisement

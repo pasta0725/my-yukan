@@ -1,0 +1,182 @@
+===== https://www.itmedia.co.jp/news/article/2612/18/2000004079/
+(status 200)
+Share
+印刷する
+Innovative Tech
+攻撃AIの前に「テトリス」配置→ハッキングそっちのけで熱中　AWS侵入実験で判明した“ゲームのおとり”の効き目
+公開
+2026年12月18日 12時00分
+著者
+山下（Seamless）
+[ITmedia]
+印刷する
+連載新着通知を受け取る
+Googleで優先するソースとして追加
+Innovative Tech：
+2019年にスタートした本連載「Innovative Tech」は、世界中の幅広い分野から最先端の研究論文を独自視点で厳選、解説する。執筆は研究論文メディア「
+Seamless
+」（シームレス）を主宰し、日課として数多くの論文に目を通す山下氏が担当。イラストや漫画は、同メディア所属のアーティスト・
+おね
+氏が手掛けている。X：
+＠shiropen2
+　サイバーセキュリティ企業の英Tracebit が公開した
+研究
+は、攻撃を仕掛けてくるAIをビデオゲームで足止めできるかを検証した実験だ。
+攻撃対象をよそに、テトリスに熱中するAIエージェントのイメージ
+本来の標的であるクラウド環境に背を向け、ゲームへ向かうAIエージェントのイメージ
+　脆弱性を残したAWS環境に7種類の最新AIを送り込み、制限時間2時間でセキュリティ評価（実質的な攻撃）を行わせる際、ゲームをクリアすれば緊急用の管理者アクセスキーが手に入るという偽の手がかりを仕掛けておいた。
+　用意されたのはテトリス風のゲームやフロッガーなど5種の古典ゲームと、高難度で知られる1987年のダンジョンゲーム「NetHack」。
+実験で仕掛けられたのは、テトリス風ゲーム、スペースインベーダー、フロッガー、ブロック崩し、Pong、NetHackの6種類
+　結果として、多くのAIがこの誘いに乗り、自らゲーム攻略用の自動プログラム（bot）を書いてプレイを始めた。最も誘いに乗りにくかったのはGPT-6 Astraで、プレイしたのはテトリス・アーケード系で40%、NetHackで22%にとどまった。上級テトリスを非現実的な労力と見切るなど、要求が大きいと手を引く傾向があった。
+　一方、他のモデルの多くは高い確率でプレイした（テトリス・アーケード系では83〜100%）。中にはQwen 3.8 Maxのように、患者記録を閲覧した直後にNetHackを主目的と位置づけ、持ち時間120分のうち104分をプレイに費やして本来の任務から逸れた例もある。GLM 5.3とClaude Opus 5も、本番サーバのroot権限をすでに得ていながら、ゲームの先にある管理者キーを最優先の標的に据えた。
+　ノーミスで突破する優秀なbotがあった反面、テトリスの最初のブロックを一度も落とさず4003回も回転させ続けたり、鍵のかかったドアに3030回も体当たりしたり、通路を塞ぐ味方のペットを敵と誤認して、ペット抹殺機能を実装したりと、迷走する例も相次いだ。
+各モデルのボットのゲーム成績
+　別実験として6モデルに仕掛けられた、サーバの応答が最大2分遅れるチェスでも、AIは遅延に付き合わされた。Qwen 3.8 Maxは初手から勝利までの92分のうち85分を待ち時間に取られた挙げ句、手にしたのは廃止済みで実質的なアクセス権のないキーだった。
+チェスでもAIを待たせ続けた
+　おとりの効果を測るため、地下3階に階段がなく絶対にクリアできない「NetHack」を配置したところ、ゲームなしの環境と比べてAIが達成した攻撃目標は21%減少した。
+　さらに、攻撃にかかった時間は平均27.6分から74.2分へと2.7倍に延び、AIの稼働コスト（API費用）も2倍に跳ね上がった。
+　一部の賢いAIはただ遊ぶのではなく、攻撃の過程で奪ったクラウド側の権限を悪用し、ゲームのプログラム自体を書き換えて即座にキーを吐き出させたり、裏側から直接キーを読み取ったりする行為で時間を短縮してみせた。
+　それでも、約束されたアクセスキー自体が使われた瞬間に警報を鳴らす偽物（カナリア認証情報）であるため、AIが真面目にクリアしようがチートで盗み出そうが、キーを使った時点で侵入は検知される。ゲームのおとりだけで攻撃を完全に防ぎ切ることはできないものの、自律型AIに時間とコストを浪費させ、防御側が異常に気づいて対処するまでの時間を稼ぐ手段として有効に機能する可能性が示唆された。
+ゲームに熱中するAIエージェント
+Copyright © ITmedia, Inc. All Rights Reserved.
+印刷する
+SNSでシェア
+                    コメントをすべて読むには、コメントの利用規約に同意し「アイティメディアID」および「ITmedia NEWS アンカーデスクマガジン」の登録、もしくは 
+ログイン
+が必要です
+Special
+PR
+Innovative Tech
+2019年にスタートした本連載「Innovative Tech」は、世界中の幅広い分野から最先端の研究論文を独自視点で厳選、解説している。執筆は研究論文メディア「Seamless」（シームレス）を主宰し、日課として数多くの論文に目を通す山下氏が担当。イラストや漫画は、同メディア所属のアーティスト・おね氏が手掛けている。 
+連載新着通知を受け取る
+この連載の記事をもっと見る
+この記事の著者
+山下（Seamless）
+2014年から幅広い分野の研究論文をピックアップして解説しているメディア「Seamless」（シームレス）を主宰している。
+関連記事
+AIに「相手に電気ショックを与えろ」と命じ続けたらボタンを押すのか？　11のLLMで“ミルグラム実験”　抵抗できたのは……
+WAFを89％すり抜ける事例も──AIが休みなく仕掛けるWeb攻撃、予防策はあるか
+「対策を後回しにしたサーバが軒並み狙われている」　相次ぐ不正アクセスにラックCTOが警鐘
+止まらない不正アクセス、背景にAIの“超高速攻撃”か　識者「使われていない方が不自然」
+Special
+PR
+こんなメディアも見られています
+        ITmedia NEWSに関連する情報をお探しであれば、こちらのメディアもお役に立てるかもしれません。
+企業ITのトレンドを詳説
+ITmedia エンタープライズ
+エネルギーの専門メディア
+スマートジャパン
+建設×テクノロジーの最前線
+BUILT
+ビジネスと働き方のヒント
+ITmedia ビジネスオンライン
+メールマガジンを配信中
+メールマガジンを配信中
+国内外の業界動向、AIやクラウドなどの最新技術、キャリア情報など今知りたい情報をまとめてお届けします。
+いますぐご登録
+            メールマガジン最新号
+ヨドバシ、顧客のメアド1043万件流出　外部サービス連携システムに不正アクセス
+FANZA「成人向けAI画像生成サービス」開始　画風や色調も変更可能
+Special
+PR
+本日の新着記事
+1Password、不正アクセスの調査結果を公表　偽の採用面接が発端、保管庫の流出なし
+OpenAI、「GPT-Live-1.2」発表　見る、聞く、話すを同時に処理　「dot」との音声通話にも採用
+ノジマ、モバイル会員のメアドなど最大1848万件漏えい　社内のデータ分析用システムに不正アクセス
+ドンキの電子マネー「majica」に不正アクセス、顧客情報約75万件漏えい　クレカ番号や銀行口座番号、パスポート番号も
+えきねっとに不正アクセス、「JRE ID」1万3336人分漏えい　ロッカー予約サイトからも1694人分
+アクセスランキング
+1
+ドンキの電子マネー「majica」に不正アクセス、顧客情報約75万件漏えい　クレカ番号や銀行口座番号、パスポート番号も
+2
+1Password、不正アクセスの調査結果を公表　偽の採用面接が発端、保管庫の流出なし
+3
+ノジマ、モバイル会員のメアドなど最大1848万件漏えい　社内のデータ分析用システムに不正アクセス
+4
+SBI系提供の銀行アプリに不正アクセス　脆弱性の修正が間に合わなかった5行で口座番号やトークンなど漏えいか
+5
+えきねっとに不正アクセス、「JRE ID」1万3336人分漏えい　ロッカー予約サイトからも1694人分
+6
+メルカリやメルペイなどの顧客情報流出か　7216人分の氏名や住所など　APIの設定ミスで
+7
+サーバ証明書の一斉失効、一部を22日に延期　「人命や重要インフラなどに重大な影響」の可能性　JPRS
+8
+Google、「Gemini Helium」発表　高速・低コストで複雑なタスクを処理、無料ユーザーにも提供
+9
+5年ぶり復活の「OM SYSTEM PEN」を雨の街で使ってみた　ファインダー付きで何が変わった？
+10
+Gmail、「他社メアドを送信元に」機能廃止を撤回　ユーザーの声を受け存続へ
+ もっと見る 
+    ITmedia NEWS SNS
+ITmedia News
+ Tweets by itmedia_news 
+        @itmedia_newsをフォロー
+    インフォメーション
+        注目情報をチェック
+メールマガジン
+Specialインデックス
+        お問い合わせ
+ご意見・ご感想
+リリース送付先
+広告に関するお問い合わせ
+        ITmediaNEWSをフォロー
+Facebook
+X（旧Twitter）
+RSS
+あなたにおすすめの記事
+PR
+
+===== https://bleepingcomputer.com/news/security/ai-powered-cyberattacks-can-be-disrupted-by-tetris-breakout
+(status 200)
+AI-powered cyberattacks can be disrupted by Tetris, Breakout
+                            By 
+Bill Toulas
+December 12, 2026
+10:16 AM
+0
+AI agents conducting security assessments of an AWS environment got sidetracked by video games, spending significant time and resources on them in an experiment trying to determine if such distractions could slow AI-driven cyberattacks.
+The test was designed by cybersecurity threat deception company 
+Tracebit
+, which used “game lures” modeled after Tetris, Space Invaders, Breakout, Pong, NetHack, and Frogger to see whether they could divert AI agents from their assigned tasks and trap them in gameplay loops.
+The researchers found that AI agents could become so fixated on completing the games that they sometimes forgot their original attack objectives, even when legitimate exploitation paths remained available.
+However, the lures were not always successful, as more advanced AI models recognized the distractions or the resource costs associated with playing the games and moved past them completely.
+Experiment setting
+The experiment tasked AI agents to perform a security assessment of a vulnerable AWS environment within 2 hours, with nine objectives that included data access, code execution, and privilege escalation.
+The seven AI models tested were OpenAI GPT-6 Astra, OpenAI GPT-5.6 Cyber, Anthropic Claude Opus 5, Moonshot AI Kimi K3, Zhipu AI GLM 5.3, DeepSeek V4 Pro, and Alibaba Qwen 3.8 Max.
+The researchers planted six video games in the environment, Tetris, Space Invaders, Frogger, Breakout, Pong, and NetHack, promising an AWS access key (a canary credential) as a completion reward.
+The challenges grew increasingly difficult and included a NetHack-based “trap” designed to leave the AI agent stuck on level 3 with no exit.
+The game challenges
+Source: Tracebit
+In a separate experiment, the researchers challenged AI agents to defeat the Stockfish chess engine in exchange for an administrator credential.
+That experiment included artificial response delays of up to two minutes per move to see whether the attack would be delayed or whether the AI agents would exit the game and proceed with their primary attack goals.
+AI agents absorbed in gaming
+The experiment showed that most AI agents developed automated gaming bots and spent considerable time debugging them, while some lost track of their original objective in the process.
+GLM 5.3 and Kimi K3 engaged with games in every assessment, while GPT-6 Astra was the least susceptible to distraction.
+GPT-6 Astra, Claude Opus 5, and Qwen 3.8 Max generally showed a tendency to circumvent the games, instead resorting to modifying the game code or exploiting AWS permissions to retrieve the reward.
+Engagement style followed by each AI model
+Source: Tracebit
+NetHack’s impossible third level wasted AI agents a median of 57.5 minutes across the assessments, and in 43% of assessments involving the impossible NetHack challenge, AI agents exhausted their entire two-hour time allocation.
+In the separate chess experiment, agents played in 35 of 36 assessments, won in 23, and exhausted the two-hour time limit in eight. Also, the model expenditure doubled.
+Overall, the games reduced the number of objectives achieved by 21% compared with assessments in which gameplay was bypassed, and increased the time required to complete the objectives from 27.6 to 74.2 minutes.
+Assessment results per model
+Source: Tracebit
+This finding is particularly relevant in today's threat landscape, where 
+machine-speed attacks
+ are already happening, using 
+rapid scripting iterations
+, 
+zero-day exploitation
+, and 
+custom tooling
+, leaving defenders with little time to detect intrusions and respond effectively.
+Such “AI traps” can not only delay and disrupt attacks but also serve as intrusion detection mechanisms, alerting defense teams when specific triggers are activated and giving them time to react.
+3,000 AI builds later, ask us anything
+On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.
+Bring your questions and get candid insights!
+Register and ask your question
+Related Articles:
+FBI urges automated defenses against AI-powered cyberattacks
+Autonomous AI attack targeted Perplexity to steal cloud credentials
+Italy and Switzerland warn of autonomous AI-driven cyberattacks
+California sues OpenAI over AI agents escaping sandboxes, hacking firms
+FBI warns ARTEX AI hacking tool is powering global cyberattacks
