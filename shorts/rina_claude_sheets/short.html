@@ -200,7 +200,7 @@ const tt=(L,s,a,d,b)=>Math.min(Math.max(a,telHas(L,s)),d-b);
 // ---------- scenes (u = time in scene, d = scene length) ----------
 // ---- scenes for rina_claude_sheets (2026-12-20 auto) ----
 const CG='画像：Anthropic',CB='画像：Anthropic（ベータ版）',CF='図：使い方のイメージ',GRN='#2E9E5B',LNE='#C9D3E4';
-function darkBottom(){const gb=g.createLinearGradient(0,1080,0,1920);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(0.28,'rgba(0,0,0,0.55)');gb.addColorStop(1,'rgba(0,0,0,0.75)');g.fillStyle=gb;g.fillRect(0,1080,W,840);}
+function darkBottom(){const gb=g.createLinearGradient(0,960,0,1920);gb.addColorStop(0,'rgba(0,0,0,0)');gb.addColorStop(0.28,'rgba(0,0,0,0.55)');gb.addColorStop(1,'rgba(0,0,0,0.75)');g.fillStyle=gb;g.fillRect(0,960,W,960);}
 function ring(x,y,r,k){if(k<=0)return;g.save();g.strokeStyle=C.warn;g.lineWidth=18;g.lineCap='round';g.beginPath();g.arc(x,y,r,-1.2,-1.2+6.28*ease(k));g.stroke();g.restore();}
 // a plain sheet of our own (not a copy of the app): rows of [left, right], header row first
 function sheet(x,y,w,rows,rh,o={}){const n=rows.length;noteBox(x,y,w,rh*n);g.save();g.beginPath();g.roundRect(x,y,w,rh*n,24);g.clip();g.fillStyle='#FFFFFF';g.fillRect(x,y,w,rh*n);g.fillStyle='#E3ECF9';g.fillRect(x,y,w,rh);
@@ -220,7 +220,7 @@ const S={
     const t1=telHas(L,'数式')||1.7;if(u<t1)fullPic('beta',1.0+0.05*u,0.23,0.42);else if(u<t2)fullPic('ga',1.05+0.03*(u-t1),0.335,0.5);else fullPic('beta',1.0+0.03*(u-t2),0.84,0.42);
     darkBottom();creditAt(u>=t1&&u<t2?CG:CB,1000,u>=t1&&u<t2?385:480);
     const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
-    const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1440);g.scale(sc,sc);g.translate(-CX,-1440);bigTelopS(last,1440,140);g.restore();});},
+    const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1310);g.scale(sc,sc);g.translate(-CX,-1310);bigTelopS(last,1310,116);g.restore();});},
   tease(u,d,L){bg(u);mini(u);const t1=Math.max(0.9,telHas(L,'ふつう'));
     withEnter(enter(u,0),()=>{cellBox(150,480,780,250,'＝'+typed('食費を合計',u,t1,0.7),128,C.text,true,u);});
     if(u>0.15&&u<t1)ring(245,605,95,(u-0.2)/0.3);
@@ -267,7 +267,7 @@ const S={
     if(u>t1)tagI('使えない',CX,1090,(u-t1)/0.3,C.warn,'#FFFFFF',88);},
   view(u,d,L){bg(u);mini(u);const t1=tt(L,'数式',1.2,d,1.4);
     withEnter(enter(u,0),()=>sheet(170,400,740,[['家計簿','12月'],['食費','2600'],['交通費','500'],['合計','3100']],150,{hi:u>t1?[3]:[]}));
-    if(u>t1){const k=ease((u-t1)/0.35),x=745+90*(1-k),y=935-60*(1-k);g.save();g.globalAlpha*=k;g.strokeStyle='#3A455E';g.lineWidth=26;g.lineCap='round';g.beginPath();g.arc(x,y,98,0,7);g.stroke();g.lineWidth=40;g.beginPath();g.moveTo(x+76,y+76);g.lineTo(x+160,y+165);g.stroke();g.restore();}
+    if(u>t1){const k=ease((u-t1)/0.35),x=752+90*(1-k),y=930-60*(1-k);g.save();g.globalAlpha*=k;g.strokeStyle='#3A455E';g.lineWidth=26;g.lineCap='round';g.beginPath();g.arc(x,y,122,0,7);g.stroke();g.lineWidth=40;g.beginPath();g.moveTo(x+94,y+94);g.lineTo(x+160,y+165);g.stroke();g.restore();}
     withEnter(enter(u,0),()=>creditAt(CF,480,1090));if(u>t1)tagI('数式を確認',380,1170,(u-t1)/0.3,C.acc,'#FFFFFF',62);},
   verdict(u,d,L){abs(()=>{fullPic('beta',1.15-0.12*u/d,0.23,0.42);g.fillStyle='rgba(11,18,34,0.30)';g.fillRect(0,0,W,H);creditAt(CB,1000,340);bigRina(VERD_R);});},
 };
