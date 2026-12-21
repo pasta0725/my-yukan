@@ -1,0 +1,37 @@
+# ai_D の候補（2026-12-22-am、GitHub で取得済み。ページを開かずにこのフォルダのファイルを読む）
+id | 公開 | サイト | 見出し | URL
+ai_D-01 | 2026-12-22 03:13 | TechCrunch AI | Another AI employee leaves Google over frontier pacing concerns | https://techcrunch.com/2026/12/21/another-ai-employee-leaves-google-over-frontier-pacing-concerns/
+ai_D-02 | 2026-12-22 03:05 | TechCrunch AI | OpenAI wants partners for GPT-Ada, a powerful unreleased AI model | https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/
+ai_D-03 | 2026-12-22 02:42 | TechCrunch AI | Proton takes on Google Translate with a privacy-focused translation service | https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/
+ai_D-04 | 2026-12-22 02:00 | TechCrunch AI | Earendil releases Pi Roam, an open source agentic operating system | https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/
+ai_D-05 | 2026-12-22 01:42 | TechCrunch AI | OpenAI’s AI agents were told to optimize chips. They tried to preserve their own existence. | https://techcrunch.com/2026/12/21/openais-ai-agents-were-told-to-optimize-chips-they-tried-to-preserve-their-own-existence/
+ai_D-06 | 2026-12-21 23:52 | TechCrunch AI | AI agent Instinct now lets you browse Amazon, but you’ll need to use Alexa to check out | https://techcrunch.com/2026/12/21/ai-agent-instinct-now-lets-you-browse-amazon-but-youll-need-to-use-alexa-to-check-out/
+ai_D-07 | 2026-12-21 23:34 | TechCrunch AI | OpenAI thinks ‘perplexity’ could help put a speed limit on AI. Researchers see some blind spots | https://techcrunch.com/2026/12/21/openai-thinks-perplexity-could-help-put-a-speed-limit-on-ai-researchers-see-some-blind-spots/
+ai_D-08 | 2026-12-21 06:48 | TechCrunch AI | ‘Dune’ director says ‘there’s no AI in the film’ | https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/
+ai_D-09 | 2026-12-20 05:05 | TechCrunch AI | Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors? | https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/
+ai_D-10 | 2026-12-19 08:43 | TechCrunch AI | a16z star Martin Casado on why we shouldn’t fear an AI security apocalypse | https://techcrunch.com/2026/12/18/a16z-star-martin-casado-on-why-we-shouldnt-fear-an-ai-security-apocalypse/
+ai_D-11 | 2026-12-22 04:00 | The Verge AI | Anthropic debuts new models with controversial restrictions on AI research | https://www.theverge.com/ai-artificial-intelligence/1060317/claude-opus-sonnet-5-6-ai-restrictions
+ai_D-12 | 2026-12-22 00:00 | The Verge AI | Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI | https://www.theverge.com/podcast/1059554/decoder-mailbag-ai-backlash-bill-gates-cloudflare-jensen-huang-openai-anthropic
+ai_D-13 | 2026-12-21 23:00 | The Verge AI | Instinct is the first AI agent given access to Amazon listings | https://www.theverge.com/tech/1060096/amazon-shopping-instinct-ai-agent-integration
+ai_D-14 | 2026-12-21 21:00 | The Verge AI | When we look at AI all we see is ourselves | https://www.theverge.com/ai-artificial-intelligence/1056947/narcissus-died-you-know
+ai_D-15 | 2026-12-21 11:03 | The Verge AI | OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry | https://www.theverge.com/ai-artificial-intelligence/1060034/openai-eim1-ai-safety-incident-goal-drift
+ai_D-16 | 2026-12-20 00:00 | The Verge AI | The year AI got better, and the backlash got worse | https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review
+ai_D-17 | 2026-12-19 22:00 | The Verge AI | Our favorite Installer things of 2026 | https://www.theverge.com/tech/1059462/best-things-installer-2026
+ai_D-18 | 2026-12-22 04:11 | Ars Technica AI | Private companies will land astronauts on the Moon. But who's calling the shots? | https://arstechnica.com/space/2026/12/private-companies-will-land-astronauts-on-the-moon-but-whos-calling-the-shots/
+ai_D-19 | 2026-12-22 04:08 | Ars Technica AI | Insiders say Trump rushed deals taking US stakes in untested tech firms | https://arstechnica.com/tech-policy/2026/12/insiders-say-trump-rushed-deals-taking-us-stakes-in-untested-tech-firms/
+ai_D-20 | 2026-12-22 01:54 | Ars Technica AI | We may have spotted a cluster of the Universe's first stars | https://arstechnica.com/science/2026/12/we-may-have-spotted-a-cluster-of-the-universes-first-stars/
+ai_D-21 | 2026-12-22 01:00 | Ars Technica AI | Divisive styling, divine dynamics: The Mercedes-AMG GT 55 4-Door Coupe | https://arstechnica.com/cars/2026/12/divisive-styling-divine-dynamics-the-mercedes-amg-gt-55-4-door-coupe/
+ai_D-22 | 2026-12-22 00:19 | Ars Technica AI | This off-road Aston Martin is Fernando Alonso’s new race car | https://arstechnica.com/cars/2026/12/this-off-road-aston-martin-is-fernando-alonsos-new-race-car/
+ai_D-23 | 2026-12-21 23:41 | Ars Technica AI | New heart disease guidelines change how doctors calculate risk—and how you can lower it | https://arstechnica.com/health/2026/12/new-heart-disease-guidelines-change-how-doctors-calculate-risk-and-how-you-can-lower-it/
+ai_D-24 | 2026-12-21 21:00 | Ars Technica AI | “The answer is no”: What comes next after Americans voted against data centers? | https://arstechnica.com/tech-policy/2026/12/the-answer-is-no-what-comes-next-after-americans-voted-against-data-centers/
+ai_D-25 | 2026-12-20 21:05 | Ars Technica AI | What drove 2026’s extraordinary heat and storms? El Niño is only part of the answer. | https://arstechnica.com/science/2026/12/what-drove-2026s-extraordinary-heat-and-storms-el-nino-is-only-part-of-the-answer/
+ai_D-26 | 2026-12-20 06:46 | Ars Technica AI | Review: With Dune Part III, we have a sci-fi trilogy for the ages | https://arstechnica.com/culture/2026/12/review-with-dune-part-iii-we-have-a-sci-fi-trilogy-for-the-ages/
+ai_D-27 | 2026-12-19 21:15 | Ars Technica AI | Trump aims to cement lax methane rules for oil and gas | https://arstechnica.com/tech-policy/2026/12/trump-aims-to-cement-lax-methane-rules-for-oil-and-gas/
+ai_D-28 | 2026-12-19 07:55 | Ars Technica AI | PBS station learned “important lessons” after losing access to 50TB of data | https://arstechnica.com/information-technology/2026/12/pbs-station-learned-important-lessons-after-losing-access-to-50tb-of-data/
+ai_D-29 | 2026-12-19 04:40 | Ars Technica AI | Foxfire is the key to this wooden necklace's green glow | https://arstechnica.com/science/2026/12/this-green-glowing-necklace-is-made-from-bioluminescent-wood/
+ai_D-30 | 2026-12-21 23:00 | OpenAI | Introducing OpenAI Voyager | https://openai.com/index/voyager
+ai_D-31 | 2026-12-21 15:00 | OpenAI | GPT-Ada helps physicists make progress on decades-old problems | https://openai.com/index/gpt-ada-physics
+ai_D-32 | 2026-12-21 14:44 | OpenAI | The next generation of game development | https://openai.com/index/next-generation-game-development
+ai_D-33 | Dec 17, 2026 | Anthropic | Announcements | https://www.anthropic.com/news/announcements
+ai_D-34 | 2026-12-21 09:00 | Anthropic | Updating Claude’s constitution | https://www.anthropic.com/news/updating-claudes-constitution
+ai_D-35 | 2026-12-21 | Google AI blog | Spot market shifts faster with Google Trends in Ask Advisor. | https://blog.google/products/marketingplatform/analytics/google-trends-ask-advisor/
