@@ -1,0 +1,301 @@
+===== https://openai.com/index/voyager
+(status 200)
+Resize the artwork. Use the arrow keys to move a square. Press Enter to select
+the next square.
+00:00
+Everything you see in this video was made by GPT-Ada from a single prompt. We iterated on the prompt, but the entire video came from one run.
+1 of 5
+“GPT-Ada through Voyager has demonstrated abilities on complex silicon design tasks that, for us, have not been possible with previous models. This inflection point in AI-driven design has arrived faster than anticipated, and we look forward to seeing how this evolves.”
+Alex Starr, Corporate Fellow Applied AI, AMD
+“I’ve spent two weeks testing GPT-Ada on my toughest engineering problems, and it’s the biggest jump I’ve seen between generations of models. It got further in two hours than previous versions did in days.”
+Tom Pritchard, Staff Engineer, Shopify
+“Until now, AI made us faster at what we already knew how to do. GPT-Ada is the first that’s made us more ambitious. A single filmmaker can now direct work that once took a team of specialists in 3D modeling, simulation, lighting, and compositing. We’re building entire stories around shots we once would have ruled out.”
+Axultan Alimkulov, Head of Product at Higgsfield
+“Game development will never be the same. Working with GPT-Ada has been one of those ‘gradually, then all at once’ moments for us. The most exciting thing might be how many ideas we can now just try.”
+Daniel Vogel, Chief Operating Officer, Epic Games
+“GPT-Ada has unlocked new capabilities for us through its speed and token efficiency on our hardest engineering tasks. It demonstrates the skill and reasoning of an experienced PCB layout engineer, jointly optimizing placement and routing for demanding high-speed, mixed-signal boards and designs with tight power constraints. It does this at a pace we haven’t seen in traditional PCB design, allowing us to explore more design options, run far more iterations through simulation and DFM checks, and achieve better results in a fraction of the time.”
+Davide Asnaghi, CEO, Diode Computers
+AMD
+Shopify
+Higgsfield
+Epic Games
+Diode Computers
+AMD
+Shopify
+Higgsfield
+Epic Games
+Diode Computers
+If your organization is interested in being part of OpenAI Voyager, please 
+get in touch
+⁠
+.
+We’re introducing OpenAI Voyager, a new program that brings companies and research organizations closer to the AI frontier. To help partners achieve transformative results on their most important projects, we’ll give them access to emerging AI capabilities and work alongside them to develop entirely new ones, including some that may be unique to each partnership. Voyager builds on the principle of iterative deployment. We’ll use what we learn across these partnerships to advance the models we make available to everyone as quickly and safely as we can.
+The first model we’re making available through Voyager is 
+GPT-Ada
+. Although we’re still exploring GPT-Ada’s capabilities, it has already been transformative within OpenAI. It has surprised us by being able to meaningfully improve already heavily-optimized software, including improvements exceeding what we’d expect from a new generation of hardware. It also has allowed individuals to build much larger pieces of software than ever before—such as a single engineer who, in two days, built a JavaScript engine now used internally and being prepared for production.
+To get a sense of what’s possible with Voyager, we are sharing some early results from our own usage and from our partners applying GPT-Ada and other in-development frontier capabilities. If your organization is interested in being part of OpenAI Voyager, please 
+get in touch
+⁠
+.
+What can Voyager models do?
+Play visual tour
+Visual tour
+Close tour
+01
+Chip design
+02
+Kernel optimization
+03
+Animation and game development
+04
+Robotics
+05
+Physical engineering
+06
+Forecasting
+07
+Software engineering
+Chip design capability is one of the biggest levers for making AI systems faster and more efficient. We’ve 
+previously shown
+⁠
+ how our models helped improve Jalapeño, our first custom inference chip, as well as AMD’s flagship GPU and CPU designs. Our latest results with GPT-Ada suggest we’ve reached an inflection point in AI’s ability to design increasingly complex chips from scratch.
+Designing an out-of-order RISC-V CPU core from scratch
+In our work on complex proprietary chip designs, GPT-Ada solved problems that were beyond the capabilities of our earlier models. To illustrate that progress, we expanded on our previous evaluation, where we asked models to design relatively simple 32-bit RISC-V cores. This time, we gave GPT-Ada a written specification and asked it to design a significantly more complex, high-performance 64-bit RISC-V CPU core from scratch. The goal was to outperform an out-of-order RISC-V reference core while staying within a fixed limit on chip area. The core had to correctly execute the standard RISC-V RV64GC instruction set and follow the rules governing how data is shared across the system. We left the microarchitecture up to the model, which then wrote the register-transfer level (RTL) code to implement it.
+We used electronic design automation (EDA) tools throughout the process to check the designs and estimate their performance. To verify that each core worked as intended, we compared behavior in simulation against Spike, a RISC‑V reference simulator. At maximum reasoning effort, 90% of designs from our model met all three criteria, outperforming the reference core on every held-out workload.
+00:00
+In simulation, the RISC‑V core designed by GPT-Ada boots Linux and passes a memory test.
+To estimate throughput, measured in instructions per second, we multiplied the number of instructions each design completed per clock cycle in simulation by its estimated maximum clock speed. Our model’s passing designs achieved an average estimated throughput of 5.0× that of the reference core. By comparison, GPT-6.3 Astra’s passing designs averaged 2.1×, while GPT-6.2 Astra’s averaged 1.6×.
+We averaged estimated throughput across passing designs and weighted token counts across all attempts with available usage data.
+GDPx Benchmark
+We also evaluated our model on the chip design portion of 
+GDPx
+⁠
+(opens in a new window)
+, a benchmark developed by SemiAnalysis measuring whether AI can identify design flaws, improve performance within tight limits on power consumption and chip area, and optimize a chip’s physical layout.
+GPT-Ada scores 
+37.1 in persistent mode, more than twice Claude Fable 5.2’s score of 15.6
+. These results suggest that AI can take on increasingly complex tasks across the chip development process, from designing circuits to verifying that they work as intended.
+GPT-Ada and GPT-6.3 Astra used Persistent mode. Claude Fable 5.2 and GPT-6.2 Astra used Max reasoning.
+Optimizing the kernels that run on GPUs can significantly improve the performance of existing hardware, allowing teams to do more work with the same computing resources. A few months ago, we documented how 
+GPT‑5.6 Sol
+⁠
+ helped us improve the software that powers our inference services and pass efficiency gains back to people and businesses. Since, GPT-Ada has helped us deliver significantly greater performance gains with far less guidance from our engineers. For example, a team of agents using GPT-Ada increased throughput for GPT-6.3 Astra in Codex by more than 30% at comparable latency.
+To test how much GPT-Ada can accelerate an already strong baseline, we applied our workflow to Moonshot AI’s Kimi K3.1-Pro on NVIDIA GB300 NVL72 (72 GPUs per rack) and AMD Instinct MI355X (8 GPUs per server). We used the AgentX 1.0 benchmark to compare the model’s code to the most efficient public implementations of Kimi K3.1-Pro.
+For each platform, one of our engineers gave Codex access to GPUs, along with a simple prompt to speed up the existing code while preserving model quality. The model then coordinated a team of agents to run experiments in parallel, rewriting GPU kernels and changing how they were scheduled across GPUs.
+Our benchmarks, validated by SemiAnalysis, suggest GPT-Ada’s software could cut a $100 million hardware bill to as little as $28 million for the same traffic, depending on the target generation speed.
+Source: SemiAnalysis
+On AMD GPUs, MI355x code written by our model outperforms (on a per-dollar basis) the best external public GB300 NVL72 implementation of KK3.1Pro. We saw similar generational gains on Nvidia GPUs, where GB300 NVL72 code written by our model outperforms (on a per-dollar basis) the best external public Vera Rubin NVL72 implementation of KK3.1Pro at inference speeds greater than 300 tok/s/user.
+We’re now training our next-generation models to write kernels for AMD’s MI455X and Nvidia’s Vera Rubin platform.
+Models in the Voyager program can create increasingly realistic, fully editable 3D worlds.
+They can take on much of the work involved in building these worlds while also giving artists precise control over how they look, move, and sound. With these models, we’re seeing a step change in the level of realism possible.
+Starting with a written description, a candidate model for Voyager built a 3D scene of a rally car on a wet forest road using Blender. To get the camera shake right, it wrote a physics simulation that checks the road beneath each tire 480 times a second. Each bump compresses the suspension, rocks the driver in their seat, and sends vibrations through the camera mount.
+The model even captured the sky reflected in puddles on the road and the way reflections of passing trees shift across the driver’s visor with each turn of their head. It generated all 12 audio tracks entirely in code. The sound of rain hitting the windshield comes from the very same droplets you see the wipers sweep aside.
+And because the underlying scene is fully editable, an animator could change the weather outside while leaving the rest of the scene intact.
+Compare the wireframe mesh and final render of a rally car cockpit as the driver navigates the course.
+Mesh
+Final render
+The 3D wireframe and finished animation of a rally car on a wet forest road.
+We’re also seeing what these capabilities could mean for the scale of creative work a small team can take on and the iteration speed of larger teams.
+Over the course of a short sprint, a small team at OpenAI, working alongside the 
+CRITTERZ
+⁠
+(opens in a new window)
+ team behind the animated film, used GPT-Ada to turn CRITTERZ Island into a playable game in Unreal Engine (download it for 
+Mac
+⁠
+(opens in a new window)
+ and 
+Windows
+⁠
+(opens in a new window)
+).
+Game developers are often limited on what ideas they can try due to development cost and time tradeoffs. For CRITTERZ, the model built all the characters, animations, environment, and game mechanics so the developers could try more ideas and focus on the creative tasks of bringing CRITTERZ Island to life. Everything in the demo below, excluding the music, was generated by the model.
+For film and production studios, this makes it practical to turn more of the worlds and characters audiences love into games. For game developers, faster prototyping leads to more creative freedom to explore different ideas in parallel and ultimately better experiences in their games. Read more about the model’s game development capabilities 
+here
+⁠
+.
+00:00
+GPT-Ada sets a new high on Higgsfield’s new 
+code-to-video benchmark
+⁠
+(opens in a new window)
+:
+For decades, one of the hardest challenges in robotics has been the trade-off between performance and generality. With GPT-Ada, we’re seeing a step change in our ability to overcome it.
+As our models have become more intelligent, more efficient, and better at understanding their surroundings, they’ve also become remarkably good at operating robots. Our internal robotics evaluations measure how well a single model can perform a wide range of tasks common in homes and factories. We’ve been particularly surprised by how well the model handles tasks and objects it’s never encountered during training. As the range of tasks it can perform has grown, it’s also gotten faster and more proficient at individual tasks.
+The video below shows a few of the tasks we tested. On the left, the model controls a virtual robot in a 3D physics simulation. An AI model built each scene to closely match the real-world setting, and the simulator calculates how objects respond to the robot’s movements. On the right, GPT-Ada performs those tasks with a real robot in our lab.
+00:00
+The multiplier indicates how much the video is sped up in that moment.
+Our internal benchmarks test how well models can control a robot across the same 50 tasks, from opening a padlock with a key to sorting blocks on a moving conveyor belt. GPT-Ada outperformed earlier OpenAI models both in the real world and in simulation.
+In one experiment, we asked GPT-Ada to operate a robot to open a 3D printer, remove a freshly printed vase, and close the door. As the robot lifted the vase out, the model noticed it was tilted. It raised the robot’s free hand to get a side view through the camera on its wrist, then used that view to guide the other hand as it straightened the vase and set it down beside the printer.
+00:00
+The video condenses approximately 73 minutes across four sessions into 58 seconds. The total time includes interruptions due to connectivity issues.
+We’ve also been surprised by how well GPT-Ada responds to feedback. In the video below, one of our researchers helped a robot practice Tchaikovsky’s Dance of the Sugar Plum Fairy, giving it feedback much like a piano teacher might give a student.
+Between takes, the model tested different hand movements in simulation before trying them on the piano. In one passage, the robot went from missing 12 of 59 notes to playing all 59 correctly in less than 20 minutes.
+00:00
+We’re particularly excited about what this ability to learn from feedback and experiment in the physical world could mean for science and engineering. So much of what we learn comes from building things, taking them apart, or trying them out. Just as Voyager models help our engineers develop and test ideas in software, it’s also helping them iterate on physical products, including our own robots. Soon, Voyager models will help scientists design and carry out experiments from start to finish. By bringing general intelligence into the physical world, we hope to fundamentally change the bottlenecks that limit what humanity can build, produce, and provide.
+Through the Voyager program, we’re looking to partner with organizations that build or use robots. Whether you want to automate a task more reliably, get complex systems up and running faster, or use our real-time robotics API to control your robots as they encounter unfamiliar objects or situations, we’d like to work with you.
+We’re still in the early days of understanding how the model’s capabilities will translate to robotics. This work will demand considerably higher standards of safety and reliability. Ensuring these systems act safely, in accordance with human intent, and within their defined limits will continue to be a core part of our efforts.
+We believe accelerating R&D is one of the biggest commercial opportunities in AI. Designing and shipping physical products has historically required immense energy, coordination, and technical expertise from hundreds to thousands of engineers.
+Recent gains in quantitative reasoning, 2D/3D understanding, coding ability, and now engineering knowledge are creating a new opportunity for firms that make physical products to compress every aspect of their operations, from ideation to design to manufacturing.
+Voyager program models set a new standard for performance in high-complexity engineering workflows. As we highlighted 
+in our work with Mazda
+⁠
+, our models are now able to combine engineering design, simulation, and agent orchestration to explore dozens of iterations in parallel while keeping changes grounded in real-world physics. With Mazda, a candidate model for Voyager identified a design that reduced CX-5 simulated drag by 9.3%.
+On the hardest problems in Diode’s 
+PCB Gym benchmark
+⁠
+(opens in a new window)
+, which tests circuit board placement and routing, GPT-Ada achieved the highest score to date, more than double that of competitor frontier models.
+Placement and routing scores on a scale of 0 to 100.
+We also tested the model across a range of engineering tasks. In automotive design studies, the model independently explored material choices, optimized the geometry of load-bearing components, and adjusted the chassis to balance downforce, drag, and speed.
+In the example below, GPT-Ada designed a laptop from scratch, bringing together the motherboard, battery, cooling system, and case in a single 3D design. In separate tests, it also performed the detailed engineering checks needed to ensure products work reliably when manufactured at scale.
+00:00
+Voyager models are OpenAI’s best at estimating how likely an event is to happen and at identifying the signals that help predict it.
+Accurate probability estimates are critical across industries. The difference between a 55% and a 95% chance of an event can change how much risk a trader hedges, whether an airline reroutes flights, or how much inventory a manufacturer keeps on hand. Even small improvements in these estimates can create significant economic value when compounded across thousands of decisions at a firm.
+In a backtest using 824 questions from ForecastBench, a candidate model for Voyager reduced forecast error by 14.5% compared to the consensus of prediction markets and forecasting communities, where both humans and automated systems participate. The questions came from nine ForecastBench rounds held after all five models’ knowledge cutoffs, eliminating memorization risk.
+During the backtest, we limited web searches to pages archived before each forecast was due. For each question, we compared the models’ estimates with the probability implied by the market price or community forecast at that deadline.
+Early industry adopters highlighted GPT-Ada’s strength in independently generating and pursuing novel, impactful ideas on open-ended research problems.
+We measure forecast error using the Brier score, which compares predicted probabilities with actual outcomes and penalizes confident mistakes more heavily.
+We’ve observed a step change in GPT-Ada’s ability to autonomously build complex software. The model excels at working on ambitious multistep, multi-agent software projects like low-level infrastructure and migrations. In an internal example, an engineer on the Codex team used it to build a JavaScript engine tailored to OpenAI’s security and infrastructure needs in two days.
+Instead of staffing a team of experts to supervise incremental output of carefully prompted agents, this model produced a deeply complex project’s first version to spec with minimal steering. The model’s architectural judgment let us provide a set of constraints and a goal, so agents could do the work. This project demonstrates GPT-Ada’s unprecedented ability to orchestrate fleets of agents with software design taste to build complex systems.
+Motivations to attempt a fully custom solution
+In our products, models can write JavaScript to call tools. This is commonly called 
+Programmatic Tool Calling
+⁠
+(opens in a new window)
+ or Code Mode. We’ve offered this since March, and it has been the default for our models since GPT-5.6. While beneficial for users, our implementation has limitations around long-running programs and has also required significant investment in securing related infrastructure.
+The engine we currently use doesn’t support saving and restoring at arbitrary times. It is common for the model to use JS to wait for some operation and in our infrastructure today there are roughly 100 waiting programs at any given time for each actively executing program. Because our engine does not support arbitrary save/restore, our products rely on ind
+
+===== https://techcrunch.com/2026/12/21/openai-wants-partners-for-gpt-ada-a-powerful-unreleased-ai-model/
+(status 200)
+On Monday, OpenAI announced 
+a new program called Voyager
+, designed to allow clients to access unreleased models. The model at the center of the program is GPT-Ada, an unreleased frontier model named after the pioneering mathematician Ada Lovelace, which appears to be among the most powerful LLMs yet developed.
+Through Voyager, companies and research organizations can partner with OpenAI to work on their hardest problems. Frontier labs are constantly searching for new challenges to throw at their models, as existing benchmarks become saturated or trivial for the newest generation of LLMs.
+In this case, OpenAI is looking for teams with complicated projects that had seemed too time-consuming or expensive, ideally with unique data at hand. Enterprise users will pay for tokens (OpenAI didn’t share pricing data) and other users will be able to negotiate costs on a case-by-case basis.
+Companies partnering with the labs can face concerns about future competition. It’s not clear what kind of intellectual property agreements govern these collaborations, but early partners in Voyager include the chipmaker AMD, e-commerce platform Shopify, and Epic Games. 
+In a post announcing Voyager, OpenAI described how the new model was able to take on challenging tasks like semiconductor design and kernel programming with impressive results. One test using benchmarks from SemiAnalysis suggested that improved chip software could “cut a $100 million hardware bill to as little as $28 million for the same traffic, depending on the target generation speed.” It also demonstrates advanced abilities in simulating realistic situations in the world and operating robots to perform complex tasks.
+Noam Brown, an OpenAI researcher, 
+wrote on social media
+ that he tasked GPT-Ada to build a poker bot, a computationally challenging task that Brown worked on himself as a graduate student. He said the model developed an elegant approach to deciding how to bet that Brown himself had previously thought was a dead end. For Brown, that’s a major sign of capability.
+“I think the model’s ability to do AI research today is roughly where LLMs were at math early this year, when they started solving open Erdős problems,” Brown wrote. “I think it’s quite possible, perhaps even likely, that AI research follows a similar trajectory to math.”
+The new program comes as frontier AI labs struggle to balance access to their technology with concerns over safe usage and their competitive position.
+As OpenAI offers trusted organizations a more powerful model, Anthropic has been taking steps to limit the use of its public models for AI research, a move that led to complaints from users in those fields; it’s not clear whether Voyager will include teams working on deep-learning related challenges.
+At the same time, Anthropic has launched a new collaboration for biology researchers to work on a variety of research conjectures proposed by Claude, but some academics say the ideas are 
+less than novel
+ or remain 
+skeptical
+ of collaborating with the lab. 
+GPT-Ada achieved the highest score recorded on 
+the Vals RSI index
+, one attempt to measure the ability of a deep-learning model to perform AI research itself.  Fears that models will be able to begin improving themselves without human control or understanding are a touchstone in the AI safety community. However, the model scores well on internal tests of alignment with users, although it does not appear that OpenAI allowed independent evaluators to test the alignment or evasiveness of this model.
+Topics
+AI
+, 
+OpenAI
+When you purchase through links in our articles, 
+we may earn a small commission
+. This doesn’t affect our editorial independence.
+			Tim Fernholz	
+Senior Reporter
+		Tim Fernholz is a journalist who writes about technology, finance and public policy. He has closely covered the rise of the private space industry and is the author of 
+ Rocket Billionaires: Elon Musk, Jeff Bezos and the New Space Race.
+ Formerly, he was a senior reporter at Quartz, the global business news site, for more than a decade, and began his career as a political reporter in Washington, D.C. 
+You can contact or verify outreach from Tim by emailing 
+[email protected]
+ or via an encrypted message to tim_fernholz.21 on Signal.
+View Bio 
+2027
+San Francisco
+Get an Early Peek at the Next TechCrunch Disrupt
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+Sign up for our waitlist
+Register Now
+Most Popular
+Cybersecurity leaders are not alright
+Zack Whittaker
+Thinking Machines launches its real-time AI model in limited preview
+Connie Loizos
+Pocket says it has sold 600K devices as it preps to launch an agent for work automation
+Ivan Mehta
+UC Berkeley professor launches platform to help academics protect and publish their work in the AI age
+Julie Bort
+Vanta lays off 16% of staff, CEO says company got more sluggish as it grew
+Ivan Mehta
+A new kind of cyberattack is targeting coding agents
+Russell Brandom
+AI agents are running into a busywork problem
+Russell Brandom
+
+===== https://openai.com/index/gpt-ada-physics
+(status 200)
+December 21, 2026
+Science
+GPT‑Ada helps physicists make progress on decades-old problems
+Share
+Accelerating scientific discovery is one of the most promising ways AI could benefit humanity. In two new preprints, physicists describe how they used GPT‑Ada, the first model available through the 
+OpenAI Voyager
+⁠
+ program, to make progress on problems that physicists have pursued for decades.
+One paper builds on previous research by many physicists to synthesize the simplest model yet of an accelerating universe in M-theory, a leading approach to unifying gravity and quantum mechanics. Accelerated expansion depends on an intricate balance of forces, including those arising from quantum fluctuations, which the study authors were able to calculate with unusual precision.
+The other describes a way to simulate the fundamental particles that comprise matter over time, while preventing unwanted particles from distorting those simulations. The advance brings physicists closer to simulating, in real-time, how all particles in the Standard Model interact.
+Cosmology
+A simpler model of an accelerating universe
+In a 
+new preprint
+⁠
+(opens in a new window)
+, physicists G. Bruno De Luca, Eva Silverstein, and Gonzalo Torroba describe how GPT‑Ada helped them develop a simpler model of accelerated cosmic expansion than researchers had seen before.
+In 1998, astronomers studying 
+distant exploding stars
+⁠
+(opens in a new window)
+ discovered that the expansion of our universe is speeding up. For nearly three decades, physicists have investigated how that could happen within a theory that brings gravity and quantum mechanics together.
+One leading candidate, M‑theory, includes extra dimensions of space that could be curled up too tightly for us to notice. One of the challenges is finding the right balance of forces to keep those dimensions small while the three familiar dimensions expand faster and faster. Many researchers have contributed important work toward this goal.
+In 
+earlier work
+⁠
+(opens in a new window)
+, physicists De Luca, Silverstein, and Torroba showed how a force arising from quantum fluctuations in empty space, known as the Casimir force, could help maintain that balance.
+For the new work, the model combined their approach with ideas developed over decades by several other groups of physicists highlighted in the preprint, including elements of early works by 
+Giddings, Kachru, and Polchinski
+⁠
+(opens in a new window)
+; 
+Horava and Witten
+⁠
+(opens in a new window)
+; and many others. The result was the simplest model yet of stable, accelerating expansion in M-theory.
+This simplicity, along with the gentle spacetime curvature of the model, enables relatively precise calculations of its behavior.
+The three physicists worked with the model to devise a series of checks on the model’s stability and carry out the numerical calculations. If one of the extra dimensions stretched slightly, for example, would it return to its original size or keep growing?
+The result gives physicists a more precise way to study the phenomenon of accelerated expansion within a theory of quantum gravity. The goal is to move closer to a model that explains the accelerating expansion of our own universe.
+The surface shows how potential energy varies with two of the many variables in our cosmological model. The bright spot and waves are an artist’s impression of the Casimir force, which helps stabilize the system at the bottom of the basin, where the energy is positive and drives accelerated expansion.
+Particle physics
+A step towards fully simulating fundamental forces
+In a 
+new preprint
+⁠
+(opens in a new window)
+, physicist Nathaniel Craig describes how he worked with GPT‑Ada to construct a way to simulate the full Standard Model over time.
+The Standard Model describes the fundamental particles that make up matter and three of the four forces that act on them. For more than 50 years, physicists have worked to express the full theory on a grid of space and time, called a lattice. On it, they can calculate what theory predicts even when their usual approximations break down.
+Some particles have a property called handedness, left- or right-handed, much like a left-handed glove looks like a right-handed glove in a mirror. The simplest rules for putting a left-handed particle on a grid also introduce an unwanted right-handed partner. The weak force, which is responsible for some kinds of radioactive decay, treats the two differently, limiting physicists’ ability to fully simulate the Standard Model on a lattice.
+There are two ways to put the theory on a lattice: by turning all of space and time into a four-dimensional grid, or by turning space into a grid while keeping time as a continuous parameter. The former yields something akin to a photograph of the physics while the latter produces a movie. In 
+a November post on our science blog
+, Craig described how he and GPT‑6 Astra tackled the challenge of creating the photograph of the Standard Model. Physicists already had a way to remove unwanted particle partners but still needed a consistent rule for how to add up different quantum contributions. Craig found the rule by comparing the same forces on a series of finer and finer grids. Astra helped him turn that idea into a proposed definition of the full Standard Model on a lattice, but could not simulate real-time physics.
+The new work constructs the theory on a spatial lattice with continuous time. It presents a proof of principle that carefully designed interactions can prevent unwanted partners from appearing while preserving the required force laws. GPT‑Ada produced a proof that this could be done in principle while keeping the unwanted partners out of the calculation at low energies. Craig then worked with OpenAI models to put the method into practice.
+This advance could help physicists study the full real-time dynamics of the Standard Model on classical and quantum computers.
+Science
+2026
+Author
+OpenAI
+Keep reading
+View all
+GPT-6 models demonstrate intrinsic protein-design capabilities
+Science
+Nov 24, 2026
+Searching for distant planets with Astra
+Science
+Nov 24, 2026
+MedChemBench: Benchmarking AI for medicinal chemistry
+Research
+Nov 20, 2026
