@@ -233,7 +233,7 @@ const S={
     if(u>t2)withEnter(enter(u,t2),()=>{const sw=Math.sin((u-t2)*5)*0.06;g.save();g.translate(CX,900);g.rotate(sw);ipic('cod',-200,-110,180,220,24);ipic('ghost',20,-110,180,220,24);g.restore();
       arrowH0(400,690,1080,(u-t2)/0.3);text('一部の作品が入れ替え',CX,1160,64,C.text,'center',900,760);});},
   ff7(u,d,L){bg(u);mini(u);const t1=tt(L,'セフィロス',0.8,d,1.6),t2=tt(L,'RPG',t1+0.6,d,0.7);
-    withEnter(enter(u,0),()=>{ipic('ff7',190,360,700,700,36,1.15+0.04*u/d,0.5,0.47);creditAt(CP,880,1030);});
+    withEnter(enter(u,0),()=>{ipic('ff7',190,360,700,700,36,1.0+0.03*u/d,0.5,0.5);creditAt(CP,880,1030);});
     if(u>t1)tagI('セフィロスを追う旅',CX,1130,(u-t1)/0.3,C.brand,'#FFFFFF',60);
     if(u>t2)tagI('RPG',800,420,(u-t2)/0.3,C.acc,'#FFFFFF',70);},
   cod(u,d,L){bg(u);mini(u);const t1=tt(L,'30',1.8,d,1.0);
@@ -255,7 +255,7 @@ const S={
     const B=[[175,'1作目'],[405,'2作目'],[635,'3作目']];
     B.forEach(([x,s],i)=>withEnter(enter(u,0.15+i*0.15),()=>{const hi=i===1;rrect(x,560,230,320,28,hi?C.acc:C.card,hi?null:C.bar);text(s,x+115,660,50,hi?'#FFFFFF':C.text);if(hi)text('リバース',x+115,780,44,'#FFFFFF','center',900,200);}));
     if(u>t1){arrowH0(290,500,960,(u-t1)/0.3);withEnter(enter(u,t1),()=>text('前の作品から',CX,1080,72,C.brand,'center',900,760));}},
-  verdict(u,d,L){abs(()=>{sqPic('ff7',1.08-0.08*u/d,560);creditAt(CP,1000,340);bigRina(VERD_R);});},
+  verdict(u,d,L){abs(()=>{sqPic('ff7',0.94-0.04*u/d,470);creditAt(CP,1000,340);bigRina(VERD_R);});},
 };
 
 // ---------- pictures: a region of an official picture, a camera over it, small icons ----------
