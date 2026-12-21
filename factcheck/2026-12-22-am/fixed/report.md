@@ -1,0 +1,52 @@
+# Codexの事実の点検：0本を採用（48本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-claude-constitution-v2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-claude-opus-sonnet-5-6 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-openai-voyager-gpt-ada | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-kadenwatch-weekly-1214-1220 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-nitori-sbr31 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-infineon-resonac-sic | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-china-robot-romance | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-night-portable-release | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-truckful-update2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-flip8-xreal-aura-workflow | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-iodata-16in-monitor | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-sanwa-ipad-keyboard-case | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-sovereign-ai-japan | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-subsc-award-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-daiso-cleaning-goods-3 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-izumi-izf-v855w-review | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-toshiba-scs-sra7020-review | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-mousepro-15th-fair | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-timetree-mcp | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-perixx-822ir | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-ghosts-mountain-pass-demo | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-kioxia-space-ssd | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-notta-outage | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-sbi-passkey-support | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-edama-petit | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-ir-free-translate | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-makip-unisize-ai | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-biohazard-fragments | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-granblue-tvcm-hashimoto | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-raft-the-deep | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-ir-free-search | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-rakuten-insight-xmas-ai | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-yamato-nenmatsu-closure | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-brynhildr-4-release | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-nttwest-certificate-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-trumpf-diamond-interposer | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-integrated-report-ai | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-jetbrains-focus | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-solo-unicorn-labs | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-bepicolombo-sunshield | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-xiaomi-su7-ultra-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-conclusion-d10vn2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-proton-translate | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-yokai-buster-demo | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-nzxt-h7-h5-case | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-razr40-sale-top10 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-smtb-lifeguide-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sompo-ientry-leak | 未処理 | Codex wrote no out.json (timeout or error) |
