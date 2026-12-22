@@ -1,0 +1,57 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2166885.html
+TITLE: 「Movable Type」に“緊急”を含む4件の脆弱性、一部はすでに攻撃を観測／認証なしで「Perl」コードが実行されるおそれも。サポート終了版にも影響
+SITE: 窓の杜
+PUBLISHED: 2026-12-22 14:44 (page: 2026-12-22T14:44:36+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2166/885/movable_type.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2166/885/image2_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2166/885/image1_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4844320785.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+「Movable Type」に“緊急”を含む4件の脆弱性、一部はすでに攻撃を観測
+認証なしで「Perl」コードが実行されるおそれも。サポート終了版にも影響
+樽井 秀人
+2026年12月22日 14:44
+シックス・アパートの告知
+シックス・アパート（株）は12月22日、「Movable Type」「Movable Type Premium」のセキュリティアップデートを発表した。認証を経ずに任意の「Perl」コードを実行されるおそれがある問題など、4件の脆弱性が修正されている。一部の脆弱性はすでに攻撃が観測されており、速やかな対応が必要だ。
+シックス・アパートと脆弱性対策情報ポータルサイト「JVN」の告知によると、今回修正された脆弱性は以下のとおり。カッコ内は
+「CVSS 4.0」
+の基本値だ。
+CVE-2026-139968
+：リスティングフレームワークのコードインジェクション。認証なしで任意の「Perl」コードを実行される（9.3）
+CVE-2026-144980
+：「Data API」の一覧系エンドポイントで、非表示の機微な情報を認証なしに取得される（8.7）
+CVE-2026-150519
+：「Data API」のパスワード再設定リクエストで、メール本文に任意の文字列を埋め込まれる（6.9）
+CVE-2026-154040
+：コンテンツフィールドのリスティングフレームワークのSQLインジェクション。認証なしで任意のSQLを実行される（6.9）
+JVNでは深刻度を“緊急”と評価
+深刻度がもっとも高いのは「CVE-2026-139968」だが、シックス・アパートがすでに攻撃を観測しているのは「CVE-2026-144980」だ。同社はアクセスログなどで「mt-data-api.cgi」への不審なリクエストがないか確認するよう案内している。
+影響を受けるソフトウェアとしてJVNが挙げているのは、以下のバージョン（Advanced/Advanced Editionを含む）。
+Movable Type 9.3.2およびそれ以前（9.3系）
+Movable Type 9.0.12およびそれ以前（9.0系）
+Movable Type 8.8.8およびそれ以前（8.8系）
+Movable Type Premium 9.3.2およびそれ以前（9.3系）
+Movable Type Premium 9.0.12およびそれ以前（9.0系）
+Movable Type Premium 2.20およびそれ以前（Movable Type 8系ベース）
+さらに、すでに製品ライフサイクルが終了しているものも含め、「Movable Type 5.1」以降のすべてのバージョンと、「Movable Type Premium」の1系、2系、9系すべてが影響を受ける。
+これらの脆弱性は、同日付けでリリースされた以下のバージョンで修正されている。
+Movable Type 9.3.3
+Movable Type 9.0.13
+Movable Type 8.8.9
+Movable Type Premium 9.3.3
+Movable Type Premium 9.0.13
+Movable Type Premium 2.21（Movable Type 8.8.9ベース）
+すぐに更新できない場合は、緩和策として「Data API」を無効化し、「mt.cgi」と「mt-data-api.cgi」へのアクセスを制限する必要がある。
+クラウド版はメンテナンスですでに修正されており、利用者側の作業は不要。自動アップデートを無効にしている環境も更新の対象となっており、手動での更新は必要ない。あわせて「PHP」も
+v8.3.38
+へ更新された。クラウド版で攻撃の疑いがある顧客には、同社が個別に連絡を済ませているとのこと。なお、SaaS型の「movabletype.net」は影響を受けない。
+ソフトウェア版をアップデートする際は、必ずデータベースのバックアップを取得しておきたい。上書きではなく、別のディレクトリへインストールする方法が強く推奨されている。
+「Movable Type」では、12月1日にも
+“緊急”のOSコマンドインジェクション脆弱性
+が修正されたばかり。このときの修正版（9.3.2/9.0.12/8.8.8など）も今回の脆弱性の影響を受けるため、対応済みの環境でも改めて更新する必要がある。
+Amazonで購入
+「Movable Type」関連商品
+Amazonで購入
