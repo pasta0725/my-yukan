@@ -17,5 +17,5 @@ RESULT: FIXED=0 PARTIAL=0 HOLD=0 KEEP=0 NONE=18
 #122 未処理：Codex の結果が出なかった（次回もう一度見る）
 #123 未処理：Codex の結果が出なかった（次回もう一度見る）
 #124 未処理：Codex の結果が出なかった（次回もう一度見る）
-実行：https://github.com/pasta0725/my-yukan/actions/runs/51013947053
-run_id: 51013947053
+実行：https://github.com/pasta0725/my-yukan/actions/runs/51189687769
+run_id: 51189687769
