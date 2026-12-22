@@ -1,0 +1,56 @@
+# Codexの事実の点検：0本を採用（52本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-amazon-instinct | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-atofuru-claude-mcp | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-devin-ios-app | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-ipa-wish-security-hub | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-yearend-offers | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-whitealbum2-visual-enhanced | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-hhkb-wood-keycaps | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-onehr-candidate-recommend | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-nitori-marketplace | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-ai-bear-camera | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-aulumu-white-aramid-case | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-bank-app-old-os | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-ios26-security-end | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-softbank-yearend-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-muse-whatsapp-india | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-boox-picco | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-lec-chiikawa-wipe-case | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-midea-washer-mew-a80da | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-moondrop-mm3a | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-helldivers2-update | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-intel-china-ai-chip | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-marsh-coding-agents | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-strava-recap-tools | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-solia-amazon-back | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-umamusume-restart | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-mfme-budget | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-mufg-souzoku | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-zenrin-route | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-rakuten-point-matomezukai | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-pokemon-mary-choco | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-squareenix-nexus-osaka | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-zelda-movie-direct | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-preducts-rod-adapter | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-resona-mansion-access | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-onebank-aicard-usage | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-dreame-newyear-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-nint-shop-security-check | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-prizma-2027-aio | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-amazon-leo-lf04 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-nichia-infineon-lexus-es | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-idom-gulliver-agent | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-jwst-ngc602 | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-slim-mantle-rock | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-uber-weride-london | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-geekom-a9-mega | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-kddi-saigai-dengonban | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-epic-training-ban | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-camerton-binom-er3 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-etax-cert-maintenance | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sony-ps5-tariff-lawsuit | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-sony-tamron-withdraw | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-suica-pasmo-server-gate | 未処理 | Codex wrote no out.json (timeout or error) |
