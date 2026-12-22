@@ -208,16 +208,17 @@ function finger(x,y,u,k){if(k<=0)return;const r=46+10*Math.sin(u*8);g.save();g.g
 function arrowD(x,y0,y1,k){arrowV(x,y0,y1,C.acc,k,30);}
 function mufgPic(z,top,hl){const i=IMG.mufg;g.fillStyle='#FFFFFF';g.fillRect(0,0,W,H);if(!i)return;const sc=0.65*z,w=i.width*sc,x0=CX-w/2;g.drawImage(i,x0,top,w,i.height*sc);
   if(hl>0){const k=ease(hl);g.save();g.strokeStyle=C.warn;g.lineWidth=8;g.beginPath();g.roundRect(x0+10*sc/0.65,top+(745)*sc,(1540*k)*sc,62*sc,10);g.stroke();g.restore();}}
+function iosPic(z,top){const i=IMG.ios1;g.fillStyle='#FFFFFF';g.fillRect(0,0,W,H);if(!i)return;const sc=1.1*z;g.drawImage(i,CX-540*z-30*z,top,i.width*sc,i.height*sc);}
 const S={
-  open(u,d,L){abs(()=>{mufgPic(1.0+0.04*u/d,330,(u-0.3)/0.5);creditAt(CM,1000,385);
+  open(u,d,L){abs(()=>{iosPic(1.0+0.05*u/d,330);creditAt(CIO,1000,385);
     const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
     const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1330);g.scale(sc,sc);g.translate(-CX,-1330);bigTelopS(last,1330,132);g.restore();});},
   tease(u,d,L){bg(u);mini(u);const t1=tt(L,'iOS 18',0.9,d,1.2),t2=tt(L,'順に',t1+0.5,d,0.6);
     withEnter(enter(u,0),()=>text('三井住友銀行のアプリ',CX,420,66,C.brand,'center',900,800));
     withEnter(enter(u,0.1),()=>{phoneS(390,520,300,520);text('iOS 17',CX,780,60,C.text,'center',900,220);});
     if(u>t1){cross(CX,780,150,(u-t1)/0.3);}
-    if(u>t2||u>t1+0.4)tagI('12月23日から',CX,1130,(u-Math.min(t2,t1+0.4))/0.3,C.acc,'#FFFFFF',70);},
-  hook(u,d,L){abs(()=>{fullPic('ios1',1.15+0.05*u,0.5,0.45);g.fillStyle='rgba(11,18,34,0.38)';g.fillRect(0,0,W,H);creditAt(CIO,1000,340);bigRina(HOOK_R);});},
+    const t3=tt(L,'12月23日',0.8,d,1.5);if(u>t3)tagI('12月23日から',CX,1130,(u-t3)/0.3,C.acc,'#FFFFFF',70);},
+  hook(u,d,L){abs(()=>{fullPic('mufg',1.15+0.05*u,0.5,0.3);g.fillStyle='rgba(11,18,34,0.38)';g.fillRect(0,0,W,H);creditAt(CM,1000,340);bigRina(HOOK_R);});},
   when(u,d,L){bg(u);mini(u);const t1=tt(L,'最新版',1.2,d,1.2);
     withEnter(enter(u,0),()=>{crop('mufg',0,120,1662,900,150,400,780,1.0+0.03*u/d);creditAt(CM,925,860);});
     tagI('12月21日',CX,1060,u/0.3,C.brand,'#FFFFFF',56);
@@ -241,20 +242,20 @@ const S={
     if(u>t1)withEnter(enter(u,t1),()=>{card(150,940,780,190,32);text('おすすめ',300,1035,50,C.sub,'center',900,240);text('iOS 18以上',650,1035,80,C.acc,'center',900,440);});},
   apple(u,d,L){bg(u);mini(u);const t1=tt(L,'安全対策',1.4,d,1.0);
     withEnter(enter(u,0),()=>text('これとは別に',CX,410,56,C.sub,'center',900,700));
-    withEnter(enter(u,0.1),()=>{ipic('ios1',240,480,600,560,36,1.0+0.03*u/d,0.5,0.45);creditAt(CIO,830,1010);});
+    withEnter(enter(u,0.1),()=>{crop('ios1',0,0,1198,882,170,480,740,1.0+0.02*u/d);creditAt(CIO,900,1050);});
     if(u>t1)tagI('iOS 27.3.1',CX,1110,(u-t1)/0.3,C.brand,'#FFFFFF',70);},
   twist(u,d,L){bg(u);mini(u);const t1=tt(L,'偽アプリ',0.9,d,1.2),t2=tt(L,'乗っ取',t1+0.5,d,0.7);stamp('ただし',CX,420,u/0.25,C.warn,84);
     withEnter(enter(u,0.25),()=>{phoneS(390,540,300,500);});
     if(u>t1)withEnter(enter(u,t1),()=>{rrect(450,640,180,180,36,C.card2);text('偽',540,733,110,'#FFFFFF');text('アプリ',CX,900,50,C.text,'center',900,220);});
     if(u>t2)tagI('Androidも注意',CX,1130,(u-t2)/0.3,C.warn,'#FFFFFF',62);},
-  howto(u,d,L){bg(u);mini(u);const ks=['設定','一般','情報'].map((s,i)=>i===0?0.15:tt(L,s,0.5+i*0.6,d,1.0-0.3*(2-i)));
+  howto(u,d,L){bg(u);mini(u);const ks=[0.15,d*0.33,d*0.55];
     ks.forEach((t,i)=>{if(u>t){withEnter(enter(u,t),()=>{rrect(290,400+i*260,500,170,40,i===2?C.acc:'#FFFFFF',i===2?null:C.bar);text(['設定','一般','情報'][i],CX,486+i*260,80,i===2?'#FFFFFF':C.text);});
       if(i>0)arrowD(CX,575+(i-1)*260,660+(i-1)*260,(u-t)/0.25);}});},
   trend(u,d,L){bg(u);mini(u);const t1=tt(L,'広がり',1.4,d,1.0);
     withEnter(enter(u,0),()=>text('古いiOSを切る動き',CX,420,70,C.text,'center',900,820));
     [0,1,2].forEach(i=>{const k=ease((u-0.3-i*0.35)/0.4);if(k>0)withEnter(k,()=>bank(220+i*230,640-i*0,180,200));});
     if(u>t1)tagI('まだ広がりそう',CX,1020,(u-t1)/0.3,C.acc,'#FFFFFF',70);},
-  verdict(u,d,L){abs(()=>{mufgPic(1.0-0.03*u/d,300,1);creditAt(CM,1000,340);bigRina(VERD_R);});},
+  verdict(u,d,L){abs(()=>{iosPic(1.05-0.05*u/d,300);creditAt(CIO,1000,340);bigRina(VERD_R);});},
 };
 
 // ---------- pictures: a region of an official picture, a camera over it, small icons ----------
