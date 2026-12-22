@@ -1,0 +1,54 @@
+# Codexの事実の点検：0本を採用（50本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-claude-holiday-double-usage | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-google-antigravity-mobile | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-google-traffic-post | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-quote-ai-search | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-ly-trend-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-toto-portable-washlet | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-smfg-olive-2000man | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-muse-network | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-mh-outlanders-japan-revenue | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-acer-pe270x-5k | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-ios-27-3-1-security | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-iphone-duo-split-view | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-windows-driver-whcp | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-renesas-humanoid | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-joysound-ai-talk | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-soda-fake-sites | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-fluorescent-lamp-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-panasonic-bike-app | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-russell-hobbs-cubic-hotplate | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-ykkap-bipv-inner-window | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-letinar-letinus-binocular | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-zun-tobyfox-talk2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-idom-ax-135oku | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-lineyahoo-agenti-collect | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-panasonic-condo-bikeshare | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-paypay-ios18 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-anthropic-speed-limit | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-food-tax-mailorder | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-famitsu-hayari-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-mortal-shell2-million | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-pragmata-cupnoodle-costume-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-switch2-procon-clear-cover | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-mercari-muse | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-ps5-yearend-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-sagawa-yearend | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-xiaomi-fukubukuro-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-letsnote-nc7-review | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-soumu-tv-streaming-2040 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gpt-6-2-cyber | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-slate-ev-truck-production | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-starship-16-booster-catch | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-waymo-philadelphia-driverless | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-hongshu-electrostatic | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-gan-6inch-mcc-jsw | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-recorepo-graphic | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-epic-free-mahjong-yomi | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-longsys-lpdimm | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-bank-ios-update | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-mynaportal-access | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-reality-access | 未処理 | Codex wrote no out.json (timeout or error) |
