@@ -208,7 +208,7 @@ function finger(x,y,u,k){if(k<=0)return;const r=46+10*Math.sin(u*8);g.save();g.g
 function arrowD(x,y0,y1,k){arrowV(x,y0,y1,C.acc,k,30);}
 function mufgPic(z,top,hl){const i=IMG.mufg;g.fillStyle='#FFFFFF';g.fillRect(0,0,W,H);if(!i)return;const sc=0.65*z,w=i.width*sc,x0=CX-w/2;g.drawImage(i,x0,top,w,i.height*sc);
   if(hl>0){const k=ease(hl);g.save();g.strokeStyle=C.warn;g.lineWidth=8;g.beginPath();g.roundRect(x0+10*sc/0.65,top+(745)*sc,(1540*k)*sc,62*sc,10);g.stroke();g.restore();}}
-function iosPic(z,top){const i=IMG.ios1;g.fillStyle='#FFFFFF';g.fillRect(0,0,W,H);if(!i)return;const sc=1.1*z;g.drawImage(i,CX-540*z-30*z,top,i.width*sc,i.height*sc);}
+function iosPic(z,top){const i=IMG.ios1;g.fillStyle='#FFFFFF';g.fillRect(0,0,W,H);if(!i)return;const sc=0.9*z;g.drawImage(i,CX-i.width*sc/2,top,i.width*sc,i.height*sc);}
 const S={
   open(u,d,L){abs(()=>{iosPic(1.0+0.05*u/d,330);creditAt(CIO,1000,385);
     const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
@@ -233,17 +233,17 @@ const S={
     if(u>t1)finger(590,850,u,(u-t1)/0.2);
     if(u>t2)tagI('表示や操作で感染も',CX,1130,(u-t2)/0.3,C.warn,'#FFFFFF',62);},
   remote(u,d,L){bg(u);mini(u);const t1=tt(L,'遠隔',0.5,d,1.4),t2=tt(L,'送金',t1+0.5,d,0.7);
-    withEnter(enter(u,0),()=>{phoneS(170,520,250,440);text('あなた',295,740,44,C.text,'center',900,170);});
+    withEnter(enter(u,0),()=>{phoneS(170,520,250,440);text('スマホ',295,740,44,C.text,'center',900,170);});
     withEnter(enter(u,0.15),()=>{bank(640,560,280,300);text('口座',780,920,52,C.text);});
     if(u>t1)tagI('遠隔操作',CX,420,(u-t1)/0.3,C.brand,'#FFFFFF',62);
     if(u>t2){arrowH0(450,620,740,(u-t2)/0.3);tagI('勝手に送金',CX,1110,(u-t2-0.1)/0.3,C.warn,'#FFFFFF',66);}},
   paypay(u,d,L){bg(u);mini(u);const t1=tt(L,'iOS 18',1.0,d,1.0);
     withEnter(enter(u,0),()=>{crop('paypay',0,0,1088,460,150,400,780,1.0+0.02*u/d);creditAt(CPP,925,760);});
-    if(u>t1)withEnter(enter(u,t1),()=>{card(150,940,780,190,32);text('おすすめ',300,1035,50,C.sub,'center',900,240);text('iOS 18以上',650,1035,80,C.acc,'center',900,440);});},
+    if(u>t1)withEnter(enter(u,t1),()=>{card(150,940,780,190,32);text('おすすめ',300,1035,50,C.sub,'center',900,240);text('iOS 18以上',620,1035,80,C.acc,'center',900,400);});},
   apple(u,d,L){bg(u);mini(u);const t1=tt(L,'安全対策',1.4,d,1.0);
     withEnter(enter(u,0),()=>text('これとは別に',CX,410,56,C.sub,'center',900,700));
-    withEnter(enter(u,0.1),()=>{crop('ios1',0,0,1198,882,170,480,740,1.0+0.02*u/d);creditAt(CIO,900,1050);});
-    if(u>t1)tagI('iOS 27.3.1',CX,1110,(u-t1)/0.3,C.brand,'#FFFFFF',70);},
+    withEnter(enter(u,0.1),()=>{crop('ios1',0,0,1198,882,170,480,740,1.0+0.02*u/d);creditAt(CIO,900,995);});
+    if(u>t1)tagI('iOS 27.3.1',CX,1130,(u-t1)/0.3,C.brand,'#FFFFFF',70);},
   twist(u,d,L){bg(u);mini(u);const t1=tt(L,'偽アプリ',0.9,d,1.2),t2=tt(L,'乗っ取',t1+0.5,d,0.7);stamp('ただし',CX,420,u/0.25,C.warn,84);
     withEnter(enter(u,0.25),()=>{phoneS(390,540,300,500);});
     if(u>t1)withEnter(enter(u,t1),()=>{rrect(450,640,180,180,36,C.card2);text('偽',540,733,110,'#FFFFFF');text('アプリ',CX,900,50,C.text,'center',900,220);});
