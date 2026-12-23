@@ -209,7 +209,7 @@ function film(k,x,y,w,h,z=1,fx=0.5,fy=0.5){ipic(k,x,y,w,h,28,z,fx,fy);}
 function calCard(x,y,m,d,col,k){withEnter(k,()=>{noteBox(x,y,300,320);rrect(x,y,300,320,30,'#FFFFFF',C.bar);g.save();g.beginPath();g.roundRect(x,y,300,90,[30,30,0,0]);g.fillStyle=col;g.fill();g.restore();
   text(m+'月',x+150,y+46,48,'#FFFFFF','center',900,260);text(String(d),x+150,y+205,140,C.text,'center',900,260);});}
 const S={
-  open(u,d,L){abs(()=>{filmFull('zora',1+0.06*u/d,760,0.47);creditAt(CZ,1000,1210);
+  open(u,d,L){abs(()=>{filmFull('zora',1+0.06*u/d,760,0.47);creditAt(CZ,860,1210);
     const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
     const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1450);g.scale(sc,sc);g.translate(-CX,-1450);bigTelopS(last,1450,132);g.restore();});},
   tease(u,d,L){bg(u);mini(u);const t1=tt(L,'1日',0.9,d,1.0);
@@ -224,7 +224,7 @@ const S={
     withEnter(enter(u,0),()=>{film('castle',120,400,840,620,1.0+0.05*u/d,0.45,0.5);creditAt(CZ,945,1000);});
     if(u>t1)stamp('シリーズ初の実写',CX,1130,(u-t1)/0.3,C.warn,62);},
   races(u,d,L){bg(u);mini(u);const t1=tt(L,'リト',0.8,d,2.0),t2=tt(L,'コログ',t1+0.6,d,1.2),t3=tt(L,'魔物',t2+0.5,d,0.6);
-    const k=u<t1?'goron':u<t2?'rito':'korok',lab=u<t1?'ゴロン族らしき姿':u<t2?'リト族らしき姿':u<t3?'コログ':'魔物も';
+    const k=u<t1?'goron':u<t2?'rito':'korok',lab=u<t1?'ゴロン族らしき姿':u<t2?'リト族らしき姿':'コログ';
     withEnter(enter(u,0),()=>{film(k,120,400,840,660,1.05,k==='goron'?0.62:k==='rito'?0.6:0.5,0.45);creditAt(CZ,945,1040);});
     tagI(lab,CX,1150,1,C.brand,'#FFFFFF',62);},
   epona(u,d,L){bg(u);mini(u);const t1=tt(L,'エポナ',0.8,d,1.0);
@@ -255,7 +255,7 @@ const S={
     withEnter(enter(u,0),()=>{film('domain',120,400,840,620,1.05+0.05*u/d,0.5,0.45);creditAt(CZ,945,1000);});
     if(u>t1)tagI('ゾーラの里 ＝ ブレワイ風',CX,1110,(u-t1)/0.3,C.brand,'#FFFFFF',56);
     if(u>t2)stamp('最近のファンほど',CX,410,(u-t2)/0.3,C.acc,56);},
-  verdict(u,d,L){abs(()=>{filmFull('zora',1.06-0.06*u/d,560,0.47);creditAt(CZ,1000,300);bigRina(VERD_R);});},
+  verdict(u,d,L){abs(()=>{filmFull('zora',1.06-0.06*u/d,430,0.47);creditAt(CZ,860,300);bigRina(VERD_R);});},
 };
 // ---------- pictures: a region of an official picture, a camera over it, small icons ----------
 function cam(k,fx,fy,s,X,Y){const i=IMG[k];g.fillStyle='#FAFBFD';g.fillRect(0,0,W,H);if(i)g.drawImage(i,X-fx*s,Y-fy*s,i.width*s,i.height*s);}
