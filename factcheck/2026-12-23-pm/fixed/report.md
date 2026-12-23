@@ -1,0 +1,52 @@
+# Codexの事実の点検：0本を採用（48本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-metr-anthropic-monitor | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-openai-safety-case | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-nintendo-ai-compression-patent | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-tenku-pico5 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-xiaomi15ultra-timesale | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-diamond-mosfet-15a | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-iflytek-translation-earbuds | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-lg-97inch-oled | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-thanko-hakoride | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-arcpulse-iphone-duo-bumper | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-zenginkyo-phone-warning | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-hitachi-modular-ai-dc | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-dentsu-pksha-helpdesk | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-google-japan-creators | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-simplus-namagomi | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-tcl-p-aircon | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-minecraft-kurasushi | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-zelda-switch2-lineup | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-twostone-token-bank | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-uniqlo-year-end-new-year | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-bookoff-2026-ranking | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-daiv-z4 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-jdi-2026-mobara | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-ingress-softbank-end | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-metareal-work-ban | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-sbcs-cisco-security | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-muji-price-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-meta-display-hologram | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-pokopia-ver301 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-ymobile-paypay-giga | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-grammarly-expert-review-settle | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-muse-japan-7-partners | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-tiktok-us-crossborder | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-waymo-nyc-test-records | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-re-requiem-echoes-of-spencer | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-attachecase5 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-friend-pendant-agent-999 | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-starship-full-recovery | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-cambridge-audio-lr | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-ymobile-iphonese3-used-1yen | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-kioxia-2026-supercycle | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-nhk-one-access | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-chatgpt-dots-meeting-notes | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-nadella-cyber-essay | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-natalie-proxy-voting | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-elecom-6in1-dock | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-sonic-racing-evangelion-dlc | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-united-arrows-leak | 未処理 | Codex wrote no out.json (timeout or error) |
