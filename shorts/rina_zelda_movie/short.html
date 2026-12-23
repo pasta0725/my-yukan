@@ -205,7 +205,8 @@ function filmFull(k,z,cy,fx=0.5){const i=IMG[k];g.fillStyle='#05070D';g.fillRect
   const sb=H/i.height*1.02;g.save();g.filter='blur(28px) brightness(0.45)';g.drawImage(i,CX-i.width*sb*fx,0,i.width*sb,i.height*sb);g.restore();
   const sw=i.width*0.56/z,sh=sw*1.0;const sx=clamp(i.width*fx-sw/2,0,i.width-sw),sy=(i.height-Math.min(sh,i.height))/2;const dh=Math.min(sh,i.height)*W/sw;
   g.drawImage(i,sx,sy,sw,Math.min(sh,i.height),0,cy-dh/2,W,dh);}
-function film(k,x,y,w,h,z=1,fx=0.5,fy=0.5){ipic(k,x,y,w,h,28,z,fx,fy);}
+function film(k,x,y,w,h,z=1,fx=0.5,fy=0.5){const i=IMG[k];if(!i)return;g.save();noteBox(x,y,w,h);g.beginPath();g.roundRect(x,y,w,h,28);g.clip();g.fillStyle='#0B1222';g.fillRect(x,y,w,h);
+  const s=Math.max(w/i.width,h/i.height)*Math.max(1,z);const iw=i.width*s,ih=i.height*s;const dx=clamp(x+w/2-iw*fx,x+w-iw,x),dy=clamp(y+h/2-ih*fy,y+h-ih,y);g.drawImage(i,dx,dy,iw,ih);g.restore();rrect(x,y,w,h,28,null,C.bar);}  // never leaves an empty band inside the frame
 function calCard(x,y,m,d,col,k){withEnter(k,()=>{noteBox(x,y,300,320);rrect(x,y,300,320,30,'#FFFFFF',C.bar);g.save();g.beginPath();g.roundRect(x,y,300,90,[30,30,0,0]);g.fillStyle=col;g.fill();g.restore();
   text(m+'月',x+150,y+46,48,'#FFFFFF','center',900,260);text(String(d),x+150,y+205,140,C.text,'center',900,260);});}
 const S={
@@ -242,7 +243,7 @@ const S={
     withEnter(enter(u,0),()=>text('劇場公開',CX,420,64,C.text,'center',900,800));
     calCard(390,500,4,29,C.acc,enter(u,0.1));
     withEnter(enter(u,0.5),()=>text('2027年・木曜日',CX,880,54,C.text,'center',900,700));
-    if(u>t1){withEnter(enter(u,t1),()=>{card(200,960,680,180,32);text('4月30日',380,1050,60,C.sub,'center',900,300);arrowH0(530,640,1050,(u-t1)/0.3);text('29日',780,1050,70,C.acc,'center',900,240);});cross(380,1050,70,(u-t1-0.3)/0.3);}},
+    if(u>t1){withEnter(enter(u,t1),()=>{card(200,960,680,180,32);text('4月30日',360,1050,60,C.sub,'center',900,260);const ks=ease((u-t1-0.3)/0.3);if(ks>0){g.save();g.strokeStyle=C.warn;g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(250,1050);g.lineTo(250+220*ks,1050);g.stroke();g.restore();}arrowH0(510,600,1050,(u-t1)/0.3);text('29日',700,1050,70,C.acc,'center',900,200);});}},
   miyamoto(u,d,L){bg(u);mini(u);const t1=tt(L,'リンク',1.0,d,1.4),t2=tt(L,'目覚める',t1+0.4,d,0.8);
     withEnter(enter(u,0),()=>{crop('tri',230,0,820,400,150,400,780,1.0+0.04*u/d);creditAt(CZ,925,840);});
     ['ゼルダ','ガノンドロフ','リンク'].forEach((s,i)=>{const k=(u-0.3-i*(t1-0.3)/2)/0.3;if(k>0.08)tagI(s,[260,540,820][i],960,k,C.brand,'#FFFFFF',44);});
