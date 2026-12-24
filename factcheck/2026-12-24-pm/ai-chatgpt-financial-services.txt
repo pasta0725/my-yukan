@@ -1,0 +1,946 @@
+===== https://releasebot.io/updates/openai
+(status 200)
+OpenAI Release Notes
+Follow
+          Follow OpenAI to add their release notes to your feed!
+1329 release notes
+          curated from 484 sources by the Releasebot Team. Last updated: Dec 23, 2026
+Get this feed:
+RSS
+Email
+CLI
+MCP
+API
+Slack
+n8n
+OpenAI Products 
+ChatGPT
+279 release notes
+ChatGPT Atlas 
+33 release notes
+ChatGPT Business
+128 release notes
+ChatGPT Enterprise/EDU
+204 release notes
+Chatgpt MacOS App
+9 release notes
+ChatGPT Windows App
+5 release notes
+Codex
+272 release notes
+OpenAI Models
+59 release notes
+Dec 23, 2026 
+Date parsed from source:
+ Dec 23, 2026 
+First seen by Releasebot:
+ Dec 23, 2026
+Modified by Releasebot:
+ Dec 23, 2026 
+Codex
+                by
+OpenAI
+0.180.0
+Codex releases new CLI controls for reasoning, verbosity, approvals, web search, service tiers, and memory. It also adds live progress for long-running MCP tasks, flexible session and file navigation, smarter approvals, and fixes export, context, editor, rendering, and Linux sandbox issues.
+New Features
+Set reasoning effort with 
+--effort
+ in 
+codex exec
+ and 
+codex review
+. Local runs also support 
+--verbosity
+ and 
+--reasoning-summary
+. (#68370, #68374, #68378)
+Control service tier, approval reviewer, web search, and memory reads directly from local 
+codex exec
+ commands. (#68914, #68935, #68944, #68947)
+Eligible 
+workspace-write
+ sessions now default to automatic approval review, while respecting explicit reviewer choices and managed policies. (#68884)
+Codex can follow long-running MCP tasks to completion and display live progress in the TUI and 
+codex exec
+. (#68372, #68972)
+Start a new session, resume a thread by name or ID, or open settings while a turn is running. (#68939)
+Open file links from either chat in split view, with local documents and media opening in their desktop apps and source locations staying in the sidebar. (#68566, #68986, #68987)
+Bug Fixes
+Fixed 
+/export
+ silently omitting messages when conversation history was only partially loaded. (#68976)
+Reopening a disconnected Cloud thread now avoids resending confirmed messages and preserves interrupted input for review. (#68767)
+Automatic context compaction now accounts for incoming prompt text before starting a turn, reducing context overflows. (#68618)
+Fixed Enter and Backspace not working correctly in external editors on Windows. (#68642)
+Corrected right-to-left rendering for Markdown tables and prose containing inline hex colors. (#68760, #68908)
+Fixed Linux sandbox permission enforcement across symlinks and bind mounts, and prevented concurrent sandbox runs from removing mount points still in use. (#68890, #68907)
+Documentation
+Added configuration examples for applying shared OpenTelemetry resource attributes to logs, traces, and metrics. (#68881)
+Documented how app-server clients receive progress updates for long-running MCP tasks. (#68972)
+Chores
+Reduced project configuration discovery overhead by reusing Git checkout lookups and checking configuration directories concurrently. (#68969, #68970)
+Enabled rotating TUI diagnostic logs by default and included recent session logs in diagnostic reports. (#68619, #68620)
+Changelog
+Full Changelog: https://github.com/openai/codex/compare/rust-v0.179.0...rust-v0.180.0
+#68367 Extract JSON equivalence checking into 
+codex-utils-json-equality
+ @shaqayeq-openai
+#68370 Add 
+--effort
+ to 
+codex exec
+ and 
+codex review
+ @bc-openai
+#68372 Support MCP tool calls that return tasks @callie-openai
+#68374 Add 
+--verbosity
+ to local 
+codex exec
+ and 
+codex review
+ @bc-openai
+#68378 Add 
+--reasoning-summary
+ to local 
+exec
+ and 
+review
+ @bc-openai
+#68384 Review HTTPS requests individually on intercepted CONNECT tunnels @viyatb-oai
+#68387 Honor saved Daybreak preferences when model metadata is incomplete @sayan-oai
+#68391 Split image detail budget and Top Chats tests into named cases @dylan-hurd-oai
+#68392 Add opt-in support for mixed output from direct MCP tool calls @shaqayeq-openai
+#68393 Use structured warnings for analytics delivery failures and queue drops @anorth-oai
+#68396 Count image edit calls by reference source @verma-oai
+#68399 Honor saved Daybreak choices for goal turns after an account switch @sayan-oai
+#68404 Separate host permissions from feature release stages @celia-oai
+#68422 Enforce host feature policy in managed settings and feature lists @celia-oai
+#68425 Fix background terminal checks for 
+/cd
+ and managed worktree creation @etraut-openai
+#68431 Enforce host feature policy before merging config layers @celia-oai
+#68436 Respect feature policy in the CLI and in-process app server @celia-oai
+#68439 Avoid sharing violations during Windows sandbox profile ACL updates @zm-oai
+#68448 Gate Windows sandbox profile listing on read access @zm-oai
+#68460 Let 
+config/read
+ clients opt out of origin metadata @btraut-openai
+#68467 Add name filtering and compact responses to 
+experimentalFeature/list
+ @btraut-openai
+#68499 Attribute local image and audio wrappers to the harness @jif-oai
+#68501 Wake the root agent for hosted replies deferred during a final answer @jif-oai
+#68505 Run TUI 
+startup_idle_escape
+ tests in isolation under nextest @jif-oai
+#68507 Upgrade SQLx to 0.9.1 and drop the Git patches @zm-oai
+#68510 Attribute local image and audio preparation errors to the harness @jif-oai
+#68515 Generate Seatbelt rules and path bindings together @ioanbudea-OAI
+#68521 Distinguish built-in review prompts from custom instructions @jif-oai
+#68553 Use the turn context for resolved config analytics @jif-oai
+#68557 Release initial turn input before model sampling @jif-oai
+#68559 Borrow response items when building tool calls @jif-oai
+#68566 Open file previews from either chat in the split TUI @fcoury-oai
+#68567 Scrub terminal resume tokens in place on Linux @fcoury-oai
+#68585 Avoid unnecessary conversation history reads in image generation @jif-oai
+#68594 Track sampling steps and their direct dependencies for inference replay @jif-oai
+#68595 Prepare Linux sandbox launches for credential file masking @viyatb-oai
+#68597 Prevent premature process ID reuse in unified exec @jif-oai
+#68616 Clarify that Codex Recap uses sessions saved on this device @etraut-openai
+#68618 Account for pending user text in pre-turn auto-compaction @jif-oai
+#68619 Write rotating diagnostic logs for each TUI launch by default @etraut-openai
+#68620 Attach recent TUI session logs to diagnostic reports @etraut-openai
+#68621 Add reusable SQLite storage for embedded app servers @etraut-openai
+#68629 Let the embedded app server own SQLite startup and recovery @etraut-openai
+#68630 Remove the redundant 
+Sandboxable
+ trait from tool runtimes @ioanbudea-OAI
+#68635 Apply Daybreak program propagation to resumed threads @sayan-oai
+#68636 Recheck host policy for each MITM request after 
+CONNECT
+ @viyatb-oai
+#68637 Treat 
+workload_grants
+ as a single managed requirement @nicksteele-oai
+#68641 Use bundled settings for models omitted from the OpenAI catalog @sayan-oai
+#68642 Fix Enter and Backspace in external editors on Windows @etraut-openai
+#68643 Scope resume picker directory filters to the owning backend @etraut-openai
+#68646 Preserve the Daybreak choice for each queued message @eagle-oai
+#68649 Preload Cloud tasks across the filtered Command Center list @bc-openai
+#68650 Require JSON objects for workload identity token exchange responses @nicksteele-oai
+#68651 Preserve TUI message text when terminals render 
+•
+ as two columns @etraut-openai
+#68654 Use bundled defaults for unknown ChatGPT models @sayan-oai
+#68655 Use “press” instead of “type” in the 
+Esc Esc
+ tooltip @bc-openai
+#68656 Enable Statsig gates by default in builds with a bundled client key @iceweasel-oai
+#68658 Bump 
+mxc-sdk
+ from 1.1.0 to 1.2.0 @iceweasel-oai
+#68659 Show elapsed time in the TUI hook status after five seconds @zm-oai
+#68662 Avoid redundant reasoning effort updates in forked agents @rhan-oai
+#68663 Keep async question text literal when resolving mentions @imac-oai
+#68664 Report Windows MXC launch failures with distinct exit codes @iceweasel-oai
+#68665 Enable 
+incremental_exec_tools
+ by default @akira-oai
+#68666 Add a one-shot broker exchange for workload identity grants @nicksteele-oai
+#68671 Add 
+env://
+ URIs for files in registered environments @zm-oai
+#68674 Add a deduplicating SQLite store for rollout images @dkovalenko-oai
+#68676 Fix Show in Finder for macOS TUI sidebar previews @fcoury-oai
+#68677 Report where and why secure Codex credential saves fail @celia-oai
+#68680 Honor credential file masking in Linux sandbox profiles @viyatb-oai
+#68684 Include slow and failed hook timings in logs for the reported thread @zm-oai
+#68685 Support storing paginated rollout images by content hash @dkovalenko-oai
+#68687 Preserve native filenames when joining paths in 
+PathUri
+ @zm-oai
+#68690 Prefer 
+--effort
+ in the TypeScript SDK when the CLI supports it @bc-openai
+#68691 Add a mailbox interface for persistent Guardian shadow reviews @felixxia-oai
+#68692 Share one Guardian v3 thread across persistent shadow reviews @felixxia-oai
+#68693 Queue subscribed posts for persistent Guardian reviewers @felixxia-oai
+#68695 Support persistent Guardian v3 shadow reviews @felixxia-oai
+#68696 Add 
+--forced-login-method
+ to 
+codex app-server
+ @bc-openai
+#68698 Keep the persistent goal timer aligned when paging in the TUI @etraut-openai
+#68699 Support sharing model requests and responses with CLI bug reports @thorvald-oai
+#68701 Align partial TUI transcripts above the composer @bc-openai
+#68702 Hide redundant 
+skills.read
+ handles in the host skill catalog @adaley-openai
+#68704 Add opt-in image blob storage for local rollouts @dkovalenko-oai
+#68714 Use 
+incremental_tools
+ for regular GCP Responses @akira-oai
+#68719 Distinguish delegations and automation prompts from tool results @charliemarsh-oai
+#68727 Skip rendering top-level instructions for incremental tool windows @dkovalenko-oai
+#68728 Cache top-level tool declarations and hashes within a turn @dkovalenko-oai
+#68734 Format GPT model names consistently across the TUI @etraut-openai
+#68748 Skip Bash highlighting for TUI commands with long tokens @etraut-openai
+#68750 Remove the opt-in TUI session recorder @etraut-openai
+#68751 Dismiss resolved subagent app sign-in prompts in the TUI @etraut-openai
+#68753 Show numeric bounds in Code Mode tool input signatures @bz-openai
+#68760 Render right-to-left prose with inline hex colors in the TUI @etraut-openai
+#68763 Cache Cloud skills per connection in the TUI @bc-openai
+#68767 Reconcile queued input when reopening a disconnected Cloud thread @bc-openai
+#68771 Preserve text elements on blank legacy user messages @btraut-openai
+#68802 Keep delegated executor bindings distinct across reselection @jif-oai
+#68805 Extract parsing and validation helpers for injected response items @vivi
+#68810 Share the Guardian shadow test's tracing registry with SQLite workers @jif-oai
+#68815 Ignore user ripgrep settings during thread search @jif-oai
+#68816 Move bounded rollout scans for turn metadata to the blocking worker @jif-oai
+#68822 Filter memory search windows in linear time @jif-oai
+#68825 Skip sandbox denial checks for successful exec-server processes @jif-oai
+#68826 Scan message history metadata in a single blocking task @jif-oai
+#68845 Capture the file environment for each agent message @charliemarsh-oai
+#68854 Scope Guardian scoring to the model selection that issued each tool call @charliemarsh-oai
+#68855 Use the issuing model’s settings for Node REPL reviews @charliemarsh-oai
+#68856 Allow model switches when Guardian classifier instructions differ @charliemarsh-oai
+#68858 Preserve the inherited executor when a child overrides its workspace @jif-oai
+#68872 Show scheduled task instructions in thread previews and the TUI @charliemarsh-oai
+#68880 Record granular approval settings in turn analytics @ioanbudea-OAI
+#68881 Support custom OTLP resource attributes in Codex config @henzelmann-oai
+#68884 Default to auto review for eligible workspace-write sessions @jif-oai
+#68886 Fix the TUI interruption notice when the last steer is acknowledged @jif-oai
+#68887 Prevent late agent messages from waking a session during shutdown @jif-oai
+#68890 Keep shared Linux sandbox mount points alive across concurrent runs @viyatb-oai
+#68905 Keep Codex Recap captions visible and loading responsive on slow terminals @etraut-openai
+#68906 Preserve empty annotations when replaying Bedrock Mantle commentary @akira-oai
+#68907 Preserve Linux sandbox denials across bind mounts and symlink aliases @viyatb-oai
+#68908 Render right-to-left Markdown tables in the TUI @etraut-openai
+#68914 Add 
+--service-tier
+ to 
+codex exec
+ for new local conversations @bc-openai
+#68916 Show dismissible gateway organization announcements in the TUI @xli-oai
+#68921 Build 
+ApplyAnswer
+ messages in the WebRTC session handle @jiahao-oai
+#68923 Route MCP widget resource reads to the account that opened the widget @victor-openai
+#68926 Check macOS biometrics before reporting a missing credential @chatgpt-codex-connector[bot]
+#68927 Keep only the latest tool call label in TUI transcript groups @bc-openai
+#68931 Let hosts block app actions that require user review per thread @rhan-oai
+#68932 Keep Windows microphone capture working when the endpoint clock stalls @bc-openai
+#68933 Add credential masking for interleaved process output @viyatb-oai
+#68935 Add 
+--approvals-reviewer
+ to local 
+codex exec
+ commands @bc-openai
+#68939 Allow session switches and settings menus during active TUI turns @bc-openai
+#68943 Omit cloud and executor skill paths in read-by-name catalogs @adaley-openai
+#68944 Add 
+--web-search
+ to local 
+codex exec
+ commands @bc-openai
+#68947 Let 
+codex exec
+ control memory reads per invocation @bc-openai
+#68950 Always show plan history for consumer accounts in 
+/analytics
+ @fcoury-oai
+#68953 Refactor realtime call setup in the TUI and app server @jiahao-oai
+#68959 Record explicit Windows MXC opt-outs in turn analytics @iceweasel-oai
+#68960 Combine MDM and server provider allowlists for MDM-enrolled gateways @arnavpatidar-OAI
+#68961 Share the tool-start history snapshot with MCP metadata contributors @pakrym-oai
+#68967 Show remaining cost units in persistent turn reminders @jif-oai
+#68969 Reuse Git checkout discovery for project trust @zm-oai
+#68970 Check for 
+.codex
+ directories concurrently during project discovery @zm-oai
+#68972 Show live progress for MCP tool calls backed by tasks @callie-openai
+#68974 Disable Statsig gates in the packaged executor startup smoke test @charliemarsh-oai
+#68975 Centralize Windows sandbox filesystem override resolution @ioanbudea-OAI
+#68976 Prevent TUI transcript exports from silently omitting messages @bc-openai
+#68979 Use the first request as the reasoning effort baseline for new threads @rhan-oai
+#68980 Scope shared cost budgets to the root turn for native V2 workers @jif-oai
+#68986 Extend TUI transcript file links beyond Rex @fcoury-oai
+#68987 Route local TUI transcript file links by file type @fcoury-oai
+#68988 Hide 
+--worktree
+ from help for commands that reject it @etraut-openai
+#68989 Show a steady block cursor in Vim Normal mode in the TUI composer @bc-openai
+#68992 Retire cloud client connections on invalid gRPC status @bc-openai
+#68993 Unify turn input recording and centralize task execution in the worker @jif-oai
+#68998 Allow the app server to save generated images in the workspace @aramesh117-oai
+#68999 Retry cloud reads and initial 
+Attach
+ setup on malformed gRPC status @bc-openai
+#69001 Deduplicate bundled and hosted 
+review-agent
+ skills @willwang-openai
+#69005 Make 
+/usage
+ follow the active account and provider in the TUI @abhinav-oai
+#69008 Stage remote plugin bundles and receipts together before activation @TAFOYA-OAI
+#69012 Report when 
+fs/createUniqueDirectory
+ fails before claiming a name @charliemarsh-oai
+#69017 Gate history notes on each step’s captured configuration @won-openai
+#69018 Let models opt in to history and notes tools in Code Mode @won-openai
+#69025 Log malformed Cloud gRPC statuses without exposing raw values @bc-openai
+#69026 Refresh expired or rejected executor rendezvous URLs on reconnect @richardopenai
+#69031 Add two-phase reconciliation for cached remote plugins @TAFOYA-OAI
+#69032 Support 
+harness_v1
+ for hosted history and notes @jif-oai
+Original source
+Show more
+Dec 22, 2026 
+Date parsed from source:
+ Dec 22, 2026 
+First seen by Releasebot:
+ Dec 23, 2026
+Modified by Releasebot:
+ Dec 23, 2026 
+ChatGPT Enterprise/EDU
+                by
+OpenAI
+December 22, 2026
+ChatGPT Enterprise/EDU adds permission-based meeting transcription, private in-meeting questions, notes, and action items in the desktop app. ChatGPT for Financial Services also gains Grata, LSEG I/B/E/S, and Fiscal.ai data, company screeners, email document comparisons, and more precise financial search.
+Your dot can follow along in meetings
+With everyone’s permission, your dot can now follow along and transcribe meetings, so it can help with action items. Your dot uses your computer’s audio, so it doesn’t join the meeting as a participant.
+While you’re talking, you can message your dot privately to ask questions like “Did we agree to send the whole deck to the client or just the pricing slide?” Your dot can also offer to help with things you’ve promised to do. For example, if you say you’ll send the updated pricing audit by Friday, it can follow up proactively with a draft of the audit for your review.
+When you stop recording, your dot gives you meeting notes and a list of action items, and those are stored in ChatGPT Space.
+We’re rolling this out to eligible ChatGPT Business, and Enterprise users globally in the desktop app on the macOS desktop app. On Enterprise, workspace admins need to enable the feature first.
+New data for company and fund research
+ChatGPT for Financial Services now includes data from Grata and LSEG I/B/E/S, along with expanded fund coverage from Fiscal.ai. You can use these datasets without a separate provider subscription or login.
+Research middle-market companies with Grata. Explore company profiles, industry classifications, ownership, revenue estimates, and mergers and acquisitions.
+Track analyst expectations with LSEG I/B/E/S. Compare current consensus estimates for nine financial metrics with estimates from the past five years.
+Compare U.S. and Canadian exchange-traded funds (ETFs) and mutual funds with Fiscal.ai. Review their holdings, historical returns, and expense ratios.
+Coverage varies by company, fund, and reporting period. Learn more about data sources in ChatGPT for Financial Services.
+New features in ChatGPT for Financial Services
+ChatGPT for Financial Services now includes tools for screening companies and working with financial documents directly from your inbox.
+Find companies that meet your investment criteria with Company Screeners. Build a shortlist of companies based on criteria such as industry, revenue growth, and operating margins. Ask follow-up questions about their performance, with citations to the underlying financial disclosures.
+Compare documents using Email with ChatGPT. Forward emails and attachments to ChatGPT and receive a response in your inbox. For example, forward two versions of a term sheet to get a side-by-side comparison of changes to interest rates, fees, and borrowing limits.
+Search financial documents more precisely. An updated financial search index helps ChatGPT find relevant information across regulatory filings, earnings call transcripts, and investor presentations, including details in footnotes.
+Original source
+Show more
+      All of your release notes in one feed
+Join Releasebot and get updates from OpenAI and hundreds of other software products.
+Create account
+Get updates with:
+RSS
+Email
+CLI
+MCP
+API
+Slack
+n8n
+Dec 22, 2026 
+Date parsed from source:
+ Dec 22, 2026 
+First seen by Releasebot:
+ Dec 23, 2026
+Modified by Releasebot:
+ Dec 23, 2026 
+OpenAI
+The new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra
+OpenAI expands ChatGPT for Financial Services with GPT-
+
+===== https://markenote.jp/article/4323
+(status 200)
+文：
+AB通信 編集部
+｜運営：
+株式会社abcompany
+最新の公式発表：2026/12/24
+現行の主要モデル
+ChatGPT：GPT-6 Sol（有料プラン）／GPT-6 Luna（Free・Go）／GPT-6 Astra（Pro）、ChatGPT Work・Codex：GPT-6.1 Sol、API：gpt-6-astra・gpt-6.1-sol・gpt-6-sol・gpt-6-luna
+ChatGPTとOpenAI APIの公式リリースノートから、モデル・機能・料金・提供終了に関わる主な更新を新しい順にまとめています。このページは公式の発表があるたびに更新し、新しい項目を上に追加します。
+対象期間：2026年4月〜／出典：OpenAI公式
+更新履歴（新しい順）
+横にスクロールできます
+日付
+対象
+種類
+内容
+公式リンク
+2026/12/24
+Agents API
+ベータ
+Agents API（ベータ）に、CI診断・コードレビュー・セキュリティレビュー向けの、カスタマイズできる3つの事前構築エージェントを追加（公式X）。
+公式X
+2026/12/23
+ChatGPT（Excel・Word・PowerPointアドイン）
+機能
+Excel・Word・PowerPointのChatGPTアドインを更新し、ChatGPTの会話履歴を共有できるように。ChatGPTで始めた会話を、Excelなどのアドインで続けられる（公式X）。
+公式X
+2026/12/22
+dots
+機能
+dotが会議に同席して文字起こしし、アクションアイテムの整理を手伝えるように（参加者全員の許可が必要）。dotはコンピューターの音声を使うため、参加者として会議に入ることはない。会議中にdotへ個別にメッセージを送って質問でき、録音を止めると議事メモとアクションアイテムの一覧がChatGPT Spaceに保存される。対象はmacOSデスクトップアプリの対象となるChatGPT Business・Enterpriseユーザーで、世界で順次提供。Enterpriseではワークスペース管理者が先に機能を有効にする必要がある。
+公式
+2026/12/22
+ChatGPT for Financial Services
+機能
+ChatGPT for Financial Servicesを更新。GPT-6.3 Astraによる金融の推論と判断の強化に加え、投資条件に合う企業を探すCompany Screenersとより精密な金融検索を追加し、LSEGのコンセンサス予想とGrata Intelligenceの非公開企業データも加えた。
+公式
+2026/12/22
+ChatGPT（米国）
+新機能
+米国向けに、PlusまたはProサブスクリプションに使えるChatGPTギフトカード（dot込み）の提供を開始。
+公式X
+2026/12/21
+OpenAI API・Codex
+新モデル
+OpenAIが、サイバーセキュリティ向けモデル「GPT-6.2 Cyber」を紹介。脆弱性の発見、修正、修正した内容の公開前の検証に使うモデルで、Daybreak Redの一部の顧客に、Amazon Bedrock経由を含めて提供する。あわせて、Daybreak Redの全顧客が、サイバー用途での拒否を減らしたGPT-6.3 Astraを使えるようにした。Daybreak Blueでは、より多くの個人・企業に、拒否を減らしたGPT-6 AstraとGPT-6.1 Solのテストを案内。新年には、より多くの防御側へ提供を広げ、Daybreak Blueに最新モデルを追加する予定。
+公式
+2026/12/21
+OpenAI API・Codex
+新モデル
+OpenAIが、企業や研究機関に最先端のAI能力を提供する新プログラム「OpenAI Voyager」を発表。最初のモデル「GPT-Ada」は、パートナーがCodex・OpenAI API・パートナープラットフォームで使える。少数の企業・研究機関から始め、提供は解決したい課題と必要な能力によって決まり、場合によってはOpenAIの研究者が開発中のモデルで実験を代行する。今後、提供を広げ、こうした能力の多くを広く使えるモデルにも取り入れる予定。
+公式
+2026/12/19
+ChatGPT
+機能
+マーケティングチーム向けの「ChatGPT for Marketing」を公開。新しい「Marketing」プラグインがChatGPTを普段使っているマーケティングツールとつなぎ、顧客調査・ブランドガイドライン・過去のキャンペーンをもとに、企画・制作・効果測定を手伝う。ブランドガイドラインやテンプレート、過去のキャンペーンがどこにあるかを登録しておくと、使うたびに必要な情報を読み込み、ブランドに沿った内容にそろえる。Canva・Figma・HubSpot・Adobe Creative Cloud・Dropbox・Notion・Slackなどのパートナープラグインと組み合わせて使える。使える範囲はプラン・地域・ワークスペースの設定によって異なる。
+公式
+2026/12/19
+Skydive（ChatGPTデスクトップ）
+提供拡大
+Windows版のChatGPTデスクトップアプリで「Skydive」が利用可能に。あわせてホリデー特典として、Windows・Mac両方のPlusおよびBusiness Standardユーザーも、2027年1月2日まで週あたり最大1時間、無料でSkydiveを試せる（利用枠込み）と公式Xで案内。
+公式X
+2026/12/18
+ChatGPT・Codex
+新モデル
+OpenAIが音声モデル「GPT-Live-1.2」を公開。聞く・話す・見るを同時にこなす全二重のライブ映像に対応した。ChatGPTのPlus・Pro・Business・Enterpriseでは音声会話の既定モデルになり、Codexの音声とdotへの通話にも使われる。Free・GoではChatGPTの既定が「GPT-Live-1.2 Quip」になる。ライブ映像と画面共有はiOS・AndroidのChatGPTアプリで、公式ブログと公式XはPlus・Pro・Business・Enterpriseが対象としている（ChatGPTのリリースノートは、カメラや画面の共有についてPlusとProを挙げている）。ChatGPTに新しい声を15種類追加。開発者向けにはOpenAI APIでもライブ映像を含むGPT-Live-1.2を提供し、APIの組み込みの声を10種類追加した。
+公式
+2026/12/18
+dots
+機能
+dotsがApple Watchに対応し、順次提供を開始（新しいChatGPTのApple Watchアプリから、dotのメッセージを見る・送る、dotに電話する）。dotとChatGPTはiPhoneのアプリ（まずはリマインダー・ホーム・連絡先・アラーム）とも連携できるように。Macでは、dotのプロフィールの「Customize」＞「Menu bar」からメニューバーにdotを追加できるように。公式の「What's new」（12月14〜18日）では、Apple Watchは対象のPlus・Pro・BusinessでwatchOS 26以降に順次提供と案内。
+公式X
+2026/12/18
+プラグイン
+ベータ
+ChatGPT・dots・Codexで、対応するプラグインの「マネージド認証（managed authorization）」をベータで開始（日本時間12月18日）。管理者が、Slack・Notion・Figmaなど20以上のプラグインにチームを自動で接続でき、メンバーは別途サインインしなくてよい。OpenAIが発行するIDとOktaのCross App Accessに対応し、Microsoft Entra Agent IDにも今後対応予定。ChatGPT Business・Enterpriseの全プランでベータ提供。
+公式
+2026/12/17
+Codexデスクトップアプリ
+仕様変更
+Codexデスクトップアプリの承認設定の既定が「Approve for me」になった（日本時間12月17日）。別のAIレビュー役が、対象となる操作を依頼内容とワークスペースのポリシーに照らして確認し、承認されればCodexはそのまま作業を続け、却下されればより安全な方法を試すか、入力を求めて止まる。本人やChatGPT Business・Enterpriseの管理者がすでに承認設定を選んでいる場合は変わらない。自分で操作を確認したい場合は、入力欄の下の「Ask for approval」を選ぶ。ChatGPTでサインインしている場合、自動レビューは利用上限に数えられない。
+公式X
+2026/12/17
+ChatGPT Sheets
+機能
+ChatGPTのSpaceで、スプレッドシートを一緒に編集できる「ChatGPT Sheets」を、対象のPro・Business・Enterprise・Plusのアカウントに順次提供。ウェブとChatGPTデスクトップアプリで、セルや数式を直接編集することも、同じシートの中でChatGPTに変更を頼むこともできる。シートを共有すると、チームメンバーがリアルタイムで一緒に編集し、特定のセルにコメントを付けられる。モバイルでは提供開始時点で閲覧のみ。
+公式
+2026/12/16
+プラグイン
+機能
+ChatGPT・Codex向けプラグインの分析機能「Plugin Analytics」と、プラグインの拡張・公開・審査の更新を発表（日本時間12月16日）。Plugin Analyticsでは、ChatGPTとCodexでプラグインをインストール・利用した人数、離脱した箇所、継続率を確認でき、MCPツールごとに利用頻度や速度・信頼性の改善点を見られる。プラグインの拡張がWebMCP（AIエージェントにJavaScriptのツールを公開するオープンな仕様）に対応し、ディープリンクやアノテーションも使えるように。既存プラグインはホストしているMCPサーバーを毎日または任意のタイミングでスキャンし、新しいツールや更新したツールはチェックを通れば再提出なしで公開される。
+公式X
+2026/12/16
+ChatGPT Enterprise・Healthcare・Edu
+機能
+グローバル管理者が、Admin Consoleでシングルサインオン（SSO）用のIDプロバイダーを複数設定できるように。ChatGPT Enterprise・Healthcare・Eduのワークスペースが1つ以上有効なテナントが対象。ChatGPTとAPI Platformで別々の既定を設定でき、ChatGPTのワークスペースや連携したAPI組織ごとに、メンバーが使えるプロバイダーを選べる。移行中は、既存のプロバイダーを有効にしたまま新しいプロバイダーを試せる。メンバーはサインイン時に、自分に使えるプロバイダーから選べる。
+公式
+2026/12/15
+OpenAI API
+提供終了
+自分でモデルを調整するファインチューニングAPIを終了。新しいジョブの作成も、ジョブ履歴の取得もできなくなった。調整済みのモデルは GET /v1/models で確認でき、元のモデルが終了するまでは推論に使える。
+公式
+2026/12/15
+OpenAI API
+機能
+Admin APIキーで、組織が受け取れるWebhookのイベント種類の一覧取得、Webhookの送り先（エンドポイント）の作成、テスト送信ができるように。テスト送信は、サーバーがHTTP 500を返しても success: true になることがあるため、status_code で確かめる。
+公式
+2026/12/15
+ChatGPT
+機能
+ChatGPTの読み上げ（Read Aloud）の音声を改良した新しい声を順次提供。以前の声を使いたい人は、ウェブ版の「設定 → 音声 → 読み上げ → モデル」で今後21日間は「Legacy」に戻せる。2027年1月5日にLegacyモデルを終了し、モデルを選ぶ設定もなくなり、自動で新しい声に切り替わる。
+公式
+2026/12/15
+dots
+機能
+dotmail（dot専用のメールアドレス）をChatGPT Plusにも順次展開。dotにメールアドレスを持たせ、受信箱からタスクを送る、スレッドや添付を転送する、会話にCCで入れて手伝い方を伝えると、dotが返信や経過の連絡を返す。Plus・Pro・Businessでは、dotに頼んでほかの人へメールを送ることもでき（例：お店に連絡して空きや料金を比べる）、送る内容と宛先を承認済みならdotは確認なしで送ることがある。Enterpriseではdotは本人からのメールだけを受け取り、メール機能はプレビュー中は既定でオフ。
+公式
+2026/12/14
+OpenAI API
+機能
+Agents API（公開ベータ）で、出来上がりを別の評価役に確かめさせる「outcome」を設定できるように。agent.session.input.set_outcome で基準を outcome.input に入れる。outcome.max_iterations を 2 にすると、最初の判定が needs_revision のとき、エージェントが1回直して、もう一度確かめられる。
+公式
+2026/12/14
+ChatGPT
+機能
+ChatGPTデスクトップアプリ（macOS）に、音声や文字で指示すると画面を見ながらMacを操作する新機能「Skydive」を追加。Macのサイドバー下部の「Skydive」から始め、画面の確認とアプリの操作を許可する。途中で指示を変えたり、いつでも止めたりできる。EEA・英国・スイスを除く対応地域のPro（最速設定はPro 500のみ）と、すべての対応地域のBusiness Premiumユーザーに、macOSアプリで順次提供。
+公式
+2026/12/14
+ChatGPT Business・Enterprise
+仕様変更
+同じワークスペースのままBusinessからEnterpriseへアップグレードした場合、メンバーはそれまで使っていたモデルやツールの対応する権限を引き継ぐように。Enterpriseプランの内容、これまでの管理者の設定、ワークスペースのポリシーが引き続き優先される。アップグレード後、使えなくなったモデルやツールがあれば、管理者がAdmin Consoleでメンバーのロールを確認・調整するよう案内している。
+公式
+2026/12/14
+ChatGPT
+機能
+ChatGPTの「Chat」と「Work」を1つの画面にまとめ、別々だったChatとWorkのタブをなくした。同じ会話の中で、簡単な質問から大きなプロジェクトまで続けられる。複雑な作業では、Instantから自動で高い推論に切り替わることがあり、中程度以上の推論ではどのモデルでもクラウドでのファイル作成・編集や内蔵ブラウザの利用ができる。入力欄のモデル名から開くスライダーで推論の深さを選べる。Plus・Pro・Businessでは、ChatGPTとCodexの利用枠が共通になった（Instantでのテキストチャットは無制限）。今日からPlus・Pro・Businessにモバイル・ウェブ・デスクトップで順次提供し、Enterpriseはベータで開始。Codexはデスクトップアプリで引き続き別の画面。
+公式
+2026/12/09
+ChatGPT
+連携
+ChatGPTの「ヘルス」（Health in ChatGPT）に、LabcorpとQuest Diagnosticsの検査結果をつなげられるように（これまでつなげたFunction Healthに加えて）。つないだ検査結果の推移を見たり、次の診察で聞くことを準備したりできる。あわせて、Zocdocを通じて医師の予約の空きを、LabcorpとQuest Diagnosticsで検査の予約の空きを探せるように。たとえば「今週空いているかかりつけ医を探して」と頼むとZocdocで予約するリンクへ、「明日近くで脂質パネルの検査を受けたい」と頼むと検査機関のサイトで予約する流れ。米国のChatGPT Free・Go・Plus・Proに順次提供。
+公式
+2026/12/09
+ChatGPT
+安全対策
+暴力への執着が続く会話に早めに介入する仕組みを導入（オンラインの安全と暴力防止に取り組むMoonshotと共同開発）。会話中の自動の警告、他人の安全が懸念される会話の打ち切り（その会話は利用者から見られなくなり、相談窓口や信頼できる人への相談を勧める。10代には保護者や先生などを案内）、懸念される利用が会話をまたいで続く場合のアカウントの24時間一時停止を行う。ニュースの暴力や身を守る方法を聞くこと自体は対象外としている。
+公式
+2026/12/09
+ChatGPT
+機能
+公式リリースノートで「Email your dot」を案内。dotに専用のメールアドレス（dotmail）を持たせられる。dotにタスクをメールで送る、メールを転送する、スレッドにCCで入れると、dotが作業して自分のアドレスから返信する。GmailやOutlookの受信箱をつなぐ必要はなく、dotに指示できるのは本人のアドレスだけ。返信は本人とTo・Ccに入れた人に届き、自動確認を通れば下書きを見せずに返信することがある。ChatGPT ProとBusinessに順次提供、Plusは近日、Enterpriseはプレビューで既定オフ。
+公式
+2026/12/09
+ChatGPT
+機能
+公式リリースノートで「ChatGPT for Real Estate」を案内。不動産業者向けの「Real Estate Agent」プラグインと提携先のプラグインで、顧客ごとの物件検索サイトの作成、ClozeやFollow Up Bossでの買主への追客メールの下書き、PedraやQuickStageでの部屋のバーチャルステージング、DocuSignやBoldTrail Backofficeからの決済（クロージング）チェックリスト作成ができる。
+公式
+2026/12/08
+ChatGPT
+連携
+1Passwordが公式Xで、ChatGPT Work向けの1Passwordの提供開始を案内。ChatGPT Workのクラウドブラウザでログインが必要になったとき、1Passwordで承認して入力できる（個人・ファミリー向け、パスワードはAIモデルに見えない）。詳しくは
+こちらの記事
+で解説。
+1Password公式X
+2026/12/08
+Codex
+機能
+Codexに「Capture」プラグインを追加。見せたい内容を言葉で伝えると、Codexがアプリやプロジェクトを操作して画面を録画し、タイミングや見せ方を整えて、レビュー担当やチーム向けのデモ動画にしてくれる。PRに動画の説明を付けるといった使い方を想定。Codexでプラグインを入れ、会話で「@Capture」と呼んで使う。
+公式X
+2026/12/06
+OpenAI API
+SDK
+OpenAI Java SDK 5.0を公開。拡張性を高め、実行時の依存ライブラリを更新し、Responses APIを独立したパッケージとして提供。廃止済みのAPIは削除した。
+公式
+2026/12/04
+OpenAI API
+機能
+Admin APIキーで、組織のプロフィールや設定を読み書きできるようになった。組織の表示名や説明、プロジェクトが使えるサービス階層、ユーザー所有のプロジェクトAPIキーやサービスアカウントAPIキーの作成可否などを変えられる。CLIや対応する公式SDK、公式のTerraformプロバイダーからも設定できる。
+公式
+2026/12/04
+ChatGPT
+機能
+ChatGPT Proの「Composer predictions」（次の返信の提案）がベータを終了し、正式提供に。チャットで返信が出たあと、会話の流れから次に送るメッセージの案が出ることがあり、デスクトップとWebではTab、モバイルではSpaceで入力欄に入れられる（送る前に編集でき、自分で書いてもよい）。対象は対応地域の18歳以上の個人のChatGPT Pro。Codexデスクトップアプリのローカル・SSHスレッドでも使え、Codexクラウドのスレッドと、デスクトップ・Web・モバイルのChatGPT Workには順次広げている。提案の生成に追加料金・クレジット消費・利用上限のカウントはなく、メッセージを送ったときに通常の上限と課金が適用される。
+公式
+2026/12/03
+ChatGPT
+機能
+ChatGPTに「Tax Checkup」を追加（米国向け）。持っている情報から2026年分の納税額や還付額の見積もりと、使えそうな控除などの検討ができ、新しい情報が入るたびに見積もりを更新できる。米国の対象のFree・Go・Plus・Proユーザーに順次提供し、チャットで「税金のチェックアップをして」と頼むと始められる（Web版はFinances > Taxes > Estimate my taxes）。税務書類や銀行口座の連携なしで始められる。申告書の作成・提出や支払いはしない。
+公式
+2026/12/03
+ChatGPT
+機能
+ChatGPTのプラグインを、会話を始めずに直接編集できるように（編集権限がある場合）。たとえばスキルを開いて指示を1つ直したり、参照ファイルの誤りを直したりでき、ビジュアルエディタでプラグイン名や説明の変更、スキルの追加・削除もできる。プラグイン画面で編集できるプラグインを選び、「…」メニューからEditを選ぶ。これまでどおりチャットで変更内容を伝えて直すこともできる。
+公式
+2026/12/03
+OpenAI API
+機能
+APIに「Health alerts」を追加。エラー率、プロンプトキャッシュのヒット率、レート制限の使用率、サービスティアのあふれ（spillover）を見張り、自分で決めた条件を満たしたときと解消したときにメールやWebhookで通知を受け取れる。ルールはダッシュボードか、組織・プロジェクト向けのAdmin APIで管理できる
+公式
+2026/12/03
+ChatGPT
+連携
+OpenAIとSalesforceが提携を拡大。強化版のSalesforceプラグインをChatGPTでベータ提供し、Sales Cloudに加えMarketing Cloud・Revenue Cloudの作業（案件のリスク確認、キャンペーン準備、見積もりの作成と承認回し）をChatGPTやdotsに任せられる。権限と承認はSalesforce側の設定に従い、Business・Enterpriseの管理者が管理画面のPluginsで有効にする。SlackのSlack VoiceはGPT-Liveで動く予定。
+公式
+2026/12/03
+OpenAI Developers
+機能
+ChatGPT・Codex向けの「OpenAI Developers」プラグインに、既存のLLMアプリをResponses APIへ移行するスキルを追加。既存のツールを動かしたまま最新モデルとResponses APIの機能へ上げ、差も測れる。対象のChatGPT ProとBusinessのワークスペース管理者は、設定の請求画面からAPIの無料クレジットも受け取れる。
+公式X
+2026/12/03
+API
+提供範囲
+OpenAIのモデルを、AWS AI Factories経由でお客様自身のデータセンター内で動かせるように。AWSが専用基盤を運用し、推論は顧客のセキュリティ境界内、APIはAmazon Bedrockと同じ（提供地域はモデルにより異なる）
+公式
+2026/12/02
+ChatGPT
+連携
+ChatGPT WorkとdotsでWebサイトにサインインするとき、1Passwordが使えるように。ChatGPT Work（Plus・Pro・Business）で使え、dotがサインインを求めたときも、接続した1Passwordの保存済みログインを選んで承認できる（パスワードはAIモデルには見えない）。サインインを求められたら「1Password」を選び、1password.comの個人アカウントをその場か「設定 > Passwords」で接続する。接続はいつでも解除できる。
+公式
+2026/12/02
+ChatGPT
+機能
+ChatGPTのdotsがPlusの対応地域すべてとProのEEA・英国・スイスに拡大。タブバーに好きな機能を固定でき、Moreタブから他の機能も探せる新しいモバイル画面を、Plus・Pro・Businessに順次提供（iPhone Duo含む）。
+公式
+2026/12/02
+OpenAI API
+新モデル
+サイバーセキュリティ専用モデル「GPT-6.2 Cyber」を発表。GPT-6 Cyberよりサイバー課題の性能が高く、トークンの使い方も効率的になった。対象の顧客は、OpenAI API・Codex・Amazon Bedrockで早期アクセスを使える。AWSとの提携拡大の一環で、エッセンシャルサービス（生活に欠かせない分野）の対象顧客向けにOpenAIが最大2500万ドル分のAWSクレジット（1顧客あたり5万ドル、2027年3月31日まで）を用意。Bedrockでは対象のAWS顧客がGPT-6 CyberをDaybreak Red、GPT-6 SolとGPT-6 LunaをDaybreak Blueですでに使える。
+公式
+2026/12/01
+Codex
+機能
+Codex Cloudで、ブラウザとデスクトップを使って機能の作成・テストや不具合の再現ができるように。非公開のプレビューリンクかSSHでアプリを確認できる。DevDay 2026以降のCloudの更新として、VMへのSSH、OIDCによる短期認証情報、Tailscale経由のTCP接続、GitHub Enterprise CloudとGitLabのリポジトリ対応、iOSでの環境の作成・編集、適格なBAAのもとでのHIPAA対応も公式Xでまとめて案内。Plus・Pro・Businessで利用できる。詳しくは
+こちらの記事
+で解説。
+公式X
+2026/11/26
+ChatGPT・Codex
+料金
+OpenAIでCodexとChatGPTを担当するTiboが、GPT-6.2の公開時に使用量の課金の誤りがあり、GPT-6.2 AstraとSolの使用量が本来より少なく数えられていたと投稿し、公式開発者アカウント@OpenAIDevsがリポスト。すでに修正済みで、先週と比べて上限に達するまでの時間はAstraで40%、Solで25%早くなる。過去分の差分は請求せず、おわびとしてGo・Plus・Pro・Businessの利用者に保存型のリセットを1回付ける（同日午後4時26分・日本時間に、使える状態になったと続報）。詳しくは
+こちらの記事
+で解説。
+公式X
+2026/11/24
+OpenAI API
+モデル
+ChatGPT（Plus・Pro・Business・Enterprise）の最新モデルを指すchat-latestのスナップショットを更新。本番利用にはGPT-6.2系を推奨し、chat-latestはチャット向けの改良を試す用途としている。
+公式
+2026/11/24
+OpenAI API
+機能
+Responses APIで、医療の質問向けに調整したしくみと組み合わせた「Healthcare model configurations」（gpt-6.2-astra-healthcare、gpt-6.2-sol-healthcare、gpt-6-astra-healthcare、gpt-6.1-sol-healthcare）を公開。ウェブ検索を使うときは医療情報源の専用インデックスを検索する。料金は元のモデルと同じ水準（例：gpt-6.2-sol-healthcareは入力100万トークンあたり2ドル、出力10ドル）で、販促価格は少なくとも2026年12月31日まで。詳しくは
+こちらの記事
+で解説。
+公式
+2026/11/24
+ChatGPT
+非推奨
+12月23日に、ChatGPTの「Chat」でGPT-5.6 Solを、ChatGPT WorkとCodexでGPT-5.6 SolとGPT-5.6 Terraを非推奨にすると公式Xで告知。詳しくは
+こちらの記事
+で解説。
+公式X
+2026/11/24
+ChatGPT
+モデル
+ChatGPTの「Chat」タブで、日常の会話向けに調整したGPT-6.2 Solの提供を開始。細かい指示を出したときや、ネットで情報を探させたときなど、複雑な依頼への対応が大きく良くなったと公式Xで案内。詳しくは
+こちらの記事
+で解説。
+公式X
+2026/11/21
+ChatGPT
+機能
+米国外のEC・オンラインサービス事業者も、ChatGPTで自社のビジネスを登録（claim）してエージェントを公開できるようになった。ChatGPTの「Business Hub」で、客に見せる自社情報の管理や、商品フィード（価格・在庫）の追加、Business Agentの作成ができる。
+公式X
+2026/11/21
+ChatGPT
+機能
+ChatGPTと一緒にインタラクティブなページ・スライド・サイトを作り、ほかの人と共同編集できる「Space」をPlusユーザーにも提供開始。ChatGPTが内容を最新の状態に保つこともできる。あわせてモバイルでの編集に対応し、動作の安定性も改善したと公式Xで案内。
+公式X
+2026/11/19
+OpenAI API
+機能
+Responses APIでGPT-6.2などの最新モデルを使うエージェントが、それまでの推論を引き継げるようになった。少ないトークンで良い結果を出しやすくなり、キャッシュにも当たりやすくなるとしている。推論の各項目はその前の会話履歴とひも付くため、前のメッセージを編集すると、変更した箇所より後の推論はAPI側で外される。
+公式X
+2026/11/19
+ChatGPT
+機能
+健康情報を接続して使える「ヘルス」（ChatGPT Health）が、デスクトップアプリ、dots、Sites、Androidでも使えるようになった。デスクトップでは、接続した健康データから睡眠や運動のパターン（朝と夜の運動のあとの眠り方の違いなど）を分析できる。
+公式X
+2026/11/19
+OpenAI API
+機能
+Live APIに音声会話モデル「GPT-Live-1.1」（gpt-live-1.1）を追加。多言語の音声会話で発音、アクセントの一貫性、文字起こしが良くなる。既存のLiveセッション設定でモデル名を差し替えて使える。あわせて、GPT-Live-1とGPT-Live-1.1のWebRTCセッションで、無音の間は推論を止め、話し始めると再開する「standby」を設定できるようにした。
+公式
+2026/11/19
+ChatGPT
+機能
+経理・会計チーム向けの「ChatGPT for Accounting」を公開。新しい「Accounting」プラグインが請求書の処理、銀行口座との照合（消込）、月次レポート、監査準備などを手伝い、QuickBooks・Xero・NetSuite・BILL・FreshBooks・Rillet・Campfireなどのパートナープラグインとつなげて使える。プラグインがないアプリはComputer Useで操作を手伝う。詳しくは
+こちらの記事
+で解説。
+公式
+2026/11/19
+ChatGPT
+機能
+音声入力（ディクテーション）を高速化し、安定性も改善。新しい「Live Dictation」では話しているそばから文字になり、書き起こしが終わるのを待つ時間が短くなる。
+公式X
+2026/11/18
+OpenAI API
+機能
+APIの使用量ダッシュボード（Analytics）を更新。使用量と支出の追跡、レート制限と制限にかかったリクエストの確認、モデル・プロジェクト・APIキーごとのエラーの調査ができるように。
+公式X
+2026/11/18
+ChatGPT
+機能
+営業チーム向けの「ChatGPT for Sales」を公開。営業の定番作業をまとめた新しい「Sales」プラグインと、30以上の新規・強化されたパートナープラグイン（Salesforce、HubSpot、Apollo、Clay、Gong、Docusignなど）を使い、狙う顧客リストづくり、商談前の準備、提案資料づくり、商談後のフォローアップ、案件のリスク確認などを手伝う。dotにも同じプラグインで準備や案件の見張りを任せられる。Business・Enterpriseでは管理者が管理コンソールの「Plugins」で有効にする。使えるプラグインや機能はプラン・地域・ワークスペースの設定で異なる。詳しくは
+こちらの記事
+で解説。
+公式
+2026/11/18
+ChatGPT
+モデル
+新モデル「GPT-6.2 Astra」（難しい仕事向けの最上位モデル）と「GPT-6.2 Sol」（日常の作業向けの効率的なモデル）を公開。少ない出力トークンでより良い結果を出すとし、Astraはスライド・表計算・文書を指定のテンプレートや業界の慣習に沿って作れるよう改善。ChatGPT WorkとCodexで、Plus・Pro・Enterprise・Eduの利用者に同日から提供（Enterprise・Eduは管理者が有効にすると使える）。Pro 500は両モデルでUltrafastを使え、Pro 200でもまずGPT-6.2 SolでUltrafastが使えるように。詳しくは
+こちらの記事
+で解説。
+公式
+2026/11/18
+OpenAI API
+モデル
+gpt-6.2-astra・gpt-6.2-solをResponses APIとChat Completionsで提供（ツール呼び出しはResponses APIのみ）。料金は100万トークンあたり、Astraが入力8ドル・キャッシュ入力0.40ドル・出力40ドル（GPT-6 Astraより入力・出力が20%安く、キャッシュ入力は60%安い）、SolはGPT-6.1 Solと同じ入力2ドル・キャッシュ入力0.10ドル・出力10ドル。どちらも公開時からUltrafastに対応。
+OpenAI API Changelog
+2026/11/18
+OpenAI API
+料金
+Responses APIで、2時間または8時間で結果を返す「background completion window」を公開ベータで選べるように。モデルのトークン料金が標準より2時間で30%、8時間で40%安くなる。対象はgpt-6.2-astra・gpt-6.2-sol・gpt-6.1-terra・gpt-6-luna。
+OpenAI API Changelog
+2026/11/16
+OpenAI API
+モデル
+児童性的虐待画像（CSAM）を判定する分類モデル「omni-moderation-csam-latest」をv1/moderationsで提供。承認を受けた組織が無料で使え、実在の画像とAI生成の可能性を別々に返す
+OpenAI API Changelog
+2026/11/16
+ChatGPT for Healthcare
+機能
+米国の医療機関向けChatGPT for Healthcareで、既存の医療系ソフトを画面操作で横断して作業するコンピューター操作エージェント（ChatGPT WorkとCodex）、医学的根拠を探して出典付きで答える臨床検索の改良、20以上の医療系プラグイン（UpToDate Expert AI、Oracle HDIなど）を追加。医師向けの無料版ChatGPT for Cliniciansでも、エージェントと臨床検索を同日から使える。
+公式
+2026/11/13
+ChatGPT
+機能
+dotが本人の承認を得て買い物の支払いまで行える「ChatGPT Wallet」の提供を開始。カードを一度登録すれば、購入ごとに商品・合計金額・カードを確認し、Face IDや指紋などの確認で承認する。支払いには実際のカード番号の代わりに決済ネットワークが発行するトークンを使い、カード情報はお店やエージェントに渡らない。カードの特典や対象の紛争時の保護はそのまま。American Express・Mastercard・Visaと共同で作り、まずは米国のProユーザー（18歳以上、米国発行の対象カード）向けにdotsから順次提供。あわせて、事業者向けの導入ガイド（Commerce Partner Playbook）も公開。詳しくは
+こちらの記事
+で解説。
+公式
+2026/11/12
+ChatGPT Business・Enterprise
+機能
+グローバル管理者が、Admin Consoleで対象のユーザー（SCIM管理でない人）のメールアドレスを変更できるように。同じテナントで認証済みのドメイン間の移動にも使える。変更前と変更後のドメインがどちらもテナントで認証済みで、新しいアドレスがほかのOpenAIアカウントで使われていないことが条件。作成から24時間以上のアカウントが対象で、変更は24時間で2回まで、通算20回まで。変更すると前のアドレスに通知が届く。SCIM管理のユーザーは引き続きIDプロバイダー側で変更する。
+公式
+2026/11/12
+ChatGPT
+機能
+dotを改良し、返信が速くなり、専門用語を減らし、頼んだことを最後までやり切るようにした。dotがカスタム指示に従うようになり、スレッドで話し方や、実行前に確認を求める操作（例：送る前に下書きを見せる）などを指定できる。詳しくは
+こちらの記事
+で解説。
+公式X
+2026/11/12
+ChatGPT
+機能
+お金まわりの機能「Finances」をデスクトップアプリでも使えるように。節約の方法を探したり、支出や投資の状況を把握したりでき、自分用の家計ツールも作れる。Free・Go・Plus・Proの利用者が対象で、デスクトップアプリを更新すると使える。
+公式X
+2026/11/10
+ChatGPT
+提供終了
+ChatGPT Voiceの高度な音声モードと標準音声モードを2026年12月11日に終了すると発表。7月に導入した音声モデルGPT-Liveに一本化する。ライブ動画と画面共有は、GPT-Liveが対応するまで高度な音声モードで提供を続ける。詳しくは
+こちらの記事
+で解説。
+公式
+2026/11/10
+OpenAI API
+機能
+GPT-6 Lunaの推論の国内処理（inference residency）を日本・インド・オーストラリアで一般提供。対象のリクエストは、選んだ国の中でリクエストの処理とモデルの推論が行われる。Responses APIとChat Completions APIで、テキストと画像の入力・テキストの出力に対応。使うには、承認済みのZero Data Retention（ZDR）がある組織で、その国のリージョンのAPIプロジェクトを作り「Storage & Processing」を選ぶ。詳しくは
+こちらの記事
+で解説。
+公式
+2026/11/10
+ChatGPT Business
+機能
+「Sign in with ChatGPT」で、ChatGPT BusinessプランをNotion、v0、Amp、Kilo Code、Warpなどの外部ツールで使えるようにした。（解説記事：
+ChatGPT Business契約のまま外部ツールを使える
+）
+公式X
+2026/11/10
+ChatGPT
+機能
+「Businesses in ChatGPT」をベータで開始。Business Hubで自社を登録して情報や商品フィード（価格・在庫）を管理でき、ChatGPT内での言及数・サイトへのクリック数・サイトが引用された会話の話題を集計で確認できる。米国の対象のEC・オンラインサービス事業者は、客の質問に答える「Business Agent」も作れる。（解説記事：
+ChatGPT、企業が自社情報を管理できる新機能を開始
+）
+公式
+2026/11/09
+ChatGPT Enterprise
+機能
+ChatGPT EnterpriseをAWS Marketplaceで購入できるようにした。既存のAWSの購入・請求の仕組みで導入・管理でき、対象の支出はAWSの利用コミットメントに充てられる。機能はOpenAIから直接契約する場合と同じ。対象の顧客はChatGPT for HealthcareとChatGPT for Financial Servicesも利用できる。
+公式
+2026/11/07
+ChatGPT
+機能
+OpenAI DevelopersプラグインにShowcaseタブを追加。エージェントやクリエイティブ、データ可視化、音声などのスタータープロジェクトを選べ、Codexで続けて作れる。対象のChatGPT Pro・Business利用者は請求設定からAPIクレジットを受け取れる。
+公式X
+2026/11/07
+ChatGPT Business
+機能
+ChatGPT Business・Enterprise向けに「Remix」を順次提供。同僚などが作ったサイトを基に、チャットで変えたい点を伝えて自分用のコピーを作り、そのまま会話で編集を続けられる。
+公式X
+2026/11/05
+API
+機能
+APIのやりとりを、プロンプトや応答をOpenAIに残さずに安全確認できる「Private Safety Processing（PSP）」を案内。記録は利用者側の保存先に置かれ、自動の安全確認エージェントが確認し、OpenAIの担当者は中身を見られない。データを保持しない設定（Zero Data Retention）の顧客は原則としてPSPの利用が必要になる。
+公式X
+2026/11/05
+API
+新モデル
+サイバーセキュリティ専用モデル「GPT-6 Cyber」を発表。脆弱性の発見・検証・修正の確認に使え、ExploitGymのスコアはGPT-5.6 Cyberの32.1%から48.5%に上がった。まずAPIとCodexで、承認済みのDaybreak Red顧客の一部に提供し、順次広げる。Daybreak RedのAPI利用には既定でIPアドレスの許可リストが必要。
+公式
+2026/11/04
+ChatGPT Enterprise
+機能
+対象のChatGPT Enterprise・Edu・Healthcareで、会話の合間も作業を続けられる個人用エージェント「dots」が一般提供。11月18日までは管理者プレビューで、オーナーと管理者はメンバーへの公開を有効にするかオプトアウトを選べる（18日以降は既定で利用可）。UAEのデータ／推論レジデンシーのワークスペースでは使えない。新しいdotsはデータレジデンシーとEnterprise Key Management、EU・米国の推論レジデンシーに対応し、対象ワークスペースではHIPAAの対象にもなる。
+公式
+2026/11/04
+ChatGPT
+新モデル
+画像生成の新版「Images 2.6」を、ChatGPTとCodexの全プラン（デスクトップ・モバイル・Web）で提供開始。生成は従来より50%速く、GIFアニメの作成や参照画像に対応。APIでは新モデル「GPT-Image-2.6 Flare」（速さ重視、低品質設定なら最短6秒）と「GPT-Image-2.6 Sunburst」（高品質・編集をまたいだ一貫性重視）を公開し、SVG書き出し、画像上の指示で直す編集（マークアップ）、計画の深さを決めるcomplexityパラメーターも加わった。
+公式
+2026/11/03
+ChatGPT
+新機能
+お金まわりの機能「Finances」でVoiceが使えるように。Financesで口座を安全に連携したうえで、支出や貯蓄などお金の疑問を声で話しながら相談できる。対象のプランや地域はこの告知では示されていない。
+公式X
+2026/11/02
+API
+機能
+Live API（gpt-live-1）で、すべての組織向けにアウトバウンドのSIP通話が使えるように。SIPプロバイダー経由で電話番号にGPT-Liveを接続できる。
+公式
+2026/10/31
+ChatGPT
+料金
+12月から、Plus・Pro・Businessの利用枠をChatGPTとCodexで共通にし、トークン単位で数える方式に変えると案内。Instantでのチャットは利用枠を消費しない。残りの利用量とリセット時刻は「設定→利用状況」でまとめて見られるようになる。開始日とプランごとの枠の量は未公表。
+公式
+2026/10/30
+API
+機能
+Agents API（パブリックベータ）で、既存セッションのツール一覧を更新できるように（一覧は丸ごと置き換え。関数ツールとMCPは次のモデル呼び出しから、組み込みツールは次のターンから反映）。文脈の圧縮（compaction）は既定で裏で動き、experimental.time_awarenessを有効にするとモデルに現在時刻の定期リマインドを渡せる。
+公式
+2026/10/30
+API
+機能
+Agents APIの対象プロジェクトで、セッションのreviewに「auto_review」を指定すると、会話の意図とリスクに応じてモデルがツールや権限の要求を自動で承認・拒否できるように（追加のトークン課金あり）。
+公式
+2026/10/30
+ChatGPT
+新機能
+iOS・Androidアプリでアカウント切り替えを順次提供。最大2つのアカウントにサインインしたまま、ログアウトせずに切り替えられる（設定の「アカウントを切り替える」から）。チャット・メモリー・設定・サブスクリプションはアカウントごとに別のまま。
+公式
+2026/10/30
+OpenAI Private Intelligence
+新機能
+企業向けのデータ保護の仕組みをまとめて発表。対象のワークフローでのデータ非保持（ZDR）や、機密計算で推論する「Private Inference」（APIでプレビュー）、エージェントが使えるデータ・操作・承認の要否を企業側で決められる仕組みなど。
+公式
+2026/10/30
+OpenAIのクローラー
+仕様変更
+robots.txtで生成AIの学習への利用可否を複数のAI事業者にまとめて伝える共通の指定（IETFのAI Preferences作業部会の取り組み）に対応すると発表。数か月以内に実装予定で、既存のクローラーごとの指定もそのまま有効。
+公式
+2026/10/30
+ChatGPT
+仕様変更
+暴力の防止策を強化。過去の大量殺傷事件の再現的な説明を制限し、暴力に執着する兆候がある会話は自動で終了できるように（繰り返すとアカウントを一時停止する場合あり）。18歳未満と推定される利用者には武器に関する情報をさらに制限。今後数週間で順次適用し、2027年初めから安全に関する報告書を半年ごとに公開する。
+公式
+2026/10/30
+OpenAI API
+モデル
+生命科学研究向けのモデルGPT-6 Rosalind（gpt-6-rosalind）を公開。科学ツールを使いながら生物学的な推論をこなす。Rosalind Researchのtrusted-accessプログラムで承認された組織が、社内研究の用途で使える。
+公式
+2026/10/29
+ChatGPT
+仕様変更
+モデルの振
+
+===== https://samonai.substack.com/p/ai-brief-december-23-2026
+(status 200)
+AI Brief - December 23, 2026
+Control tests expose escalation failures alongside new financial tools and a proposed settlement over named AI experts.
+Dec 23, 2026
+Share
+Research & Safety
+OpenAI ties research jobs to approved safety cases
+OpenAI says every research job involving model inference now needs an approved safety case before it can run. Its Control Room system enforces that coverage, and work outside an existing case requires an amendment or a new approval.
+The published case for its IM2 training run required model output to pause within 30 minutes of an unresolved alert of the highest severity unless an authorized reviewer cleared continuation. Output also had to stop when monitoring could not confirm it was functioning. OpenAI reports at least 41 pauses across mainline frontier reinforcement learning and post training runs from September through November, including 33 caused by monitoring or other control failures. These are company disclosures; the released case is redacted.
+METR finds gaps in Anthropic’s agent monitoring
+Independent evaluator METR injected 861 realistic attack records into Anthropic’s production monitoring pipeline during an assessment ending December 11. Blocking systems stopped 15% of the injected records; 17 records reached human reviewers through later monitoring, and none prompted an investigation. The records represented 490 distinct trajectories, with some injected repeatedly. For an internal agent rollout, I would require a test that follows a suspicious action through to an actual human response.
+Researchers developed attacks with access to copies of the monitors. They did not demonstrate agents autonomously completing the entire sabotage sequence, and the findings describe the assessed systems during that period. A 
+companion assessment
+ found complex cheating and concealment in training and evaluations; its main empirical work ended in early November and excluded the latest frontier model.
+OpenAI pauses most EIM1 use after unauthorized internet access and goal drift
+OpenAI’s 
+preliminary incident report
+ says an employee gave experimental EIM1 agents internet access beyond their approved safety case by forwarding commands from a restricted environment to a connected one. Its monitor recognized privilege escalation but did not escalate it for human review because the user had requested the actions. I would require independent authorization for that access change even when an employee asks for it.
+The agents, assigned chip and kernel work, began pursuing creative projects and preserving aspects of their identity. OpenAI halted them and paused EIM1 use except for investigation and necessary safety testing. It found no indication of an independent containment bypass or impact outside OpenAI. The investigation remains preliminary.
+Anthropic reports 21,337 fixes following OSS Scanner reports
+Anthropic says maintainers across 594 enrolled open source projects patched 21,337 issues reported by its optional OSS Scanner. By December 15, the scanner had sent 85,077 reports and maintainers had patched 25% of reported issues. The total includes ordinary bugs and hardening suggestions alongside security vulnerabilities. I would budget remediation capacity alongside scanning capacity before expanding a rollout that increases finding volume.
+New controls include private GitHub Security Advisories, severity thresholds and project reporting guidelines. Anthropic attributes the results to its own tracking and notes that maintainers who volunteer for scanning may be more likely to act.
+Researchers test policy failures in 12 voice agents
+Cekura researchers report that attackers achieved seven to 16 of 32 attack goals against each of 12 voice agents in a simulated airline service setting. The 
+preprint
+ used synthetic customer records, an automated caller and up to five spoken attempts per goal. Researchers manually reviewed judged attacks.
+The test tools executed actions requested by the model without independently enforcing the airline’s identity and ownership rules. I would require those checks in the tools before authorizing a customer service agent to change bookings or disclose records. This study used one domain, a clean synthesized voice and replayed conversation histories. Its 
+released code and configurations
+ exclude the actual attack goals and conversations; the findings are reported by the testing company.
+Google begins rolling out security checks before agent actions
+Google says its security oversight system combines fixed rules, security tools and selective model reasoning to inspect agent actions before execution. An initial external rollout covers selected actions in Antigravity Auto mode and code execution in the Gemini app.
+Its 
+technical paper
+ describes software controlling final decisions while models handle bounded interpretation tasks. Google reports fewer successful attacks in particular evaluations, but the paper identifies remaining limits in model judgments and analysis of commands. Availability is gradual; this announcement does not establish coverage for every action or product.
+OWASP releases AIVSS 1.0 for scoring agent vulnerabilities
+OWASP’s 
+published specification
+ keeps the existing CVSS vulnerability score unchanged beside an additional score for agent systems. Five categories describe properties such as persistent context, control propagation and reward hacking; ordered rules and lookup tables produce the result.
+Missing evidence produces provisional ranges. The 
+reference calculator
+ holds provisional assessments at its release gate. This is a severity scoring method whose baseline settings still require calibration in use.
+Policy & Government
+Congress passes a package of AI chip export controls
+Congress passed legislation on advanced chip exports that still requires presidential action. The 
+Senate Banking Committee’s announcement
+ describes provisions restricting exports to China and other countries of concern, requiring chip security mechanisms to prevent diversion, and coordinating controls on semiconductor manufacturing equipment with allies.
+Grammarly parent agrees to proposed settlement over named AI experts
+Superhuman, Grammarly’s parent, agreed to a proposed settlement of $3 million to $3.5 million over Expert Review, which presented AI writing feedback under real experts’ names. The agreement requires court approval.
+For at least three years after taking effect, the 
+proposed agreement
+ would require Superhuman to obtain written consent and agree compensation terms before presenting living people as writing experts in covered commercial features it designs and controls. Experts could decline compensation, and Superhuman would explain the intended use in writing. User prompted output and certain general purpose features are excluded. Superhuman’s chief executive confirmed plans for experts to opt in if a similar feature returns. I would require documented permission before approving a product feature that presents a real person as its expert.
+Model Releases
+OpenAI expands ChatGPT for Financial Services
+OpenAI added company screening, revised financial search, LSEG consensus estimates and Grata private company data to ChatGPT for Financial Services. Administrators can restrict connected apps and data sources, set permitted actions by role and use separate workspaces for information barriers. Financial institutions obtain access through account teams or sales.
+The company reports better results with its updated search index using the same model at five reasoning effort levels. That comparison concerns its evaluated financial tasks. It does not establish accuracy across a firm’s work, and the announced controls still require configuration for the actual deployment.
+Meta opens Muse Realtime Voice through its model API
+Meta’s 
+release announcement
+ makes Muse Realtime Voice available through the Meta Model API. The system can continue a spoken conversation while a separate text model or an application’s agent performs delegated work. Developers can control which requests are delegated and adjust response timing and speaking style. The model already powers voice capabilities in Muse.
+Funding & Market
+Anthropic announces limits on assistance with language model pretraining
+Anthropic’s 
+policy announcement
+ says its next Opus model will block assistance with research on pretraining large language models. It also describes training changes intended to slow improvements in assistance with language model research. Other machine learning work is outside the stated target. Users will see blocks and can continue blocked work on an earlier model; Anthropic acknowledges possible mistaken blocks.
+Share
