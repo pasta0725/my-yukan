@@ -70,11 +70,25 @@ def sh(cmd, cwd, timeout=180):
     return p.returncode, (p.stdout + p.stderr)[-1500:]
 
 
+def why_no_result(repo):
+    """2026-12-24: why the AI wrote no result.json, from the last attempt in codex.log. The login stayed expired for two weeks
+    (12/11-12/24) while the report only said 「結果が出なかった」. Failed attempts only: the issues themselves also quote 401."""
+    try: last = open(os.path.join(repo, "codex.log"), encoding="utf-8").read().split("--- attempt ")[-1]
+    except OSError: return "", "AIが動かなかった（ログインが未登録か、準備に失敗）"
+    rc = (re.findall(r"\brc=(\S+)", last.split("\n", 1)[0]) or ["?"])[0]
+    if rc == "timeout": return "", "AIの作業が時間切れになった"
+    if rc != "0" and re.search(r"401 Unauthorized|token (has|is) expired|refresh token|sign in again|invalid_refresh_token", last, re.I):
+        return "login", "AIのログイン切れ"
+    if rc != "0" and re.search(r"usage limit|rate limit|429 Too Many", last, re.I): return "", "AIの利用上限に達した"
+    return "", f"AIの結果が出なかった（終了番号 {rc}）"
+
+
 def cmd_guard(repo, base, todo_path, out):
     os.makedirs(out, exist_ok=True)
     todo = {t["number"]: t for t in json.load(open(todo_path))}
     try: res = json.load(open(os.path.join(repo, "_fix", "result.json")))
     except Exception as e: res = {"issues": [], "checks": [], "error": f"result.json を読めない（{type(e).__name__}）"}
+    cause, why = why_no_result(repo) if res.get("error") else ("", "AIの答えにこの件が無かった")
     checks = [c for c in res.get("checks", []) if isinstance(c, str)][:8]
     dec, files_of = {}, {}
     for r in res.get("issues", []):
@@ -87,7 +101,7 @@ def cmd_guard(repo, base, todo_path, out):
         dec[n] = {"number": n, "title": todo[n]["title"], "decision": d,
                   "comment": str(r.get("comment") or "").strip()[:3000], "summary": str(r.get("summary") or "").strip()[:200]}
     for n, t in todo.items():
-        if n not in dec: dec[n] = {"number": n, "title": t["title"], "decision": "none", "comment": "", "summary": "Codex の結果が出なかった（次回もう一度見る）"}
+        if n not in dec: dec[n] = {"number": n, "title": t["title"], "decision": "none", "comment": "", "summary": why + "（次回もう一度見る）"}
     # the patch: everything Codex changed (even if it committed), minus its scratch files
     for s in SCRATCH: sh(["rm", "-rf", s], repo)
     sh(["git", "add", "-A"], repo)
@@ -172,7 +186,7 @@ def cmd_guard(repo, base, todo_path, out):
         if d["decision"] in ("hold", "partial") and not d["comment"].startswith("保留"): d["comment"] = "保留：" + d["comment"]
     open(os.path.join(out, "patch.diff"), "w", encoding="utf-8").write(patch)
     json.dump({"decisions": sorted(dec.values(), key=lambda x: x["number"]), "problems": problems, "lines": total,
-               "files": [p[-1] for _, *p in files], "checks": log, "codex_error": res.get("error", "")},
+               "files": [p[-1] for _, *p in files], "checks": log, "codex_error": res.get("error", ""), "cause": cause},
               open(os.path.join(out, "decisions.json"), "w"), ensure_ascii=False, indent=1)
     print(f"files={len(files)} lines={total} problems={problems}")
 
@@ -184,10 +198,14 @@ def cmd_report(dec_path, todo_path, url, commit, out):
     elif dec_path == "-" or not os.path.exists(dec_path):
         lines = ["RESULT: ERROR", "Codex の作業が途中で止まりました（何も変えていません）。"]
     else:
-        D = json.load(open(dec_path))["decisions"]
+        J = json.load(open(dec_path)); D = J["decisions"]
         c = {k: sum(1 for d in D if d["decision"] == k) for k in ("fixed", "partial", "hold", "keep", "none")}
         lines = [f"RESULT: FIXED={c['fixed']} PARTIAL={c['partial']} HOLD={c['hold']} KEEP={c['keep']} NONE={c['none']}" + (f" COMMIT={commit}" if commit != "-" else "")]
         word = {"fixed": "直した", "partial": "一部直した（残りは保留）", "hold": "保留", "keep": "保留のまま", "none": "未処理"}
+        if J.get("cause") == "login":
+            lines = ["RESULT: ERROR LOGIN", f"AIのログインが切れているため、{len(D)}件とも手つかずです。待っても直りません。"
+                     "ぱすたさんがパソコンで claude setup-token を実行し、出た文字を "
+                     f"https://github.com/{REPO}/settings/secrets/actions/new に名前 CLAUDE_CODE_OAUTH_TOKEN で保存すると動きます。"]
         for d in D: lines.append(f"#{d['number']} {word[d['decision']]}：{d['summary'] or d['title']}")
     lines.append(f"実行：{url}")
     open(out, "w", encoding="utf-8").write("\n".join(lines) + "\n")
