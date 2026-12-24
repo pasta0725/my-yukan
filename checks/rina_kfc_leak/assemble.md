@@ -14,6 +14,6 @@ RESULT: OK
 - s10: narration/rina_kfc_leak/manual/s9.wav
 - s11: narration/rina_kfc_leak/manual/s10.wav
 - s12: narration/rina_kfc_leak/manual/s11.wav
-- s13: narration/rina_kfc_leak/manual/s12.wav
-- s14: narration/rina_kfc_leak/manual/s13.wav
+- s13: narration/rina_kfc_leak_fix1/manual/s1.wav
+- s14: narration/rina_kfc_leak_fix1/manual/s2.wav
 - s15: narration/rina_kfc_leak/manual/s14.wav
