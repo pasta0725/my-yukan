@@ -1,0 +1,59 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2167330.html
+TITLE: 「winapp」v0.9.0が公開、「Reactor」アプリも「WinUI DevTools」で調査可能に／モダンなWindowsアプリの開発を支援するMicrosoft公式コマンドラインツール
+SITE: 窓の杜
+PUBLISHED: 2026-12-23 17:24 (page: 2026-12-23T17:24:28+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2167/330/winapp.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/330/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/330/image2_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/330/image3_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/330/image4_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/330/image5_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/330/image6_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/429715823X.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+「winapp」v0.9.0が公開、「Reactor」アプリも「WinUI DevTools」で調査可能に
+モダンなWindowsアプリの開発を支援するMicrosoft公式コマンドラインツール
+樽井 秀人
+2026年12月23日 17:24
+「Windows App Development CLI」（winapp）v0.9.0
+米Microsoftは12月22日（現地時間）、「Windows App Development CLI」（winapp）v0.9.0を発表した。「Reactor」アプリの開発支援を強化するなど、さまざまな改善が施されている。
+「Windows App Development CLI」（winapp）は、Windowsアプリの作成・実行・デバッグ・パッケージ化をターミナルやAIコーディングエージェントから行えるコマンドラインツール。
+「GitHub」
+でホストされているオープンソースプロジェクトで、ライセンスは「MIT」。現在はパブリックプレビューの段階で、「WinGet」や「npm」からインストールできる。
+「Reactor」対応の改善
+「Reactor」（Microsoft.UI.Reactor）は、XAMLでユーザーインターフェイスを記述することなく、C#コードだけで「WinUI」アプリを構築できる試験的なフレームワーク。しかし、
+前バージョンで試験導入された「WinUI DevTools」
+は残念ながら「Reactor」への対応が不完全で、検査中の「WinUI」のコントロールがC#コードのどこに記述されているのかを示すことができなかった。
+v0.9.0ではこの問題が解消されており、ソースマップがあればC#ファイルの名前と行番号を確認できる。コンポーネントの状態（state）を読み取ったり、アプリを再ビルドせずに書き換えたりすることも可能だ。
+「Reactor」アプリに表示された「WinUI DevTools」のツールバー（右下）
+コンポーネントのツリーと状態をコマンドで調べたところ。C#ファイルの名前と行番号も表示される
+「Reactor」プロジェクトで「DevTools」を利用するには、以下のコマンドを実行する。「Microsoft.UI.Reactor」0.1.0-preview.17以降が必要で、実行中のアプリへのアタッチは「.NET 8」以降に対応する。
+# アプリを新規に立ち上げる場合
+winapp run . --watch
+# 実行中アプリに追加（アタッチ）する場合
+winapp devtools attach --pid <pid> --overlay
+［winapp run . --watch］コマンドならば「.NET」のホットリロードも利用可能で、C#コードを変更すればそれが実行中アプリのUIにも反映される。再起動が必要な変更の場合も、再ビルドから「DevTools」の再接続までを自動で行ってくれる。
+C#コードの変更が実行中アプリに反映されるホットリロード
+また、パフォーマンスを調査する［winapp perf］コマンドも「Reactor」に対応。コンポーネントごとの描画コストや、無駄な再描画などを洗い出せるようになった。
+そのほかの改善
+そのほかにも、本バージョンでは以下の改善が行われた。サービス拒否（DoS）の脆弱性（CVE-2026-128145）がある「System.Text.Json」v11.0.0への依存も解消されている。
+［winapp ask］コマンド
+：ローカルにある［WinUI」のサンプルと、公式ドキュメント「Microsoft Learn」を一度に検索する。AIが回答を生成するわけではない。また、検索クエリは「Microsoft Learn」へ送信される。オフラインでサンプルだけを探す場合は、従来からある［winapp find-ui］コマンドを利用する
+UI録画の改善（winapp ui record）
+：アプリやシステム、「Windows Sandbox」の音声をMP4動画に収録できる。ウィンドウから最大400ピクセルはみ出したメニューも録画できる（「Windows Sandbox」ではオプション指定が必要）
+リソースのライブ編集
+：「DevTools」で{ThemeResource}や{StaticResource}を割り当て、XAMLの編集や再ビルドなしにテーマの配色などを試せる
+「MSIX」パッケージのバージョン指定
+：［winapp package］コマンドの［--version］オプションで、マニフェストを書き換えずにパッケージ化時のバージョンを指定できる
+パフォーマンス調査の強化
+：ウィンドウの応答が遅れた区間を時系列で確認できる。「AppContainer」で実行されるストアアプリの計測に管理者権限も不要になった
+「Windows Sandbox」の起動を高速化
+：コールドスタートがおよそ6秒短縮された
+「winapp ask」で「WinUI」のサンプルと「Microsoft Learn」を検索
+実行中のアプリの文字色に{ThemeResource}を割り当てたところ
+Amazonで購入
+「アプリ開発」関連商品
+Amazonで購入

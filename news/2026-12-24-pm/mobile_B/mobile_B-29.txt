@@ -1,0 +1,46 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2167506.html
+TITLE: 「Excel」の「3D マップ」が廃止へ、「Microsoft 365」アプリでは2027年3月中旬から／2026年12月のセキュリティ更新で既定無効に
+SITE: 窓の杜
+PUBLISHED: 2026-12-24 09:05 (page: 2026-12-24T09:05:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2167/506/excel.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/506/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/506/image2_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/list/2010/118/list.jpg | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2167/506/image3_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/B0DFP8T4N5.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+「Excel」の「3D マップ」が廃止へ、「Microsoft 365」アプリでは2027年3月中旬から
+2026年12月のセキュリティ更新で既定無効に
+樽井 秀人
+2026年12月24日 09:05
+Microsoftのサポートドキュメントでも「3D マップ」の廃止が案内中
+Windows版「Excel」に搭載されている「3D マップ」（3D Maps）機能が、順次廃止される。米Microsoftが12月16日（現地時間、以下同）、「Microsoft 365」管理センターのメッセージ（MC1594987）で明らかにした。「Microsoft 365」アプリでは2027年3月中旬から廃止が始まる。時期は更新チャネルによって異なる場合がある。
+「Excel」の「3D マップ」機能
+「3D マップ」（旧称「Power Map」）は、地名や住所、緯度・経度を含むデータを地球儀や地図の上に立体的なグラフとして描ける機能。時間の経過に沿って変化を見せる“ツアー”を作り、
+動画として書き出す
+こともできる。しかし、この機能が内部で利用している「Bing 地図」のサービス（Bing Maps REST Services）が廃止されるため、提供の継続が困難になった。
+関連記事
+ライフ
+生活
+Windows
+「Windows マップ」アプリも非推奨に ～2025年7月までにはストアからも削除
+また、「3D マップ」機能には脆弱性もあったとのこと。そのため、
+12月8日のセキュリティ更新
+を適用すると「3D マップ」は既定で無効になり、起動しようとしても「このコマンドは現在無効です。」と表示される。対象は「Excel for Microsoft 365」「Excel 2024」「Excel 2021」「Excel 2019」。
+廃止まではレジストリを書き換えることで「3D マップ」を一時的に再有効化できるが、更新プログラムによる保護も外れてしまうため、同社は推奨していない。なお、レジストリは「Excel」を終了した状態で書き換える必要がある。
+# PowerShell で有効化
+$key = 'HKCU:\Software\Microsoft\Office\16.0\Excel\Security'
+if (-not (Test-Path $key)) { New-Item -Path $key -Force | Out-Null }
+New-ItemProperty -Path $key -Name AllowUnsafe3DMaps -PropertyType DWord -Value 1 -Force
+# PowerShell で無効化（元に戻す）
+Set-ItemProperty -Path 'HKCU:\Software\Microsoft\Office\16.0\Excel\Security' -Name AllowUnsafe3DMaps -Value 0
+「3D マップ」の廃止後は、ツアーの作成・編集・表示・再生・更新・書き出しができなくなり、レジストリによる再有効化も不能となる。「Excel 2024」「Excel 2021」「Excel 2019」では機能が残されるが、動作はしなくなる。「3D マップ」を含むブックは引き続き開くことが可能で、ワークシートやデータ モデルのデータも失われない。また、すでに書き出し済みの動画や画像にも影響はない。
+ツアーを残しておきたい場合は、廃止前に［ホーム］タブの［ビデオの作成］でMP4動画に書き出すか、［キャプチャ画面］で各シーンをクリップボードにコピーし、別のアプリに貼り付けて保存しておこう。ただし、書き出しには前述の再有効化が必要になる点に注意したい。
+なお、国・地域や都道府県、郵便番号といった単位でデータを比較するだけならば、「マップ グラフ」である程度の代用が可能だ。ただし、緯度・経度や住所、3D表示、アニメーションには対応せず、既存のツアーを自動変換することもできない。
+都道府県別のデータを「マップ グラフ」で可視化した例
+Amazonで購入
+「Excel」関連商品
+Amazonで購入
