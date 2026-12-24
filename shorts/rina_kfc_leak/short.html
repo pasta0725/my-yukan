@@ -240,11 +240,11 @@ const S={
   where(u,d,L){bg(u);mini(u);const t1=telHas(L,'外部'),t2=telHas(L,'データ分析');
     withEnter(enter(u,0),()=>{cloud(CX,560,1.25,C.brand);for(let j=0;j<4;j++)rrect(CX-110+j*60,620-[50,90,70,120][j],40,[50,90,70,120][j],8,'#FFFFFF');});
     if(u>t1)tagI('外部の事業者',CX,860,(u-t1)/0.3,C.card2,'#FFFFFF',70);
-    if(u>t2)withEnter(enter(u,t2),()=>text('データ分析サービス',CX,1000,66,C.text,'center',900,760));},
+    if(u>t2)withEnter(enter(u,t2),()=>text('データ分析サービス',CX-20,1000,58,C.text,'center',900,560));},
   date(u,d,L){bg(u);mini(u);const t2=telHas(L,'翌日');
-    cal(180,420,300,'12月','18',enter(u,0),C.warn);withEnter(enter(u,0.2),()=>text('不正アクセス',330,840,56,C.text,'center',900,330));
+    cal(180,420,300,'12月','18',enter(u,0),C.warn);withEnter(enter(u,0.2),()=>text('不正アクセス',330,840,50,C.text,'center',900,280));
     if(u>t2){arrowH0(505,575,585,(u-t2)/0.25);}
-    cal(600,420,300,'12月','19',enter(u,t2),C.card2);withEnter(enter(u,t2+0.2),()=>text('抜き出す操作',750,840,56,C.warn,'center',900,330));},
+    cal(600,420,300,'12月','19',enter(u,t2),C.card2);withEnter(enter(u,t2+0.2),()=>text('抜き出す操作',730,840,50,C.warn,'center',900,280));},
   what(u,d,L){bg(u);mini(u);const t1=telHas(L,'氏名'),t2=telHas(L,'電話'),t3=telHas(L,'生年月日');
     withEnter(enter(u,0),()=>idcard(170,450,740,[(u-t1)/0.25,(u-t2)/0.25,(u-t3)/0.25]));
     withEnter(enter(u,0.1),()=>text('会員の情報',CX,1040,62,C.sub,'center',900));},
@@ -259,13 +259,13 @@ const S={
   num(u,d,L){bg(u);mini(u);const t2=telHas(L,'実際');
     stamp('ただし',CX,420,u/0.25,C.warn,64);
     bigNum('1745','万人',CX,610,(u-0.2)/0.3,C.acc,190);withEnter(enter(u,0.3),()=>text('調査対象の規模',CX,760,60,C.text));
-    if(u>t2)tagI('実際の人数は未確定',CX,900,(u-t2)/0.3,C.card2,'#FFFFFF',62);},
+    if(u>t2)tagI('実際の人数は未確定',CX-20,900,(u-t2)/0.3,C.card2,'#FFFFFF',54);},
   safe(u,d,L){bg(u);mini(u);const t2=telHas(L,'漏れて');
-    withEnter(enter(u,0),()=>ccard(220,430,640));withEnter(enter(u,0.1),()=>text('クレジットカード番号',CX,870,62,C.text,'center',900,760));
+    withEnter(enter(u,0),()=>ccard(220,430,640));withEnter(enter(u,0.1),()=>text('クレジットカード番号',CX-20,870,56,C.text,'center',900,580));
     check(770,520,70,(u-t2)/0.3);if(u>t2)tagI('流出なし',CX,980,(u-t2)/0.3,C.brand,'#FFFFFF',72);},
   xmas(u,d,L){bg(u);mini(u);const t1=telHas(L,'いつも');
     withEnter(enter(u,0),()=>{ipic('xmas',150,400,780,500,28,1+0.03*u/d,0.5,0.5);creditAt(CX1,910,880);});
-    withEnter(enter(u,0.2),()=>text('クリスマス予約の受け取り',CX,960,58,C.text,'center',900,780));
+    withEnter(enter(u,0.2),()=>text('クリスマス予約の受け取り',CX-20,960,54,C.text,'center',900,620));
     if(u>t1)tagI('いつもどおり',CX,1060,(u-t1)/0.3,C.brand,'#FFFFFF',70);},
   fake(u,d,L){bg(u);mini(u);const t1=telHas(L,'KFC'),t2=telHas(L,'電話');
     envelope(170,480,420,enter(u,0.05),C.warn,'？');handset(680,430,200,enter(u,0.2),C.warn);
