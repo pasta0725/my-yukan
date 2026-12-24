@@ -1,0 +1,55 @@
+# Codexの事実の点検：0本を採用（51本中）
+
+| 記事id | 結果 | 内容 |
+|---|---|---|
+| ai-chatgpt-30day-goals | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-claude-save-website-logins | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-gemini-make-chrome-extension | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-kids-photos-sns-risk | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-nso-icon-parts-winter | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-smartphone-of-the-year-2026 | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-imec-3dnand-finfet | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-aws-quick-office-apps | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-muse-freee-tax-return | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-paypay-kodomo-nisa | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-kaden-taisho-interim | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-3coins-phone-submonitor | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-iphone-duo-mcdonalds-app | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-softbank-starlink-v2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-uk-tribunal-prompts | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-quest-disney-3d | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-switchbot-circulator2pro | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-tcl-sqd-oled | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-dragonquest-valentine-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-iiyama-gcb2784hsu-240hz | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-honda-ai-teate | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-altman-federal-agency | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-nitori-net-newlife-2027 | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-sennheiser-sale | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-wizardry6-selection-modes | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-grok-bot-imessage | 未処理 | Codex wrote no out.json (timeout or error) |
+| service-pixel-now-playing-explore | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-card-testing-ai-bot | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-kairosoft-all-catalog | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-platinum-project-gg-pause | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-yurucamp-camping-cook-switch | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-ddr5-spot-price-december | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-hbm-2027-samsung | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-chatgpt-financial-services | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-chatgpt-ad-survey | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-rakuten-fee-breakeven | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-waymo-california-minors-fine | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-chiikawa-silicon-light | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-nvidia-huggingface-eu | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-cloudflare-ai-attacks | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-donut-robotics-cinnamon2 | 未処理 | Codex wrote no out.json (timeout or error) |
+| future-tesla-cybercab-first-delivery | 未処理 | Codex wrote no out.json (timeout or error) |
+| game-persona4-revival-wishlist | 未処理 | Codex wrote no out.json (timeout or error) |
+| mobile-windows11-shell-performance | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-keirin-access | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-claude-project-messaging | 未処理 | Codex wrote no out.json (timeout or error) |
+| ai-sumitomo-rubber-viaduct | 未処理 | Codex wrote no out.json (timeout or error) |
+| ec-mercari-advisory-board | 未処理 | Codex wrote no out.json (timeout or error) |
+| gadget-dahon-kforth-limited | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-dospara-leak | 未処理 | Codex wrote no out.json (timeout or error) |
+| other-kfc-leak | 未処理 | Codex wrote no out.json (timeout or error) |
