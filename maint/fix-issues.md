@@ -1,4 +1,4 @@
-RESULT: FIXED=0 PARTIAL=0 HOLD=0 KEEP=0 NONE=18
+RESULT: FIXED=0 PARTIAL=0 HOLD=0 KEEP=0 NONE=19
 #77 未処理：Codex の結果が出なかった（次回もう一度見る）
 #99 未処理：Codex の結果が出なかった（次回もう一度見る）
 #107 未処理：Codex の結果が出なかった（次回もう一度見る）
@@ -17,5 +17,6 @@ RESULT: FIXED=0 PARTIAL=0 HOLD=0 KEEP=0 NONE=18
 #122 未処理：Codex の結果が出なかった（次回もう一度見る）
 #123 未処理：Codex の結果が出なかった（次回もう一度見る）
 #124 未処理：Codex の結果が出なかった（次回もう一度見る）
-実行：https://github.com/pasta0725/my-yukan/actions/runs/51456256784
-run_id: 51456256784
+#126 未処理：Codex の結果が出なかった（次回もう一度見る）
+実行：https://github.com/pasta0725/my-yukan/actions/runs/51548377164
+run_id: 51548377164
