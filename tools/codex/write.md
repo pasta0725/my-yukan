@@ -11,7 +11,10 @@ must follow every rule in it, with these differences that override the brief bec
   folder about the SAME event may be added). No official pages unless one is in your folder.
 - ./used.txt lists stories already published: skip those and the same events.
 - Choosing up to 4 stories (do this before writing): read index.md completely and open every candidate that could be news.
-  Follow your assigned category and the personal-interest priorities in the brief. For game_A and game_B, rank candidates
+  Follow your assigned category and the personal-interest priorities in the brief. Every story's "category" must be
+  your own category (the part of {WORKER} before "_") and its id must start with it: a story whose subject belongs to
+  another category is not yours, so skip it even if you then have fewer than 4 (tools/codex_check.py drops it; Issue #129).
+  For game_A and game_B, rank candidates
   by how much they matter to an ordinary person in Japan who plays games: big announcements and releases of
   major series and companies (new titles, release dates, prices, hardware, online services, platform news such as
   PlayStation, Nintendo, Xbox, big titles like GTA), then the personal-interest topics of the brief, then notable
