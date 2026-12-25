@@ -1,0 +1,67 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2168153.html
+TITLE: 無料日本語IME「Exner日本語入力」がリリース、AIが直前の入力から文脈に沿った漢字を提案／かな漢字変換専用の自作AIモデルがCPUで高速動作、Windows/macOS/Linuxに対応
+SITE: 窓の杜
+PUBLISHED: 2026-12-25 18:11 (page: 2026-12-25T18:11:31+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2168/153/image1.png
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/image1_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/image2_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/image3_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/video2_l.gif | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/video1_l.gif | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/image4_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/image6_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/image5_l.png | 
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/153/image10_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4413096789.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+無料日本語IME「Exner日本語入力」がリリース、AIが直前の入力から文脈に沿った漢字を提案
+かな漢字変換専用の自作AIモデルがCPUで高速動作、Windows/macOS/Linuxに対応
+樽井 秀人
+2026年12月25日 18:11
+「Exner日本語入力」が公開
+無償の日本語入力システム（IME）「Exner日本語入力」が12月23日（日本時間）、公式サイト「exner.jp」でリリースされた。64bit版のWindows 10/11、macOS 13以降（Apple Silicon）、「Ubuntu」や「Debian」などのLinux（IBus、64bit）に対応しており、ライセンスは「MIT」。変換モデルは「Hugging Face」で公開済みだが、本体のソースコードを公開する「GitHub」プロジェクトは現在“準備中”とのこと。
+AIが文脈を考慮して候補を選び、かつ高速で動作するIMEを作りました！Exner日本語入力です。
+めちゃめちゃ使いやすいです。CPUで動く自作の言語モデルを使っていて、Windows・Mac・Linux で使えて無料です。頑張って作ったので、使ってみて気づいたこと等あればお知らせいただければ嬉しいです！
+https://t.co/9ReYlVRg1Z
+— xoughn (@xoughn)
+December 22, 2026
+「Exner日本語入力」は、直前に入力したテキストを手掛かりに、AIが文脈に合った変換候補を選んでくれるIME。たとえば同じ『あう』でも、『明日、田中さんと』に続けば『会う』、『シャツがズボンに』に続けば『合う』を一番上に表示する。
+同じ読みでも直前の文脈に応じて変換候補を選び分ける（公式サイトより）
+変換を担うのは、かな漢字変換のために学習させた独自の言語モデル「Exner LM」だ。SB Intuitionsの「ModernBERT-Ja」（約3億パラメーター）をベースに、約260億トークンの日本語テキストで追加学習したという。文章を生成するのではなく「Mozc」の辞書をもとに候補を採点し、文節の区切りと語を選ぶ仕組みのため、辞書にない言葉を作り出すことはない。処理も軽く、GPUのない一般的なPC（CPU）でも動作する。作者は『精度と速度のバランスが丁度いいモデルに仕上がった』としている。
+21のかな漢字変換モデルの比較。縦軸は作者が作成したベンチマーク「MCK-Bench 400」の正解率、横軸は1文あたりの平均処理時間（公式サイトより）
+そのほかにも、以下の機能を備える。
+自動ユーザー辞書登録
+：一発で変換できない語を、別の言葉から不要な文字を消して組み立てると、その操作を検出して読みと語の組み合わせを自動で記憶。次回からは文脈に合うときだけ候補の先頭に出す
+ライブ変換モード
+：［Space］キーを押さなくても、入力と同時に漢字へ変換。従来の変換方式とは設定やメニューで切り替えられる
+文節の区切り直し
+：［Shift］＋［Space］キーで別の区切り方に切り替え
+記号・絵文字・日付の入力
+：『やじるし』で矢印、『ねこ』で絵文字、『きょう』で今日の日付を候補に表示
+メモリの節約
+：10分間変換しないと変換モデルをメモリから外し、次の入力時に自動で読み込み直す
+とくに自動ユーザー辞書登録は便利で、苦労して変換した単語が勝手にユーザー辞書へ追加されていく。
+『さいこう』と打っても変換候補に『再校』は出てこないが、『さいど』『こうせい』と2回変換して不要な漢字を削ると、自動で『再校』がユーザー辞書に登録される
+『かくれんぼつぼつ』を文節ごとに変換して『赫連勃勃』と確定すると、読みと語の組み合わせが自動で登録された
+自動で登録された語
+ライブ変換（既定無効）などの機能も備える
+設定画面へのアクセスは、タスクトレイのアイコンから（変換モードアイコンの右クリックメニューではない）
+変換処理はすべてPC内で完結し、入力した文字が外部のサーバーへ送られることはないとのこと。アカウント登録も不要だ。
+なお、本ソフトのWindows版を「Microsoft Edge」でダウンロードすると『一般的にダウンロードされていません』という警告が現れる。これは、まだ「Edge」ユーザーによるダウンロード回数が少なく、「Microsoft Defender SmartScreen」でファイルの安全性を判別するのに十分でないことを示しており、かならずしもマルウェアというわけではない。おそらくそのままダウンロード・インストールしても問題はないと思われるが、利用はご自身の判断でお願いしたい。
+「Microsoft Edge」でダウンロードすると『一般的にダウンロードされていません』という警告が現れる
+Amazonで購入
+「日本語変換」関連商品
+Amazonで購入
+ソフトウェア情報
+「Exner日本語入力」
+【著作権者】
+xoughn　氏
+【対応OS】
+64bit版のWindows 10/11、macOS 13以降（Apple Silicon）、Linux
+【ソフト種別】
+フリーソフト
+【バージョン】
+1.3.0（26/12/23）
