@@ -226,9 +226,7 @@ const S={
     if(u>t2)withEnter(enter(u,t2),()=>crop('banner',230,80,280,80,190,1030,700));},
   rule(u,d,L){bg(u);mini(u);const t1=tt(L,'1等',1.2,d,1.2);
     withEnter(enter(u,0),()=>{phone(360,380,360,560,'PayPay');});
-    tagI('1回で 税込',CX,1000,(u-0.3)/0.3,C.brand,'#FFFFFF',50);
-    bigNum('700','円以上',CX,1110,(u-0.5)/0.35,C.acc,120);
-    if(u>t1)['1等','2等','3等'].forEach((s,i)=>tagI(s,[300,540,780][i],1250,(u-t1-i*0.15)/0.3,['#B8901A','#7A808A','#3E9E33'][i],'#FFFFFF',56));},
+    bigNum('700','円以上',CX,1060,(u-0.5)/0.35,C.acc,130);},
   first(u,d,L){bg(u);mini(u);const t1=tt(L,'全額',1.2,d,1.0);
     withEnter(enter(u,0),()=>{crop('table',400,200,560,90,130,420,820);creditAt(CI,950,575);});
     bigNum('100','%分',CX,800,(u-0.4)/0.35,C.acc,170);
@@ -250,8 +248,7 @@ const S={
   consent(u,d,L){bg(u);mini(u);const t1=tt(L,'同意',1.0,d,1.0);
     box('セブン','買った物',150,470,'#2E8B57',enter(u,0));box('PayPay','',630,470,'#E8282B',enter(u,0.35));
     arrowH0(470,610,600,(u-0.5)/0.3);
-    withEnter(enter(u,0.6),()=>text('購入の情報を共有',CX,820,52,C.text,'center',900,800));
-    if(u>t1)stamp('同意が必要',CX,980,(u-t1)/0.3,C.warn,68);},
+    if(u>t1)stamp('同意が必要',CX,880,(u-t1)/0.3,C.warn,68);},
   later(u,d,L){bg(u);mini(u);const t1=tt(L,'30日後',1.0,d,1.0);
     withEnter(enter(u,0),()=>text('ポイントが付く日',CX,420,60,C.text,'center',900,800));
     withEnter(enter(u,0.2),()=>{card(170,500,740,170,32);text('支払いの翌日から',CX,585,58,C.text,'center',900,700);});
