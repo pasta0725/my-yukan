@@ -204,23 +204,25 @@ const CP='画像：PayPay',CI='画像：ITmedia Mobile';
 // the official banner (wide): blurred dark copy fills the screen, the sharp banner sits large across the middle
 function bannerFull(z,cy,dim=0.45){const i=IMG.banner;g.fillStyle='#05070D';g.fillRect(0,0,W,H);if(!i)return;
   const sb=H/i.height*1.02;g.save();g.filter=`blur(30px) brightness(${dim})`;g.drawImage(i,CX-i.width*sb/2,0,i.width*sb,i.height*sb);g.restore();
-  const w=W*1.16*z,h=w*i.height/i.width;g.drawImage(i,CX-w/2,cy-h/2,w,h);}
+  const w=W*1.0*z,h=w*i.height/i.width;g.drawImage(i,CX-w/2,cy-h/2,w,h);}
 function cigarette(x,y,k){withEnter(k,()=>{g.save();g.translate(x,y);g.rotate(-0.25);rrect(-230,-38,360,76,14,'#FFFFFF',C.bar);rrect(130,-38,110,76,[0,14,14,0],'#E0A050');g.fillStyle='#F4514F';g.fillRect(236,-34,10,68);
   g.globalAlpha*=0.5;g.fillStyle='#B7BEC7';for(let i=0;i<3;i++){g.beginPath();g.arc(-260-i*30,-30-i*40+6*Math.sin(CURT*3+i),18+i*6,0,7);g.fill();}g.restore();});}
 function box(lbl,sub,x,y,col,k){withEnter(k,()=>{rrect(x,y,300,260,34,col);text(lbl,x+150,y+(sub?110:130),64,'#FFFFFF','center',900,260);if(sub)text(sub,x+150,y+190,36,'#FFFFFF','center',800,260);});}
+function calCard(x,y,m,d,col,k){withEnter(k,()=>{noteBox(x,y,300,320);rrect(x,y,300,320,30,'#FFFFFF',C.bar);g.save();g.beginPath();g.roundRect(x,y,300,90,[30,30,0,0]);g.fillStyle=col;g.fill();g.restore();
+  text(m+'月',x+150,y+46,48,'#FFFFFF','center',900,260);text(String(d),x+150,y+205,140,C.text,'center',900,260);});}
 const S={
   open(u,d,L){abs(()=>{bannerFull(1+0.05*u/d,760);creditAt(CP,1000,1000);
     const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
     const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1420);g.scale(sc,sc);g.translate(-CX,-1420);bigTelopS(last,1420,132);g.restore();});},
   tease(u,d,L){bg(u);mini(u);const t1=tt(L,'必ず',0.9,d,1.0);
-    withEnter(enter(u,0),()=>{crop('banner',560,40,190,190,290,380,500,1.0+0.05*u/d);creditAt(CP,775,900);});
+    withEnter(enter(u,0),()=>{crop('banner',594,62,154,154,290,380,500,1.0+0.05*u/d);creditAt(CP,775,900);});
     bigNum('700','円以上',CX,1020,(u-0.2)/0.35,C.acc,130);
     if(u>t1)stamp('必ず当たる',CX,1170,(u-t1)/0.3,C.warn,64);},
   hook(u,d,L){abs(()=>{bannerFull(1.05+0.04*u,700,0.55);g.fillStyle='rgba(11,18,34,0.35)';g.fillRect(0,0,W,H);bigRina(HOOK_R);});},
   when(u,d,L){bg(u);mini(u);const t1=tt(L,'セブン',1.0,d,1.6),t2=tt(L,'ジャンボ',t1+0.5,d,0.8);
     withEnter(enter(u,0),()=>text('期間',CX,410,56,C.sub,'center',900,600));
     calCard(170,470,12,26,C.brand,enter(u,0.1));arrowH0(500,580,630,(u-0.4)/0.3);calCard(610,470,1,3,C.warn,enter(u,0.5));
-    if(u>t1)tagI('全国のセブン‐イレブン',CX,940,(u-t1)/0.3,C.brand,'#FFFFFF',56);
+    if(u>t1)tagI('全国のセブンイレブン',CX,940,(u-t1)/0.3,C.brand,'#FFFFFF',56);
     if(u>t2)withEnter(enter(u,t2),()=>crop('banner',230,80,280,80,190,1030,700));},
   rule(u,d,L){bg(u);mini(u);const t1=tt(L,'1等',1.2,d,1.2);
     withEnter(enter(u,0),()=>{phone(360,380,360,560,'PayPay');});
@@ -238,7 +240,7 @@ const S={
         text('3等',740,1020,40,C.sub,'center',900,300);text('5P',740,1100,70,C.acc,'center',900,330);});}},
   cap(u,d,L){bg(u);mini(u);const t1=tt(L,'期間中',1.2,d,1.2);
     withEnter(enter(u,0),()=>text('1等の上限',CX,420,64,C.text,'center',900,800));
-    bigNum('10万','ポイント',CX,620,(u-0.2)/0.35,C.acc,170);
+    bigNum('10万','ポイント',CX,620,(u-0.2)/0.35,C.acc,140);
     tagI('1回あたり',CX,830,(u-0.5)/0.3,C.brand,'#FFFFFF',56);
     if(u>t1)tagI('期間中の合計も同じ',CX,980,(u-t1)/0.3,C.warn,'#FFFFFF',56);},
   twist(u,d,L){bg(u);mini(u);const t1=tt(L,'ポイント',0.6,d,1.0);
