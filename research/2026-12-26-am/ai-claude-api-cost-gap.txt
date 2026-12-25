@@ -1,0 +1,478 @@
+===== https://neurohive.io/en/news/claude-api-cost-per-task-cheaper-rivals/
+(status 200)
+Home
+ → 
+Benchmarks
+Developer Lukas Schwab, author of the Python library arxiv.py, 
+published
+ an analysis titled “Don’t Pay Claude API Rates”. He first ran Claude models on a small benchmark of his own, where they lost to competitors an order of magnitude cheaper, and he dropped Claude from the comparison rather than keep spending his own money on it. He then checked that experience against the Intelligence Index leaderboard and found that almost every Claude model in the API has a cheaper alternative that scores at least as high. Anthropic’s best model, Claude Fable 5.2 at max effort, scores 64.8 points at $26.54 per task. OpenAI’s GPT-6.3 Astra (max) scores 64.0 for $6.13, so the extra 0.74 points cost 4.3 times as much. Out of 20 Claude configurations, 19 have a cheaper replacement with an equal or higher score, and in 18 of those cases it is an OpenAI model.
+Price per token vs price per task
+The 
+Intelligence Index
+ from Artificial Analysis combines nine benchmarks in four equally weighted groups: office work, coding, science and general knowledge. For each model, Artificial Analysis calculates the average cost of one index task at API rates, counting input, cached and output tokens.
+Reasoning models are run at different reasoning effort levels, from low to max, and the higher the effort, the more expensive the task.
+Per token, Fable 5.2 and GPT-6.3 Astra cost the same, according to 
+OpenRouter
+: $8 per million input tokens and $40 per million output tokens. The gap in cost per task therefore comes from token counts: Claude models, the author says, use many more tokens for the same work. That is why Schwab argues for comparing models by the cost of a completed task rather than the price of a token.
+A logarithmic scale hides the gap
+Artificial Analysis plots the results as a scatter chart, with the index score on the vertical axis and the cost of running the full index on a logarithmic horizontal axis. A dotted line connects the models on the Pareto frontier, meaning those that no other model beats on both cost and score at once. The only Anthropic model on that frontier is Fable 5.2, and only because it has the highest score.
+Fable 5.2 (max) sits on the Pareto frontier in the top right corner, while the other Claude models fall below the dotted line. Source: Lukas Schwab’s post, figure 1, Artificial Analysis chart as of December 15
+On a logarithmic axis, the stretch from $100 to $1,000 is as long as the stretch from $1,000 to $10,000. This fits both cheap and very expensive models on one chart, but price differences become hard to judge by eye. Schwab redrew the chart with the cost of a single task on a linear horizontal axis and shaded the background in the color of the company whose model scores highest at each budget. By his count, at any budget from $0.25 to $25 per task, OpenAI models give the best score for the money. Fable 5.2 leads only once the budget exceeds $26.5.
+The green background marks budgets where OpenAI leads; the orange area on the right belongs to Anthropic
+What to use instead of Claude
+For each current Claude model (Fable 5.2, Opus 5.5, Sonnet 5.5 and Haiku 5.5) at five effort levels, the author picked the strongest configuration that costs less and scores at least as high. Only Fable 5.2 (max) has no such replacement. For example, Opus 5.5 (max) scores 59.1 points for $10.04, while GPT-6.3 Astra (max) scores 64.0 and costs 39% less. The only replacement not made by OpenAI is for Haiku 5.5 (low): Meta’s Muse Ember 1.1 (max) scores 40.8 points against 18.6 and costs 38% less.
+In place of Sonnet 5.5 (high), the author recommends GPT-6.2 Sol (max), which by his data scores 15.8 points higher and costs 38% less. The text of the post mistakenly calls it GPT-6.3 Sol and puts the gain at 20 points.
+Each row is a Claude configuration, and the diamond on the right shows its cost per task. Dots to the left mark cheaper models with an equal or higher score (their cost is given as a percentage of Claude’s), and a star highlights the strongest one. Source: Lukas Schwab’s post, figure 3, Artificial Analysis data as of December 15
+The index was updated, the conclusion held
+On December 18, after the post came out, Artificial Analysis 
+released
+ version 5.1 of the index: the CritPt v2 physics benchmark was replaced with FrontierPhysics, and two more tests were updated. Scores dropped by about 3 points on average, so they cannot be compared directly with the numbers in the post. The ratio, however, stayed the same: 
+Fable 5.2
+ (max) scores 62 points at $32.63 per task, while 
+GPT-6.3 Astra
+ (max) scores 61 for $8.06, roughly a quarter of the price.
+The author’s explanation holds up as well. Per task, Fable 5.2 (max) reads 53.2 million input tokens and writes 333,000 output tokens, while Astra (max) reads 8.74 million and writes 52,600, about six times fewer. The gap is even wider between 
+Claude Sonnet 5.5
+ and 
+GPT-6.2 Sol
+, which have identical prices: $2 per million input tokens and $10 per million output tokens. At max effort, Sonnet writes 347,000 output tokens per task and scores 52 points for $12.25, while Sol gets by with 45,400 output tokens and scores 54 points for $1.14, almost 11 times less.
+Caveats
+The conclusion depends on the choice of leaderboard, and Schwab acknowledges this himself. In the 
+Vals Index
+, which covers tasks from finance, coding, law and tax, Fable 5.2 ranked second as of December 17 with 70.35% against 71.74% for GPT-6.3 Astra, and it is cheaper: $17.93 per test against $19.70. In other words, on this index Fable 5.2 sits on the Pareto frontier.
+Schwab chose Artificial Analysis because he trusts independent evaluators to have more scruples than the labs themselves, and because a composite index built from many benchmarks is harder to game during training than any single test. He also allows that competitors may be keeping prices artificially low through subsidies, and that Anthropic’s rates may better reflect the real cost of inference.
+The conclusion applies only to paying API rates: when a model is built into an application, runs in a third-party agent harness such as Pi, or is being benchmarked. Subscriptions, Schwab guesses, are sold at a loss by every company.
+The bottom line
+Schwab advises anyone paying API rates for Claude to consider switching to other models. In his words, “Anthropic’s API isn’t priced to be a platform” – at these prices it is not a foundation to build products on. He also asks benchmark publishers to add a switch to a linear scale or release run-level data so readers can build the charts themselves. The main practical takeaway reaches beyond Claude: models should be compared by the cost of a completed task, not by the price of a million tokens. And since leaderboards disagree, that cost is best measured on one’s own tasks.
+Tagged in: 
+Anthropic
+LLM
+OpenAI
+Reasoning
+                    Author: 
+Boris Sedu
+Source: 
+https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html
+Subscribe
+0
+ Comments                    
+Oldest
+Newest
+Most Voted
+More on «Benchmarks»
+All articles on the topic →
+Best AI for Coding: 38 Models Ranked by Quality and Cost
+Updated 24 December 2026
+FineRich-27B: Ant Group’s Open Model Reads Small Text in Documents and Charts More Accurately Than Gemini 3.6
+21 December 2026
+StreamEval: The Best Streaming Video Generation Model Completes Only 15% of Reference Edits
+Updated 27 October 2026
+Guides and comparisons
+LLM API Pricing Compared: What a Month of Work Costs on 11 Models and How to Save
+Updated 4 December 2026
+How to Use GitHub Copilot: From Autocomplete to a Coding Agent That Opens Pull Requests
+25 December 2026
+How to Use Google Antigravity: From Your First Project to 12 Practical Use Cases
+Updated 24 December 2026
+
+===== https://news.lavx.hu/article/lukas-schwab-argues-claude-api-users-overpay-versus-openai-on-cost-per-task
+(status 200)
+Lukas Schwab published a 
+Dec. 15, 2026 analysis on his site
+ arguing that Anthropic's Claude API rates overcharge relative to competitors, with every Claude model except Fable 5.2 beaten on both cost and intelligence.
+Schwab says he dropped Claude from his own benchmark after Anthropic's API proved expensive and non-competitive for the price. His core claim: at fixed capability, the cost-per-task gap is so large it amounts to a category error, and Anthropic's API is not priced to be a platform. He points to the 
+Artificial Analysis Intelligence Index
+, an aggregate of many narrower task-focused benchmarks, as his meta-benchmark.
+On the index's standard scatter plot of evaluation cost versus score, only 
+Claude Fable 5.2 sits on the dotted Pareto frontier
+, and only because it posts the highest index score. Every other Claude model is beaten on cost and intelligence by something else. The cost axis is logarithmic, which Schwab says hides the size of the gap. Replotted on a linear per-task scale, OpenAI's models deliver the most intelligence per dollar between $0.25 and $25.00. Past that point, Claude Fable 5.2 buys +0.74 intelligence points at 4.3 times the price of GPT-6.3 Astra.
+The token math explains part of it. Per an 
+OpenRouter price comparison
+, OpenAI and Anthropic charge the same token rates right now: $40 per million input tokens and $8 per million output tokens for Fable 5.2 and Astra. The difference is 
+tokens per task
+: Claude models use many more tokens to finish the same work. Schwab's advice is to ignore token counts and token prices in isolation and price by cost per task.
+For each latest Claude model in each lineage at each effort level, Schwab lists a cheaper, higher-scoring alternative.
+Claude target
+Higher-scoring match
+Cost
+Fable 5.2 (max)
+Astra (max)
+$26.54
+Fable 5.2 (xhigh)
+Astra (max)
+$14.83
+Fable 5.2 (high)
+Astra (max)
+$9.08
+Opus 5.5 (max)
+Astra (max)
+$10.04
+Opus 5.5 (xhigh)
+Astra (xhigh)
+$6.05
+Fable 5.2 (medium)
+Astra (xhigh)
+$3.80
+Sonnet 5.5 (max)
+Astra (max)
+$10.02
+Fable 5.2 (low)
+Astra (xhigh)
+$3.10
+Opus 5.5 (high)
+Astra (xhigh)
+$3.46
+Sonnet 5.5 (xhigh)
+Astra (xhigh)
+$4.09
+Opus 5.5 (medium)
+Astra (high)
+$2.45
+Sonnet 5.5 (high)
+Sol (max)
+$1.64
+Haiku 5.5 (max)
+Sol (max)
+$1.87
+Opus 5.5 (low)
+Sol (xhigh)
+$0.976
+Haiku 5.5 (xhigh)
+Sol (max)
+$1.09
+Sonnet 5.5 (medium)
+Sol (xhigh)
+$0.781
+Haiku 5.5 (high)
+Sol (xhigh)
+$0.661
+Sonnet 5.5 (low)
+Sol (medium)
+$0.511
+Haiku 5.5 (medium)
+Terra (high)
+$0.344
+Haiku 5.5 (low)
+Muse Ember (max)
+$0.125
+One example: Sonnet 5.5 (high) can be replaced by GPT-6.3 Sol (max) for +20 intelligence points at 38% lower cost.
+Schwab flags two caveats. Competitors may be artificially cheapened by subsidies, and Anthropic's pricing may reflect the true cost of inference compute. Subscription plans, he guesses, are the real loss-leaders across the board. He also notes that a different index can change the conclusion: the 
+Vals Index
+ ranks Claude more competitively. His own entry point was spending large sums benchmarking Claude models and finding them underperforming competitors an order of magnitude cheaper.
+His practical advice: if you pay API rates for Anthropic models and are not forced to, consider switching. If you publish benchmarks, do not force readers onto logarithmic axes; offer scrub-able linear plots or raw rollout-level data. If you work at Anthropic and care about building a platform rather than an app, find the nearest product manager and shake vigorously.
+Treat the post as one cost-intelligence read, not a verdict on Anthropic's models in production.
+Source
+:
+Don’t Pay Claude API Rates
+, lukasschwab.me
+, 
+Dec 19, 2026
+#
+Claude API
+#
+OpenAI
+#
+llm-pricing
+#
+cost per task
+#
+Artificial Analysis
+Advertisements
+Advertise on LavX News
+See options
+Comments
+Please log in or register to join the discussion
+Log In
+Register
+Loading comments...
+Back to Home
+
+===== https://ai-tldr.dev/releases/lukas-schwab-dont-pay-claude-api-rates/
+(status 403)
+
+
+===== https://techbytes.app/posts/dont-pay-claude-api-rates/
+(status 200)
+Tech News
+Don't Pay Claude API Rates (lukasschwab.me)
+A December 15, 2026 cost-per-task analysis shows Claude Fable 5.2 costs 4.3x as much as GPT-6.3 Astra for +0.74 intelligence despite equal token rates.
+By 
+Dillip Chowdary
+ ‚Ä¢ Dec 20, 2026 ‚Ä¢ Source: 
+lukasschwab.me
+Illustration ¬∑ Pexels
+At a glance
+Analysis date
+December 15, 2026
+Benchmark used
+Artificial Analysis Intelligence Index
+Fable & Astra rate
+$40/M input, $8/M output
+Fable 5.2 vs Astra
++0.74 int for 4.3x the task price
+Sol vs Sonnet 5.5
+GPT-6.3 Sol (max) +20 int, 38% cheaper
+Mid-tier leader
+OpenAI leads $0.25‚Äì$25.00 per task
+Software developer Lukas Schwab published a December 15, 2026 cost-per-task analysis arguing that Anthropic‚Äôs Claude API rates are uncompetitive against rival models on real workloads, as detailed in 
+lukasschwab.me's report
+. Using data from Artificial Analysis‚Äôs Intelligence Index, the study shows that even when per-token rates match OpenAI‚Äôs pricing, Claude models consume far more tokens per task and drive bills dramatically higher.
+This article breaks down how Schwab reached those conclusions, why standard logarithmic benchmark charts obscure the price gap, and which OpenAI alternatives outperform Claude Fable 5.2 and Sonnet 5.5 on cost and capability. It is written for developers paying their own API bills, teams running Opus 5.5 in tools like Pi, and engineering leaders negotiating model provider contracts.
+01
+Dropping Claude from personal model benchmarks
+Schwab began his evaluation while building a small personal benchmark and running models such as Opus 5.5 in Pi on his own budget rather than an employer‚Äôs. He found Anthropic‚Äôs API so expensive and non-competitive for the price that he removed Claude from his analysis entirely.
+He acknowledged that model-picking advice is fluid because labs ship new releases constantly and adjust pricing as commercial strategy. Still, he argued that at fixed capability, the cost-per-task gap around Claude is so extreme that it "presents a category error," adding that Anthropic‚Äôs API "isn't priced to be a platform."
+Benchmarks themselves remain imperfect tools, often split between saturated open tests and inscrutable closed ones that can be cheatable or filled with unreviewed material. Most engineers Schwab has worked with follow the market rather than marketing, combining homegrown experiments, anecdote, and personal taste when choosing models.
+02
+Logarithmic charts hide per-task cost gaps
+To ground his observations, Schwab turned to the December 15, 2026 scatter plot of Artificial Analysis‚Äôs Intelligence Index, which aggregates a wide set of narrower task-focused benchmarks. On that chart, Claude Fable 5.2 is the only Anthropic model sitting on the dotted Pareto cost-intelligence frontier, and only because it edges out the highest overall score.
+Every other Claude model is beaten on both cost and intelligence by competing offerings. However, standard benchmark plots use a logarithmic x-axis for full-panel evaluation cost, which keeps cheap models visually separable from ultra-expensive ones while obscuring the true scale of price differences for decision-makers.
+Schwab redesigned the visualization by plotting costs on a linear, per-task basis that reflects how end users actually buy model runs. He also added color bands showing which provider leads on intelligence at each price point, since teams choose providers rather than isolated models when negotiating contracts and subscriptions.
+03
+Equal token prices, divergent task bills
+Advertisement
+Tech Pulse Daily
+Get tomorrow's pulse first
+Join engineers who read Tech Pulse before stand-up. Free, weekday mornings.
+Viewed on a linear scale, the cost gap between Anthropic and OpenAI widens sharply across practical budgets. For an Intelligence-Index-shaped task costing anywhere between $0.25 and $25.00, OpenAI‚Äôs models deliver the highest intelligence per dollar.
+Above $25.00 per task, Claude Fable 5.2 gains just +0.74 intelligence points while costing 4.3√ó as much as GPT-6.3 Astra. Surprisingly, OpenAI and Anthropic charge identical per-token rates for Fable and Astra at $40/M input and $8/M output, meaning Claude‚Äôs higher bills stem from burning many more tokens to finish the same work.
+Claude Model
+Alternative Model
+Intelligence Difference
+Task Cost Difference
+Claude Fable 5.2
+GPT-6.3 Astra
+-0.74 int (on Astra)
+4.3√ó cheaper (Fable is 4.3√ó price)
+Sonnet 5.5 (high)
+GPT-6.3 Sol (max)
++20 int (on Sol)
+38% cheaper (on Sol)
+Schwab emphasized that isolated token counts and per-token rates matter less than total cost per task. When comparing Anthropic‚Äôs latest model lineages and effort levels as of December 15, 2026, he found cheaper and stronger replacements across the board, such as GPT-6.3 Sol (max) beating Sonnet 5.5 (high) by +20 int at 38% lower cost.
+04
+Switching models and fixing benchmark plots
+Based on the data, Schwab advised developers paying Anthropic API rates out of pocket to consider switching providers. He also urged staff inside Anthropic who want Claude to succeed as a developer platform rather than just a consumer app to push internally for more competitive pricing.
+For benchmark publishers, Schwab recommended replacing static logarithmic axes with interactive, scrubbable linear plots or releasing raw rollout-level data so engineers can inspect costs themselves. He noted that commercial teams rely on clear per-task comparisons when deciding where to allocate spend.
+Note:
+ Schwab cautioned that competitor API prices could be artificially cheapened through subsidies while Anthropic‚Äôs rates may reflect true inference compute costs, and he suggested subscription plans are likely the real loss-leaders across labs. He also noted that Anthropic could cut API prices or let users connect Claude subscriptions to external harnesses.
+05
+Role specialization and rival evaluation indexes
+Schwab pointed out that a different meta-benchmark could place Anthropic on a more favorable Pareto frontier. For instance, Vals Index ranks Claude more competitively than Artificial Analysis, though he selected the Intelligence Index because its breadth makes it harder to game.
+Broad indexes resist "benchmaxxing," which Schwab compared to Goodhart‚Äôs law, because training against so many environments effectively becomes legitimate post-training. While independent evaluators still face commercial incentives, he expects them to exercise greater scruples than AI labs evaluating their own models.
+Looking ahead, Schwab expects generic intelligence scores to matter less as models specialize into distinct roles within multi-agent workflows. With subagent delegation now commonplace, future reinforcement learning suites could train smaller "individual contributor" models to delegate quickly to decision models rather than wasting tokens on excessive investigation.
+Frequently asked questions
+Why are Claude API tasks more expensive than OpenAI tasks if token prices are the same?
+OpenAI and Anthropic both charge $40/M input and $8/M output for GPT-6.3 Astra and Claude Fable 5.2. However, Claude models use significantly more tokens to complete the same task, making total cost per task much higher.
+Which OpenAI model beats Claude Sonnet 5.5 (high) on the Intelligence Index?
+According to the December 15, 2026 comparison, GPT-6.3 Sol (max) scores +20 intelligence points higher than Sonnet 5.5 (high) while costing 38% less per task.
+How does Claude Fable 5.2 compare to GPT-6.3 Astra on price and score?
+Claude Fable 5.2 is the only Anthropic model on the Artificial Analysis Pareto frontier, but it delivers only +0.74 intelligence points over GPT-6.3 Astra at 4.3 times the per-task price.
+Do all AI benchmarks rank Claude as poorly on cost-efficiency?
+No. Lukas Schwab noted that rival evaluations such as Vals Index rank Claude more competitively, and competitor API pricing could also reflect subsidies while subscription plans act as loss-leaders.
+Sources
+lukasschwab.me: Don't Pay Claude API Rates
+Hacker News discussion
+Author
+Dillip Chowdary
+Writes Tech Bytes coverage of AI, engineering, and the tools that actually ship. Editor of Tech Pulse Daily.
+Related on Tech Bytes
+The Barriers Around Harness Development
+Read ‚Üí
+Today's Tech Pulse briefing
+Full briefing ‚Üí
+Advertisement
+
+===== https://lukasschwab.me/blog/gen/dont-pay-claude-api-rates.html
+(status 200)
+« blog
+2026-12-15
+If you’re paying Claude’s API rates, are you sure they aren’t
+fleecing you? Maybe you’re building an application that uses Anthropic’s
+models for intelligence. Maybe you use Opus 5.5 in Pi. Maybe, like me,
+you’re developing a little benchmark and you just want to see how
+Anthropic’s models stack up.
+I think they might be fleecing you. Anthropic’s API proved 
+so
+expensive,
+ and yielded such non-competitive results for the price,
+that I dropped Claude from my analysis altogether. Maybe you’re spending
+your employer’s money and you’re indifferent; I’m spending my own.
+Yikes!
+All model-picking advice is squidgy and subject to change. Labs
+release new models all the time, and pricing changes as a matter of
+commercial strategy. Maybe these APIs will be cheap tomorrow, or Dario
+will start letting you use your Claude subscription with other
+harnesses.
+1
+ My goal is to foreground the
+cost-intelligence frontier, shifty as it is.
+Benchmarks are also a notoriously sloppy way of discussing model
+capabilities. Sometimes they’re cheatable. Sometimes they’re full of
+unreviewed garbage. Either they’re open (i.e. saturated) or closed
+(i.e. inscrutable). Most of the people I’ve worked with 
+read
+benchmarks, but still take them with a grain of salt — rather than
+follow the marketing, we follow the market. Choosing a model for a task
+is some mix of hype, anecdote, homegrown experimentation, and personal
+taste.
+2
+Who am I to issue blanket injunctions, then? When you venture out to
+the cost-intelligence frontier, this choice isn’t very complicated. At
+fixed capability, the difference in cost per task is so extreme it
+presents a category error: Anthropic’s API isn’t priced to be a
+platform.
+Artificial Analysis publishes an 
+Intelligence
+Index
+ aggregated from an enormous number of narrower task-focused
+benchmarks. If you want to quibble with my choice of meta-benchmark,
+quibble with this footnote.
+3
+What does the Intelligence Index say about Anthropic’s API pricing?
+It publishes standard benchmark style scatter plots: costs to run the
+full evaluation panel on the x-axis, Index scores on the y-axis.
+Artificial Analysis Intelligence Index
+versus log evaluation cost, 
+December
+15, 2026.
+ Claude Fable 5.2 is the only Anthropic model on the dotted
+cost-intelligence frontier.
+Anthropic’s models are expensive. Only Fable 5.2 sits on the dotted
+Pareto frontier (and only because it ekes out the highest index score).
+Every other Claude model is being beaten on cost 
+and
+intelligence by something else.
+How much
+ more expensive are they? It’s hard tell because the
+cost axis of this plot is logarithmic, not linear. This is a common
+practice in model benchmark data visualization, even though it
+visualizes cost-differences inconsistently to a decision-maker, because
+it keeps the inexpensive models visually separable on the same axis as
+the ultra-expensive high end.
+We can do better: express costs on a per-task basis (which better
+approximates how we, as end users, pick models for jobs) and linearize
+the plot. I’d also add bands of color to indicate which
+provider
+ leads intelligence at a given price, since we choose
+providers — not particular models — when we negotiate contracts and buy
+subscriptions. Click and drag to zoom.
+A linear scale clarifies the cost difference between Anthropic’s
+models and their closest competitors in the index. It’s also a better
+visual aid for decisions: if you want to budget anywhere between $0.25
+and $25.00 for an Intelligence-Index-shaped task, OpenAI’s models offer
+the most 
+int
+ for your buck. Beyond that point,
+Claude Fable 5.2 grants +0.74 
+int
+ for 4.3×(!!)
+the price of GPT-6.3 Astra.
+Note that OpenAI and Anthropic charge the same prices per token right
+now (
+$8/M
+input, $40/M output
+ for Fable and Astra). Differences in 
+tokens-per-task
+drive the cost-per-task numbers above. Claude models use many, many more
+tokens to complete the same work. I don’t really care about token counts
+or token prices in isolation; if you’re doing tasks, look to cost per
+task.
+Conclusions? (Dubious.)
+If you’re paying API rates for Anthropic models and Dario isn’t
+holding your dog at gunpoint, consider switching.
+If you’re at Anthropic and feel invested in building a
+platform
+ rather than an app, find the nearest 
+Product
+Manager
+ Product-scented Member of Technical Staff and shake
+vigorously.
+If you publish benchmarks, don’t force us to read logarithmic
+axes. They are a fine default for maintaining visual separation, but
+you’re probably writing a big-galoot SPA anyway: let users switch to
+scrub-able linear plots or — better yet! — provide raw rollout-level
+data we can visualize ourselves.
+“Wait, wait!” you cry. “What should I pick over
+$CLAUDE_MDOEL
+ at 
+$EFFORT_LEVEL
+ on December 15,
+2026?” For the latest Anthropic model in each lineage, at each effort
+level, here are the cheaper, more performant alternatives. The next time
+you reach for Sonnet 5.5 (high) through the API, you can check this
+table and try GPT-6.2 Sol (max) — +20 
+int
+, 38%
+cheaper! — instead.
+Plot
+Table
+Claude
+Strictly better alternative
+int
+Δ 
+int
+Cost
+Δ cost
+It’s also possible the Claude competitors discussed here
+are artificially 
+cheapened
+ through subsidies, and that
+Anthropic pricing more accurately reflects the true price of the
+underlying inference compute. Someone has probably written about this.
+Send it to me? In any case, I’d guess the subscription plans are the
+real loss-leaders across the board.
+↩︎
+At some point I expect generic discussion of model “intelligence” will
+fall by the wayside as models (or at least their public guises)
+specialize into certain roles. Subagent delegation felt new a year ago;
+now it’s commonplace. Would we get better behaviors from 
+teams of
+agents
+ if we specialize 
+implementers,
+solvers, and finders
+ rather than
+four-versions-of-the-same-thing-but-some-are-worse.
+Maybe we’ll get there through specialized reinforcement learning —
+i.e. specializing RL suites to 
+punish
+ faster, smaller
+“individual contributor” models for performing excessive investigation,
+even if investigation would improve their performance on a role-agnostic
+benchmark. We might even fine-tune models to 
+give
+up more readily.
+ It’s a model-architectural difference rather than a
+behavioral one, but aggressive delegation to decision models is a good
+early example.
+↩︎
+Of course, a different index might yield different
+conclusions. It might even place Anthropic models on its own Pareto
+frontier. For example, 
+Vals
+Index
+ ranks Claude more competitively.
+While the Intelligence Index confirms my anecdotal observations — my
+entry-point into all of this was spending egregious sums benchmarking
+Claude models, only to find they underperformed competition an order of
+magnitude cheaper — I didn’t cherry-pick Artificial Analysis to go after
+Anthropic. I met one of their researchers recently, so the Index came to
+mind first.
+In a world of hyperspecific (and constantly multiplying) benchmarks,
+why analyze indexes?
+Though subject to commercial incentives, I expect independent
+evaluators to have more scruples than the labs themselves.
+I am writing for a general audience, and I am myself sort of a
+general audience: I do a lot of coding with agents, but also a variety
+of other tasks (ahem, man of many talents).
+Broad benchmark 
+indexes
+ should be more resistant than
+individual benchmarks to “benchmaxxing,” which is just Goodhart’s law
+except more All-Syrup Super Squishee. An unscrupulous lab can still
+train against leaked or public components of Intelligence Index, but
+there are 
+so many
+ environments involved that it would amount to
+legitimate post-training.
+↩︎
