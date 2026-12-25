@@ -32,7 +32,15 @@ def normalize_calendar_date(text):
     return re.sub(r"(?<![\d.．])([0-9０-９]{1,2})[ \t]*月[ \t]*([0-9０-９]{1,2})[ \t]*日(?![間目])", reading, text)
 
 
+def only_notation(expected, heard):
+    """The transcript wrote the word with letters/digits: はっこ -> 8こ, ろっぽん -> 6ほん. Issues #113/#122 (2026-12-25): digits with
+    a counter of one or two kana count too. A longer kana tail may be a different word, so it still needs a look."""
+    return bool(re.fullmatch(r"[ぁ-ゖ]+", expected) and re.fullmatch(r"[0-9a-z.,%+]+|[0-9.,]*[0-9][ぁ-ゖ]{1,2}", heard))
+
+
 if sys.argv[1:] == ["--selftest"]:
+    assert all(only_notation(*x) for x in (("はっこ", "8"), ("ぐぐる", "google"), ("ろっぽ", "6ほ"), ("ひとり", "1にん")))
+    assert not any(only_notation(*x) for x in (("あと", "のち"), ("たてば", "へてば"), ("ろっぽん", "6ほんです"), ("せん", "選"), ("6", "9ほ")))
     with open("shorts/rina_dqm4/spec.json", encoding="utf-8") as f:
         script = {line["scene"]: line["say"] for line in json.load(f)["lines"]}
     for scene, reading, written in (("haigo", "にたい", "2体"), ("taiken", "はったい", "8体")):
@@ -98,7 +106,7 @@ issues = [x for x in issues if not ("{SEC}" in x["say"] and x["kind"] == "台本
 # Issue #10 (2026-11-12): the transcript writes English names and numbers as letters/digits (グーグル -> google, はっこ -> 8こ).
 # Those are marked 表記の違い and counted as matching in similarity_adjusted; anything else still needs a look.
 for x in issues:
-    if x["kind"] == "読みが違う" and re.fullmatch(r"[0-9a-z.,%+]+", x["heard"]) and re.fullmatch(r"[ぁ-ゖ]+", x["expected"]):
+    if x["kind"] == "読みが違う" and only_notation(x["expected"], x["heard"]):
         x["kind"] = "表記の違い（英字・数字）"
 note = [x for x in issues if x["kind"].startswith("表記")]
 big = [x for x in issues if not x["kind"].startswith("表記")]

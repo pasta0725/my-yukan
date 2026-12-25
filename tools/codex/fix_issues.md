@@ -26,7 +26,8 @@ For each issue, choose ONE:
   same held problem and nothing you can fix now. No comment is posted for "keep".
 
 Never: delete or rename files; change .github/actions/, secrets, tokens or how credentials are handled; change
-.github/workflows/codex-fix-issues.yml, tools/maint_issues.py, tools/codex/fix_issues.md; change the user's policies
+.github/workflows/codex-fix-issues.yml, tools/maint_issues.py, tools/codex/fix_issues.md, .gitignore (one of these in the patch
+stops every fix of the run; choose "hold" and put the exact change in the comment); change the user's policies
 (tools/style.md content rules, YouTube must not say it is made by AI, no permission prompts, etc.); change data/ or
 shorts/ content made by the daily jobs; touch git history. Do not leave generated files behind: if a check run creates
 or changes files (site_dist/, data/, caches), restore them (`git checkout -- <path>`, delete new untracked outputs).

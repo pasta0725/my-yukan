@@ -98,7 +98,7 @@ Claudeの検索回数には1回の作業あたりの上限（約200回）があ�
    公式画像は、記事にすでにある分も含めて1記事12枚まで。選んだ画像は記事の内容がよく伝わる順に並べる。説明文を書くときは、画像に読める製品名・催しの名前・日付があれば照らし合わせる。
 3. 候補がなかった記事は、WebSearch だけで公式ページを探し（WebFetch は使わない）、{"記事id":["公式ページURL"]} を imgjobs/<号のID>.json に置いて push、`inputs[extra]=imgjobs/<号のID>.json`・`inputs[only_extra]=yes` でもう一度実行して選ぶ。
 4. `python3 -I tools/pick_official_images.py candidates.json picks*.json` で号に取り込み（add_official_images.py と place_images.py も自動で動く）、コミットして push。
-5. 2026-11-14〜：1. を `-f 'inputs[codex_pick]=yes'` 付きで動かすと、Codex が候補を1記事ずつ大きめの画像で見て選ぶ（1記事15秒ほど）。成果物 codex-picks に picks_codex.json（2. の形）、report.md（選んだ枚数・外した理由）、story_<記事id>.jpg。Claude は report.md を読み、選ばれた記事の story_<記事id>.jpg を数枚見て、画像と説明文が合っているかも確かめる。その後 `python3 -I tools/pick_official_images.py candidates.json picks_codex.json` で取り込む。codex-picks が無いときは 2. のやり方で選ぶ。
+5. 2026-11-14〜：1. を `-f 'inputs[codex_pick]=yes'` 付きで動かすと、Codex が候補を1記事ずつ大きめの画像で見て選ぶ（1記事15秒ほど）。成果物 codex-picks に picks_codex.json（2. の形）、report.md（選んだ枚数・外した理由）、story_<記事id>.jpg。Claude は report.md を読み、選ばれた記事の story_<記事id>.jpg を数枚見て、画像と説明文が合っているかも確かめる。その後 `python3 -I tools/pick_official_images.py candidates.json picks_codex.json` で取り込む。codex-picks が無いとき、picks_codex.json が空（{}）のとき、report.md の1行目が「全件失敗」のときは、2. のやり方で自分で選ぶ。
 
 ## AIに任せる作業（GitHub の自動作業。2026-12-11〜、ユーザーの決定：ChatGPT の作業を Claude に置き換える）
 GitHub の自動作業の中で、まず Claude（Claude Code、ぱすたさんの Claude のプラン、シークレット CLAUDE_CODE_OAUTH_TOKEN）が行い、Claude が動かない・失敗したときだけ予備の Codex（ChatGPT のプラン、CODEX_AUTH）が同じ作業をする。どちらもだめなら、今までどおり会話の中の Claude が行う。調べ物のほかはインターネットを使わせず、GitHub 側で取ったファイルだけを渡す。この文書と自動作業の名前に残る「Codex」は、この仕組みのこと。

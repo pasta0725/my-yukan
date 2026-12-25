@@ -95,6 +95,19 @@ def missing_pick_reason(job):
     return "選んだ結果のファイルがありません"
 
 
+def all_failed(rows):
+    """Issues #77/#109: when every story failed the run still ends as a success, so the first line of report.md must say it."""
+    if not rows or any(result != "未処理" for _, result, _ in rows): return []
+    return [f"全件失敗（{'、'.join(sorted({w for *_, w in rows}))}）。一覧画像を見て自分で選ぶ", ""]
+
+
+def selftest():
+    lost = ("a", "未処理", "Codex の実行に失敗（終了番号 1）")
+    assert all_failed([lost, ("b", *lost[1:])]) == ["全件失敗（Codex の実行に失敗（終了番号 1））。一覧画像を見て自分で選ぶ", ""]
+    assert all_failed([lost, ("b", "2枚", "")]) == all_failed([lost, ("b", "選ばず", "")]) == all_failed([]) == []
+    print("selftest ok")
+
+
 def collect(src, jobs, out):
     cand = json.load(open(os.path.join(src, "candidates.json"), encoding="utf-8"))
     os.makedirs(out, exist_ok=True)
@@ -126,7 +139,7 @@ def collect(src, jobs, out):
         if ok: picks[sid] = ok
         rows.append((sid, f"{len(ok)}枚" if ok else "選ばず", why))
     json.dump(picks, open(os.path.join(out, "picks_codex.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    rep = [f"# Codexの公式画像選び：{len(picks)}本に{sum(len(v) for v in picks.values())}枚（候補のある{len(cand)}本中）", "",
+    rep = all_failed(rows) + [f"# Codexの公式画像選び：{len(picks)}本に{sum(len(v) for v in picks.values())}枚（候補のある{len(cand)}本中）", "",
            "| 記事id | 結果 | 理由 |", "|---|---|---|"] + [f"| {s} | {r} | {w.replace('|', '/')} |" for s, r, w in rows]
     open(os.path.join(out, "report.md"), "w", encoding="utf-8").write("\n".join(rep) + "\n")
     print("\n".join(rep))
@@ -135,4 +148,5 @@ def collect(src, jobs, out):
 if __name__ == "__main__":
     if sys.argv[1] == "prep": prep(sys.argv[2], sys.argv[3])
     elif sys.argv[1] == "collect": collect(sys.argv[2], sys.argv[3], sys.argv[4])
+    elif sys.argv[1] == "--selftest": selftest()
     else: sys.exit(__doc__)
