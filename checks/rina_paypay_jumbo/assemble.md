@@ -13,5 +13,5 @@ RESULT: OK
 - s9: narration/rina_paypay_jumbo/manual/s8.wav
 - s10: narration/rina_paypay_jumbo/manual/s9.wav
 - s11: narration/rina_paypay_jumbo/manual/s10.wav
-- s12: narration/rina_paypay_jumbo_fix1/manual/view.wav
+- s12: narration/rina_paypay_jumbo_fix1/manual/view_trim.wav
 - s13: narration/rina_paypay_jumbo/manual/s12.wav
