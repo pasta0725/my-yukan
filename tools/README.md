@@ -51,7 +51,7 @@
   `gh api -X POST repos/pasta0725/my-yukan/issues -f title="[作業名] 一言の要約" -f body="何が起きたか／どう回避したか／影響／改善の提案" -f 'labels[]=AIからの報告'`
 - 先に `gh api -X GET repos/pasta0725/my-yukan/issues -f labels=AIからの報告 -f state=open`（ラベル名を URL に直接書くと失敗する。2026-11-10 Issue #2） で同じ話題を探し、あればコメントを足す（`.../issues/<番号>/comments -f body=...`）。
 - 仕組み（指示文・ワークフロー・ルール文書）は自分で変えず、報告だけにする。トークンや鍵の中身は書かない。日本語で書く。
-- 報告は予定作業「AI報告の確認と修正」（毎日 7:43・17:43）が処理する。2026-11-14〜 本体は Codex（codex-fix-issues.yml、GPT-6.2 Sol・high）で、予定作業はこれを動かして待ち、ブランチ maint の maint/fix-issues.md（1行目 RESULT、1件1行）を伝えるだけ。
+- 報告は予定作業「AI報告の確認と修正」（毎日 7:43・17:43）が処理する。2026-11-14〜 本体は Codex（codex-fix-issues.yml、GPT-6.2 Sol・high）で、予定作業はこれを動かして待ち、ブランチ maint の maint/fix-issues.md（1行目 RESULT、1件1行）を伝えるだけ。結果が出なかったときは理由（ログイン切れ・時間切れ・利用上限など）も書く。1行目が RESULT: ERROR LOGIN なら AI のログイン切れで、待っても直らない（12/11〜12/24 は理由が出ず、2週間止まったままだった）。
   - 直すのは原因がはっきりした小さく安全なもの（スクリプトの小さな誤り、ルール文書の食い違い）。ワークフロー（.github/workflows）は GitHub の決まりでこの仕組みからは push できない（2026-11-20、11件が持ち越しになった）ので、Codex は直し案をコメントに書いて「保留」にし、Claude の会話で反映する。Codex が触ってしまった場合も、その件だけ外して保留にする（どの件か分からなければ全部保留）。大きな変更・ユーザーの判断が要るもの・原因不明・鍵やログインが関わるものは「保留：理由」とコメントして残す。保留中で新しいコメントが無いものは読まない（RESULT: NONE）。
   - 安全の決まり（tools/maint_issues.py）：Codex にはネットも GitHub の鍵も渡さない。変更は200行・10ファイルまで、ファイルの削除・.github/actions・鍵の扱い・この仕組み自身は変えない。Python の確認・YAML・JSON と Codex の確かめのコマンドが全部通ったときだけ main に push し、だめなら全部「保留」にする。一部だけ直したもの（partial）は直した分を push し、残りは「保留：」で開けたまま。コメントと Issue を閉じるのはワークフローが行う。指示文は tools/codex/fix_issues.md。
 
