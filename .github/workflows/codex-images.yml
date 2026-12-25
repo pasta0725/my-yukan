@@ -53,4 +53,5 @@ jobs:
           if git fetch -q origin generated; then git checkout -q -B generated origin/generated; else git checkout -q --orphan generated; fi
           mkdir -p "generated/$DIR"; cp /tmp/out/*.png "generated/$DIR/" 2>/dev/null || true
           git add generated; git commit -qm "generated $DIR" || true
-          git push -q origin generated
+          # 2026-12-26: several runs at the same time (each has its own folder): take in the others' commits and try again
+          for i in 1 2 3 4 5; do git push -q origin generated && exit 0; sleep $((i*3)); git pull -q --rebase origin generated; done; exit 1
