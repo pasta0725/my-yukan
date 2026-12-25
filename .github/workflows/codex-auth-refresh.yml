@@ -15,12 +15,64 @@ on:
   schedule:
     - cron: "37 18 * * *"   # 03:37 Japan time, before the morning edition (about 04:10) and no other Codex job runs then
   workflow_dispatch:
+    inputs:
+      pubkey: {description: "only to log in again from a phone (2026-12-25): base64 of a PEM RSA public key made by the Claude session", required: false, default: ""}
 concurrency: { group: codex-auth-refresh, cancel-in-progress: false }
 permissions:
   contents: read
   issues: write
 jobs:
+  # 2026-12-25 (the user's request: log in again with only a phone, no PC). Codex prints a one-time code; the user opens
+  # https://auth.openai.com/codex/device on the phone and enters it within 15 minutes. This repository is public, so the code is
+  # encrypted with the key of the Claude session (maint/codex-login.txt on the branch maint), which tells it to the user.
+  # The new login is kept only if it is the same ChatGPT account as before.
+  login:
+    if: inputs.pubkey != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions: { contents: write }
+    steps:
+      - run: (npm i -g @openai/codex --include=optional >/dev/null 2>&1 && codex --version) || (npm i -g @openai/codex@0.167.2 --include=optional >/dev/null 2>&1 && codex --version)
+      - name: log in with a code
+        env: { PUBKEY: "${{ inputs.pubkey }}", OLD: "${{ secrets.CODEX_AUTH }}", W: "${{ secrets.CODEX_AUTH_WRITER }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          set -eo pipefail; umask 077
+          test -n "$W" || { echo "RESULT: FAILED no secret CODEX_AUTH_WRITER" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+          export CODEX_HOME="$RUNNER_TEMP/codexlogin"; mkdir -p "$CODEX_HOME"; O="$RUNNER_TEMP/login.txt"
+          printf 'cli_auth_credentials_store = "file"\n' > "$CODEX_HOME/config.toml"
+          printf '%s' "$PUBKEY" | base64 -d > /tmp/pub.pem; openssl pkey -pubin -in /tmp/pub.pem -noout
+          env -u OLD -u W -u GH_TOKEN codex login --device-auth > "$O" 2>&1 & PID=$!
+          CODE=""
+          for i in $(seq 30); do
+            CODE=$(sed 's/\x1b\[[0-9;]*m//g' "$O" | grep -oE '\b[A-Z0-9]{4}-[A-Z0-9]{4,6}\b' | head -1 || true)
+            [ -n "$CODE" ] && break; kill -0 $PID 2>/dev/null || break; sleep 1
+          done
+          if [ -z "$CODE" ]; then echo "RESULT: FAILED no code"; sed 's/\x1b\[[0-9;]*m//g' "$O" | tail -5 | cut -c1-300; exit 1; fi
+          echo "::add-mask::$CODE"
+          ENC=$(printf '%s' "$CODE" | openssl pkeyutl -encrypt -pubin -inkey /tmp/pub.pem -pkeyopt rsa_padding_mode:oaep | base64 -w0)
+          F="repos/$GITHUB_REPOSITORY/contents/maint/codex-login.txt"
+          SHA=$(gh api "$F?ref=maint" --jq .sha 2>/dev/null) || SHA=""
+          gh api -X PUT "$F" -f branch=maint -f message="codex login code (encrypted) $GITHUB_RUN_ID" \
+            -f content="$(printf '%s %s\n' "$GITHUB_RUN_ID" "$ENC" | base64 -w0)" ${SHA:+-f sha="$SHA"} --silent
+          echo "code is ready (encrypted, branch maint)"
+          RC=0; wait $PID || RC=$?
+          [ "$RC" = 0 ] && [ -s "$CODEX_HOME/auth.json" ] || { echo "RESULT: FAILED the login was not finished in time or was refused (exit $RC)" | tee -a "$GITHUB_STEP_SUMMARY"; tail -3 "$O" | cut -c1-300; exit 1; }
+          python3 - "$CODEX_HOME/auth.json" <<'EOF'
+          import json, os, sys
+          new = (json.load(open(sys.argv[1])).get("tokens") or {})
+          old = (json.loads(os.environ["OLD"].lstrip("\ufeff") or "{}").get("tokens") or {})
+          if not new.get("refresh_token"): sys.exit("RESULT: FAILED the new login has no refresh_token")
+          if not old.get("account_id"): sys.exit("RESULT: FAILED the old login has no account_id to compare with")
+          if new.get("account_id") != old["account_id"]: sys.exit("RESULT: FAILED this is another ChatGPT account than before; nothing was saved")
+          print("same ChatGPT account as before")
+          EOF
+          GH_TOKEN="$W" gh secret set CODEX_AUTH --repo "$GITHUB_REPOSITORY" < "$CODEX_HOME/auth.json"
+          mkdir -p /tmp/ping && cd /tmp/ping
+          if env -u OLD -u W -u GH_TOKEN timeout 180 codex exec --skip-git-repo-check -s read-only "Reply with the single word OK." > out.txt 2>&1; then
+            echo "RESULT: OK logged in again and saved to CODEX_AUTH" | tee -a "$GITHUB_STEP_SUMMARY"
+          else echo "RESULT: FAILED saved, but Codex did not answer" | tee -a "$GITHUB_STEP_SUMMARY"; tail -5 out.txt | sed -E 's/eyJ[A-Za-z0-9._-]*/<token>/g' | cut -c1-300; exit 1; fi
   refresh:
+    if: inputs.pubkey == ''
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
