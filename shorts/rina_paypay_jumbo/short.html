@@ -222,8 +222,7 @@ const S={
   when(u,d,L){bg(u);mini(u);const t1=tt(L,'セブン',1.0,d,1.6),t2=tt(L,'ジャンボ',t1+0.5,d,0.8);
     withEnter(enter(u,0),()=>text('期間',CX,410,56,C.sub,'center',900,600));
     calCard(170,470,12,26,C.brand,enter(u,0.1));arrowH0(500,580,630,(u-0.4)/0.3);calCard(610,470,1,3,C.warn,enter(u,0.5));
-    if(u>t1)tagI('全国のセブンイレブン',CX,940,(u-t1)/0.3,C.brand,'#FFFFFF',56);
-    if(u>t2)withEnter(enter(u,t2),()=>crop('banner',230,80,280,80,190,1030,700));},
+    if(u>t2)withEnter(enter(u,t2),()=>crop('banner',230,80,280,80,190,930,700));},
   rule(u,d,L){bg(u);mini(u);const t1=tt(L,'1等',1.2,d,1.2);
     withEnter(enter(u,0),()=>{phone(360,380,360,560,'PayPay');});
     bigNum('700','円以上',CX,1060,(u-0.5)/0.35,C.acc,130);},
@@ -239,8 +238,7 @@ const S={
   cap(u,d,L){bg(u);mini(u);const t1=tt(L,'期間中',1.2,d,1.2);
     withEnter(enter(u,0),()=>text('1等の上限',CX,420,64,C.text,'center',900,800));
     bigNum('10万','ポイント',CX,620,(u-0.2)/0.35,C.acc,140);
-    tagI('1回あたり',CX,830,(u-0.5)/0.3,C.brand,'#FFFFFF',56);
-    if(u>t1)tagI('期間中の合計も同じ',CX,980,(u-t1)/0.3,C.warn,'#FFFFFF',56);},
+    },
   twist(u,d,L){bg(u);mini(u);const t1=tt(L,'ポイント',0.6,d,1.0);
     stamp('ただし',CX,410,u/0.25,C.warn,70);
     cigarette(560,700,enter(u,0.2));cross(560,700,170,(u-0.5)/0.3);
