@@ -1,0 +1,183 @@
+===== https://www.notebookcheck.net/Anthropic-announces-Claude-5-6-kills-guaranteed-JSON-outputs-and-bills-you-when-it-fails.1485918.0.html
+(status 200)
+Anthropic is walking back one of its biggest API promises, leaving developers unable to count on valid JSON with 
+Claude 5.6
+. The company quietly updated its Structured Outputs documentation to warn that on models later than Claude 5.5, output might never match your schema. Because the cutoff follows version numbers rather than release dates, Claude 5.5, 
+Fable 5.2
+, and Mythos Preview remain unaffected, and schema requests will not hit newer models unless developers explicitly route them there.
+How those failures show up in real apps makes the rollback even harder to handle. When Claude 5.6 fails to follow a schema, the direct API still reports the request as successful and tucks a 
+"schema_enforcement_failed"
+ flag inside the reply. Apps can end up with empty responses, half-written JSON, or missing tool calls that also wipe out any follow-up actions queued behind them. Anthropic's official SDKs will not automatically retry or clearly surface what went wrong, forcing developers to inspect every output manually. Behavior even splits across platforms, with Amazon Bedrock rejecting bad calls outright while apps running Claude through OpenAI-compatible setups are wrongly told the response just hit a length limit.
+ⓘ  Claude Platform Docs
+Platform differences when a response fails to match a schema across Amazon Bedrock, Message threads, Batch results, and OpenAI SDK compatibility.
+Then comes the billing catch. 
+Anthropic
+ explicitly states that customers are charged for failed schema responses, even when those broken outputs show up inside batch jobs that the platform still labels as "succeeded." The billing surprises go even deeper because you can end up paying for text Claude generates behind the scenes before starting its JSON or tool call, even though the API never sends that text back to you. As those invisible tokens also count toward your response limit, Anthropic now suggests roughly doubling your max_tokens budget just to keep outputs from getting cut short.
+ⓘ  Claude Platform Docs
+Billing rules for structured outputs on models later than Claude 5.5 highlighting charges for unreturned text and failed responses.
+Even when Claude 5.6 does return valid JSON, developers still have a fresh batch of quirks to deal with. Anthropic warns that newer models can invent details to fill missing fields, ignore optional data that was clearly provided, or stop lists after just one item. Stricter rules also reject older formatting setups that used to work fine, while sending too many different schemas can burn through an organization's share of compile time and trigger rate limits or overload errors before Claude even runs. The worst part is that once that limit hits, even previously compiled schemas can get blocked. Streaming takes a hit too, showing up in chunkier bursts with pauses that can last up to 30 seconds, while pairing structured outputs with built-in web search wipes out citations completely.
+ⓘ  Claude Platform Docs
+Anthropic warns that Claude 5.6 can invent missing values stop lists after one item and drop web search citations in structured JSON responses
+Anthropic did not leave developers completely empty-handed, though. Later models remove several of 
+Claude 5.5's older complexity restrictions
+, bump the strict tool cap from 20 to 256 per request, and follow fixed preset values more faithfully than before. Teams also get some breathing room because Anthropic will not silently reroute schema-based requests to newer releases via aliases or default fallbacks unless developers explicitly opt in. Still, anyone moving to Claude 5.6 will have to trade guaranteed formatting for manual error checks and higher token headroom.
+Source(s)
+Claude Platform Docs
+⟨
+Previous article
+Lenovo releases compact 8.8-inch tablet with 3K 165 Hz display, 5G and 12 GB RAM
+Next article
+New Casio G-Shock watch with MIP display leaks again
+⟩
+Add as a preferred source on Google
+Read all 1 comments
+ / 
+answer
+ static version  
+load dynamic
+Loading Comments 
+ Comment on this article
+Related Articles
+Yuval Goel
+ - Tech Writer 
+ - 41 articles published on Notebookcheck
+ since 2026
+I have always been curious about technology and the way it works, which naturally led me from studying Computer Science into writing about it. For the past four years, I have been writing about technology on my personal Telegram channel, covering everything from smartphones and gadgets to software, Linux, privacy, and emerging technologies. I enjoy exploring new technologies, understanding what makes them interesting, and sharing what I find with others. I try to approach my writing with curiosity and attention to detail, while keeping it clear, honest, and easy for readers to follow. 
+contact me via:  
+ Telegram
+> 
+Expert reviews and news on laptops, smartphones and tech innovations
+ >  
+News
+ >  
+News Archive
+ >  
+Newsarchive 2026 12
+ >  Anthropic announces Claude 5.6 kills guaranteed JSON outputs and bills you when it fails 
+Yuval Goel, 2026-12-22 (Update: 2026-12-23)
+
+===== https://ai.info/news/anthropic-claude-5-6-structured-output-guarantee
+(status 200)
+The Pulse 
+·
+Tools & Products
+·
+Source: Release notes
+Claude 5.6 drops guarantee that outputs will match a JSON schema
+Anthropic says Claude Opus 5.6 and Sonnet 5.6 no longer guarantee that structured outputs will match a developer’s schema. The change also affects strict tool use and introduces a new failure signal.
+Object: AI-generated image
+AI.info Team
+ · 
+ · 
+fact-checked
+ ·
+against 
+5 sources ↓
+ · 
+Published 
+23 Dec
+ 2026
+Claude Opus 5.6 and Sonnet 5.6 no longer guarantee that structured responses will match a developer’s JSON schema, 
+Anthropic
+ said in a Dec. 21 product update. The change applies to both JSON outputs and strict tool use.
+Anthropic calls the feature Structured Outputs v2 and describes it as a breaking change. Its release notes describe schema-enforcement failures on models later than Claude 5.5 as rare.
+How failures are reported
+A response that cannot fit the requested schema now stops with a stop reason called 
+schema_enforcement_failed
+. 
+Amazon
+ Bedrock returns a 400 error in that case for the time being.
+Anthropic recommends that developers handle the new stop reason in their code and update their SDK before switching models. The company’s documentation says a response might not match the schema in rare cases, and a stop reason can identify the problem on models later than Claude 5.5.
+Anthropic’s troubleshooting guide says a response that ends this way is still billed, and that a batch result containing one is marked as succeeded. Notebookcheck also reports that customers can be billed for text generated before the JSON or tool call that the API does not return.
+According to the same guide, such a response can come back empty, with its JSON cut short or missing, and a strict tool call that fails is dropped together with any calls after it. Anthropic’s SDKs do not retry the request when this happens.
+What structured outputs do
+Structured outputs let developers specify the form of a response so their code can parse it. The documentation describes JSON outputs and strict tool use as features that can be used independently or in the same request.
+Developers can write the required structure as a JSON schema, or express it as a native type in the programming language they use. The response schema applies to Claude’s direct output, rather than to tool calls, tool results or thinking.
+The documentation gives examples for several programming languages. In its Python example, an SDK helper transforms the schema, sends it with the request, validates the response and returns the parsed model.
+Notebookcheck reports that earlier models retain their structured-output guarantee and that schema requests will not be routed to newer models unless developers explicitly choose them. It also reports that later models raise the limit on strict tools from 20 to 256 per request.
+Model availability
+Anthropic released both models on Dec. 21. Opus input is priced at $4 USD per MTok and output at $20 USD per MTok; for Sonnet the rates are $2 USD and $10 USD.
+The models are available through the Claude API, Amazon Bedrock, Claude Platform on 
+AWS
+, Claude Models on 
+Google Cloud
+ and Claude in 
+Microsoft
+ Foundry. The Google Cloud options include Anthropic-managed and Google-managed offerings.
+The release notes also warn that code written for the preceding Opus and Sonnet models can break on their respective 5.6 versions. On the new models, summaries of Claude’s thinking arrive after the reasoning ends rather than streaming as they are produced.
+Anthropic on AI.info
+Company: 
+Anthropic
+ — Anthropic is an AI safety and research company that builds reliable, interpretable, and steerable AI systems, including Claude.
+Sources
+Checked against these pages · 5
+This story
+Original source · Release notes
+Anthropic
+“
+Structured outputs change on Claude Opus 5.6 and Claude Sonnet 5.6
+”
+claude.com
+Other pages read
+Claude Platform Docs
+“
+Structured outputs
+”
+platform.claude.com
+Claude Platform Docs
+“
+Claude Platform release notes
+”
+docs.anthropic.com
+Notebookcheck
+“
+Anthropic announces Claude 5.6 kills guaranteed JSON outputs and bills you when it fails
+”
+notebookcheck.net
+platform.claude.com
+“
+Claude Platform Docs
+”
+Companies in this story
+Anthropic
+In the tracker
+Claude Opus 5.6
+Opus
+Opus 5.6
+Related stories
+Light Origins opens robot manipulation model API for public testing
+Microsoft rolls out Claude 5.6 models across Copilot and Office
+Claude Opus 5.6 needs 30-day retention unless a customer qualifies for zero retention
+Anthropic releases Claude Opus 5.6 and Sonnet 5.6
+Claude 5.6 math refusals draw complaints from researchers
+Explore
+More articles
+
+===== https://mlq.ai/news/claude-56-json-outputs-can-now-fail-to-match-the-schema-and-still-bill/
+(status 403)
+Please enable cookies.
+Sorry, you have been blocked
+You are unable to access
+ mlq.ai
+Why have I been blocked?
+This website is using a security service to protect itself from online attacks. The action you just performed triggered the security solution. There are several actions that could trigger this block including submitting a certain word or phrase, a SQL command or malformed data.
+What can I do to resolve this?
+You can email the site owner to let them know you were blocked. Please include what you were doing when this page came up and the Cloudflare Ray ID found at the bottom of this page.
+Cloudflare Ray ID: 
+a6fdb54abe3f3cdb
+•
+        Your IP:
+Click to reveal
+135.233.118.91
+•
+Performance & security by
+Cloudflare
+
+===== https://claude.com/changelog/structured-outputs-v2
+(status 200)
+Claude Opus 5.6 and Claude Sonnet 5.6 use 
+Structured Outputs v2
+, a breaking change: the API no longer guarantees that a response matches your schema. This applies to JSON outputs and strict tool use.
+If a response can't match, it ends with a new stop reason, 
+schema_enforcement_failed
+. On Amazon Bedrock, you get a 400 error instead for now, so apps need to handle both.
