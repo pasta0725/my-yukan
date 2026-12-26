@@ -35,9 +35,14 @@ def host(u):
     return m.group(1).lower() if m else ""
 
 
+def https(u):
+    """refs are written with https:// (spec.md); a page fetched as http:// is offered to Codex as https://"""
+    return re.sub(r"^http://", "https://", str(u or ""))
+
+
 def norm(u):
-    """same page: ignore tracking parameters (?p1=..., ?trk=...), #fragments and a trailing slash"""
-    return re.sub(r"[?#].*$", "", str(u or "")).rstrip("/")
+    """same page: ignore http/https, tracking parameters (?p1=..., ?trk=...), #fragments and a trailing slash"""
+    return re.sub(r"[?#].*$", "", https(u)).rstrip("/")
 
 
 def is_aggregator(u):
@@ -200,7 +205,7 @@ def prep(mode, ed, src, jobs, n):
         pages = pages_in(open(f, encoding="utf-8", errors="replace").read())
         have = {r.get("url") for r in a.get("refs", []) if isinstance(r, dict)}
         if mode == "fill":   # only usable new pages: status 200, real text, not a reprint, not already a ref
-            pages = [p for p in pages if 200 <= p[1] < 300 and len(p[2].strip()) > 200 and not is_aggregator(p[0]) and p[0] not in have]
+            pages = [p for p in pages if 200 <= p[1] < 300 and len(p[2].strip()) > 200 and not is_aggregator(p[0]) and norm(p[0]) not in {norm(x) for x in have}]
             if not pages:
                 skipped.append((a["id"], "対象外",
                                 "書き足しに使える新しい本文がありません（取得失敗・本文不足・転載・既存の参考記事）"))
@@ -211,9 +216,9 @@ def prep(mode, ed, src, jobs, n):
         json.dump(a, open(f"{d}/article.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         with open(f"{d}/pages.txt", "w", encoding="utf-8") as fh:
             for u, st, t in pages:
-                fh.write(f"===== {u}\n(status {st})\n{t.strip()[:15000]}\n\n")
+                fh.write(f"===== {https(u) if mode == 'fill' else u}\n(status {st})\n{t.strip()[:15000]}\n\n")
         if mode == "fill":
-            open(f"{d}/refs_allowed.txt", "w").write("\n".join(u for u, st, t in pages) + "\n")
+            open(f"{d}/refs_allowed.txt", "w").write("\n".join(https(u) for u, st, t in pages) + "\n")
     # 各組の直下に置けば、記事の作業には含めず成果物と一緒に集められる。
     for k in range(n):
         d = os.path.join(jobs, str(k)); os.makedirs(d, exist_ok=True)
