@@ -1,4 +1,6 @@
-RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=0 NONE=0 COMMIT=52e6e63
-#131 一部直した（残りは保留）：書き足しの参考URLの http/https 違いで却下される不具合を直した。本文が取れないサイトと本数の目安は保留
-実行：https://github.com/pasta0725/my-yukan/actions/runs/51923592147
-run_id: 51923592147
+RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=2 NONE=0 COMMIT=5fe2fcb
+#99 保留のまま：同じ保留中の問題（冒頭の英語の指示文）の例が増えただけ
+#131 保留のまま：同じ保留中の問題（取れないサイト・本数不足）の例が増えただけ
+#132 一部直した（残りは保留）：大きすぎるファイルで全部失敗するのを防いだ。取り直しを速くするのは設定ファイルの直しなので保留
+実行：https://github.com/pasta0725/my-yukan/actions/runs/52020044036
+run_id: 52020044036
