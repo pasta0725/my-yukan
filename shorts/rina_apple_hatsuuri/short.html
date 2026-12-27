@@ -221,7 +221,9 @@ function marketPic(z,cy){if(VIDF){const i=VIDF;g.fillStyle='#05070D';g.fillRect(
 // ---- scenes for rina_apple_hatsuuri (2026-12-27 auto) ----
 const CA='画像：Apple';
 const AT=[955,368],GC=[352,368];   // AirTag and gift card centres in gift.jpg (1306x735)
-function airtagBig(s,Y,u){cam('gift',AT[0]+18*Math.sin(u*0.9),AT[1],s,CX,Y);}
+function airtagBig(s,Y,u){const gr=g.createRadialGradient(CX,Y,100,CX,Y,1300);gr.addColorStop(0,'#E0242F');gr.addColorStop(1,'#7A0010');g.fillStyle=gr;g.fillRect(0,0,W,H);   // festive red, the AirTag cut out round
+  const i=IMG.gift;if(!i)return;const r=246*s,x=CX+18*Math.sin(u*0.9);g.save();g.shadowColor='rgba(0,0,0,0.45)';g.shadowBlur=60;g.shadowOffsetY=24;g.beginPath();g.arc(x,Y,r,0,7);g.fillStyle='#F4F4F6';g.fill();g.restore();
+  g.save();g.beginPath();g.arc(x,Y,r,0,7);g.clip();g.drawImage(i,x-AT[0]*s,Y-AT[1]*s,i.width*s,i.height*s);g.restore();}
 const S={
   open(u,d,L){abs(()=>{airtagBig(1.95+0.18*u/d,800,u);creditAt(CA,1000,1290);
     const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
@@ -232,7 +234,7 @@ const S={
     if(u>t1)bigNum('4万8000','円分',CX,1220,(u-t1)/0.35,C.acc,120);},
   hook(u,d,L){abs(()=>{fullPic('daruma',1.55+0.05*u,0.5,0.45,0.32);bigRina(HOOK_R);});},
   when(u,d,L){bg(u);mini(u);const t1=tt(L,'5日',0.8,d,0.8);
-    withEnter(enter(u,0),()=>{crop('daruma',300,40,706,640,250,380,580,1.02+0.04*u/d);});creditAt(CA,830,920);
+    withEnter(enter(u,0),()=>{crop('daruma',0,0,1306,980,150,380,780,1.0+0.04*u/d);});creditAt(CA,905,985);
     tagI('1月2日',330,1060,(u-0.3)/0.3,C.acc,'#FFFFFF',64);
     if(u>t1){withEnter(enter(u,t1-0.2),()=>arrowH0(500,600,1060,1));tagI('5日',780,1060,(u-t1)/0.3,C.acc,'#FFFFFF',64);}},
   where(u,d,L){bg(u);mini(u);const t1=tt(L,'公式',0.8,d,1.6),t2=tt(L,'アプリ',t1+0.4,d,0.7);
@@ -280,7 +282,7 @@ const S={
       g.strokeStyle=C.brand;g.lineWidth=16;g.lineCap='round';g.beginPath();g.arc(CX,650,70,0.4,5.6);g.stroke();g.fillStyle=C.brand;g.beginPath();g.moveTo(610,660);g.lineTo(640,610);g.lineTo(580,612);g.closePath();g.fill();
       text('買い替え',CX,905,50,C.text,'center',900,600);});
     if(u>t1)tagI('2日まで待つ',CX,1080,(u-t1)/0.3,C.acc,'#FFFFFF',66);},
-  verdict(u,d,L){abs(()=>{g.fillStyle='#FAFBFD';g.fillRect(0,0,W,H);airtagBig(1.2-0.06*u/d,430,u);creditAt(CA,1000,300);bigRina(VERD_R);});},
+  verdict(u,d,L){abs(()=>{airtagBig(1.2-0.06*u/d,430,u);creditAt(CA,1000,300);bigRina(VERD_R);});},
 };
 // ---------- pictures: a region of an official picture, a camera over it, small icons ----------
 function cam(k,fx,fy,s,X,Y){const i=IMG[k];g.fillStyle='#FAFBFD';g.fillRect(0,0,W,H);if(i)g.drawImage(i,X-fx*s,Y-fy*s,i.width*s,i.height*s);}
