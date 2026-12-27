@@ -32,6 +32,12 @@ def normalize_calendar_date(text):
     return re.sub(r"(?<![\d.．])([0-9０-９]{1,2})[ \t]*月[ \t]*([0-9０-９]{1,2})[ \t]*日(?![間目])", reading, text)
 
 
+def normalize_bun(text):
+    # Issue #134 (2026-12-27): 「4万8000円分」 is えんぶん, but pykakasi reads 分 as ふん (minutes). Only counters whose reading
+    # never changes; 人分 is left alone (ひとりぶん・ふたりぶん・さんにんぶん depend on the number).
+    return re.sub(r"(円|えん|個|回)分", lambda m: {"円": "えん", "えん": "えん", "個": "こ", "回": "かい"}[m[1]] + "ぶん", text)
+
+
 def only_notation(expected, heard):
     """The transcript wrote the word with letters/digits: はっこ -> 8こ, ろっぽん -> 6ほん. Issues #113/#122 (2026-12-25): digits with
     a counter of one or two kana count too. A longer kana tail may be a different word, so it still needs a look."""
@@ -60,6 +66,8 @@ if sys.argv[1:] == ["--selftest"]:
     assert normalize_calendar_date("3日、8日間、12月3日目、12月3日間、12月13日、13月3日、2.12月3日") == (
         "3日、8日間、12月3日目、12月3日間、12月13日、13月3日、2.12月3日"
     )
+    assert normalize_bun("4万8000円分の、よんまんはっせんえん分、1回分、3個分") == "4万8000えんぶんの、よんまんはっせんえんぶん、1かいぶん、3こぶん"
+    assert normalize_bun("10分、1人分、自分") == "10分、1人分、自分"
     sys.exit(0)
 
 ap = argparse.ArgumentParser(); ap.add_argument("media"); ap.add_argument("spec"); ap.add_argument("--out", default="voice_report.json")
@@ -70,7 +78,7 @@ import pykakasi
 kks = pykakasi.kakasi()
 def kana(t):
     t = re.sub(r"\{SEC\}", "", t)
-    t = normalize_calendar_date(normalize_body_count(t))
+    t = normalize_bun(normalize_calendar_date(normalize_body_count(t)))
     h = "".join(x["hira"] for x in kks.convert(t))
     return re.sub(r"[\s、。,.!?！？「」『』（）()・…ー〜~\-:：]", "", h).lower()
 
