@@ -12,7 +12,7 @@ permissions:
 jobs:
   img:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -38,9 +38,16 @@ jobs:
             rm -rf "$CODEX_HOME/generated_images"; mkdir -p "/tmp/w$i"; cd "/tmp/w$i"
             IMG=(); PROMPT="$P"
             [ -n "$REF" ] && [ -f "$GITHUB_WORKSPACE/$REF" ] && IMG=(-i "$GITHUB_WORKSPACE/$REF") && PROMPT="Use the attached image as the character reference (same face, hair, outfit, colors and art style). $P"
-            timeout 600 codex exec --skip-git-repo-check -s workspace-write "\$imagegen Generate one image: $PROMPT. Save the final image as ./out.png in the current directory." "${IMG[@]}" 2>&1 | tail -5 || true
-            f=$(ls -t ./out.png "$CODEX_HOME"/generated_images/*/*.png "$CODEX_HOME"/generated_images/*.png 2>/dev/null | head -1)
-            [ -n "$f" ] && cp "$f" "/tmp/out/$NAME.png" || echo "no image for $NAME"
+            for try in 1 2; do
+              timeout 600 codex exec --skip-git-repo-check -s workspace-write "\$imagegen Generate one image: $PROMPT. Save the final image as ./out.png in the current directory." "${IMG[@]}" > /tmp/codex.log 2>&1 || true
+              tail -5 /tmp/codex.log
+              f=$(ls -t ./out.png "$CODEX_HOME"/generated_images/*/*.png "$CODEX_HOME"/generated_images/*.png 2>/dev/null | head -1)
+              [ -z "$f" ] && [ "$try" = 1 ] || break
+              # 2026-12-27: the ChatGPT usage limit made a hand-made thumbnail although the limit ended 40 minutes later; wait for it (at most 90 min) and try once more
+              S=$(python3 "$GITHUB_WORKSPACE/tools/codex_limit.py" /tmp/codex.log) || break
+              echo "usage limit: waiting $S seconds"; sleep "$S"
+            done
+            [ -n "$f" ] && cp "$f" "/tmp/out/$NAME.png" || { echo "no image for $NAME"; echo "$NAME" >> /tmp/missing; grep -m1 -i 'usage limit' /tmp/codex.log >> /tmp/why || true; }
             cd "$GITHUB_WORKSPACE"
           done
           ls -la /tmp/out
@@ -53,4 +60,9 @@ jobs:
           if git fetch -q origin generated; then git checkout -q -B generated origin/generated; else git checkout -q --orphan generated; fi
           mkdir -p "generated/$DIR"; cp /tmp/out/*.png "generated/$DIR/" 2>/dev/null || true
           git add generated; git commit -qm "generated $DIR" || true
-          git push -q origin generated
+          # 2026-12-26: several runs at the same time (each has its own folder): take in the others' commits and try again
+          for i in 1 2 3 4 5; do git push -q origin generated && exit 0; sleep $((i*3)); git pull -q --rebase origin generated; done; exit 1
+      - name: result
+        run: |
+          if [ -s /tmp/missing ]; then echo "RESULT: FAILED no image: $(tr '\n' ' ' < /tmp/missing) $(head -1 /tmp/why 2>/dev/null)" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; fi
+          echo "RESULT: OK" | tee -a "$GITHUB_STEP_SUMMARY"
