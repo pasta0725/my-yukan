@@ -1,6 +1,4 @@
-RESULT: FIXED=0 PARTIAL=1 HOLD=0 KEEP=2 NONE=0 COMMIT=5fe2fcb
-#99 保留のまま：同じ保留中の問題（冒頭の英語の指示文）の例が増えただけ
-#131 保留のまま：同じ保留中の問題（取れないサイト・本数不足）の例が増えただけ
-#132 一部直した（残りは保留）：大きすぎるファイルで全部失敗するのを防いだ。取り直しを速くするのは設定ファイルの直しなので保留
-実行：https://github.com/pasta0725/my-yukan/actions/runs/52020044036
-run_id: 52020044036
+RESULT: FIXED=0 PARTIAL=0 HOLD=0 KEEP=1 NONE=0
+#131 保留のまま：12/27夕刊の記録は、保留中の話（取れないサイト・本数の少ない担当）の続きなので、そのまま保留
+実行：https://github.com/pasta0725/my-yukan/actions/runs/52083260011
+run_id: 52083260011
