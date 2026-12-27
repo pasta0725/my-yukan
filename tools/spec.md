@@ -15,6 +15,7 @@ Before writing, group your candidates by event and write at most one story for e
 - WebFetch ONLY a URL that appeared in YOUR OWN WebSearch results in this conversation (for the personal-interest topics). Never WebFetch a URL you read in a file (index.md, .txt, used.txt), a link inside a page, an RSS feed, a top page or newsroom, or a URL you typed or remember: each of those makes the session ask the user for permission (2026-11-11/12 Issue #7).
   ファイルや記事に書かれたURLを curl などで直接開かない。画像の確認も同じ。
 - If WebFetch returns PROVENANCE_REQUIRED or any permission error, do not retry and do not try another URL for it; write from what you have. Codex adds other outlets and the official page later.
+- If WebFetch says the page redirected to another address (e.g. prtimes.jp → prtimes.com), do NOT fetch that new address: it was not in your search results and asks the user for permission (2026-12-26 Issue #129). Write from what you have.
 - A story marked （本文なし） in index.md could not be fetched: skip it, or use it only if your own WebSearch returns the same article.
 
 ## Categories (since 2026-11-07; your assignment names one of them)

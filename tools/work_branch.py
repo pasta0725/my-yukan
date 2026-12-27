@@ -11,6 +11,7 @@ Nothing is printed about keys. Text (scripts, spec.json, short.html, lines.json,
 import os, shutil, subprocess, sys, tempfile
 
 B = "work"
+MAX = 100 * 1024 * 1024  # GitHub refuses files over 100MB; one such file made every push fail (issue #132)
 
 
 def git(*a, cwd=None, check=True, quiet=False):
@@ -43,6 +44,12 @@ def put(paths):
                 src, dst = os.path.join(top, p), os.path.join(tmp, p)
                 if os.path.isdir(src): shutil.copytree(src, dst, dirs_exist_ok=True)
                 else: os.makedirs(os.path.dirname(dst) or ".", exist_ok=True); shutil.copy2(src, dst)
+                for r, _, fs in (os.walk(dst) if os.path.isdir(dst) else [(os.path.dirname(dst), [], [os.path.basename(dst)])]):
+                    for n in fs:
+                        x = os.path.join(r, n)
+                        sz = os.path.getsize(x)
+                        if sz > MAX: os.remove(x); print(f"failed: too big ({sz // 2**20}MB), not saved: {os.path.relpath(x, tmp)}")
+                if not os.path.exists(dst): continue
                 git("add", "-f", "--", p, cwd=tmp)
             if not git("status", "--porcelain", cwd=tmp).strip():
                 print("work: nothing new"); return
