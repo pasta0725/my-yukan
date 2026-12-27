@@ -244,7 +244,7 @@ const S={
     if(u>t2)tagI('アプリ',760,1110,(u-t2)/0.3,C.brand,'#FFFFFF',54);},
   card(u,d,L){bg(u);mini(u);const t1=tt(L,'次の',0.7,d,1.4);
     withEnter(enter(u,0),()=>{card(170,380,740,230,40,'#FFFFFF');text('値引き',CX,495,110,C.sub,'center',900,600);});
-    cross(CX,495,90,(u-0.4)/0.3);
+    {const k=ease((u-0.4)/0.3);if(k>0){g.save();g.strokeStyle=C.warn;g.lineWidth=12;g.lineCap='round';g.beginPath();g.moveTo(340,495);g.lineTo(340+400*k,495);g.stroke();g.restore();}}   // a strike line keeps 値引き readable
     if(u>t1){withEnter(enter(u,t1),()=>{crop('gift',105,52,493,631,380,660,320,1);});tagI('次の買い物に',CX,1150,(u-t1-0.2)/0.3,C.acc,'#FFFFFF',60);}},
   iphone(u,d,L){bg(u);mini(u);const t1=tt(L,'iPhone 17',1.2,d,1.4);
     withEnter(enter(u,0),()=>{card(130,420,820,260,36);text('iPhone Air',CX,490,58,C.text,'center',900,700);});
@@ -268,8 +268,7 @@ const S={
     stamp('ただし',CX,430,u/0.25,C.warn,70);
     withEnter(enter(u,0.25),()=>{card(150,560,360,420,40,'#FFFFFF');phone(250,600,160,260);text('iPhone Duo',330,930,44,C.text,'center',900,320);});
     cross(330,730,90,(u-0.5)/0.3);
-    if(u>t1){withEnter(enter(u,t1),()=>{card(570,560,360,420,40,'#FFFFFF');phone(670,600,160,260);text('18 Pro',750,930,52,C.text,'center',900,320);});cross(750,730,90,(u-t1-0.2)/0.3);}
-    if(u>t1+0.4)tagI('対象外',CX,1100,(u-t1-0.4)/0.3,C.warn,'#FFFFFF',64);},
+    if(u>t1){withEnter(enter(u,t1),()=>{card(570,560,360,420,40,'#FFFFFF');phone(670,600,160,260);text('18 Pro',750,930,52,C.text,'center',900,320);});cross(750,730,90,(u-t1-0.2)/0.3);}},
   case(u,d,L){bg(u);mini(u);const t1=tt(L,'3800',0.8,d,1.2);
     withEnter(enter(u,0),()=>{crop('case',0,0,1306,1306,210,380,660,1.0+0.05*u/d);});creditAt(CA,860,1030);
     if(u>t1)bigNum('3800','円',CX,1150,(u-t1)/0.35,C.acc,120);},
