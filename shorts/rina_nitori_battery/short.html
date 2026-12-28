@@ -119,7 +119,7 @@ function wrapJa(s,size,maxw,maxLines=3){g.font=`900 ${size}px ${FONT}`;const W=t
 function fitSize(lines,size,maxw){for(const L of lines){g.font=`900 ${size}px ${FONT}`;const w=g.measureText(L).width;if(w>maxw)size=Math.floor(size*maxw/w);}return size;}
 function logWrap(kind,s,o){if(Array.isArray(window.WRAP_LOG))window.WRAP_LOG.push({kind,text:s,lines:o.lines,size:o.size});return o;}
 function captionLayout(s){const lines=wrapJa(s,66,MAXW,2);return logWrap('caption',s,{lines,size:fitSize(lines,66,MAXW)});}
-function bubbleLayout(s){const lat=(s.match(/[A-Za-z ]/g)||[]).length;const lines=lat/s.length>0.6?[s]:wrapJa(s,74,BMAXW);   // a caption that is mostly one English name (Fire TV Stickです) stays on one line, smaller, instead of breaking inside the name
+function bubbleLayout(s){const lat=(s.match(/[A-Za-z ]/g)||[]).length;const lines=(lat/s.length>0.6||s.length<=8)?[s]:wrapJa(s,74,BMAXW);   // a caption that is mostly one English name (Fire TV Stickです) stays on one line, smaller, instead of breaking inside the name
   let size=fitSize(lines,74,BMAXW);if(lines.length===3)size=Math.min(size,64);return logWrap('bubble',s,{lines,size});}
 function telopLayout(s){const lines=wrapJa(s,150,940,2);return logWrap('telop',s,{lines,size:fitSize(lines,150,940)});}
 window.LAYOUT={caption:captionLayout,bubble:bubbleLayout,telop:s=>telopLayout(s.replace(/[、。]$/,'')),base:{caption:66,bubble:74,telop:150}};
@@ -233,12 +233,12 @@ function plug(x,y,s){g.save();g.translate(x,y);g.scale(s,s);rrect(-110,-90,220,2
 function openTelop(L,d,u){const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
   const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1500);g.scale(sc,sc);g.translate(-CX,-1500);bigTelopS(last,1500,124);g.restore();}
 const S={
-  open(u,d,L){abs(()=>{navyBg(800);prodCard('std',0,250,1200,700,40,500,1000,1.05+0.08*u/d);creditAt(CN,1000,1130);openTelop(L,d,u);});},
+  open(u,d,L){abs(()=>{navyBg(800);prodCard('std',60,200,1080,800,40,380,1000,1.1+0.08*u/d);creditAt(CN,1000,1160);openTelop(L,d,u);});},
   tease(u,d,L){bg(u);mini(u);const t1=tt(L,'約4倍',0.8,d,1.0);
     withEnter(enter(u,0),()=>{batt(230,520,150,260,C.bar,0.9);text('ふつう',305,860,52,C.sub,'center',900);});
     withEnter(enter(u,0.25),()=>{for(let j=0;j<4;j++){const k=(u-0.4-j*0.25)/0.25;if(k>0){g.save();g.globalAlpha*=Math.min(1,k);batt(520+j*105,520,90,260,C.brand,0.9);g.restore();}}text('ニトリ',697,860,52,C.brand,'center',900);});
     if(u>t1)bigNum('約4','倍',CX,1060,(u-t1)/0.35,C.acc,150);},
-  hook(u,d,L){abs(()=>{fullPic('cafe',1.0+0.05*u,0.55,0.5,0.32);bigRina(HOOK_R);});},
+  hook(u,d,L){abs(()=>{fullPic('cafe',1.0+0.05*u,0.8,0.55,0.32);bigRina(HOOK_R);});},
   when(u,d,L){bg(u);mini(u);const t1=tt(L,'新しい',0.8,d,1.2);
     withEnter(enter(u,0),()=>{crop('cafe',0,0,1600,1065,150,380,780,1.0+0.04*u/d);});creditAt(CN,905,895);
     tagI('12月24日',CX,1000,(u-0.3)/0.3,C.acc,'#FFFFFF',64);
@@ -248,30 +248,31 @@ const S={
     if(u>t1)tagI('半固体電池',CX,1010,(u-t1)/0.3,C.acc,'#FFFFFF',72);},
   why(u,d,L){bg(u);mini(u);const t1=tt(L,'ゲル状',0.8,d,1.2),t2=tt(L,'燃えにくい',t1+0.4,d,0.6);
     withEnter(enter(u,0),()=>{card(150,400,360,520,40,'#FFFFFF');for(let j=0;j<3;j++){g.strokeStyle='#5AB0F0';g.lineWidth=14;g.lineCap='round';g.beginPath();for(let x=0;x<=240;x+=6){const yy=560+j*90+16*Math.sin(x/30+u*5+j);x?g.lineTo(210+x,yy):g.moveTo(210+x,yy);}g.stroke();}text('液体',330,860,56,C.sub,'center',900);});
-    if(u>t1)withEnter(enter(u,t1),()=>{card(570,400,360,520,40,'#FFFFFF');[[680,560],[800,600],[700,690],[820,720],[740,790]].forEach(([x,y],j)=>{g.fillStyle=C.brand;g.beginPath();g.arc(x,y,46+4*Math.sin(u*2+j),0,7);g.fill();});text('ゲル状',750,860,56,C.brand,'center',900);});
+    if(u>t1)withEnter(enter(u,t1),()=>{card(570,400,360,520,40,'#FFFFFF');[[680,520],[800,560],[700,650],[820,680],[740,750]].forEach(([x,y],j)=>{g.fillStyle=C.brand;g.beginPath();g.arc(x,y,46+4*Math.sin(u*2+j),0,7);g.fill();});text('ゲル状',750,860,56,C.brand,'center',900);});
     if(u>t2)tagI('燃えにくい',CX,1060,(u-t2)/0.3,C.acc,'#FFFFFF',70);},
   fear(u,d,L){bg(u);mini(u);const t1=tt(L,'発火',1.0,d,1.0);
-    withEnter(enter(u,0),()=>{card(150,390,780,500,40,'#FFFFFF');});
-    for(let j=0;j<10;j++){const x=250+(j%5)*145,y=540+Math.floor(j/5)*190;const on=j<8&&u>0.3+j*0.12;if(u>0.05)man(x,y,1.5,on?C.acc:'#C9D1DE');}
-    if(u>0.3+8*0.12)bigNum('約8','割',CX,980,(u-0.3-8*0.12)/0.35,C.acc,130);
+    withEnter(enter(u,0),()=>{card(150,390,780,520,40,'#FFFFFF');});
+    for(let j=0;j<10;j++){const x=250+(j%5)*145,y=520+Math.floor(j/5)*230;const on=j<8&&u>0.3+j*0.12;if(u>0.05)man(x,y,1.25,on?C.acc:'#C9D1DE');}
+    if(u>0.3+8*0.12)bigNum('約8','割',CX,1000,(u-0.3-8*0.12)/0.35,C.acc,130);
     if(u>t1)tagI('発火・膨らみが不安',CX,1120,(u-t1)/0.3,C.warn,'#FFFFFF',52);},
-  cycles(u,d,L){bg(u);mini(u);const t1=tt(L,'2000',1.4,d,1.0);
-    withEnter(enter(u,0),()=>{card(150,390,780,700,40,'#FFFFFF');text('計算上',CX,450,40,C.sub,'center',800);});
-    const e1=ease((u-0.4)/0.6),e2=ease((u-t1)/0.9),X0=230,FULL=600;
-    if(u>0.3){text('ふつう',X0,540,48,C.sub,'left',900);rrect(X0,580,Math.max(1,FULL*0.25*e1),100,20,C.bar);text(cnt(u,0.4,0.6,500)+'回',X0+FULL*0.25*e1+20,630,58,C.text,'left',900);}
-    if(u>t1-0.3){text('ニトリ',X0,790,48,C.brand,'left',900);rrect(X0,830,Math.max(1,FULL*e2),100,20,C.acc);const n=cnt(u,t1,0.9,2000);text(n+'回',Math.min(X0+FULL*e2+20,X0+FULL-180),980,60,C.acc,'left',900);}},
+  cycles(u,d,L){bg(u);mini(u);const t0=tt(L,'500',1.4,d,2.4),t1=tt(L,'2000',t0+0.6,d,1.0);
+    withEnter(enter(u,0),()=>{card(150,390,780,640,40,'#FFFFFF');text('計算上',CX,450,40,C.sub,'center',800);});
+    if(u<t0){const lv=1-0.22*ease((u-0.3)/1.2);batt(440,520,200,360,C.brand,lv);text('約75〜80%',CX,950,64,C.acc,'center',900);}
+    else{const e1=ease((u-t0)/0.5),e2=ease((u-t1)/0.9),X0=230,FULL=620;
+      text('ふつう',X0,540,48,C.sub,'left',900);rrect(X0,580,Math.max(1,FULL*0.25*e1),100,20,C.bar);text(cnt(u,t0,0.5,500)+'回',X0+FULL*0.25*e1+20,630,58,C.text,'left',900);
+      if(u>t1-0.3){text('ニトリ',X0,780,48,C.brand,'left',900);rrect(X0,820,Math.max(1,FULL*e2),100,20,C.acc);if(e2>0.45)text(cnt(u,t1,0.9,2000)+'回',X0+FULL*e2-20,870,58,'#FFFFFF','right',900);}}},
   std(u,d,L){bg(u);mini(u);const t1=tt(L,'3台',0.8,d,1.0);
     withEnter(enter(u,0),()=>{crop('std',0,250,1200,700,150,390,780,1.05+0.05*u/d);});creditAt(CN,905,880);
     bigNum('1990','円',CX,1000,(u-0.4)/0.35,C.acc,130);
     if(u>t1)tagI('3台同時に充電',CX,1150,(u-t1)/0.3,C.brand,'#FFFFFF',56);},
   compact(u,d,L){bg(u);mini(u);const t1=tt(L,'2990',0.9,d,1.0);
-    withEnter(enter(u,0),()=>{crop('compact',0,150,1200,1000,210,380,660,1.0+0.05*u/d);});creditAt(CN,845,920);
-    tagI('ケーブルになる',CX,1010,(u-0.5)/0.3,C.brand,'#FFFFFF',56);
-    if(u>t1)bigNum('2990','円から',CX,1150,(u-t1)/0.35,C.acc,110);},
+    withEnter(enter(u,0),()=>{crop('compact',0,260,1200,900,210,380,660,1.0+0.05*u/d);});creditAt(CN,845,920);
+    tagI('ケーブルになる',CX,990,(u-0.5)/0.3,C.brand,'#FFFFFF',56);
+    if(u>t1)bigNum('2990','円から',CX,1110,(u-t1)/0.35,C.acc,110);},
   wireless(u,d,L){bg(u);mini(u);const t1=tt(L,'3990',0.9,d,1.0);
     withEnter(enter(u,0),()=>{crop('wluse',0,0,1600,1029,150,380,780,1.05+0.05*u/d);});creditAt(CN,905,870);
-    tagI('磁石でくっつく',CX,980,(u-0.3)/0.3,C.brand,'#FFFFFF',56);
-    if(u>t1)bigNum('3990','円',CX,1130,(u-t1)/0.35,C.acc,120);},
+    tagI('磁石でくっつく',CX,960,(u-0.3)/0.3,C.brand,'#FFFFFF',56);
+    if(u>t1)bigNum('3990','円',CX,1090,(u-t1)/0.35,C.acc,120);},
   twist(u,d,L){bg(u);mini(u);const t1=tt(L,'別に',0.8,d,1.0);
     stamp('ただし',CX,430,u/0.25,C.warn,70);
     withEnter(enter(u,0.25),()=>{card(270,540,540,460,40,'#FFFFFF');plug(CX,790,1.0);text('アダプター',CX,950,48,C.text,'center',900);});
@@ -280,7 +281,7 @@ const S={
     withEnter(enter(u,0),()=>{card(270,400,540,600,40,'#FFFFFF');batt(440,520,200,360,C.brand,0.7);});
     if(u>t1){const k=ease((u-t1)/0.3);g.save();g.globalAlpha*=k;flame(700,560,0.9+0.05*Math.sin(u*9),C.warn);g.restore();
       tagI('燃えにくい≠燃えない',CX,1110,(u-t1-0.2)/0.3,C.warn,'#FFFFFF',56);}},
-  verdict(u,d,L){abs(()=>{navyBg(420);prodCard('std',0,250,1200,700,300,300,480,1.05-0.04*u/d);creditAt(CN,1000,620);bigRina(VERD_R);});},
+  verdict(u,d,L){abs(()=>{navyBg(420);prodCard('std',0,250,1200,700,250,300,580,1.05-0.04*u/d);creditAt(CN,1000,660);bigRina(VERD_R);});},
 };
 // ---------- pictures: a region of an official picture, a camera over it, small icons ----------
 function cam(k,fx,fy,s,X,Y){const i=IMG[k];g.fillStyle='#FAFBFD';g.fillRect(0,0,W,H);if(i)g.drawImage(i,X-fx*s,Y-fy*s,i.width*s,i.height*s);}
