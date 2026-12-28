@@ -1,6 +1,4 @@
-RESULT: FIXED=1 PARTIAL=0 HOLD=1 KEEP=1 NONE=0 COMMIT=cfd0b23
-#99 保留のまま：自動ショート 12/6（rina_mh_pack）：読み上げが冒頭で指示文（英語）を読み、全部の文が1つずれた
-#134 直した：声の確認で「円分」「個分」「回分」の「分」を「ぶん」として比べるようにした
-#135 保留：年末で記事が少ないのは直すものではなく、担当外の記事を回す仕組みと取れないサイトの扱いはユーザーの判断や大きな変更が要るので保留
-実行：https://github.com/pasta0725/my-yukan/actions/runs/52183142749
-run_id: 52183142749
+RESULT: FIXED=0 PARTIAL=0 HOLD=1 KEEP=0 NONE=0
+#136 保留：点検が全部「変更なし」の原因は実行の記録を見ないと決められず、本数・重複・取れないサイトはユーザーの判断が要るため保留
+実行：https://github.com/pasta0725/my-yukan/actions/runs/52259350573
+run_id: 52259350573
