@@ -15,4 +15,4 @@ RESULT: OK
 - s11: narration/rina_nitori_battery/manual/s10.wav
 - s12: narration/rina_nitori_battery/manual/s11.wav
 - s13: narration/rina_nitori_battery/manual/s12.wav
-- s14: narration/rina_nitori_battery_fix1/manual/s4.wav
+- s14: narration/rina_nitori_battery_fix2/manual/s3.wav
