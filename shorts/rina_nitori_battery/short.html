@@ -259,8 +259,8 @@ const S={
     withEnter(enter(u,0),()=>{card(150,390,780,640,40,'#FFFFFF');});
     if(u<t0){const lv=1-0.22*ease((u-0.3)/1.2);batt(440,520,200,360,C.brand,lv);text('約75〜80%',CX,950,64,C.acc,'center',900);}
     else{const e1=ease((u-t0)/0.5),e2=ease((u-t1)/0.6),X0=230,FULL=620;
-      text('ふつう',X0,540,48,C.sub,'left',900);rrect(X0,580,Math.max(1,FULL*0.25*e1),100,20,C.bar);text('約500回',X0+FULL*0.25*e1+20,630,58,C.text,'left',900);
-      if(u>t1-0.3){text('ニトリ',X0,780,48,C.brand,'left',900);rrect(X0,820,Math.max(1,FULL*e2),100,20,C.acc);if(e2>0.98)text('約2000回',X0+FULL-20,870,58,'#FFFFFF','right',900);}}},
+      rrect(X0,580,Math.max(1,FULL*0.25*e1),100,20,C.bar);text('約500回',X0+FULL*0.25*e1+20,630,58,C.text,'left',900);
+      if(u>t1-0.3){rrect(X0,820,Math.max(1,FULL*e2),100,20,C.acc);if(e2>0.98)text('約2000回',X0+FULL-20,870,58,'#FFFFFF','right',900);}}},
   std(u,d,L){bg(u);mini(u);const t1=tt(L,'3台',0.8,d,1.0);
     withEnter(enter(u,0),()=>{crop('std',0,250,1200,700,150,390,780,1.05+0.05*u/d);});creditAt(CN,905,880);
     bigNum('1990','円',CX,1000,(u-0.4)/0.35,C.acc,130);
