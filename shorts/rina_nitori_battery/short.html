@@ -229,7 +229,7 @@ function flame(x,y,s,col){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=col
   g.fillStyle='#FFD34D';g.beginPath();g.moveTo(0,-20);g.bezierCurveTo(25,10,40,30,40,60);g.arc(0,60,40,0,Math.PI);g.bezierCurveTo(-40,30,-20,10,0,-20);g.fill();g.restore();}
 function man(x,y,s,col){g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=col;g.beginPath();g.arc(0,-40,26,0,7);g.fill();g.beginPath();g.roundRect(-34,-8,68,78,28);g.fill();g.restore();}
 function plug(x,y,s){g.save();g.translate(x,y);g.scale(s,s);rrect(-110,-90,220,200,36,'#FFFFFF',null);g.lineWidth=10;g.strokeStyle=C.bar;g.beginPath();g.roundRect(-110,-90,220,200,36);g.stroke();
-  g.fillStyle=C.bar;g.fillRect(-60,-170,24,80);g.fillRect(36,-170,24,80);g.strokeStyle=C.bar;g.lineWidth=18;g.lineCap='round';g.beginPath();g.moveTo(0,110);g.bezierCurveTo(0,190,120,170,140,230);g.stroke();g.restore();}
+  g.fillStyle=C.bar;g.fillRect(-60,-170,24,80);g.fillRect(36,-170,24,80);g.restore();}
 function openTelop(L,d,u){const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
   const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1500);g.scale(sc,sc);g.translate(-CX,-1500);bigTelopS(last,1500,124);g.restore();}
 const S={
@@ -255,12 +255,12 @@ const S={
     for(let j=0;j<10;j++){const x=250+(j%5)*145,y=520+Math.floor(j/5)*230;const on=j<8&&u>0.3+j*0.12;if(u>0.05)man(x,y,1.25,on?C.acc:'#C9D1DE');}
     if(u>0.3+8*0.12)bigNum('約8','割',CX,1000,(u-0.3-8*0.12)/0.35,C.acc,130);
     if(u>t1)tagI('発火・膨らみが不安',CX,1120,(u-t1)/0.3,C.warn,'#FFFFFF',52);},
-  cycles(u,d,L){bg(u);mini(u);const t0=tt(L,'500',1.4,d,2.4),t1=tt(L,'2000',t0+0.6,d,1.0);
-    withEnter(enter(u,0),()=>{card(150,390,780,640,40,'#FFFFFF');text('計算上',CX,450,40,C.sub,'center',800);});
+  cycles(u,d,L){bg(u);mini(u);const t0=tt(L,'500',1.4,d,2.4),t1=Math.min(tt(L,'2000',t0+0.6,d,1.0),t0+1.0);
+    withEnter(enter(u,0),()=>{card(150,390,780,640,40,'#FFFFFF');});
     if(u<t0){const lv=1-0.22*ease((u-0.3)/1.2);batt(440,520,200,360,C.brand,lv);text('約75〜80%',CX,950,64,C.acc,'center',900);}
-    else{const e1=ease((u-t0)/0.5),e2=ease((u-t1)/0.9),X0=230,FULL=620;
-      text('ふつう',X0,540,48,C.sub,'left',900);rrect(X0,580,Math.max(1,FULL*0.25*e1),100,20,C.bar);text(cnt(u,t0,0.5,500)+'回',X0+FULL*0.25*e1+20,630,58,C.text,'left',900);
-      if(u>t1-0.3){text('ニトリ',X0,780,48,C.brand,'left',900);rrect(X0,820,Math.max(1,FULL*e2),100,20,C.acc);if(e2>0.45)text(cnt(u,t1,0.9,2000)+'回',X0+FULL*e2-20,870,58,'#FFFFFF','right',900);}}},
+    else{const e1=ease((u-t0)/0.5),e2=ease((u-t1)/0.6),X0=230,FULL=620;
+      text('ふつう',X0,540,48,C.sub,'left',900);rrect(X0,580,Math.max(1,FULL*0.25*e1),100,20,C.bar);text('約500回',X0+FULL*0.25*e1+20,630,58,C.text,'left',900);
+      if(u>t1-0.3){text('ニトリ',X0,780,48,C.brand,'left',900);rrect(X0,820,Math.max(1,FULL*e2),100,20,C.acc);if(e2>0.98)text('約2000回',X0+FULL-20,870,58,'#FFFFFF','right',900);}}},
   std(u,d,L){bg(u);mini(u);const t1=tt(L,'3台',0.8,d,1.0);
     withEnter(enter(u,0),()=>{crop('std',0,250,1200,700,150,390,780,1.05+0.05*u/d);});creditAt(CN,905,880);
     bigNum('1990','円',CX,1000,(u-0.4)/0.35,C.acc,130);
