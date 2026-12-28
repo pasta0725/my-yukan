@@ -2,7 +2,7 @@ RESULT: OK
 
 
 使った音声：
-- s1: narration/rina_nitori_battery/manual/s1.wav
+- s1: narration/rina_nitori_battery_fix1/manual/s1.wav
 - s2: narration/rina_nitori_battery/manual/s2.wav
 - s3: channel/rina_intro/60s.wav（使い回し）
 - s4: narration/rina_nitori_battery/manual/s3.wav
@@ -15,4 +15,4 @@ RESULT: OK
 - s11: narration/rina_nitori_battery/manual/s10.wav
 - s12: narration/rina_nitori_battery/manual/s11.wav
 - s13: narration/rina_nitori_battery/manual/s12.wav
-- s14: narration/rina_nitori_battery/manual/s13.wav
+- s14: narration/rina_nitori_battery_fix1/manual/s4.wav
