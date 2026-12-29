@@ -36,7 +36,7 @@
    | other_A | その他 | 通信・セキュリティ・法律/規制の注目ニュース（基準は spec.md、2026-11-08に引き下げ）：ケータイ Watch・ITmedia NEWS・Security NEXT・総務省/公正取引委員会/デジタル庁の発表、7日以内 | 4 |
    | other_B | その他 | 企業・業界と半導体の注目ニュース：日経クロステック・EE Times Japan・ITmedia NEWS・Reuters、7日以内 | 4 |
    - 出力は WORKDIR/<担当名>.json（例 mobile_A.json）。build_edition.py は担当外のカテゴリの記事を外し、1日の上限（AI14・その他8・宇宙4・ほか各7）で切る。
-   - 朝刊は GitHub の自動作業 codex-write.yml（2026-12-11〜、中身は Claude Sonnet 5.5・深さ high。Claude が動かないときだけ予備の Codex）、夕刊は Sonnet の助手が全担当を書く（下の「AIに任せる作業」の④）。朝刊はニュースが取れたらすぐ codex-write.yml を全担当で動かす。codexwrite/ED/<担当名>.json が無い・空・締め切りまでに出ないときだけ、その担当を Claude（Sonnet）で書く。Codex はネット検索をしないので、ニュースフォルダにない関心の話題は拾いにくい（2026-11-14 の比較：正確さは同じ、ルールの守り方は Codex が上、深さは Sonnet が上）。
+   - 朝刊は GitHub の自動作業 codex-write.yml（2026-12-11〜、中身は Claude Sonnet 5.6・深さ high。Claude が動かないときだけ予備の Codex）、夕刊は Sonnet の助手が全担当を書く（下の「AIに任せる作業」の④）。朝刊はニュースが取れたらすぐ codex-write.yml を全担当で動かす。codexwrite/ED/<担当名>.json が無い・空・締め切りまでに出ないときだけ、その担当を Claude（Sonnet）で書く。Codex はネット検索をしないので、ニュースフォルダにない関心の話題は拾いにくい（2026-11-14 の比較：正確さは同じ、ルールの守り方は Codex が上、深さは Sonnet が上）。
    - ユーザーが個人的に関心のある話題（Apple・Google・Xiaomi・Anker・Dreame・任天堂・SONY・GeForce NOW・ChatGPT・Claude・Grok・Muse）は積極的に記事にする（2026-11-09）。各担当が自分のカテゴリに合うものを検索で探し、build_edition.py はこれらを優先して残し、カテゴリごとに上限を2本まで超えてよい。詳しくは spec.md の Personal-interest topics。
 3. `python3 -I tools/build_edition.py WORKDIR YYYY-MM-DD-am（または -pm） [重複して外すid ...]` で data/ を作る（同じ記事IDや同じ出典URLの重複・ニュース写真2枚制限・14日分の一覧を自動処理）。公式画像の補充（add_official_images.py）のあとに `python3 -I tools/place_images.py data/YYYY-MM-DD.json` で画像を本文の合間に配る（2026-11-08 ユーザーの希望）。
 4. 見出し一覧を見て、同じ出来事が複数の記事に出ていれば、同じジャンルでも別ジャンルでも、外す記事の id を指定して作り直す。
@@ -78,7 +78,7 @@
 4. 2026-11-14〜：2. を `-f 'inputs[check]=yes'` 付きで動かすと、ページの取得のあと Codex が点検まで行う（codex-factcheck.yml、全記事を8組で同時に、合わせて5〜8分）。結果はブランチ factcheck の factcheck/ED/fixed/<記事id>.json（検査に通って直した記事だけ）と fixed/report.md、直した点の一覧 factcheck/ED/changes.md。Claude は `python3 -I tools/research_pages.py import data/ED.json WORKDIR/factcheck/ED/fixed` で取り込み、changes.md を読み、数件を .txt と照らして確かめる。report.md で「却下」「未処理」の記事と、時間内に結果が出なかったときは、3. のやり方（Sonnet）で点検する。
 
 ## Codexの調査（手順5-0、2026-11-10〜：検索の上限を避けるため）
-Claudeの検索回数には1回の作業あたりの上限（約200回）があり、同じ出来事を伝える別メディア探しで使い切っていた（11/10朝刊：54本中25本が参考記事1本）。そこで別メディアと公式ページ探しは GitHub の自動作業 codex-research.yml に任せる（2026-12-11〜、中身は Claude Sonnet 5.5、予備が Codex。頼む文は tools/codex/research.md）。
+Claudeの検索回数には1回の作業あたりの上限（約200回）があり、同じ出来事を伝える別メディア探しで使い切っていた（11/10朝刊：54本中25本が参考記事1本）。そこで別メディアと公式ページ探しは GitHub の自動作業 codex-research.yml に任せる（2026-12-11〜、中身は Claude Sonnet 5.6、予備が Codex。頼む文は tools/codex/research.md）。
 1. build_edition.py の後、data/ED.json などをコミットし、git fetch → rebase して main に push。
 2. `gh api -X POST repos/pasta0725/my-yukan/actions/workflows/codex-research.yml/dispatches -f ref=main -f 'inputs[edition]=ED' -f 'inputs[max_refs]=3'`（参考記事3本以下の記事が対象。6組に分けて同時に調べ、1組5分ほど）。
 3. 終わったら `git fetch origin research && git archive origin/research research/ED | tar -x -C WORKDIR`。research/ED/<記事id>.txt に別メディアと公式ページの本文（`===== URL` と `(status 200)` の行で区切り）、<記事id>.json に見つけたURL・媒体名・公式画像のURL。
@@ -102,10 +102,10 @@ Claudeの検索回数には1回の作業あたりの上限（約200回）があ�
 
 ## AIに任せる作業（GitHub の自動作業。2026-12-11〜、ユーザーの決定：ChatGPT の作業を Claude に置き換える）
 GitHub の自動作業の中で、まず Claude（Claude Code、ぱすたさんの Claude のプラン、シークレット CLAUDE_CODE_OAUTH_TOKEN）が行い、Claude が動かない・失敗したときだけ予備の Codex（ChatGPT のプラン、CODEX_AUTH）が同じ作業をする。どちらもだめなら、今までどおり会話の中の Claude が行う。調べ物のほかはインターネットを使わせず、GitHub 側で取ったファイルだけを渡す。この文書と自動作業の名前に残る「Codex」は、この仕組みのこと。
-- **割り振り（tools/ai_models.json が正。変えるときはこのファイルだけ直す）**：超軽い＝Haiku 5.5、軽い＝Sonnet 5.5、重い＝Opus 5.5、深さはどれも high。
+- **割り振り（tools/ai_models.json が正。変えるときはこのファイルだけ直す）**：超軽い＝Haiku 5.5、軽い＝Sonnet 5.6、重い＝Opus 5.6、深さはどれも high。
   - Haiku 5.5：③公式画像の選択（1記事ずつ見て選ぶだけ）。
-  - Sonnet 5.5：④記事を書く、調べ物（手順5-0）、①書き足し、②事実の点検、ショートの画面の確認（数が多く、機械の検査もあとに付く）。
-  - Opus 5.5：ショートの事実確認、⑤AI報告の確認と修正、⑥週1回の見直し（間違いがそのまま公開・main に出る、回数は少ない）。
+  - Sonnet 5.6：④記事を書く、調べ物（手順5-0）、①書き足し、②事実の点検、ショートの画面の確認（数が多く、機械の検査もあとに付く）。
+  - Opus 5.6：ショートの事実確認、⑤AI報告の確認と修正、⑥週1回の見直し（間違いがそのまま公開・main に出る、回数は少ない）。
   - ChatGPT のまま：画像を作る作業（codex-images.yml：サムネ・動画のイメージ画像・サイトの飾りの絵。Claude は絵を作れない）、ChatGPT に質問する ai-ask.yml（ChatGPT の答えそのものが要る）、そのためのログインの自動更新 codex-auth-refresh.yml。
 - **全部を ChatGPT に戻す**：tools/ai_models.json の engine を codex にする。
 - **Claude のログイン**：ユーザーがパソコンで `claude setup-token` を実行し、出た文字列を GitHub のシークレット CLAUDE_CODE_OAUTH_TOKEN に入れる（約1年有効。毎日の更新は要らない）。確かめるのは claude-check.yml（3つのモデルを試し、RESULT: OK／FAILED）。シークレットが無い間は、今までどおり Codex が全部行う。
