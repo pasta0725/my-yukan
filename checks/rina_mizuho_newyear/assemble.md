@@ -10,6 +10,6 @@ RESULT: OK
 - s6: narration/rina_mizuho_newyear/manual/s6.wav
 - s7: narration/rina_mizuho_newyear/manual/s7.wav
 - s8: narration/rina_mizuho_newyear/manual/s9.wav
-- s9: narration/rina_mizuho_newyear/manual/s10.wav
-- s10: narration/rina_mizuho_newyear/manual/s11.wav
+- s9: narration/rina_mizuho_newyear_fix1/manual/s2.wav
+- s10: narration/rina_mizuho_newyear_fix1/manual/s3.wav
 - s11: narration/rina_mizuho_newyear/manual/s12.wav
