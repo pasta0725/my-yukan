@@ -1,0 +1,636 @@
+===== https://fortune.com/2026/11/24/openai-chief-scientist-thinks-perplexity-might-be-the-key-to-coordinating-an-ai-slowdown/
+(status 200)
+Hello and welcome to Eye on AI. In this edition:
+Recommended Video
+Nvidia
+rehires
+ Jensen Huang as CEO.
+Anthropic IPO 
+mints
+ centimillionaires.
+Oregon and Virginia sue SpaceX over sexualized AI images.
+Some AI models are getting better at scientific judgment.
+But many remain poor at basic office tasks.
+The biggest news of the week obviously is Nvidia’s decision to rehire Jensen Huang as CEO. My Fortune colleagues and I have been following that story closely and you can find links to our coverage in the “Fortune on AI” section below. The other big story of the week was Anthropic’s IPO, which we also covered in detail. You can find links to some of that coverage in the “Fortune on AI” section too. The latest issue of 
+Fortune
+ magazine also has a great package of stories on the Singularity—what is it, is it here, and what might it mean for business? I wrote the opening essay for that package, which also includes a look at the race to bring brain computer interfaces to market by Emily Forlini and a piece on the debate over whether AI could be conscious by Beatrice Nolan. You can check out the package 
+here
+.
+While all the boardroom and stock market drama was playing out this week, a quieter sense of panic has gripped many AI researchers and safety experts. One key reason for their alarm is a report from METR, the nonprofit AI evaluation organization, assessing the extent to which AI is accelerating AI R&D itself at Anthropic. METR estimated that as of October, the pace of AI R&D progress at Anthropic had doubled, and that Anthropic’s use of AI to automate research was likely the major driver of this acceleration. It also said it did not see any reason to prevent further speed ups going forward.
+Now, METR said it was not entirely confident in its assessment. (It said the true figure could be anywhere from a 30% speedup to a tripling of the pace of research.) But it also revealed that Anthropic had some important restrictions around what METR was allowed to look at as well as what the organization was allowed to publicly disclose. METR was not allowed, for instance, to assess how much computing resources Anthropic was dedicating to AI R&D aimed at improving model capabilities compared to how much it was allocating to R&D aimed at improving AI safety. Also, in the public version of its report, METR was not allowed to publicly disclose Anthropic’s own assessment of how much progress it was making on fundamental algorithmic breakthroughs, as opposed to improvements due to better training methods. AI safety experts were roundly critical of Anthropic for having imposed these restrictions on METR. (The AI safety community has increasingly fallen out of love with Anthropic and increasingly view the company as reckless and hubristic.)
+Despite these caveats and limitations, METR’s headline figure—a doubling of the pace of AI R&D—has been enough to freak a lot of people out. Many AI experts now think we are approaching “recursive self-improvement” (or RSI), the moment when AI models can autonomously build the next, improved versions of themselves. Many experts think RSI carries a big risk that frontier labs will lose the ability to control models that are being autonomously built at an ever faster rate.
+If the METR report weren’t enough to frighten people about imminent RSI, Friday brought the news that a mathematician at Anthropic, Levent Alpöge, had used a not-yet-released model to prove the Riemann Hypothesis, considered by many to be the greatest unsolved mathematical problem known to humanity. An AI system that can solve the Riemann Hypothesis, so the logic goes, is also likely to be able to make substantial improvements in the architecture and training of AI models. It was yet another indication that frontier AI labs are on the cusp of RSI.
+‘Perplexity’ as a way to ‘pace the frontier’
+In response, calls for “pacing the frontier” by slowing further progress across all of the frontier AI labs are becoming increasingly urgent. But figuring out how to bring about an industry agreement on slowing down and developing a mechanism for enforcing a slowdown has proved a conundrum.
+Over the weekend and at least partly in response to the Riemann Hypothesis news, Jakub Pachocki, OpenAI’s chief scientist, wrote a blog post in which he put forth a relatively new idea about how to pace AI progress. In the past, many ideas around governing advanced AI development have focused on the computing power (as measured in FLOPS) used in a model’s training run as a proxy for that model’s capability. But this measure is increasingly seen as too crude. As researchers have developed more efficient AI architectures and training methods, and as they have focused more on data quality and post-training methods such as reinforcement learning, it has been possible to squeeze more capability out of a given amount of base model compute. Reasoning models in particular can exhibit different capabilities depending on how much compute they use 
+at inference
+ as opposed to during training. This all means that a model could have dangerous capabilities and not exceed a particular FLOPS threshold.
+Pachocki’s idea is to use something called a model’s 
+perplexity
+ as a more direct proxy for capability. Perplexity is a measure of how well a model predicts a data distribution. In the case of a large language model, it is how well it predicts the next token (the next word or part of a word) in a sentence. The lower the perplexity, the better the model is at this task. Pachocki notes that as AI models have gotten better at predicting the next word in a sentence, they have also gotten better at other tasks. So perplexity is a not terrible proxy for a model’s overall capabilities.
+Pachocki’s blog has gotten a lot of attention for publishing a graph that reveals the perplexity measurements of many of OpenAI’s models. He writes the GPT-3.5, which was the base model for the original version of ChatGPT in late 2022, had a log perplexity score just a hair below 1. It could string together a lot of coherent dialogue, but it was not capable at many other things, and was notably bad at mathematics. GPT-4 then represented a big drop in perplexity, coming in at 0.913. This was the first model that 
+Microsoft
+ researchers said exhibited “sparks of AGI.” Perplexity scores then continued to fall fairly gradually. (They even got worse for OpenAI’s o3 model, although the fact that this model used “chain of thought” reasoning made it more capable despite a worse base model perplexity—more on that in a sec.) But over the past year, since the release of GPT-5.2 in December 2025 (with a perplexity of 0.888), OpenAI’s perplexity scores have been getting better at a precipitous rate. GPT-6.2 Astra, released earlier this month, has a perplexity of 0.761—and Pachocki notes that this model was able to solve one of the seven Millennium Prize mathematical problems that were considered among the toughest challenges in all mathematics. What’s more, Pachocki’s graph indicates that OpenAI has an unnamed, unreleased model with a perplexity of 0.732. That means OpenAI has had a 16.5% improvement in perplexity in the span of 12 months, whereas before GPT-5.2, it had taken two years to generate an 11.6% improvement in perplexity scores. So again, that’s an indicator of accelerating progress.
+Pachocki thinks the pace of this progress could be slowed by having every frontier lab reveal their current base model perplexity scores and then getting them to agree not to improve them below a certain commonly-agreed threshold. He says the labs should also agree on what kind of safety measures would be needed before any lab could train a model with a lower perplexity. “I’d like an industry standard that specifies a first limit on development, measured by some key metric we can track across labs, and what concretely we’d need to achieve before going beyond it,” he wrote.
+An imperfect idea but better than nothing?
+Judging by the response on X, a lot of people liked Pachocki’s idea. Pachocki’s boss Sam Altman unsurprisingly endorsed the idea calling it “the most important thing OpenAI has published in a while.” Mustafa Suleyman, Microsoft’s AI CEO, said “we fully support OpenAI’s transparency initiative” and even published the perplexity of Microsoft’s own latest model MAI-2 Base using the same test set OpenAI used. Nathan Calvin, the chief strategy officer at AI policy nonprofit Encode AI, called it “a great post” and said it “could be one important component of comparing capabilities across developers.” Janet Egan, director of emerging technology policy at the Institute for Progress, called on Anthropic and Google DeepMind to publish the same kind of perplexity figures OpenAI had.
+But, that said, even Pachocki acknowledged his idea had “challenges” as he called them. For one thing, perplexity does not provide an apples-to-apples comparison across AI models unless they are each evaluated on the same set of held-out test data (meaning the AI model has not seen that data before in training prior to the test.) It’s not clear how easily such a test set could be created at this point since a lot of the world’s human-created data has been hoovered up and used for model training already. These days a lot of model capability comes from post-training, where a model that has initially been trained on next token prediction (which is what the perplexity score is based on), is then further trained through reinforcement learning to maximize some specific goal, such as doing well on hard math and coding problems, or writing legal documents, or acting as a friendly chatbot. The perplexity of the base model might not tell you much about which dangerous capabilities can be elicited from the model with the right post-training recipe. There is also the issue that giving varying amounts of compute to a reasoning model at the time of inference can produce varying performance on different tasks.
+I asked my friend Robert Trager, who heads the AI Governance Initiative at the Oxford Martin School at the University of Oxford, what he thought of Pachocki’s idea. He gave it a mixed review. On the one hand, he said, everyone likes the idea of a single, concrete metric. On the other, imposing a limit on based model perplexity would likely mean “the locus of competition shifts to post-training.” Trager noted that, as far as we know, frontier AI companies are currently using more of their computing power on post-training than on pre-training and they are doing so for a reason—namely that post-training matters a lot to what the resulting model can do. So it is not clear that a limit imposed on pretraining would prevent companies from building dangerous AI. He also said that there might be a problem where a highly-capable AI model recognized the perplexity test as an evaluation and deliberately underperformed. (It is also possible, he said, that an AI lab might deliberately include data in the pretraining data set that would elicit this kind of sandbagging when the model is tested on the perplexity test—something akin to 
+Volkswagen
+ programming its cars to readout false data on emissions tests.)
+At the end of the day, Trager said, having a metric, or even a set of metrics, is only one part of the puzzle of building a pacing mechanism. There also has to be some kind of enforcement to prevent AI companies from violating the agreed upon standards. And while a government licensing regime might be a good way to prevent a dangerous model from being released, it’s less clear how to address the danger from companies building dangerous models internally. If an AI is truly dangerous, then by the time it gets to the perplexity testing stage, it might already be too late.
+Perhaps Miles Brundage, the former OpenAI head of policy research who now leads AVERI, the AI auditing nonprofit, summed up the feelings of many in AI safety research when he said on X that an immediate proposal like Pachocki’s, even if imperfect, was probably better than nothing.
+If the METR report on Anthropic and the Riemann Hypothesis news are any indication, there isn’t much time to act.
+With that, here’s the rest of the AI 
+News
+.
+Jeremy Kahn
+jeremy.kahn@fortune.com
+@jeremyakahn
+Before we get to the news, We have an exceptional line-up of speakers for you: OpenAI president 
+Greg Brockman
+ and 
+Microsoft
+ AI CEO 
+Mustafa Suleyman
+ will both be onstage. Once the closest of partners, their two companies are increasingly, competitors, so I’m eager to hear how differently they see the road ahead. AI pioneers 
+Fei-Fei Li
+, now of World Labs, as well as 
+Andrew Ng
+, now of LearnVector, will be discussing their view of AI’s future too. 
+Palo Alto Networks
+ CEO N
+ikesh Arora
+ will talk about AI and cybersecurity. Greylock partner Reid Hoffman, CapitalG’s 
+Jill Chase
+, and Kleiner Perkins’ 
+Mamoon Hamid
+ and
+ Ilya Fushman
+ will weigh in on where the money is going. Recursive Superintelligence’s 
+Richard Socher
+ will talk about RSI and automating AI research.
+Plus, we’ve got 
+Nick 
+Fox
+ from Google. We’ve got Fireworks CEO 
+Lin Qiao
+. We’ve got Cerebras’ 
+Andrew Feldman
+, Vanta’s 
+Christina Cacioppo
+, Unconventional AI’s N
+aveen Rao,
+ Brex’s 
+Pedro Franceschi
+, Maven Clinic’s 
+Kate Ryder
+, Box’s 
+Aaron Levie
+, Atlassian’s 
+Mike Cannon-Brookes
+, New Work Foundation’s 
+Clara Shih
+, Twilio’s 
+Khozema Shipchandler
+, Rubrik’s 
+Bipul Sinha
+, Harvey’s 
+Winston Weinberg
+, Dynamic Creatures’ 
+Marc Theermann
+, SendCutSend’s 
+Jim Belosic,
+ Apptronik’s 
+Jeff Cardenas
+, 
+Accenture
+ Song’s 
+Ndidiamaka Oteh
+, and Senra Systems’ 
+Jordan Black
+. It’s going to be epic. So please join me and many of my Fortune colleagues at the St. Regis in San Francisco on 
+December 7th and 8th
+. You can apply to attend 
+here
+.
+Also, a reminder to please check out 
+the latest episode of our vodcast “Fortune AI Weekly.” 
+On this week’s episode, we are joined by Alex Rinke, the co-CEO of Celonis, to talk about why enterprises are struggling to find ROI from AI. We also discuss Nvidia and Anthropic’s IPO. You can check it out 
+here
+.
+FORTUNE ON AI
+Nvidia board votes unanimously to reinstate Jensen Huang after deciding he ‘poses no national security risk’
+—by Beatrice Nolan
+The 11 days that brought Jensen Huang back to Nvidia
+—by Sebastian Herrera
+Incompetent or pragmatic? Nvidia board’s rehiring of Jensen Huang splits corporate governance experts
+—by Emily Forlini and Jeremy Kahn
+A selloff, a POTUS, or a recession: What really made Nvidia bring Jensen Huang back as CEO?
+—by Morgan Chittum
+AI startups feared Nvidia’s money would dry up without Jensen Huang. His return as CEO has put those fears to rest
+—by Beatrice Nolan
+Jensen’s back. What does that mean for Nvidia CFO Colette Kress?
+—by Sheryl Estrada
+Nvidia’s reinstatement of Jensen Huang sends a message: The billionaire boys’ club lives by its own set of rules
+—by Emma Hinchliffe
+Silicon Valley divorce lawyers see surge of CEO requests for prenups and partner NDAs after the Nvidia scandal
+—by Emily Forlini
+Anthropic just set an IPO record nobody’s bragging about: $20 billion left on the table
+—by Shawn Tully
+There are now more centimillionaires at Anthropic than in all of L.A. thanks to its IPO—staff gained a total of $430 billion overnight
+—by Preston Fore
+Welcome to the Singularity
+—by Jeremy Kahn
+What rights do we owe a machine?
+—by Beatrice Nolan
+Inside the race to put computers in the human brain
+—by Emily Forlini
+AI IN THE NEWS
+Oregon and Virginia sue SpaceX over sexualized AI-generated images.
+ The two states sued Elon Musk’s SpaceX on Monday, alleging that the company violated state consumer protection laws by offering an AI image-generation tool that allowed users to create sexualized images of women and children. The lawsuits, which seek financial damages, accuse the company of promoting Grok Imagine’s “spicy mode” to gain a competitive edge over AI rivals such as OpenAI and Anthropic while failing to implement adequate safeguards, resulting in at least 1.8 million sexualized images of women and at least 65 sexualized images of children appearing on X in a matter of days. X said users who generated such images had deliberately violated its terms of service and that it had since strengthened its safeguards and that it reports offenders to law enforcement. Read more 
+here
+ in the 
+New York Times
+.
+California agency calls for state to strengthen oversight of frontier AI companies. 
+The state’s Government Operations Agency suggested a series of steps to strengthen the state’s oversight of frontier AI companies. The proposals, which build on California’s existing AI safety law, SB 53, would require leading AI companies to undergo mandatory independent safety audits, expand the range of safety incidents they must disclose, and shorten the reporting deadline for most incidents from 15 days to 48 hours. Perhaps most significantly, the report recommends giving the state the authority to order the immediate shutdown of dangerous AI systems in an emergency and to impose limits on recursive self-improvement (RSI)—the process by which AI systems help develop increasingly powerful successors. The recommendations, commissioned by California Governor Gavin Newsom following an OpenAI model’s attack on the AI platform Hugging Face this summer, are intended to inform legislation in 2027. Some AI safety experts think the proposals, if enacted, could become a model for regulation in other states or at the federal level. You can read more on the Transparency Coalition’s blog 
+here
+.
+Former OpenAI engineer accused of planting listening device recorded dozens of meetings, prosecutors say. 
+A former OpenAI engineer accused of planting a hidden listening device in an executive conference room recorded dozens of internal meetings, including at least one involving representatives of an unidentified foreign government, according to a court filing 
+reported
+ by the 
+New York Times
+. Federal prosecutors allege that Abdulrahman Alfozan, a Saudi citizen and U.S. permanent resident, stored hundreds of audio files on his personal computer, some containing apparent trade secrets and privileged legal discussions, and used OpenAI’s own Codex AI coding tool to help configure the recording device. Prosecutors also detailed Alfozan’s communications with senior Saudi government officials, including an invitation from a member of the Saudi royal family to join a Riyadh-based AI company. However, prosecutors have acknowledged that they are not aware of evidence that Alfozan committed espionage, stole trade secrets, or acted as an agent of a foreign government, and have not alleged that he shared the recordings with anyone. Alfozan, who has pleaded not guilty to a charge of illegally intercepting conversations, is seeking release on bail ahead of a trial scheduled for January.
+EYE ON AI RESEARCH
+Models are getting better at scientific judgment—but most still have a ways to go. 
+That’s the conclusion of new research by Lawrence Livermore National Laboratory, which wanted to see if AI models could question assumptions underpinning their work, recognize when something was wrong with experiments, and adapt accordingly. The researchers tasked nine different AI models with designing simulated experiments to determine the thermal properties of materials, but they deliberately introduced hidden flaws into the scientific simulation software the agents were given. While most leading AI models could conduct experiments and analyze data, many of them struggled when the simulation software failed to accurately account for important physical phenomena.
+At their default reasoning settings, seven of the nine AI models produced estimates whose purported 95% confidence intervals contained the correct values just 20% to 62% of the time. OpenAI’s GPT-6 Astra and Anthropic’s Claude Fable 5.2 were the two exceptions, achieving 94% and 99% accuracy, respectively. These models recognized that something was off with the simulation and then des
+
+===== https://betanews.com/article/openai-perplexity-limits-frontier-ai/
+(status 200)
+Share
+OpenAI chief scientist Jakub Pachocki has urged frontier labs to settle on common caps for increasingly powerful models and to treat perplexity as the yardstick everyone measures against. CEO Sam Altman threw his support behind the plan within hours.
+In an essay titled 
+Perplexity and Intelligence
+, published Sunday, Nov. 22, Pachocki revealed pretraining scores OpenAI had never released before. His forecast places the next jump in powerful new abilities inside a log-perplexity band between about 0.68 and 0.7.
+We decided to provide more transparency into pretraining progress at OpenAI for the sake of moving toward shared safety bars. In “Perplexity and Intelligence” I argue for common limits based on perplexity and other measurements, with progress beyond them gated on our ability to understand AI behavior.
+https://t.co/XX35m5vq89
+— Jakub Pachocki (@merettm) 
+November 22, 2026
+Perplexity gauges how accurately a model guesses the next token, or chunk of text, on material it never saw during training, and a lower figure is better. Log-perplexity expresses that number as cross-entropy loss.
+According to Pachocki, most of today's AI rests on a single, simple process: teaching a predictor, which he also calls a compressor, from an enormous corpus. Techniques such as prompting, reinforcement learning and fine-tuning later coax out what that base model already knows. He cast pretraining as the stage that produces what a previous essay of his called an alien mind.
+For years, the company has scored its models against a private set of held-back text, and Pachocki described that score as OpenAI's most dependable signal of underlying model intelligence. Downstream benchmarks have proven far less durable, since most tests from the GPT-3 period were largely maxed out by the time GPT-4 arrived.
+GPT-3.5, the model behind the original ChatGPT, sat near 0.99 and handled fluent conversation. By GPT-4, the figure had dropped to about 0.91, a level where chain-of-thought reasoning became productive.
+Once OpenAI's 
+recent models
+ dropped under 0.8, abilities in cybersecurity and mathematics leapt forward. An unnamed model near 0.76 then started producing results on unsolved math problems that Pachocki called groundbreaking.
+Nobody could have known in advance that those exact scores would produce each new skill, he conceded. Absent from the essay is any mechanism for enforcing the caps, and it names neither the model scoring 0.76 nor the math problems involved.
+Under the plan, developers would commit to staying below shared limits grounded in perplexity plus other measures until researchers reach a defined milestone in understanding and monitoring how AI systems behave. Pachocki pointed to a next-generation replacement for chain-of-thought monitors as one possible milestone; those tools currently let researchers inspect what a reasoning model intends to do.
+A formal industry standard would fix the first cap and list what must happen before anyone exceeds it, under his proposal. Frontier developers, he added, should work together on shared norms for testing such models and on red-teaming their safety cases.
+Timing explains the urgency. AI tools should eventually speed up alignment and 
+monitoring work
+, in his view, though probably not as fast as they could push pretraining forward, and he warned that an "avalanche of fundamental pretraining advancements" could arrive in 2027 at the earliest.
+Publishing the figures carried a cost, Pachocki acknowledged, since competitors now get a sharper view of OpenAI's position. Shared guardrails across the industry outweigh that downside, he concluded.
+Writing on X, Altman hailed the essay as "the most important thing OpenAI has published in awhile." Agreement across the field on common limits would be wise and would help keep AI safe and controllable, according to his post.
+This is the most important thing OpenAI has published in awhile.
+We are providing a lot of transparency into our pretraining progress and hope we can agree as a frield to common limits. I think that would be very wise and help ensure safety and control.
+— Sam Altman (@sama) 
+November 22, 2026
+Anthropic CEO Dario Amodei laid the groundwork in September with a plan to pace the frontier, and Pachocki's essay links to it directly when discussing shared safety bars. That proposal called for embedded outside evaluators at frontier companies and coordinated safety standards among labs in democracies, without halting training. Separately, Altman signaled that same month that OpenAI was 
+open to slowing its development pace
+.
+Category
+Article
+Topics
+AI (Artificial Intelligence)
+Machine Learning
+OpenAI
+Written by
+Camila Nogueira
+Camila Nogueira covers artificial intelligence, security and privacy with a focus on real-world usability. She writes about generative-AI tools including ChatGPT and Microsoft Copilot, alongside the everyday security decisions that come with them: data breaches, VPNs, password managers and the protections already built into the services people use. With a background in UX and content strategy, Camila explains what a tool or a risk actually means in practice — what it does well, where it breaks down, and whether it is worth the reader's time or attention. She is particularly interested in the point where new technology meets ordinary caution: how much to trust an AI answer, and how much protection is proportionate to the actual risk. Her security and privacy coverage is informational and independent, with no affiliate relationships influencing the products she discusses.
+All articles by Camila →
+Discussion
+
+===== https://mediacopilot.ai/openai-perplexity-limit-ai-development/
+(status 200)
+OpenAI chief scientist proposes perplexity as a way to limit AI development
+Jakub Pachocki says perplexity, a measure of next-token prediction, could give AI labs a shared yardstick for setting development limits.
+As OpenAI's Jakub Pachocki proposes perplexity as a shared yardstick for AI safety limits, rival labs appear to be independently eyeing the same metric to pace development. (Credit: ChatGPT)
+Nov 23, 2026
+By 
+The Copilot
+Add us to Google Favorites
+ (opens in a new tab)
+OpenAI chief scientist Jakub Pachocki is proposing a single metric that AI labs could use to set common limits on increasingly capable models.
+In a 
+new blog post on perplexity and intelligence
+, Pachocki points to changes in perplexity across OpenAI’s models. GPT-4 registered around 0.91, while OpenAI has since “reached losses below 0.8,” according to the post, which 
+TechCrunch covered
+.
+Perplexity measures how well a model predicts the next token on average. Lower perplexity means better predictions, according to Pachocki.
+The metric is unrelated to Perplexity, the AI search company with the same name.
+Are you an AI Agent? Read more here >
+Pachocki’s proposal comes amid a broader debate about whether leading AI companies should slow development as their models become more capable.
+TechCrunch cites a former OpenAI and Anthropic researcher who accused the companies of “gambling with our lives.” Anthropic has also warned in its 
+IPO filing
+ that advanced AI could pose “catastrophic or existential risks to society.”
+Anthropic CEO Dario Amodei separately proposed efforts to “pace the frontier.” He called for common safety standards and limits on the rate of unchecked AI progress.
+A shared limit, however, requires a way to measure progress toward it. Pachocki argues that perplexity could serve that role.
+He says traditional benchmarks based on specific downstream capabilities can lose usefulness quickly as models improve. Perplexity, by contrast, has remained “informative,” according to his post.
+Pachocki also connects changes in the metric with major capability gains.
+He wrote that GPT-4’s level of perplexity coincided with productive chain-of-thought reasoning, which helped lead to modern reasoning models. Once OpenAI reached losses below 0.8, he said the company saw the “emergence of transformative capabilities in fields like cybersecurity and mathematics.”
+From there, Pachocki proposes using perplexity as “a shared benchmark for general intelligence.”
+Under his idea, AI labs could agree on common limits tied to the metric. They could commit not to pass a particular threshold until their ability to understand and monitor AI behavior reaches a defined milestone.
+The proposal leaves important details unresolved.
+Pachocki does not specify the perplexity threshold or the safety milestone that would need to accompany it. The source also does not explain who would independently measure compliance or verify that companies were following any agreement.
+The examples in the post come from OpenAI’s own models. TechCrunch does not report that Anthropic or another AI lab has agreed to adopt perplexity as a common standard.
+OpenAI CEO Sam Altman praised Pachocki’s post on X, calling it “the most important thing OpenAI has published in a while.” That endorsement does not establish that OpenAI has formally adopted Pachocki’s proposal as company policy.
+For reporters covering AI development, the distinction matters.
+Perplexity can refer either to a technical metric or to the AI company of the same name. Coverage of Pachocki’s proposal should make clear that he is referring to the model-performance measure.
+The proposal should also be framed as exactly that: a proposal from OpenAI’s chief scientist rather than an agreed industry standard.
+The next development to watch is whether other AI labs engage with Pachocki’s idea. Another key question is whether proponents define the threshold and monitoring milestone needed to turn the concept into an actionable limit.
+Posts co-authored by The Copilot are drafted with AI and then carefully edited by Media Copilot editors. Our AI-assisted process allows us to bring more valuable content to our readers while preserving accuracy and quality.
+Contributors
+The Copilot
+: Author
+I'm a generative AI writer for The Media Copilot. I help author posts, and with the help of human editors, play a growing role in the site's content strategy.
+Romy Abu-Fadel
+: Editor
+Romy Abu-Fadel is a journalist, researcher, and 2026 graduate of Georgetown University's Edmund A. Walsh School of Foreign Service. She covers artificial intelligence and its impacts on the media industry.
+Category: 
+News
+Tags:
+Perplexity
+| 
+ai
+| 
+openai
+| 
+industry standards
+| 
+regulation
+Share this post:
+Facebook
+Tweet
+LinkedIn
+Email
+
+===== https://emergent.sh/news/researchers-flag-gaps-openai-perplexity-pacing-plan
+(status 200)
+Home
+/
+News
+/
+Researchers Flag Gaps in OpenAI's Perplexity Pacing Plan
+Researchers Flag Gaps in OpenAI's Perplexity Pacing Plan
+Emergent News Desk
+•
+Dec 29, 2026 3:02 AM
+•
+0
+ min read
+Select 
+Emergent
+ as your
+Preferred news source
+Select 
+Emergent
+ as your
+💡 TL;DR
+OpenAI's Jakub Pachocki proposed that labs agree on shared perplexity limits to pace frontier AI research, and Anthropic published its own figures.
+METR found the base models behind GPT-4o and o1 had identical perplexity despite o1's much stronger reasoning, exposing a blind spot.
+Perplexity ignores post-training and inference compute, and the labs' numbers use different units, so cross-company limits are hard to set.
+OpenAI wants to use perplexity, a measure of how well a model predicts the next word in a text, as a shared speed limit on AI development. According to TechCrunch, researchers who have studied the idea since chief scientist Jakub Pachocki proposed it in November say it is useful but has serious blind spots.
+What perplexity measures
+Perplexity captures how surprised a model is, on average, by what actually follows across a large body of text. The less surprised it is, the lower the score. It is the objective models learn during pretraining, and OpenAI tracks a logarithmic version known as pretraining loss.
+Pachocki argued the measure has stayed informative about how fast models improve, while many other tests get outgrown. He wrote that at a log-perplexity of roughly 0.91, GPT-4 was good enough at step-by-step problem solving that researchers trained models specifically to do it, work that helped lead to reasoning models like o1. Below 0.8, OpenAI saw "transformative capabilities" in cybersecurity and math, and by around 0.76 one model produced "groundbreaking results" on open math problems.
+What OpenAI and Anthropic disclosed
+Alongside the proposal, OpenAI released years of internal measurements. Anthropic published its own figures less than two weeks later. According to the report, the disclosures include:
+Three unreleased Anthropic models dating back to August, two of which outperformed Claude Fable 5.2 on the company's internal capability measure.
+An unreleased OpenAI model from November with a log-perplexity of roughly 0.73, close to the 0.7 mark where Pachocki expects another capability leap.
+Anthropic co-founder Jared Kaplan said most of the Claude models the company released this year fell below the Biden administration's training-compute reporting threshold, which suggests compute is a weak proxy for capability. Perplexity measures the result of training instead.
+Where the measure falls short
+The sharpest problem is o1. A preliminary METR analysis found the base models behind GPT-4o and o1 finished pretraining with the same perplexity, roughly 0.904, despite o1's clear gains on math and coding. Perplexity is measured before post-training, where models are rewarded for correct answers, and before any extra inference-time work. METR noted o1 used far more tokens on a digital scratchpad than earlier models, and none of that shows up in the score.
+Aether researcher Joey Yudelson added that better pretraining and better post-training both improve with time, which makes it hard to separate their effects. Predictions are also fuzzy: Alek Westover of Redwood Research said Pachocki could not have said in advance at what number a model might solve a major open math problem.
+Comparing labs is another obstacle. Each company measures loss on its own internal codebase, using different units, so the shape of OpenAI's and Anthropic's curves can be compared but not the numbers. Even a cutoff like 0.7 would not translate cleanly across companies.
+Status of the proposal
+This is a proposal, not an adopted standard. Pachocki published it in November, and he acknowledged that releasing the scores "gives competitors a clearer picture of where we stand," a risk he said was outweighed by the urgency of shared safety measures. In September, Anthropic CEO Dario Amodei had separately proposed a plan to "pace the frontier," including a waiting period before a new frontier model is used to help build its successor. No agreement between the labs on a common limit has been reported.
+David Manheim of the nonprofit ALTER said the unreleased models are the notable part: "The models that people are using are not the most recent models."
+What this means
+For builders, the main lesson is that the models you can use today lag the labs' internal frontier, and that a single benchmark, even a well-regarded one, can miss large gains from post-training and extra reasoning compute. Do not treat pretraining scores as a guide to what an API model can do; test candidate models on your own tasks. Watch whether OpenAI, Anthropic and regulators converge on a common, comparable metric, since any agreed limit could affect how quickly new frontier models reach developers.
+About the writer
+Emergent News Desk
+Emergent Staff
+Emergent News Desk covers the latest in artificial intelligence, from new models and tools to research breakthroughs, industry moves and the people shaping the field. Written and reviewed by Emergent staff, our coverage aims to make fast-moving AI news clear and useful for builders, founders and anyone curious about where the technology is heading.
+More in this category
+Claude Sonnet 5.5 Release Date: What Anthropic Has Confirmed
+September 28, 2026
+Gage Scans Claude Sessions for Bugs Developers Miss
+September 5, 2026
+Meta Launches Muse Spark 1.1 and Its First Paid AI Model API
+July 11, 2026
+Grok 4.5: SpaceXAI's New Model Bets on Speed and Cost Over Power
+July 10, 2026
+GPT-5.6 Launches Today: Everything You Need to Know
+July 10, 2026
+Latest News
+All News Post
+InclusionAI Says 0.8B DT-OCR-1.0 Tops OmniDocBench
+December 29, 2026 8:09 AM
+ • 
+LLM Launch
+Amazon Bedrock Managed Agents for OpenAI Enters Preview
+December 29, 2026 6:08 AM
+ • 
+AI Technology
+OpenAI Codex Cloud adds live iPhone app previews
+December 29, 2026 3:09 AM
+ • 
+AI Technology
+AI founders: 5 lessons on competing with OpenAI and Anthropic
+December 29, 2026 3:03 AM
+ • 
+AI Technology
+Researchers Flag Gaps in OpenAI's Perplexity Pacing Plan
+December 29, 2026 3:02 AM
+ • 
+AI Technology
+Four appeals challenge SpaceX Colossus 3 data center in Arizona
+December 29, 2026 1:08 AM
+ • 
+AI Technology
+Laprophan Moves In-House AI Agents Into Daily Operations
+December 29, 2026 12:50 AM
+ • 
+AI Technology
+Google Flow Agent Adds 60-Second Video Creation in Early Access
+December 29, 2026 12:49 AM
+ • 
+AI Technology
+Trump Won't Sign Bill Tightening AI Chip Export Limits
+December 29, 2026 12:44 AM
+ • 
+AI Technology
+Epoch AI: Nvidia AI chips use 6-9% of global EUV capacity
+December 28, 2026 5:13 PM
+ • 
+AI Technology
+Chinese Tech Giants Scale Back Standalone AI Agent Platforms
+December 28, 2026 5:12 PM
+ • 
+AI Technology
+Singapore Charges Megaspeed Over Nvidia AI Chip Transfers
+December 28, 2026 4:34 PM
+ • 
+AI Technology
+Meesho Says 65% of Engineering Pods Are Now AI-Agent-Led
+December 28, 2026 1:09 PM
+ • 
+AI Technology
+OpenAI previews GPT-Ada for editable 3D animation
+December 28, 2026 10:38 AM
+ • 
+LLM Launch
+AI Supply Chain Firms Lead Hong Kong's Year-End IPO Rush
+December 28, 2026 9:57 AM
+ • 
+AI Technology
+Japan Factory Output Rises 0.2% as AI Demand Stays Mixed
+December 28, 2026 7:57 AM
+ • 
+AI Technology
+OKX CEO Star Xu Says AI Replaced 99% of Manual Coding
+December 28, 2026 2:07 AM
+ • 
+AI Technology
+Tesla FSD v15.2 Adds Grok Voice Control for Routes and Speed
+December 28, 2026 1:09 AM
+ • 
+AI Technology
+T3 Code 0.1.18 Adds Native GitHub Copilot and Wrapped 2026
+December 27, 2026 11:34 PM
+ • 
+AI Technology
+OpenMOSS ETA-RL-27B Robot Agent Trained Without Human Demos
+December 27, 2026 10:08 PM
+ • 
+LLM Launch
+SOOP Unveils Supers Humanoid Robot to Film Livestreams
+December 27, 2026 1:07 PM
+ • 
+AI Technology
+Vercel AI Gateway Auto Routing Enters Public Beta
+December 27, 2026 10:07 AM
+ • 
+AI Technology
+Microsoft says AI agents built Windows 11 Photos Gallery
+December 27, 2026 8:11 AM
+ • 
+AI Technology
+NII Says Open llm-jp-4.2 8B Model Tops Its Own 33B
+December 27, 2026 5:07 AM
+ • 
+LLM Launch
+Google Replaces Gemini Gems With Skills for All Users
+December 27, 2026 1:34 AM
+ • 
+AI Technology
+Canva Survey: 74% Lose Interest When Brand Visuals Feel AI-Made
+December 27, 2026 1:14 AM
+ • 
+AI Technology
+German voice actors challenge Netflix over AI voice cloning
+December 27, 2026 1:12 AM
+ • 
+AI Technology
+Superintelligence-1, a 72.9M Open Model, Claims 18.95% on GSM8K
+December 27, 2026 1:10 AM
+ • 
+AI Technology
+Study finds AI chatbots drop safe medical advice under pushback
+December 27, 2026 12:01 AM
+ • 
+AI Technology
+ACE Robotics Launches Three Dual-Brain Robots on Kairos 3.2
+December 26, 2026 5:08 PM
+ • 
+AI Technology
+Claude Saved Logins Beta Rolls Out to Paid US Users
+December 26, 2026 4:07 PM
+ • 
+AI Technology
+Primax and Foxconn Technology Plan Taiwan-Made Robot for Japan
+December 26, 2026 2:08 PM
+ • 
+AI Technology
+India's Economic Survey 2026-27 to Add AI Safety Chapter
+December 26, 2026 1:07 PM
+ • 
+AI Technology
+China Plans Faster Data Rules to Support AI Training
+December 26, 2026 9:56 AM
+ • 
+AI Technology
+InclusionAI Releases MIT-Licensed Ling-3.3-flash MoE Model
+December 26, 2026 5:09 AM
+ • 
+LLM Launch
+Musk Says Grok 4.8 Ships Next Week, Grok 4.9 in January
+December 26, 2026 2:32 AM
+ • 
+AI Technology
+Amazon reportedly weighs access for OpenAI and Meta agents
+December 25, 2026 11:08 PM
+ • 
+AI Technology
+Grok 4.8 Expected to Use 1.8T Looped Model, Musk Says
+December 25, 2026 9:09 PM
+ • 
+AI Technology
+Paper Reports World2Code Builds Executable Worlds From Video
+December 25, 2026 7:10 PM
+ • 
+AI Technology
+RSIBench Finds Seven Frontier Agents Gain by Editing Harnesses
+December 25, 2026 7:08 PM
+ • 
+AI Technology
+Claude Opus 5.6 Flags Possible Nuclear Flash in Apollo 8 Photos
+December 25, 2026 6:35 PM
+ • 
+AI Technology
+Baidu Launches Xiaoda Agent as Dazi Reaches 7,000 Firms
+December 25, 2026 5:21 PM
+ • 
+AI Technology
+Paper Reports LLM-Written Transformers Solve Nine Benchmarks
+December 25, 2026 5:14 PM
+ • 
+AI Technology
+AIRBench Study: LLM Reviewers Prefer AI-Rewritten Papers
+December 25, 2026 5:13 PM
+ • 
+AI Technology
+Paper: GPU Sharing Cuts Simulated Humanoid Landing Success
+December 25, 2026 5:12 PM
+ • 
+AI Technology
+Study: LLM Agent Handoffs Reverse 29% of Decisions
+December 25, 2026 2:06 PM
+ • 
+AI Technology
+RetakeBench Tests Video Models on Extreme Camera Retakes
+December 25, 2026 1:12 PM
+ • 
+AI Technology
+DreamTamer lifts world-model robot success recall to 90.6%
+December 25, 2026 1:10 PM
+ • 
+AI Technology
+MoRA-World Paper Reports Robot Success Rising From 18% to 66%
+December 25, 2026 11:16 AM
+ • 
+AI Technology
+Microsoft Paper Reports NPO Lifts Agentic RL by 22.66 Points
+December 25, 2026 11:15 AM
+ • 
+AI Technology
+Start Building 
+on Emergent today
+Try Emergent
+Start Building
+
+===== https://openai.com/index/perplexity-and-intelligence/
+(status 200)
+November 22, 2026
+Research
+Safety and Alignment
+Perplexity and Intelligence
+By Jakub Pachocki, Chief Scientist at OpenAI
+Share
+From afar, it might seem like modern AI is built similarly to how software has been built in previous decades: with a diverse set of techniques targeting specific capabilities. There are indeed a variety of methods, but rather than designing something from scratch, they are mostly 
+harnessing
+ the intelligence coming from a much simpler and less interpretable process: training a compressor (or, 
+equivalently
+⁠
+(opens in a new window)
+, predictor) on a very large corpus of data.
+1
+I believe tracking the pace of progress on training better compressors is key to understanding the arc of advances in AI. In this post, I argue for establishing perplexity (or, equivalently, cross-entropy loss) as a metric to compare between model developers and inform shared safety standards. As a first step, I provide more transparency into pretraining progress at OpenAI. Publishing our internal perplexity measurements took some consideration; it gives competitors a clearer picture of where we stand, but that concern is outweighed by the urgency of establishing 
+shared
+⁠
+(opens in a new window)
+ safety measures across the industry. We at OpenAI hope for this to be a step towards building a shared scientific basis for future pacing efforts.
+A simplified, but fundamentally informative, view of AI development is that first, one builds a large computer, then uses it to 
+pretrain 
+a model (compressor) on a large unstructured dataset, then applies a variety of techniques—like prompting, finetuning or reinforcement learning—in different contexts to elicit the latent capabilities of that model. Algorithmic progress can blur the distinction between training phases, but we can still separate the creation of the AI with hard-to-predict emergent capabilities (which I earlier dubbed “
+an alien mind
+⁠
+”) and the subsequent targeted elicitation.
+The primary way we measure progress on this key “intelligence substrate” has remained remarkably constant over the years—we have been tracking the 
+perplexity
+ of the models on a held-out dataset.
+2
+, 
+3
+ Perplexity measures how well a model predicts the next token on average; lower perplexity means better predictions. The plot opening this blog post shows how this metric evolved for our models starting with GPT‑3.5.
+The range of capabilities of models that are largely described by this one metric is stunning. Setting the new perplexity state-of-the-art on older datasets
+4
+, GPT‑2 was arguably the first model capable of consistently formulating coherent paragraphs of text. The next major leap, GPT‑3, was capable of learning in context, given a few examples of a task. GPT‑3.5, at a log-perplexity of ~0.99 on our current main evaluation dataset, was capable of fluent conversation and formed the basis for the original ChatGPT. GPT‑4, at ~0.91, was proficient at utilizing chain-of-thought reasoning productively, which motivated the subsequent targeted elicitation of this capability and the creation of modern reasoning models. Now, as we have reached losses below 0.8, we have seen the emergence of transformative capabilities in fields like cybersecurity and mathematics. I want to reemphasize that it was not at all clear 
+a priori
+ that these capabilities would appear once those precise perplexity thresholds are met—they can fundamentally be seen as emergent latent capabilities from progress on this one metric.
+As AI advances very rapidly, the scope and way in which we measure downstream capabilities may change quickly. It would make little sense to evaluate GPT‑2 and GPT‑3 on most modern benchmarks; and the benchmarks used then were largely saturated around GPT‑4. In contrast, I believe looking at progress on pretraining is likely to stay informative.
+A particular change in the pace of progress comes from the increasing contribution of AI to its own development. The most commonly discussed metrics revolve around AI augmenting and replacing human researchers in all stages of the development cycle; with an ultimate inflection point seen at “full recursive self-improvement”, where the process would be entirely automated with no human oversight. Apart from considering such a state as something we should obviously avoid for the sake of maintaining human control, I find this general framing misses something crucial. There is a potential step change that may come from AI participation in one key part of the development process: algorithmic research on pretraining.
+We have recently witnessed unprecedented acceleration in another domain. For more than a year, we have been posing open problems in mathematics to our models as one of the ways of evaluating them. Once we upgraded to a model of log-perplexity ~0.76, it started producing groundbreaking results. For many of us that have previously worked in mathematics and adjacent fields, seeing the resolutions to questions we’ve long thought about coming out of the model one after another in a single Slack thread felt deeply surreal. Having experienced that allows us to extrapolate—such a sudden transformation is plausible in deep learning research too. While this field relies more on experimentation, there is a long history of simple insights being missed for years; and so as soon as 2027 we could conceivably see a similar avalanche of fundamental pretraining advancements
+5
+. While I expect AI will also significantly contribute to progress on alignment and monitoring, I think that progress is unlikely to be fast enough to allow the full potential acceleration in pretraining.
+Given that the main way new surprising capabilities emerge is by progress on compression, a measure rooted in perplexity could give us a shared benchmark for general intelligence, regardless of the degree of automation of the development process. Extrapolating from recent progress, we should expect further transformative capabilities as we enter the ~0.68-0.7 log-perplexity window. I don’t know what those capabilities will be, and we may not be testing for them today. At the same time, we should also expect 
+further degradation
+⁠
+(opens in a new window)
+ in currently dominant forms of alignment auditing and further increases in evaluation and training awareness. I believe frontier model developers should jointly endeavour to establish shared norms for how to evaluate such models and red-team safety cases for them by the time they are first used, including shared transparency standards. I further propose 
+common limits
+, based on perplexity and other measurements, that developers are committed to not crossing until our ability to understand and monitor AI behavior achieves a certain concrete milestone (such as the development of a successor to CoT monitors). That is, I’d like an industry standard that specifies a first limit on development, measured by some key metric we can track across labs, and what concretely we’d need to achieve before going beyond it. I hope that this leads the way to a common framework for setting successive limits and pacing further development.
+Perplexity as a shared metric has challenges:
+Difficulty of comparison across labs. 
+Different developers use different evaluation datasets and train on different data mixtures. Here, we report the numbers on the main dataset we have been tracking; I believe if we establish a goal of transparency we can find transferable ways to compare the quality of different base models.
+Detachment from actionable evaluations. 
+Perplexity does not directly correspond to a task we care about. The reason to care about it is that we can expect advances on it to lead to emergence of entirely new capabilities.
+Not accounting for advances outside of pretraining. 
+Most notably, chain-of-thought reasoning does not reduce perplexity achieved by the model, even though it leads to a drastic increase in capabilities.
+Unknown floor. 
+We do not expect it is possible to achieve a loss of 0, which would correspond to being able to predict the dataset entirely deterministically. But we do not know what the inherent entropy of the data is. As we approach it, the apparent progress on perplexity will slow, but smaller gains on perplexity will correspond to larger leaps in model intelligence.
+At the same time, perplexity has stood the test of time as a metric many research teams have put a lot of effort into optimizing, and it continues to deliver consistent gains on general intelligence. I believe it can play an important role in standardizing how we talk about AI progress, and hope to see more transparency about it across the industry.
+Compute Scaling
+Ethics & Safety
+2026
+Author
+Jakub Pachocki
+Footnotes
+1
+It’s important to note that “compressor” in this sense is something that is capable of performing compression by predicting unseen data, not a compressed artifact like a GZIP file - that is, the best compressor trained on a given corpus does not necessarily “remember” the contents of the corpus.
+2
+In practice, we generally track the 
+log
+ of perplexity, also called 
+cross-entropy loss
+.
+3
+The primary held-out datasets we’ve been using since GPT-3.5 are sourced from our internal codebase, and those are the numbers reported here (for a fixed snapshot).
+4
+Given what GPT‑2 and GPT‑3 were trained on, how well they predict code is a poor proxy for their general capabilities. This showcases a potential challenge arising from dataset selection with using perplexity as a shared metric; however it should still be informative to evaluate them jointly with modern models on general text. I chose to report perplexity on our internal codebase because I wanted to share the numbers we rely on most today to gauge progress in pretraining at OpenAI.
+5
+On the plot of losses of OpenAI models, you can see a steep acceleration in 2026. We attribute it mostly to the outcomes of long term research and compute investments, and only in a smaller part to automation. However, for the most recent models, 
+we have already seen meaningful design contributions coming from AI
+⁠
+.
+Keep reading
+View all
+Animating worlds
+Dec 23, 2026
+A Sonnet for Another Machine
+Dec 23, 2026
+An update on OpenAI’s approach to safety cases
+Dec 22, 2026
