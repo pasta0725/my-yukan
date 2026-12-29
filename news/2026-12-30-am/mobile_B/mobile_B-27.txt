@@ -1,0 +1,42 @@
+URL: https://forest.watch.impress.co.jp/docs/news/2168356.html
+TITLE: 「Ruby 4.1」が公開、次世代JITコンパイラー「ZJIT」が本番環境でも利用可能に／「YJIT」はWindowsをサポート、「mswin」版の公式バイナリパッケージ（x64/Arm64）も
+SITE: 窓の杜
+PUBLISHED: 2026-12-28 13:10 (page: 2026-12-28T13:10:00+09:00)
+OG_IMAGE: https://forest.watch.impress.co.jp/img/wf/list/2168/356/ruby.jpg
+IMAGES:
+- https://asset.watch.impress.co.jp/img/wf/docs/2168/356/image1_l.png | 
+- https://images-na.ssl-images-amazon.com/images/P/4297101238.09._SCTZZZZZZZ_PE.jpg | 
+
+TEXT:
+ニュース
+「Ruby 4.1」が公開、次世代JITコンパイラー「ZJIT」が本番環境でも利用可能に
+「YJIT」はWindowsをサポート、「mswin」版の公式バイナリパッケージ（x64/Arm64）も
+樽井 秀人
+2026年12月28日 13:10
+「Ruby 4.1.0」がリリース
+スクリプト言語「Ruby」の最新版「Ruby 4.1.0」が、12月25日に正式公開された。「Ruby」は毎年クリスマスに新しいバージョンをリリースするのが恒例で、昨年の
+「Ruby 4.0」
+からちょうど1年ぶりのアップデートとなる。
+「Ruby 4.1」の目玉は、次世代JITコンパイラー「ZJIT」の強化だ。「Ruby 4.0」で導入された当初は本番環境での利用が推奨されていなかったが、小さなメソッドやブロックのインライン化といった最適化が進み、本番環境でも使えるようになった。12月22日時点の「rubybench」では、マイクロベンチマークを除く49項目中30項目で現行の「YJIT」を上回ったという。ただし、実際のアプリケーションに近い16項目に限ると、平均で約3％遅い。両方を試し、速いほうを使うことが推奨されている。なお、「ZJIT」は「--zjit」オプションで有効化できる。対応環境はmacOS/Linux/BSD（x64/Arm64）で、Windowsは含まれない。
+一方の「YJIT」は、新たにWindows（x64/Arm64）をサポートした。対応するのは「Visual C++」でビルドした「mswin」版（後述）のみで、「RubyInstaller」などの「MinGW」版では利用できない。
+並列処理機能「Ractor」では、既定のガベージコレクション（GC）が「Ractor」単位で行われるようになった。通常はほかの「Ractor」を止めることなく、それぞれが自分のヒープを回収できるため、並列処理の性能が伸びやすい。JSONを解析する公式のベンチマークでは、ワーカーが16個の場合に「Ruby 4.0」の8.6倍速くなったという。APIは引き続き実験的な位置づけだが、「Ractor.new」を呼び出した際の警告は表示されなくなった。
+メモリ使用量の削減も見逃せない。「Ruby on Rails」のベンチマーク「railsbench」では96MBと、「Ruby 4.0」に比べて16％少なくなった。
+そのほかにも、以下の改善が盛り込まれている。
+「OpenSSL 3.5」以降などを利用した耐量子計算機暗号（PQC）への対応を標準ライブラリ全体に拡大。「RubyGems」は「ML-DSA」によるGemの署名をサポート
+呼び出し元のファイルを基準とした相対パスで定数を自動読み込みできる「autoload_relative」を追加
+メソッド定義の引数リストで、末尾のカンマを許容（「def foo(a, b,)」など）
+「Module#descendants」「Integer#bit_count」「Range#clamp」や、文字列のビット操作メソッドなどを追加
+「Thread::Monitor」がコアクラスとして利用可能に（「require "monitor"」は不要）
+Unicode 18.0.0/Emoji 18.0に対応
+「RubyGems」「Bundler」をv4.1系へ更新
+また、Windows向けに「mswin」版の
+公式バイナリパッケージ
+（x64/Arm64）が新たに提供される。「Ruby 4.0」など従来の系列も用意される（実行には「Visual C++ 再頒布可能パッケージ」が必要）。専用のバージョン管理ツール
+「rbmanager」
+を使えば、インストールやバージョンの切り替えも容易だ。
+260文字を超える長いパスも、レジストリを変更することなく扱える（Windows 10 バージョン 1703以降）。「sleep」などの待機処理も高精度になり、「sleep(0.001)」にかかる時間は15.6msから約1.5msに短縮された。64bitの「mswin」版では、2GiB以上の文字列や配列なども扱えるようになった（C拡張の再ビルドが必要）。
+なお、「Regexp」のインスタンスと「Symbol#to_s」の戻り値が変更不可（frozen）になるなど、互換性に影響する変更もある。「net-ftp」と「net-pop」は同梱されなくなったため、利用する場合は「gem install」でのインストールが必要だ。「Visual C++」でビルドした「Ruby」の動作環境も、Windows 10 バージョン 1809/Windows Server 2019以降へ引き上げられた。アップグレードの際は注意したい。
+「Ruby」はまつもとゆきひろ（Matz）氏が1993年に開発を始めたオープンソースのプログラミング言語。現在、公式サイトから無償でダウンロードできる。Windows環境で広く使われている「RubyInstaller」（現時点の最新版はv4.0.10-1）も、追って対応版がリリースされる見込みだ。既存のコンパイル済みGemの多くも「RubyInstaller」向けのため、公式サイトでは引き続きこちらが標準の選択肢とされている。
+Amazonで購入
+「Ruby」関連商品
+Amazonで購入
