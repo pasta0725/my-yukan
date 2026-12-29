@@ -34,4 +34,5 @@ must follow every rule in it, with these differences that override the brief bec
 - Before saving, do the brief's Self-check against the .txt files and style.md section 11 (出す前の確認): every paragraph
   ≤ 200 characters, sentences under 60 characters, rina ≤ 120 characters, no behind-the-scenes phrases
   (「見つけられず」「今回読んだ」「参照した」「私は」), numbers written as in section 6.
-Final reply: one line (how many stories, any problem).
+Final reply: one line (how many stories, any problem). If you skipped important news because it belongs to another worker
+(e.g. a data leak, an unauthorized login), add its Japanese headline and URL to the same line as 「担当外：見出し URL」 (Issue #138).

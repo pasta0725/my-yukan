@@ -5,8 +5,10 @@ writes out_dir/s1.wav ... one per line (numbered across all groups) and prints e
 Cut points: use pauses of at least 0.8 seconds if there is exactly one per line break. Otherwise use the
 character counts and prefer longer pauses. Run with --selftest to check pause selection.
 Prints CHECK when a line is much slower/faster than the others or was cut at a very short pause (a cut in the wrong place;
-listen to it / compare with the voice check). Exit code 3 if any CHECK (2026-11-12: groups grew to 6-8 lines)."""
-import json, os, re, sys, wave
+listen to it / compare with the voice check). Exit code 3 if any CHECK (2026-11-12: groups grew to 6-8 lines).
+Issue #99: Gemini often reads its directions aloud first. If faster-whisper is installed, the start of the first line is looked
+for in the first 75 seconds and everything before it is dropped (prints HEAD); if it is not found, nothing is dropped."""
+import difflib, json, os, re, sys, wave
 
 
 def nearest_gaps(gaps, weights, first, last):
@@ -40,6 +42,34 @@ def select_gaps(gaps, weights, first, last):
     return nearest_gaps(gaps, weights, first, last)
 
 
+def find_head(words, gaps, line):
+    """words: [(start second, text)] heard, gaps: pauses in 0.01 s. The pause just before the first script line, or None
+    when the audio already starts with it, the line was not heard clearly, or there is no pause next to it."""
+    norm = lambda s: re.sub(r"[\s、。，．,.!?！？「」『』（）()・…ー〜~]", "", s)
+    want = norm(line)
+    if len(want) < 6 or not words: return None
+    heard = [norm(text) for _, text in words]
+    sims = [difflib.SequenceMatcher(None, want, "".join(heard[i:])[:len(want)], autojunk=False).ratio() for i in range(len(words))]
+    best = max(sims)
+    if best < 0.6 or sims[0] >= best - 0.2: return None
+    k = sims.index(best)   # the first one: the lines are sometimes read twice
+    gap = min(gaps, key=lambda g: abs(g[1] - words[k][0] * 100), default=None)
+    return gap if gap and words[k][0] >= 3 and abs(gap[1] - words[k][0] * 100) <= 80 else None
+
+
+def hear_words(x, sr):
+    """The first 75 seconds as [(start second, text)]; [] without faster-whisper (then nothing is dropped)."""
+    try:
+        from faster_whisper import WhisperModel
+        y = x[:75 * sr].astype(np.float32) / 32768
+        y = np.interp(np.arange(0, len(y), sr / 16000), np.arange(len(y)), y).astype(np.float32)
+        m = WhisperModel("large-v3-turbo", device="cpu", compute_type="int8")
+        return [(w.start, w.word) for s in m.transcribe(y, language="ja", beam_size=5, word_timestamps=True)[0] for w in s.words or []]
+    except Exception as e:
+        print(f"(start of the script not checked: {type(e).__name__})")
+        return []
+
+
 if sys.argv[1:] == ["--selftest"]:
     short_pause, first_end, second_end = (190, 210), (260, 310), (420, 480)
     assert select_gaps([short_pause, first_end, second_end], [10, 10, 10], 0, 600) == [first_end, second_end]
@@ -52,6 +82,12 @@ if sys.argv[1:] == ["--selftest"]:
     first_end, comma, second_end, extra_pause = (60, 140), (287, 315), (550, 650), (720, 800)
     assert select_gaps([first_end, comma, second_end], [10, 10, 10], 0, 900) == [first_end, second_end]
     assert select_gaps([first_end, comma, second_end, extra_pause], [10, 10, 10], 0, 900) == [comma, second_end]
+    line, gaps = "このアプリ、お正月に使えなくなります。", [(300, 340), (900, 960), (1200, 1260)]
+    read = [(0.0, "Synthesize speech"), (3.4, "気だるくて"), (9.7, "この"), (9.9, "アプリ"), (10.4, "お正月に"), (11.0, "使えなくなります。")]
+    assert find_head(read, gaps, line) == (900, 960)
+    assert find_head(read + [(t + 5, w) for t, w in read[2:]], gaps, line) == (900, 960)   # read twice: the first one
+    assert find_head([(t - 9.7, w) for t, w in read[2:]], gaps, line) is None              # starts with the script
+    assert find_head(read[:2], gaps, line) is find_head([], gaps, line) is find_head(read, [(300, 340)], line) is None
     sys.exit(0)
 
 import numpy as np
@@ -81,8 +117,12 @@ for gi, group in enumerate(cfg["lines"], 1):
         i = j
     w = [len(re.sub(r"[、。「」 \s]", "", l)) for l in lines]; tot = sum(w)
     voiced = np.where(~quiet)[0]; a0, a1 = voiced[0], voiced[-1]
+    head = find_head(hear_words(x, sr), gaps, lines[0]); begin = 0
+    if head:
+        begin, a0, gaps = (head[0] + head[1]) // 2 * win, head[1], [g for g in gaps if g[0] > head[1]]
+        print(f"HEAD: dropped the first {begin / sr:.1f}s (not in the script)")
     selected_gaps = select_gaps(gaps, w, a0, a1)
-    bounds = [0] + [(start + end) // 2 * win for start, end in selected_gaps] + [len(x)]
+    bounds = [begin] + [(start + end) // 2 * win for start, end in selected_gaps] + [len(x)]
     rate = (a1 - a0) * win / sr / tot   # seconds per character in this group
     for k, l in enumerate(lines):
         n += 1; seg = x[bounds[k]:bounds[k + 1]]

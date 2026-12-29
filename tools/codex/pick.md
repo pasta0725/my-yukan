@@ -3,7 +3,7 @@ Work ONLY with the files in the current folder. There is no internet.
 
 Files here:
 - story.jpg (attached to this message) — the candidate pictures, each with its number n in an orange box under it.
-- info.md — the article (title, summary, text, source URLs, existing official picture count) and, for each candidate n:
+- info.md — the article (title, summary, text, source URLs, the pictures it already has and how many are official) and, for each candidate n:
   its size, the page it was found on, credit, alt text, image URL.
 
 Choose all suitable official pictures up to 12, in order of how well they show the subject of the article.
@@ -33,9 +33,12 @@ A picture fits only if ALL of these are true:
    the people are far away or their faces are hidden; an image made up only of logos, wordmarks or icons,
    including a lineup of connected app icons; a screenshot that shows the actual feature can still fit;
    an ad, banner, campaign or coupon graphic that is mainly text (but a guide image that shows the article's own screen or
-   feature may be chosen even if it has a lot of text); a generic site share image;
+   feature may be chosen even if it has a lot of text); a generic site share image
+   (but the main artwork of the article's own game, film or product, with its title and picture, may be chosen even if it
+   is the site's share image; prefer it to a settings screen or a background with no text or characters);
    a blurry, broken, mostly empty or "(could not load)" picture; a near-duplicate of a picture you
-   already chose (then keep only the bigger one).
+   already chose (then keep only the bigger one), or the same picture as one already in the article, even at another size
+   or URL (compare with the captions and image URLs listed in info.md).
    製品の使用例でも、人物の顔が写真の大きな部分を占めるものは外す（例：ヘアアイロンで前髪を整える顔のアップ）。
 When in doubt, leave it out.
 
@@ -43,6 +46,7 @@ For each chosen picture write a caption in Japanese: what is shown, 10–40 char
 as the article text (e.g. 「Pixel 10の新しい通話画面」). No URL, no 「公式画像」, no guesses about things you cannot see.
 If a number is hard to tell from the picture, leave it out of the caption.
 保存前に、画像に読める製品名・催しの名前・日付があれば、説明文と照らし合わせる。
+道具の種類や、画面が何の場面か（対戦中、選ぶ画面、負けたあとなど）は、画像の文字か alt text で確かめられるときだけ書く。
 型番や順位は、画像で読み取れて記事の内容とも一致するときだけ書く。
 調査グラフの説明文は、図に書かれた見出しや項目名を読んで、何を調べた図か確かめてから書く。
 

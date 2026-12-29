@@ -61,7 +61,9 @@ def groups(dim, order, limit, bot=True):
 
 # article titles for paths (/news/<date>/<id>/)
 titles = {}
-for f in glob.glob(os.path.join(ROOT, "data/20??-??-??.json")):
+ED_FILE = re.compile(r"^20\d\d-\d\d-\d\d(-am|-pm)?\.json$")   # the same as tools/build_site.py (Issue #140: -am/-pm were left out)
+for f in glob.glob(os.path.join(ROOT, "data/20*.json")):
+    if not ED_FILE.match(os.path.basename(f)): continue
     ed = json.load(open(f, encoding="utf-8"))
     for a in ed.get("articles", []):
         p = f"/news/{ed['date']}/{re.sub(r'[^a-z0-9-]', '-', a['id'].lower())}/"

@@ -33,10 +33,13 @@ def story_info(c, a):
             pictures.append(b)
         elif b.get("type") == "gallery":
             pictures.extend(b.get("items", []))
-    press = sum(1 for p in pictures if p.get("src") and p.get("kind") == "press")
+    pictures = [p for p in pictures if p.get("src")]
+    press = sum(1 for p in pictures if p.get("kind") == "press")
     info = [f"# {c['title']}", "", f"summary: {c.get('summary', '')}", "", "## article text", *txt, "",
             "## article source URLs", *(sources or ["(none)"]), "",
             f"## official pictures already in the article: {press}",
+            "", "## pictures already in the article (caption | image URL)",
+            *([f"{p.get('caption', '')} | {p['src']}" for p in pictures] or ["(none)"]),
             "", "## candidates (n | size | page it was found on | credit | alt text | image URL)"]
     info += [f"{im['n']} | {im.get('w')}x{im.get('h')} | {im['page']} | {im.get('credit', '')} | {im.get('alt', '')} | {im.get('src', '')}" for im in c["imgs"]]
     return "\n".join(info) + "\n"
@@ -107,6 +110,9 @@ def selftest():
     assert all_failed([lost, ("b", "2枚", "")]) == all_failed([lost, ("b", "選ばず", "")]) == all_failed([]) == []
     im = {"n": 1, "page": "https://example.com/p", "alt": "HD 25", "src": "https://example.com/2026/05/hd-490-pro.jpg"}
     assert "| HD 25 | https://example.com/2026/05/hd-490-pro.jpg\n" in story_info({"title": "t", "imgs": [im]}, {})   # Issue #139
+    have = {"image": {"src": "https://example.com/small.jpg", "kind": "press", "caption": "ドローンの想像図"}, "body": [{"type": "img", "src": ""}]}
+    info = story_info({"title": "t", "imgs": [im]}, have)
+    assert "in the article: 1\n" in info and "\nドローンの想像図 | https://example.com/small.jpg\n\n## candidates" in info
     print("selftest ok")
 
 
