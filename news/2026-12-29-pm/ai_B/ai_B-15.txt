@@ -1,0 +1,155 @@
+URL: https://www.publickey1.jp/blog/26/postgresqlpg_proxydatadog.html
+TITLE: PostgreSQLの大規模処理を支えるコネクションプーリング、ロードバランシング、ヘルスチェックなどを統合した「PG Proxy」、Datadogがオープンソースで公開
+SITE: Publickey
+PUBLISHED: ? (page: )
+OG_IMAGE: https://www.publickey1.jp/2026/pgproxy-datadog-ann01.png
+IMAGES:
+- https://www.publickey1.jp/2026/pgproxy-datadog-ann01.png | fig
+- https://www.publickey1.jp/2026/google_preferred_source202608.png | Googleで優先する情報源としてこのWebサイトを追加する
+- https://b.st-hatena.com/images/v4/public/entry-button/button-only@2x.png | このエントリーをはてなブックマークに追加
+- https://www.publickey1.jp/2024/fbshare_btn.png | fbシェア
+- https://www.publickey1.jp/2024/xpost_btn.png | Xポスト
+- https://www.publickey1.jp/2024/feedly_btn.png | Feedly
+- https://www.publickey1.jp/images/profile.jpg | photo of jniino
+
+TEXT:
+×
+PostgreSQLの大規模処理を支えるコネクションプーリング、ロードバランシング、ヘルスチェックなどを統合した「PG Proxy」、Datadogがオープンソースで公開
+2026年12月9日
+SaaS型の可観測ツール「Datadog」を提供している同名のDatadog社は、Goで書かれたPostgreSQLプロキシ「
+PG Proxy
+」を
+オープンソースで公開しました
+。
+We’re open sourcing PG Proxy, Datadog’s PostgreSQL proxy.
+
+PG Proxy brings connection pooling and load balancing together with hooks for custom authentication and telemetry. It’s vendor-agnostic and available as a standalone application or an extensible Go library.
+
+Learn how we built it and how to get started: https://t.co/joMNOUX0F6
+— Datadog, Inc. (@datadoghq)
+December 4, 2026
+PostgreSQLで大規模処理を実現するには、複数のPostgreSQLサーバをクラスタ化した上で、コネクションプーリングによる接続の高速化、ロードバランサーによる負荷分散、監視ツールによるクラスタの運用管理などの技術を組み合わせることが一般的です。
+Datadogでも、コネクションプーリングにPgBouncer、ロード版ランサーにHAProxy、ヘルスチェックにEnvoyを組み合わせていたとのことです。
+しかし複数のツールの組み合わせはシステムを複雑にし、運用管理の手間を増やすなど、新たな問題を生み出します。
+そこで、これらの機能を1つのプロキシとして実装したのが今回オープンソース化された「PG Proxy」です。
+PG Proxyは以下の機能を備えています。
+コネクションプーリング
+PostgreSQLへの接続をまとめて再利用するなど効率化を実現。
+読み取り/書き込みルーティング*
+書き込みはプライマリDBへ、読み取りはレプリカDBへ自動振り分け。レプリカが利用できない場合はプライマリDBにフォールバック
+データベースマイグレーションの簡素化
+アプリケーション側の接続先を変更せずにバックエンドDBを切り替え、マイグレーションが可能。
+認証統合
+認証フックを使用して、データベースアクセスを自社のアイデンティティシステムに接続可能。
+可観測性
+クエリ処理やプロキシ内部の処理をトレースでき、OpenTelemetryやDatadog Tracingと統合可能。ボトルネックの特定が容易になる。
+Datadog社内ではPG Proxyを本番環境で利用しており、月間4兆件の処理、および1コアあたり毎秒1000件超の処理をしているとのことです。
+あわせて読みたい
+PostgreSQL
+RDB
+データベース
+Publickey広告
+新野淳一が解説「未曽有の急成長を遂げるネオクラウド」
+AI向け計算基盤に特化したクラウドサービスを提供するネオクラウド
+今後の焦点は「大手クラウドとの共存」と「新興勢力での生き残り」
+≫次の記事
+「AIの急速な進展により、ソフトウェア開発ライフサイクル（SDLC）が再構築される。米ガートナーが2026年以後のソフトウェアエンジニアリングの重要トレンドを予想
+≪前の記事
+OpenAI dotsと話すとSalesforceでの状況把握や見積もり作成など営業対応を実現、「ChatGPTforce」発表
+タグクラウド
+クラウド
+AWS
+/
+Azure
+/
+Google Cloud
+クラウドネイティブ
+/
+サーバレス
+クラウドのシェア
+/
+クラウドの障害
+コンテナ型仮想化
+プログラミング言語
+JavaScript
+/
+Java
+/
+.NET
+WebAssembly
+/
+Web標準
+開発ツール
+/
+テスト・品質
+アジャイル開発
+/
+スクラム
+/
+DevOps
+データベース
+/
+機械学習・AI
+RDB
+/
+NoSQL
+ネットワーク
+/
+セキュリティ
+HTTP
+/
+QUIC
+OS
+/
+Windows
+/
+Linux
+/
+仮想化
+サーバ
+/
+ストレージ
+/
+ハードウェア
+ITエンジニアの給与・年収
+/
+働き方
+殿堂入り
+/
+おもしろ
+/
+編集後記
+全てのタグを見る
+Blogger in Chief
+Junichi Niino（jniino）
+IT系の雑誌編集者、オンラインメディア発行人を経て独立。2009年にPublickeyを開始しました。
+（
+詳しいプロフィール
+）
+Publickeyの新着情報をチェックしませんか？
+Twitterで ：
+@Publickey
+Facebookで ：
+Publickeyのページ
+RSSリーダーで ：
+Feed
+最新記事10本
+2026年にPublickeyでよく読まれた記事はどれ？ 年間人気記事トップ10発表！
+国内企業で生成AIを全社的に活用しているのは全体の30％、一部の部署での活用は40％。矢野経済研究所
+Amazon Aurora DSQL、ナノ秒単位で時刻指定できる「ポイントインタイムリカバリ」が利用可能に
+JetBrains、既存IDE製品群の後継となる「JetBrains Focus」発表。基本無料ですべてのプログラミング言語に対応、AIエージェント標準搭載
+BunがJavaScript/TypeScriptをマシンコードにコンパイルするAOTコンパイラを搭載
+「State of JavaScript 2026」発表。AIがコーディングする時代にフレームワークを選択する意味が薄れてきたのか？
+IPA、年末年始の長期休暇期間におけるセキュリティ対策について「対応方針や手順をあらかじめ定めるよう準備を」、企業の経営者らに警鐘
+WebアプリホスティングのRailway、静的Webサイトのホスティングを無料で提供へ
+GitHub、プルリクエストに画像や図、グラフなどを添付できる新機能「Pull request artifacts」をパブリックプレビュー公開
+HashiCorpの「HCP Terraform」、サービス停止からようやく回復。提供ソフトウェアについても問題ないと
+Feed / RSS
+X/Twitter
+Facebook
+About us
+Publickeyについて／運営者について
+お問い合わせ
+広告について
+プライバシーポリシー
+読者が安心して記事を読めるようにするための取り組みについて
