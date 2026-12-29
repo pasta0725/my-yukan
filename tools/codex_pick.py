@@ -37,8 +37,8 @@ def story_info(c, a):
     info = [f"# {c['title']}", "", f"summary: {c.get('summary', '')}", "", "## article text", *txt, "",
             "## article source URLs", *(sources or ["(none)"]), "",
             f"## official pictures already in the article: {press}",
-            "", "## candidates (n | size | page it was found on | credit | alt text)"]
-    info += [f"{im['n']} | {im.get('w')}x{im.get('h')} | {im['page']} | {im.get('credit', '')} | {im.get('alt', '')}" for im in c["imgs"]]
+            "", "## candidates (n | size | page it was found on | credit | alt text | image URL)"]
+    info += [f"{im['n']} | {im.get('w')}x{im.get('h')} | {im['page']} | {im.get('credit', '')} | {im.get('alt', '')} | {im.get('src', '')}" for im in c["imgs"]]
     return "\n".join(info) + "\n"
 
 
@@ -105,6 +105,8 @@ def selftest():
     lost = ("a", "未処理", "Codex の実行に失敗（終了番号 1）")
     assert all_failed([lost, ("b", *lost[1:])]) == ["全件失敗（Codex の実行に失敗（終了番号 1））。一覧画像を見て自分で選ぶ", ""]
     assert all_failed([lost, ("b", "2枚", "")]) == all_failed([lost, ("b", "選ばず", "")]) == all_failed([]) == []
+    im = {"n": 1, "page": "https://example.com/p", "alt": "HD 25", "src": "https://example.com/2026/05/hd-490-pro.jpg"}
+    assert "| HD 25 | https://example.com/2026/05/hd-490-pro.jpg\n" in story_info({"title": "t", "imgs": [im]}, {})   # Issue #139
     print("selftest ok")
 
 

@@ -14,7 +14,7 @@
    | （6:41 ／ 17:04） | Xの声の取り込み1回目：2026-11-14 から停止（2回目が同じことをするため。利用枠の節約） |
    | 6:56 ／ 17:19 | Xの声の取り込み2回目と完成報告 |
 1. `git pull` して最新にする。作業フォルダ WORKDIR を作り、data/index.json の号の「source_url（タブ）見出し」を1行ずつ `WORKDIR/used.txt` に書き出す。spec.md の {EDITION} は「朝刊」か「夕刊」に置き換える。
-1-2. ニュース一覧と記事本文を GitHub 側で先に取る（2026-11-12〜、Issue #7。担当が自分でページを開くと許可確認が出るため）：`gh api -X POST repos/pasta0725/my-yukan/actions/workflows/fetch-news.yml/dispatches -f ref=main -f 'inputs[edition]=ED'` で動かし（1〜2分）、終わったら `git fetch origin news && git archive origin/news news/ED | tar -x -C WORKDIR` で取り出す。担当ごとに WORKDIR/news/ED/<担当名>/index.md（候補の一覧）と <id>.txt（本文・公開日時・画像URL）ができる。取得の結果は report.md。どのサイトから取るかは tools/news_sites.json（URLを直すときはここ）。spec.md の {NEWS} を WORKDIR/news/ED に置き換える。4:30／14:40 になっても取れなければ、{NEWS} のフォルダなしで進める（担当は自分の WebSearch の結果だけ開く）。
+1-2. ニュース一覧と記事本文を GitHub 側で先に取る（2026-11-12〜、Issue #7。担当が自分でページを開くと許可確認が出るため）：`gh api -X POST repos/pasta0725/my-yukan/actions/workflows/fetch-news.yml/dispatches -f ref=main -f 'inputs[edition]=ED'` で動かし（1〜2分）、終わったら `git fetch origin +news:refs/remotes/origin/news && git archive origin/news news/ED | tar -x -C WORKDIR` で取り出す。担当ごとに WORKDIR/news/ED/<担当名>/index.md（候補の一覧）と <id>.txt（本文・公開日時・画像URL）ができる。取得の結果は report.md。どのサイトから取るかは tools/news_sites.json（URLを直すときはここ）。spec.md の {NEWS} を WORKDIR/news/ED に置き換える。4:30／14:40 になっても取れなければ、{NEWS} のフォルダなしで進める（担当は自分の WebSearch の結果だけ開く）。
 2. サブエージェントへの指示にサイトのURLを書かない（許可確認が出るため）。担当は自分のニュースフォルダのファイルを読み、WebFetch は自分の WebSearch の結果のURLだけに使う（spec.md の How to reach pages）。`tools/spec.md` の {TODAY}・{WORKDIR}・{NEWS} を置き換えた指示で、Sonnet のサブエージェント16本を並列に動かす（本数は下の表のとおり。カテゴリの範囲は spec.md の Categories）。2026-11-07 にユーザーの希望で8カテゴリに変更。
    | 担当 | カテゴリ | 担当サイト | 本数 |
    |---|---|---|---|
@@ -73,7 +73,7 @@
 2. 号を作ったら（build_edition.py の後）、GitHub 側で参考記事のページを取ってくる：
    `gh api -X POST repos/pasta0725/my-yukan/actions/workflows/factcheck-pages.yml/dispatches -f ref=main -f 'inputs[edition]=<号のID>'`
    （tools/fetch_refs.py：各記事の source_url と refs を最大6本取得し、本文の文字だけを factcheck/<号のID>/<記事id>.txt にして、ブランチ factcheck に push。1〜2分）
-   終わったら `git fetch origin factcheck && git archive origin/factcheck factcheck/<号のID> | tar -x -C <作業用フォルダ>` で取り出す。
+   終わったら `git fetch origin +factcheck:refs/remotes/origin/factcheck && git archive origin/factcheck factcheck/<号のID> | tar -x -C <作業用フォルダ>` で取り出す。
 3. 点検役の Sonnet 4本（effort high）は、その .txt と記事を照らし合わせるだけ。WebFetch・WebSearch・curl は使わない。点検の判断は Codex と同じ（tools/codex/factcheck.md）。日本で使えるか、日本語に対応しているかは、記事に書かれた内容を一つずつ確かめる。どの参考記事も読めないときは、記事の中の食い違いだけを直す。
 4. 2026-11-14〜：2. を `-f 'inputs[check]=yes'` 付きで動かすと、ページの取得のあと Codex が点検まで行う（codex-factcheck.yml、全記事を8組で同時に、合わせて5〜8分）。結果はブランチ factcheck の factcheck/ED/fixed/<記事id>.json（検査に通って直した記事だけ）と fixed/report.md、直した点の一覧 factcheck/ED/changes.md。Claude は `python3 -I tools/research_pages.py import data/ED.json WORKDIR/factcheck/ED/fixed` で取り込み、changes.md を読み、数件を .txt と照らして確かめる。report.md で「却下」「未処理」の記事と、時間内に結果が出なかったときは、3. のやり方（Sonnet）で点検する。
 
@@ -81,7 +81,7 @@
 Claudeの検索回数には1回の作業あたりの上限（約200回）があり、同じ出来事を伝える別メディア探しで使い切っていた（11/10朝刊：54本中25本が参考記事1本）。そこで別メディアと公式ページ探しは GitHub の自動作業 codex-research.yml に任せる（2026-12-11〜、中身は Claude Sonnet 5.6、予備が Codex。頼む文は tools/codex/research.md）。
 1. build_edition.py の後、data/ED.json などをコミットし、git fetch → rebase して main に push。
 2. `gh api -X POST repos/pasta0725/my-yukan/actions/workflows/codex-research.yml/dispatches -f ref=main -f 'inputs[edition]=ED' -f 'inputs[max_refs]=3'`（参考記事3本以下の記事が対象。6組に分けて同時に調べ、1組5分ほど）。
-3. 終わったら `git fetch origin research && git archive origin/research research/ED | tar -x -C WORKDIR`。research/ED/<記事id>.txt に別メディアと公式ページの本文（`===== URL` と `(status 200)` の行で区切り）、<記事id>.json に見つけたURL・媒体名・公式画像のURL。
+3. 終わったら `git fetch origin +research:refs/remotes/origin/research && git archive origin/research research/ED | tar -x -C WORKDIR`。research/ED/<記事id>.txt に別メディアと公式ページの本文（`===== URL` と `(status 200)` の行で区切り）、<記事id>.json に見つけたURL・媒体名・公式画像のURL。
 4. `python3 -I tools/research_pages.py export data/ED.json WORKDIR/arts` で記事を1本ずつのファイルにし、Sonnet（effort high）8本に分けて書き足させる。各担当は WORKDIR/arts/<id>.json と research/ED/<id>.txt だけを読み、ウェブは開かない。同じ出来事を伝えているページ（status 200 で本文があるもの）から、新しい事実（数字・日付・価格・仕様・対象・背景・各社の反応・今後）を style.md どおり自分の言葉で足す。媒体どうしで食い違えば「〇〇は△△と伝えています」。使ったページだけを refs に {name,url} で足す（最大6本、source_url を先頭のまま）。別の出来事のページ・まとめサイト・転載は使わない。id・category・image は変えない。同じファイルに上書き保存。スクリプトや一時ファイルは自分の組のフォルダ WORKDIR/fill_<組番号>/ にだけ置き、共有のスクラッチパッドや他の組のファイルは使わない・実行しない（2026-11-12 Issue #14：別の組のスクリプトを実行して refs が重複した）。
 5. `python3 -I tools/research_pages.py import data/ED.json WORKDIR/arts` で戻す（x-todo.json の見出し・要約も合わせる）。そのあと手順5-1・5-2へ（事実の点検は新しい refs も取得する）。
 6. 2026-11-14〜：2. を `-f 'inputs[fill]=yes'` 付きで動かすと、調べたページを push したあと Codex が4. の書き足しまで行う（codex-fill.yml）。8組に分け、各組は同時に2本ずつ進める。15分は1記事の1回の実行にかける上限。結果はブランチ research の research/ED/arts/<記事id>.json（検査に通った記事だけ）と arts/report.md。Claude は `python3 -I tools/research_pages.py import data/ED.json WORKDIR/research/ED/arts` で取り込み、report.md で「却下」「未処理」の記事だけを4. のやり方（Sonnet）で書き足す。arts が無いときは4. のやり方で全部。
@@ -95,7 +95,7 @@ Claudeの検索回数には1回の作業あたりの上限（約200回）があ�
    （tools/find_official_images.py：公式画像0〜1枚の記事について、参考記事の中の公式ページへのリンクをたどり、画像を集めて候補一覧の画像 sheet_NN.jpg と candidates.json を作る。公開サイトから表示できるかも確かめる）
 2. `gh run download <実行ID> -n official-images` で取得。候補一覧を見て、記事に合う画像を選ぶ（顔が主役・ロゴだけ・無関係・ニュースサイトの画像は除く）。選んだ結果は {"記事id":[{"n":番号,"caption":"何が写っているか"}]}。
    製品の使用例でも、人物の顔が写真の大きな部分を占めるものは外す。
-   公式画像は、記事にすでにある分も含めて1記事12枚まで。選んだ画像は記事の内容がよく伝わる順に並べる。説明文を書くときは、画像に読める製品名・催しの名前・日付があれば照らし合わせる。
+   公式画像は、記事にすでにある分も含めて1記事12枚まで。選んだ画像は記事の内容がよく伝わる順に並べる。説明文を書くときは、画像に読める製品名・催しの名前・日付があれば照らし合わせる。candidates.json の画像のURL（src）のファイル名と年月も見て、別の製品や以前の出来事の写真を外す。
 3. 候補がなかった記事は、WebSearch だけで公式ページを探し（WebFetch は使わない）、{"記事id":["公式ページURL"]} を imgjobs/<号のID>.json に置いて push、`inputs[extra]=imgjobs/<号のID>.json`・`inputs[only_extra]=yes` でもう一度実行して選ぶ。
 4. `python3 -I tools/pick_official_images.py candidates.json picks*.json` で号に取り込み（add_official_images.py と place_images.py も自動で動く）、コミットして push。
 5. 2026-11-14〜：1. を `-f 'inputs[codex_pick]=yes'` 付きで動かすと、Codex が候補を1記事ずつ大きめの画像で見て選ぶ（1記事15秒ほど）。成果物 codex-picks に picks_codex.json（2. の形）、report.md（選んだ枚数・外した理由）、story_<記事id>.jpg。Claude は report.md を読み、選ばれた記事の story_<記事id>.jpg を数枚見て、画像と説明文が合っているかも確かめる。その後 `python3 -I tools/pick_official_images.py candidates.json picks_codex.json` で取り込む。codex-picks が無いとき、picks_codex.json が空（{}）のとき、report.md の1行目が「全件失敗」のときは、2. のやり方で自分で選ぶ。

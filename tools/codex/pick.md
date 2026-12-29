@@ -4,7 +4,7 @@ Work ONLY with the files in the current folder. There is no internet.
 Files here:
 - story.jpg (attached to this message) — the candidate pictures, each with its number n in an orange box under it.
 - info.md — the article (title, summary, text, source URLs, existing official picture count) and, for each candidate n:
-  its size, the page it was found on, credit, alt text.
+  its size, the page it was found on, credit, alt text, image URL.
 
 Choose all suitable official pictures up to 12, in order of how well they show the subject of the article.
 Subtract the existing official picture count in info.md from 12 to know how many you can add (the user's decision 2026-11-20).
@@ -18,6 +18,9 @@ A picture fits only if ALL of these are true:
    Compare the candidate's page with the article's source URLs and text. A separate official page can fit if it is about the
    same news. Skip separate announcements about other events, even from the same company.
    A picture on the same page as the source must still show the article's specific feature or subject.
+   Read the image URL too (file name, folder, year and month), as a clue; do not open it. If it names another product or
+   model than the article or the alt text, leave the picture out. If it points to an earlier event (e.g. a launch photo
+   from another month's story), leave it out. An older date alone is fine for a product picture that is still current.
    「FAKE DATA」など、仮の数値を使ったと明記されたグラフは外す。
    人物が主役で、記事で扱う製品や機能が小さく写っているだけの写真は外す。
    Skip pictures of other features in the same announcement (e.g. search results in a story about stereo sound in calls).

@@ -33,6 +33,7 @@ Before writing, group your candidates by event and write at most one story for e
 - 記事は主題に合うカテゴリ1つだけに入れる。`build_edition.py` は担当外の記事を除く。候補が足りないときは、担当内で条件を満たした本数だけ出す。
 - Who writes what (2026-11-11 Issue #8: Claude/Gemini/ChatGPT stories were written by 3-4 workers at once). Several workers read the same sites, so before writing a story check that it belongs to YOUR worker:
   - 新しいAIモデルや、ChatGPT・Claude・Gemini・Copilot・GrokなどのAIサービスの機能が主題なら、ai が担当する。ITmedia が報じていれば ai_A、ITmedia の報道がなく Impress・Publickey・日経クロステックが報じていれば ai_B。報道がまだない日本語の公式発表は ai_C。英語だけの発表は ai_D が担当するが、同じ出来事を上の日本語の媒体が報じていると分かれば、ai_A・ai_B の担当順に従う。
+  - AIサービスのアプリが端末の情報を集めていた、といった話も AIサービスが主題なので ai が上の担当順で書く（other_A は書かない）。
   - A phone/PC update (Pixel Drop, iOS, Windows) is mobile even if it includes AI features, unless the AI feature is the whole point.
   - service_A writes stories found on news sites; service_B only stories that exist as the service's own announcement and have little news coverage.
   - game_A writes stories found on 4Gamer/GAME Watch; game_B those found on ファミ通/電撃 and the makers' own announcements. Big platform numbers (console sales, total units sold, company results) belong to game_A only (2026-11-12, Issue #12: both wrote the same two stories).
@@ -128,4 +129,4 @@ Thumbnail words (2026-12-13, the user's choice): a story with no official pictur
 Shop links (2026-11-20, the user's request: もしもアフィリエイト): add "shop" only for products the story is about that an ordinary person in Japan can buy now in shops or online (on sale or taking pre-orders): devices, accessories, game titles, consoles. Never for apps, AI services, subscriptions, rumors, products not sold in Japan, or companies. "query" = maker + exact model name (e.g. "SwitchBot ハブ3"), so the search finds that product. The site shows the box only after the user's affiliate number is set, and adds the 「PR」 notice automatically; do not write about the links in the body.
 Write source_url and refs with https:// (if a page gives http://, change it to https://).
 Blocks: one keys, a lead p, 3–5 h each followed by 1–2 p, one stat, one point, one rina at the very end (see tools/style.md). No image URL may appear twice in one story. News-site (ogp) images ≤ 2 per story counting image+img+gallery.
-Validate with python3 json.load. Final reply: count, titles, image counts (press/ogp), problems.
+Validate with python3 json.load. Final reply: one line — how many stories, and problems only. 担当外なので書かなかった大事な話（情報漏えいの続報など）があれば、問題として見出しとURLも書く。
