@@ -17,6 +17,7 @@ Before writing, group your candidates by event and write at most one story for e
 - If WebFetch returns PROVENANCE_REQUIRED or any permission error, do not retry and do not try another URL for it; write from what you have. Codex adds other outlets and the official page later.
 - If WebFetch says the page redirected to another address (e.g. prtimes.jp → prtimes.com), do NOT fetch that new address: it was not in your search results and asks the user for permission (2026-12-26 Issue #129). Write from what you have.
 - A story marked （本文なし） in index.md could not be fetched: skip it, or use it only if your own WebSearch returns the same article.
+- 「（再掲か：…）」と付いた候補は、前に出た記事をもう一度載せたものかもしれない。.txt の本文で初出の日を確かめ、初出の日が Period の期間より前なら選ばない。公開日が「?」の候補は一覧の最後にある。本文で日付を確かめてから選ぶ。
 
 ## Categories (since 2026-11-07; your assignment names one of them)
 - ai = AI: generative AI, new models, AI features and services, AI rules. If a phone/app/service story is mainly about a new AI feature, it is ai.

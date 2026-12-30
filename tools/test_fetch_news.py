@@ -179,7 +179,13 @@ class FetchNewsTests(unittest.TestCase):
             Path(f"data/{previous_edition}.json").write_text(previous_data, encoding="utf-8")
             with patch.dict(sys.modules, modules), patch.object(sys, "argv", [str(script), edition, "out"]):
                 with contextlib.redirect_stdout(io.StringIO()), patch.object(dt, "datetime", FixedDateTime):
-                    runpy.run_path(str(script), run_name="__main__")
+                    note = runpy.run_path(str(script), run_name="__main__")["reprint_note"]
+
+            # 日付のある再掲の断り書きだけに印を付ける（Issue #141）。
+            self.assertEqual(note("本文。\n初出：\n2026年11月16日"), "初出： 2026年11月16日")
+            self.assertEqual(note("※2026年4月の記事を編集して再掲載しています。"), "2026年4月の記事を編集して再掲")
+            for text in ("初出展は12月5日です。", "12月5日に発売します。動画を再編集できます。", previous_data):
+                self.assertEqual(note(text), "")
 
             for worker, count in zip(("ai_A", "ai_B", "ai_C"), (1, 2, 3)):
                 with self.subTest(worker=worker):
@@ -191,7 +197,7 @@ class FetchNewsTests(unittest.TestCase):
                         self.assertIn(entry["url"], row)
                     self.assertTrue(all("（本文なし）" not in row for row in rows[1:]))
             expected = {"service_A": entries[1:2], "service_B": entries[2:4] + [google_entry] + netflix_entries, "game_A": entries[3:],
-                        "game_B": [], "future_A": entries[:3] + future_entries, "other_A": entries[1:2],
+                        "game_B": [], "future_A": future_entries + entries[:3], "other_A": entries[1:2],
                         "mobile_A": dated_entries[1:]}
             for worker, candidates in expected.items():
                 with self.subTest(worker=worker):
@@ -199,6 +205,7 @@ class FetchNewsTests(unittest.TestCase):
                     self.assertEqual(len(rows), len(candidates))
                     for row, entry in zip(rows, candidates):
                         self.assertIn(entry["url"], row)
+            self.assertNotIn("再掲か", "".join(p.read_text(encoding="utf-8") for p in Path("out").glob("*/index.md")))
             page_text = (Path("out") / "ai_C" / "ai_C-03.txt").read_text(encoding="utf-8")
             self.assertIn(f"- {picture['src']} | {picture['caption']}\n", page_text)
             mobile_index = (Path("out") / "mobile_A" / "index.md").read_text(encoding="utf-8")

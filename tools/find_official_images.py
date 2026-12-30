@@ -51,7 +51,8 @@ NEWS = ("itmedia.co.jp", "impress.co.jp", "mynavi.jp", "gizmodo.jp", "nikkei.com
         "securityweek.com", "thehackernews.com", "darkreading.com", "scan.netsecurity.ne.jp", "security-next.com",
         "cybersecurity-jp.com", "itmedia", "nordot.app", "news.yahoo", "tbsnews", "fnn.jp", "ntv.co.jp", "tv-asahi",
         "sponichi", "oricon.co.jp", "natalie.mu", "animatetimes.com", "gamer.ne.jp", "gamespot.com", "videogameschronicle",
-        "insider-gaming", "rockpapershotgun", "pocketgamer", "androidauthority", "gsmarena.com", "phonearena", "xda-developers")
+        "insider-gaming", "rockpapershotgun", "pocketgamer", "androidauthority", "gsmarena.com", "phonearena", "xda-developers",
+        "yahoo.com", "kalkine", "gulfnews.com", "foxbusiness.com", "nbcnews.com", "ctol.digital")   # Issue #139
 # press-release services: their pages count as official
 PRESS = ("prtimes.jp", "atpress.ne.jp", "value-press.com", "dreamnews.jp", "newscast.jp", "businesswire.com",
          "prnewswire.com", "globenewswire.com", "kyodonewsprwire.jp")
@@ -166,7 +167,9 @@ def credit_of(soup, url):
     if m and is_press(url): return m.group(1).strip()
     for k in ("og:site_name", "application-name"):
         m = soup.find("meta", attrs={"property": k}) or soup.find("meta", attrs={"name": k})
-        if m and m.get("content"): return m["content"].strip()[:40]
+        name = (m.get("content") or "").strip() if m else ""
+        # a page title or a sentence instead of a name (Issue #139): use the site address
+        if name and not re.search(r"[、。](?!$)", name): return name[:40]
     return host(url).replace("www.", "")
 
 

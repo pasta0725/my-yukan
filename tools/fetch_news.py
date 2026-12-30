@@ -3,7 +3,8 @@ The workers then read local files only: a worker that opens a page it did not ge
 session ask the user for permission, which the user does not want.
 usage: python3 tools/fetch_news.py <edition id> <out dir> [per_site]
 in:  tools/news_sites.json  {worker: {"period_h": 72, "sites": [{"name", "urls": [feed or page, fallbacks...]}]}}
-out: <out>/<worker>/index.md   one line per story: id | published | site | title | url
+out: <out>/<worker>/index.md   one line per story: id | published | site | title | url (no publish date = at the end;
+                               （再掲か：…） = the page text says it is an older story published again)
      <out>/<worker>/<id>.txt   URL, TITLE, PUBLISHED, OG_IMAGE, IMAGES (URL | 画像の説明), then the page text (up to 15000 chars)
      <out>/report.md           which site gave how many stories, and the failures (wrong feed url, refused page)"""
 import concurrent.futures as cf, datetime as dt, json, os, re, sys, time
@@ -70,6 +71,15 @@ def when(s):
         try: return dt.datetime(int(m[1]), int(m[2]), int(m[3]), 12, tzinfo=JST), False
         except ValueError: pass
     return None, False
+
+
+# 「初出：2026年11月16日」「2026年4月の記事を編集して再掲載しています」など、日付のある断り書き（Issue #141）。
+REPRINT = re.compile(r"初出(?![場演展荷])[^。]{0,30}?\d{1,4}[年月/.]\s*\d{1,2}(?:[月/.]\s*\d{1,2}日?)?|\d{1,4}[年月/][^。]{0,40}?(?:再掲|再編集|再公開|再配信)")
+
+
+def reprint_note(text):
+    m = REPRINT.search(text)
+    return re.sub(r"[\s|]+", " ", m[0]) if m else ""
 
 
 def from_feed(text):
@@ -229,7 +239,7 @@ for w, rows in picked.items():
     d = os.path.join(OUT, w); os.makedirs(d, exist_ok=True)
     idx = [f"# {w} の候補（{ED}、GitHub で取得済み。ページを開かずにこのフォルダのファイルを読む）", "id | 公開 | サイト | 見出し | URL"]
     cut_day = cuts[w].astimezone(JST).date()
-    n, expired = 0, 0
+    kept, expired = [], 0
     for r in rows:
         p = pages[r["url"]]
         page_pub = p.get("pub", "")
@@ -245,9 +255,12 @@ for w, rows in picked.items():
                     expired += 1
                     continue
                 pub = local_pub.strftime("%Y-%m-%d %H:%M") if has_time else local_pub.date().isoformat()
-        n += 1
+        kept.append((r, p, pub))
+    kept.sort(key=lambda x: x[2] == "?")   # 公開日が分からない候補は最後にまとめる
+    for n, (r, p, pub) in enumerate(kept, 1):
+        note = reprint_note(p["text"]) if p["ok"] else ""
         sid = f"{w}-{n:02d}"
-        idx.append(f"{sid} | {pub} | {r['site']} | {r['title']} | {r['url']}" + ("" if p["ok"] else " | （本文なし）"))
+        idx.append(f"{sid} | {pub} | {r['site']} | {r['title']} | {r['url']}" + ("" if p["ok"] else " | （本文なし）") + (f" | （再掲か：{note}）" if note else ""))
         with open(os.path.join(d, sid + ".txt"), "w", encoding="utf-8") as f:
             f.write(f"URL: {r['url']}\nTITLE: {r['title']}\nSITE: {r['site']}\nPUBLISHED: {pub} (page: {p.get('pub', '')})\nOG_IMAGE: {p.get('og', '')}\nIMAGES:\n"
                     + "".join(f"- {x}\n" for x in p.get("imgs", [])) + "\nTEXT:\n" + p["text"] + "\n")
