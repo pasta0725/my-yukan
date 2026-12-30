@@ -25,7 +25,7 @@ const CH={};function charImg(f){return new Promise(r=>{if(CH[f])return r(CH[f]);
 let CUR=null;
 function origT(t){const W=P.warp;if(!W||!W.length)return t;if(t>=P.voice_end)return P.orig_voice_end+(t-P.voice_end);
   if(t<=W[0][0])return W[0][1]-(W[0][0]-t);for(let i=1;i<W.length;i++){if(t<=W[i][0]){const[a,b]=W[i-1],[c,d]=W[i];return c>a?b+(t-a)*(d-b)/(c-a):d;}}return W[W.length-1][1];}
-window.ready=(async()=>{await Promise.all([...[['front','front.jpg'],['atm','atm.jpg'],['kofu','kofu.jpg'],['notice','notice.jpg'],['sbi','sbi_large.jpg']].map(([k,f])=>load(k,'img/'+f)),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
+window.ready=(async()=>{await Promise.all([...[['ps5','ps5.png'],['pad','pad.png'],['para','para.png'],['dev','dev.png'],['top','top.png']].map(([k,f])=>load(k,'img/'+f)),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
 const telAt=(txt)=>P.tel.find(x=>x.text===txt);
 const telHas=(L,txt)=>{const t=P.tel.find(x=>x.start>=L.start-0.01&&x.text.includes(txt));return t?t.start-L.start:0;};  // start of the caption chunk containing txt, relative to the line
 // ---------- helpers ----------
@@ -199,49 +199,57 @@ function vidCard(x,y,w,h,sx,sy,sw,sh){noteBox(x,y,w,h);g.save();g.beginPath();g.
   if(VIDF){const i=VIDF;sx=sx??0;sy=sy??0;sw=sw??i.width;sh=sh??i.height;const s=Math.max(w/sw,h/sh);g.drawImage(i,sx,sy,sw,sh,x+w/2-sw*s/2,y+h/2-sh*s/2,sw*s,sh*s);}g.restore();rrect(x,y,w,h,28,null,C.bar);}
 const tt=(L,s,a,d,b)=>Math.min(Math.max(a,telHas(L,s)),d-b);
 // ---------- scenes (u = time in scene, d = scene length) ----------
-// ---- scenes for rina_mizuho_newyear (2026-12-29 auto) ----
-const CF='画像：Drivephotographer（CC0）',CNO='画像：みずほ銀行（CNET Japan掲載）';
-function shield(x,y,s,col,k=1){if(k<=0)return;const sc=back(k)*s;g.save();g.translate(x,y);g.scale(sc,sc);g.fillStyle=col;g.beginPath();g.moveTo(0,-170);g.bezierCurveTo(50,-130,100,-118,145,-115);g.bezierCurveTo(150,20,110,120,0,180);g.bezierCurveTo(-110,120,-150,20,-145,-115);g.bezierCurveTo(-100,-118,-50,-130,0,-170);g.closePath();g.fill();
-  g.strokeStyle='#FFFFFF';g.lineWidth=34;g.lineCap='round';g.lineJoin='round';g.beginPath();g.moveTo(-60,0);g.lineTo(-15,50);g.lineTo(68,-52);g.stroke();g.restore();}
+// ---- scenes for rina_ps_ai_policy (2026-12-30 auto) ----
+const CPS='画像：PlayStation公式サイト';
+function blueBg(dim=0){const q=g.createLinearGradient(0,0,W,H);q.addColorStop(0,'#0A2FA8');q.addColorStop(0.5,'#1E7BF2');q.addColorStop(1,'#06206F');g.fillStyle=q;g.fillRect(0,0,W,H);if(dim){g.fillStyle=`rgba(0,0,0,${dim})`;g.fillRect(0,0,W,H);}}
+function putImg(k,cx,cy,w){const i=IMG[k];if(!i)return;const h=w*i.height/i.width;g.drawImage(i,cx-w/2,cy-h/2,w,h);}
+function mail(x,y,w,k,col){if(k<=0)return;const sc=back(k),h=w*0.66;g.save();g.translate(x,y);g.scale(sc,sc);rrect(-w/2,-h/2,w,h,w*0.06,'#FFFFFF');g.strokeStyle=col;g.lineWidth=w*0.035;g.lineJoin='round';g.beginPath();g.roundRect(-w/2,-h/2,w,h,w*0.06);g.stroke();g.beginPath();g.moveTo(-w*0.46,-h*0.42);g.lineTo(0,h*0.1);g.lineTo(w*0.46,-h*0.42);g.stroke();g.restore();}
+function sw(x,y,w,on){const h=w*0.52;rrect(x-w/2,y-h/2,w,h,h/2,on?C.brand:C.bar);g.fillStyle='#FFFFFF';g.beginPath();g.arc(x+(on?1:-1)*(w/2-h/2),y,h*0.4,0,7);g.fill();}
+function hl(x,y,w,h,k){if(k<=0)return;g.save();g.globalCompositeOperation='multiply';g.fillStyle='#FFD27A';g.fillRect(x,y,w*ease(k),h);g.restore();}
+function idIcon(x,y,s){rrect(x-90*s,y-62*s,180*s,124*s,16*s,C.brand);g.fillStyle='#FFFFFF';g.beginPath();g.arc(x-42*s,y-16*s,20*s,0,7);g.fill();g.beginPath();g.ellipse(x-42*s,y+38*s,32*s,26*s,0,Math.PI,0);g.fill();g.fillRect(x+8*s,y-28*s,60*s,14*s);g.fillRect(x+8*s,y+4*s,60*s,14*s);}
+function recIcon(x,y,s){rrect(x-90*s,y-62*s,180*s,124*s,16*s,C.brand);g.fillStyle='#FFFFFF';g.beginPath();g.moveTo(x-24*s,y-34*s);g.lineTo(x+38*s,y);g.lineTo(x-24*s,y+34*s);g.closePath();g.fill();}
+function msgIcon(x,y,s){g.fillStyle=C.brand;g.beginPath();g.roundRect(x-90*s,y-62*s,180*s,104*s,30*s);g.fill();g.beginPath();g.moveTo(x-50*s,y+36*s);g.lineTo(x-56*s,y+74*s);g.lineTo(x-8*s,y+38*s);g.closePath();g.fill();g.fillStyle='#FFFFFF';for(const j of[-1,0,1]){g.beginPath();g.arc(x+j*42*s,y-10*s,12*s,0,7);g.fill();}}
+const putPad=(x,y)=>putImg('pad',x,y,300);
 function smart(x,y,h,col){const w=h*0.52;rrect(x-w/2,y-h/2,w,h,w*0.16,col);rrect(x-w*0.42,y-h*0.42,w*0.84,h*0.84,w*0.08,'#FFFFFF');}
 function laptop(x,y,w,col){rrect(x-w*0.4,y-w*0.3,w*0.8,w*0.5,w*0.04,col);rrect(x-w*0.36,y-w*0.26,w*0.72,w*0.42,w*0.02,'#FFFFFF');rrect(x-w*0.5,y+w*0.21,w,w*0.07,w*0.035,col);}
 function handset(x,y,s,col){g.save();g.translate(x,y);g.rotate(-0.75);g.scale(s,s);g.strokeStyle=col;g.lineCap='round';g.lineWidth=26;g.beginPath();g.arc(0,40,62,Math.PI*1.12,Math.PI*1.88);g.stroke();g.fillStyle=col;g.beginPath();g.roundRect(-82,6,44,44,12);g.roundRect(38,6,44,44,12);g.fill();g.restore();}
 function hArrow(x0,x1,y,col,k){if(k<=0)return;const x=x0+(x1-x0)*ease(k),q=Math.sign(x1-x0);g.save();g.strokeStyle=col;g.fillStyle=col;g.lineWidth=30;g.lineCap='round';g.beginPath();g.moveTo(x0,y);g.lineTo(x-q*34,y);g.stroke();g.beginPath();g.moveTo(x-q*44,y-44);g.lineTo(x-q*44,y+44);g.lineTo(x+q*10,y);g.closePath();g.fill();g.restore();}
-function openTelop(L,d,u){const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;const nm=x=>x.replace(/^このみずほ銀行のアプリ/,'みずほ銀行のアプリ');  // keep the bank's name on one line
+function openTelop(L,d,u){const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;const nm=x=>x;
   for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
   const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1500);g.scale(sc,sc);g.translate(-CX,-1500);bigTelopS(nm(last),1500,124);g.restore();}
 const S={
-  open(u,d,L){abs(()=>{const a=tt(L,'お正月',1.2,d,2.4),b=tt(L,'使えなく',a+0.8,d,0.8);const z=u<a?1.0+0.05*u/a:u<b?1.32+0.04*(u-a):1.0+0.03*(u-b);fullPic('front',z,u>=a&&u<b?0.59:0.565,u>=a&&u<b?0.18:0.3,u<b?0:0.5*ease((u-b)/0.2));creditAt(CF,1000,1215);openTelop(L,d,u);});},
-  tease(u,d,L){bg(u);mini(u);const t1=tt(L,'不正',0.7,d,1.6),t2=tt(L,'確認',t1+0.5,d,0.8);
-    [['不具合',400,0],['不正アクセス',760,t1]].forEach(([s,y,t])=>withEnter(enter(u,t),()=>{card(150,y,780,310,40,'#FFFFFF');text(s,CX,y+155,96,C.text,'center',900,700);}));if(u>t2)tagI('確認なし',CX,735,(u-t2)/0.3,C.brand,'#FFFFFF',84);},
-  hook(u,d,L){abs(()=>{fullPic('kofu',1.0+0.05*u,0.23,0.6,0.32);bigRina(HOOK_R);});},
-  when(u,d,L){bg(u);mini(u);const t1=tt(L,'午前2時',0.9,d,2.2),t2=tt(L,'午前8時',t1+0.8,d,0.7),X=h=>150+780*h/72;
-    withEnter(enter(u,0),()=>{for(let j=0;j<3;j++){card(150+j*260+6,400,248,500,28,'#FFFFFF');text('1/'+(j+1),280+j*260,480,84,C.text,'center',900);}});
-    if(u>t1){const e=ease((u-t1)/Math.max(0.6,t2-t1));rrect(X(2),620,Math.max(1,(X(56)-X(2))*e),150,24,C.warn);}
-    if(u>t2)bigNum('54','時間',CX,1040,(u-t2)/0.35,C.acc,170);},
-  what(u,d,L){bg(u);mini(u);const T=[0,tt(L,'ネット',0.6,d,1.8),tt(L,'電話',1.4,d,1.0)],tx=tt(L,'使え',2.2,d,0.5);
-    ['アプリ','ネットバンキング','電話の自動音声'].forEach((s,j)=>{const y=390+j*250;withEnter(enter(u,T[j]),()=>{card(150,y,780,220,36,'#FFFFFF');if(j===0)smart(270,y+110,170,C.brand);if(j===1)laptop(270,y+110,180,C.brand);if(j===2)handset(270,y+105,0.95,C.brand);
-      text(s,400,y+112,64,C.text,'left',900,500);});if(u>tx)cross(270,y+110,56,(u-tx-j*0.08)/0.25);});},
-  why(u,d,L){bg(u);mini(u);const t1=tt(L,'安全',0.8,d,1.4),t2=tt(L,'予防',t1+0.4,d,0.7);
-    withEnter(enter(u,0),()=>{crop('notice',4,84,556,150,150,420,780,1);});creditAt(CNO,905,665);
-    if(u>t1)shield(CX,900,1.0,C.brand,(u-t1)/0.35);if(u>t2)tagI('予防',770,1010,(u-t2)/0.3,C.acc,'#FFFFFF',72);},
-  why2(u,d,L){bg(u);mini(u);const t1=tt(L,'手薄',0.9,d,2.0),t2=tt(L,'サイバー',t1+0.6,d,1.0);
-    withEnter(enter(u,0),()=>{card(150,390,780,560,40,'#FFFFFF');});shield(CX,670,1.0,C.brand,u/0.3);
-    if(u>t1){g.save();g.beginPath();g.rect(150,390,780,560);g.clip();const w=10*Math.sin(u*6);[[560],[780]].forEach(([y],j)=>{hArrow(180+w,350+w,y,C.warn,(u-t1-j*0.15)/0.35);hArrow(900-w,730-w,y,C.warn,(u-t1-0.1-j*0.15)/0.35);});g.restore();}
-    if(u>t2)tagI('サイバー攻撃に備える',CX,1050,(u-t2)/0.3,C.warn,'#FFFFFF',60);creditAt('出典：共同通信',905,1145);},
-  atm(u,d,L){bg(u);mini(u);const t1=tt(L,'ATM',0.8,d,0.8);
-    withEnter(enter(u,0),()=>{crop('atm',130,120,900,900,150,380,780,1.0+0.05*u/d);});creditAt('画像：Sanjuppo（CC BY 4.0）',905,1130);
-    if(u>t1)tagI('お正月に休むATMも',CX,1235,(u-t1)/0.3,C.acc,'#FFFFFF',58);},
-  twist(u,d,L){bg(u);mini(u);const t1=tt(L,'110円',1.6,d,1.8),t2=tt(L,'270円',t1+0.7,d,0.9);
-    if(u<t1-0.1)stamp('ただし',CX,780,u/0.25,C.warn,130);
-    withEnter(enter(u,t1-0.1),()=>{card(150,540,360,440,40,'#FFFFFF');text('ネット',330,630,60,C.sub,'center',900);card(570,540,360,440,40,'#FFFFFF');text('ATM',750,630,60,C.warn,'center',900);});
-    if(u>t1)bigNum('110','円',330,800,(u-t1)/0.35,C.text,120);if(u>t2)bigNum('270','円〜',750,800,(u-t2)/0.35,C.acc,120);
-    withEnter(enter(u,t1-0.1),()=>text('ATMはカード利用',CX,1060,46,C.sub,'center',900,760));},
-  sbi(u,d,L){bg(u);mini(u);const t1=tt(L,'メンテナンス',0.8,d,2.0),t2=tt(L,'48時間',t1+0.6,d,1.2);
-    withEnter(enter(u,0),()=>{crop('sbi',60,200,1200,690,150,380,780,1.0+0.02*u/d);});creditAt('画像：CNET Japan',905,800);
-    if(u>t1)tagI('メンテナンス',CX,910,(u-t1)/0.3,C.brand,'#FFFFFF',60);
-    if(u>t2)bigNum('48','時間',CX,1080,(u-t2)/0.35,C.acc,150);},
-  verdict(u,d,L){abs(()=>{fullPic('front',1.06-0.04*u/d,0.565,0.3,0.25);bigRina(VERD_R);});},
+  open(u,d,L){abs(()=>{const a=tt(L,'AI',1.5,d,2.4),b=tt(L,'なって',a+1.0,d,0.8);blueBg(0);const z=u<a?1+0.04*u/a:u<b?1.22+0.03*(u-a):1.06+0.03*(u-b);
+    g.save();g.translate(CX,770);g.scale(z,z);putImg('ps5',0,0,980);g.restore();
+    if(u>=a){g.save();const y=330+((u-a)*520)%960;const q=g.createLinearGradient(0,y-150,0,y);q.addColorStop(0,'rgba(255,165,31,0)');q.addColorStop(1,'rgba(255,165,31,0.55)');g.fillStyle=q;g.fillRect(0,y-150,W,150);g.fillStyle='#FFE0A8';g.fillRect(0,y,W,8);g.restore();}
+    creditAt(CPS,1000,1330);openTelop(L,d,u);});},
+  tease(u,d,L){bg(u);mini(u);const t1=tt(L,'メール',0.9,d,1.8),t2=tt(L,'約3',t1+0.7,d,1.0);
+    mail(CX,620,560,(u-0.05)/0.35,C.brand);if(u>t1){g.save();const r=1+0.05*Math.sin(u*9);g.translate(800,450);g.scale(r,r);g.fillStyle=C.warn;rrect(-58,-58,116,116,58,C.warn);text('1',0,3,70,'#FFFFFF');g.restore();}
+    if(u>t2)bigNum('約3','か月後',CX,990,(u-t2)/0.35,C.acc,190);},
+  hook(u,d,L){abs(()=>{blueBg(0.3);g.save();g.globalAlpha=0.75;g.translate(CX,760);g.rotate(-0.12+0.03*u);putImg('pad',0,0,1250+40*u);g.restore();g.fillStyle='rgba(0,0,0,0.22)';g.fillRect(0,0,W,H);bigRina(HOOK_R);});},
+  when(u,d,L){bg(u);mini(u);const t2=tt(L,'9月29日',2.0,d,1.2);
+    withEnter(enter(u,0),()=>{crop('top',0,0,1290,900,150,380,780,1.0+0.03*u/d);});creditAt(CPS,905,950);
+    if(u>t2)bigNum('9/29','から',CX,1070,(u-t2)/0.35,C.acc,170);},
+  what(u,d,L){bg(u);mini(u);const t1=tt(L,'AI',0.9,d,2.8),t2=tt(L,'使う',t1+1.4,d,1.0);
+    withEnter(enter(u,0),()=>{crop('para',90,440,1160,470,150,400,780,1);const q=780/1160,X=x=>150+(x*3-90)*q,Y=y=>400+(y*3-440)*q;
+      hl(X(390.6),Y(234.4),14*3*q,20*3*q,(u-t1)/0.15);hl(X(42),Y(255.4),322*3*q,20*3*q,(u-t1-0.1)/0.5);hl(X(84),Y(234.4),222.6*3*q,20*3*q,(u-t2)/0.4);});creditAt(CPS,905,745);
+    if(u>t1)tagI('AIの開発と学習に',CX,860,(u-t1)/0.3,C.brand,'#FFFFFF',70);if(u>t2)tagI('使う場合がある',CX,1020,(u-t2)/0.3,C.acc,'#FFFFFF',84);},
+  collect(u,d,L){bg(u);mini(u);const T=[tt(L,'名前',0.8,d,3.0),tt(L,'ゲーム',1.8,d,2.0),tt(L,'メッセージ',2.8,d,1.0)];
+    ['名前・住所','画面の録画','メッセージ'].forEach((s,j)=>{const y=390+j*250;withEnter(enter(u,j?T[j]:0),()=>{card(150,y,780,220,36,'#FFFFFF');[idIcon,recIcon,msgIcon][j](290,y+110,0.95);text(s,420,y+112,82,C.text,'left',900,480);});});},
+  unknown(u,d,L){bg(u);mini(u);const t1=tt(L,'どの',0.6,d,3.0),t2=tt(L,'もう',t1+1.2,d,1.6),t3=tt(L,'書かれ',t2+0.9,d,0.7);
+    if(u<t1)stamp('ただし',CX,780,u/0.25,C.warn,130);
+    withEnter(enter(u,t1),()=>{card(150,400,780,300,40,'#FFFFFF');text('どの情報を使う？',CX,550,88,C.text,'center',900,700);});withEnter(enter(u,t2),()=>{card(150,740,780,300,40,'#FFFFFF');text('学習は始まった？',CX,890,88,C.text,'center',900,700);});
+    if(u>t3)tagI('書かれていない',CX,1125,(u-t3)/0.3,C.warn,'#FFFFFF',84);},
+  mail(u,d,L){bg(u);mini(u);const t1=tt(L,'ツール',1.0,d,2.6),t2=tt(L,'学習',t1+1.0,d,1.3),t3=tt(L,'ありません',t2+0.6,d,0.6);
+    mail(CX,560,480,(u+0.1)/0.35,C.brand);withEnter(enter(u,t1),()=>{card(150,790,780,150,36,'#FFFFFF');text('AIツールなどの開発',CX,866,72,C.text,'center',900,700);});
+    withEnter(enter(u,t2),()=>{card(150,970,780,150,36,'#FFFFFF');text('学習',u>t3?380:CX,1046,80,C.text,'center',900,400);if(u>t3)tagI('なし',680,1046,(u-t3)/0.3,C.warn,'#FFFFFF',64);});},
+  optout(u,d,L){bg(u);mini(u);const t1=tt(L,'7つ',1.0,d,2.6),t2=tt(L,'断る',t1+1.2,d,1.3),t3=tt(L,'見当たり',t2+0.4,d,0.7);
+    withEnter(enter(u,0),()=>{card(150,380,780,400,40,'#FFFFFF');});for(let j=0;j<7;j++){const k=enter(u,0.1+j*0.09);if(k>0){g.save();g.globalAlpha*=k;sw(j<4?255+j*190:350+(j-4)*190,j<4?480:610,130,true);g.restore();}}
+    if(u>t1)withEnter(enter(u,t1),()=>mixLine([['選べる設定 ',C.text],['7つ',C.acc]],CX,720,62));
+    withEnter(enter(u,t2),()=>{g.save();g.setLineDash([22,16]);rrect(150,830,780,170,40,'#FFFFFF',C.warn);g.restore();text('AI学習を断る',CX,917,84,C.text,'center',900,700);});if(u>t3)tagI('見当たらない',CX,1090,(u-t3)/0.3,C.warn,'#FFFFFF',80);},
+  cando(u,d,L){bg(u);mini(u);const t1=tt(L,'集め',1.2,d,2.0),t2=tt(L,'必要',t1+0.8,d,1.2);
+    withEnter(enter(u,0),()=>{crop('dev',90,435,1160,340,150,400,780,1);const q=780/1160,X=x=>150+(x*3-90)*q,Y=y=>400+(y*3-435)*q;hl(X(391.3),Y(149.8),14*3*q,20*3*q,(u-t1)/0.15);hl(X(42),Y(170.8),168*3*q,20*3*q,(u-t1-0.1)/0.4);});creditAt(CPS,905,655);
+    withEnter(enter(u,t1),()=>{const e=ease((u-t2)/0.6),hh=u>t2?1-0.62*e:1;card(150,700,780,400,40,'#FFFFFF');putPad(330,900);rrect(560,850,320*1,100,28,C.card2);rrect(560,850,Math.max(60,320*hh),100,28,C.acc);text('渡すデータ',720,785,56,C.text,'center',900,340);if(u>t2)text('必要な分だけ',720,1015,54,C.acc,'center',900,340);});},
+  verdict(u,d,L){abs(()=>{blueBg(0.12);g.save();g.globalAlpha=0.9;putImg('ps5',CX,640,900-20*u/d);g.restore();g.fillStyle='rgba(0,0,0,0.15)';g.fillRect(0,0,W,H);bigRina(VERD_R);});},
 };
 // ---------- pictures: a region of an official picture, a camera over it, small icons ----------
 function cam(k,fx,fy,s,X,Y){const i=IMG[k];g.fillStyle='#FAFBFD';g.fillRect(0,0,W,H);if(i)g.drawImage(i,X-fx*s,Y-fy*s,i.width*s,i.height*s);}
