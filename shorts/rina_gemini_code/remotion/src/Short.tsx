@@ -131,7 +131,7 @@ const Others: React.FC<S> = ({u}) => { const t1 = say('others', '狙う'), t2 = 
   </Svg></AbsoluteFill>; };
 
 // ---- 親会社の株が1.6%下がった ----
-const Stock: React.FC<S> = ({u}) => { const t1 = say('stock', 'アルファ'), t2 = say('stock', '1.6'); const k = inOut((u - t2 + 0.1) / 0.75), v = (1.6 * k).toFixed(1); const y = mix(560, 900, k);
+const Stock: React.FC<S> = ({u}) => { const t1 = say('stock', 'アルファ'), t2 = say('stock', '1.6') + 0.48; const k = inOut((u - t2 + 0.1) / 0.75), v = (1.6 * k).toFixed(1); const y = mix(560, 900, k);
   return <Svg><g transform={`translate(540,425) scale(${pop(u, t1)})`}><T x={0} y={0} size={82}>アルファベット株</T></g>
     <line x1={130} y1={560} x2={950} y2={560} stroke={C.bar} strokeWidth={8} strokeDasharray="8 24" strokeLinecap="round" opacity={soft(u, 0.1)} />
     <g opacity={u > t2 - 0.12 ? 1 : 0} transform="translate(270,0)"><rect x={-62} y={560} width={124} height={Math.max(1, y - 560)} fill={C.warn} /><path d={`M-130,${y - 4}H130L0,${y + 150}Z`} fill={C.warn} transform={`translate(0,${u < t2 ? Math.sin(u * 6) * 10 : 0})`} /></g>
