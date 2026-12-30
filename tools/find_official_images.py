@@ -54,7 +54,7 @@ NEWS = ("itmedia.co.jp", "impress.co.jp", "mynavi.jp", "gizmodo.jp", "nikkei.com
         "insider-gaming", "rockpapershotgun", "pocketgamer", "androidauthority", "gsmarena.com", "phonearena", "xda-developers",
         "yahoo.com", "kalkine", "gulfnews.com", "foxbusiness.com", "nbcnews.com", "ctol.digital")   # Issue #139
 # press-release services: their pages count as official
-PRESS = ("prtimes.jp", "atpress.ne.jp", "value-press.com", "dreamnews.jp", "newscast.jp", "businesswire.com",
+PRESS = ("prtimes.jp", "prtimes.com", "atpress.ne.jp", "value-press.com", "dreamnews.jp", "newscast.jp", "businesswire.com",
          "prnewswire.com", "globenewswire.com", "kyodonewsprwire.jp")
 SKIP_LINK = ("twitter.com", "x.com", "facebook.com", "instagram.com", "youtube.com", "youtu.be", "line.me", "lin.ee",
              "google.com", "goo.gl", "bit.ly", "amazon.co.jp", "amazon.com", "amzn", "rakuten.co.jp", "a8.net",
@@ -168,6 +168,7 @@ def credit_of(soup, url):
     for k in ("og:site_name", "application-name"):
         m = soup.find("meta", attrs={"property": k}) or soup.find("meta", attrs={"name": k})
         name = (m.get("content") or "").strip() if m else ""
+        if name.endswith("PR TIMES"): return "PR TIMES"   # without its slogan (Issue #139)
         # a page title or a sentence instead of a name (Issue #139): use the site address
         if name and not re.search(r"[、。](?!$)", name): return name[:40]
     return host(url).replace("www.", "")

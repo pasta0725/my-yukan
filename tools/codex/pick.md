@@ -39,6 +39,9 @@ A picture fits only if ALL of these are true:
    a blurry, broken, mostly empty or "(could not load)" picture; a near-duplicate of a picture you
    already chose (then keep only the bigger one), or the same picture as one already in the article, even at another size
    or URL (compare with the captions and image URLs listed in info.md).
+   If the article already has pictures from this announcement, also skip the same pictures from its page in another language
+   (e.g. the English title art of games already shown in Japanese).
+   A chart or diagram about products or AI models that the article text does not mention does not fit either.
    製品の使用例でも、人物の顔が写真の大きな部分を占めるものは外す（例：ヘアアイロンで前髪を整える顔のアップ）。
 When in doubt, leave it out.
 

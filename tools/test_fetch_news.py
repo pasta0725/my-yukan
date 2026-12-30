@@ -105,6 +105,10 @@ class FetchNewsTests(unittest.TestCase):
             "short-feed": [dict(entry, link=entry["url"]) for entry in entries[2:4]],
         }
 
+        # Netflixの日本語ページに書かれたフランス語の配信は使わない（Issue #141）。
+        french_feed = "https://about.netflix.com/fr/feed.xml"
+        future_feeds[french_feed] = [{"title": f"Actualité {n}", "link": f"https://about.netflix.com/fr/news/{n}"} for n in range(3)]
+
         def respond(url, **kwargs):
             if url in future_feeds:
                 return Mock(text=url, headers={"content-type": "application/rss+xml"}, encoding="utf-8")
@@ -143,7 +147,8 @@ class FetchNewsTests(unittest.TestCase):
                 links = [dict(url=french_url, title="Une actualité de Netflix"), *netflix_entries]
                 links = [MagicMock(**{"__getitem__.return_value": e["url"], "get_text.return_value": e["title"]})
                          for e in links]
-                return Mock(**{"find_all.side_effect": lambda tag, **kwargs: links if tag == "a" else []})
+                feeds_fr = [{"type": "application/rss+xml", "href": french_feed}]
+                return Mock(**{"find_all.side_effect": lambda tag, **kwargs: {"a": links, "link": feeds_fr}.get(tag, [])})
             images = [image] if text == pictured["summary"] else []
             meta = [{"content": page_dates[text]}] if text in page_dates else []
             return MagicMock(**{"find.return_value": None,

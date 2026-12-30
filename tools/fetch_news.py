@@ -120,6 +120,8 @@ def from_page(u, html, cut, dates):
         if "rss" in (l.get("type") or "") or "atom" in (l.get("type") or ""):
             try:
                 feed_url = urljoin(u, l["href"])
+                # 日本語（/ja/）のページに書かれた、ほかの言語の配信は使わない（NetflixのフランスのRSS、Issue #141）。
+                if urlparse(u).path.startswith("/ja/") and re.match(r"/(?!ja\b)[a-z]{2}(?:-[a-z]{2})?/", urlparse(feed_url).path): continue
                 items = from_feed(get(feed_url).text)
                 apply_known_dates(items, dates)
                 count = len(eligible(items, cut))

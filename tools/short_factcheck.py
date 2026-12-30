@@ -6,7 +6,8 @@ Replaces the Claude Sonnet sub-agent of tools/auto_short.md 3-3. Used by .github
       <job dir>/refs.txt (the reference texts) and copies the task. Paths may be "<branch>:<path>" (e.g. work:x/spec.json).
       refs: for every ED/id -> data/<ED>.json article (main), research/<ED>/<id>.txt (branch research),
             factcheck/<ED>/<id>.txt (branch factcheck). extra: more texts, e.g. fetched:fetched/<x>/3.txt, or a folder
-            fetched:fetched/<x>/ (every .txt in it). Empty extra = fetched/<name>/ (or <name without rina_>) if it is there.
+            fetched:fetched/<x>/ (every .txt in it). Empty extra = the lines of shorts/<name>/extra.txt (same form, # = note)
+            and fetched/<name>/ (or <name without rina_>), whichever is there.
   python3 tools/short_factcheck.py report <job dir> <name> <out.md>
       reads <job dir>/result.json (written by Codex) and writes the Japanese report:
       first line 「RESULT: OK」|「RESULT: LOOK」|「RESULT: FAILED」, then 「- LOOK 場所｜何が｜正しい値｜出どころ」.
@@ -98,9 +99,11 @@ def prep(a):
             t = read(f"{br}:{br}/{ed}/{aid}.txt")
             if t: refs.append((f"{br}/{ed}/{aid}.txt（元記事・参考記事のページ本文）", t))
     extra = (a.extra or "").split()
-    if not extra:  # pages fetched for this short with fetch-to-branch.yml (folder <name> or <name without rina_>)
+    if not extra:  # Issue #143: short-build.yml has no extra input, so the short's own list is read here. Then the pages
+        # fetched for this short with fetch-to-branch.yml (folder <name> or <name without rina_>)
+        extra = [x for l in read(f"shorts/{a.name}/extra.txt").splitlines() if not l.startswith("#") for x in l.split()]
         for f in (a.name, a.name.replace("rina_", "", 1)):
-            if ls("fetched", f"fetched/{f}/"): extra.append(f"fetched:fetched/{f}/"); break
+            if ls("fetched", f"fetched/{f}/"): extra = list(dict.fromkeys([*extra, f"fetched:fetched/{f}/"])); break
     for x in extra:
         m = re.match(r"^([A-Za-z0-9_.-]+):(.+/)$", x)
         if m:  # a folder on a branch: every .txt in it (fetch-to-branch.yml: <i>.txt + index.txt with the URLs)

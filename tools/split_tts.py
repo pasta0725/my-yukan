@@ -7,7 +7,8 @@ character counts and prefer longer pauses. Run with --selftest to check pause se
 Prints CHECK when a line is much slower/faster than the others or was cut at a very short pause (a cut in the wrong place;
 listen to it / compare with the voice check). Exit code 3 if any CHECK (2026-11-12: groups grew to 6-8 lines).
 Issue #99: Gemini often reads its directions aloud first. If faster-whisper is installed, the start of the first line is looked
-for in the first 75 seconds and everything before it is dropped (prints HEAD); if it is not found, nothing is dropped."""
+for in the first 75 seconds and everything before it is dropped (prints HEAD); if it is not found, nothing is dropped.
+If the whole group is then read a second time, the second reading is dropped too (prints REPEAT)."""
 import difflib, json, os, re, sys, wave
 
 
@@ -42,19 +43,43 @@ def select_gaps(gaps, weights, first, last):
     return nearest_gaps(gaps, weights, first, last)
 
 
+norm = lambda s: re.sub(r"[\s、。，．,.!?！？「」『』（）()・…ー〜~]", "", s)
+like = lambda a, b: difflib.SequenceMatcher(None, a, b, autojunk=False).ratio()
+
+
+def near_gap(gaps, second):
+    """The pause just before a word heard at this second. Whisper often puts the start of a word inside the pause before it."""
+    t = second * 100
+    return min((g for g in gaps if min(g[0] - 20, g[1] - 80) <= t <= g[1] + 80), key=lambda g: abs(g[1] - t), default=None)
+
+
 def find_head(words, gaps, line):
     """words: [(start second, text)] heard, gaps: pauses in 0.01 s. The pause just before the first script line, or None
     when the audio already starts with it, the line was not heard clearly, or there is no pause next to it."""
-    norm = lambda s: re.sub(r"[\s、。，．,.!?！？「」『』（）()・…ー〜~]", "", s)
     want = norm(line)
     if len(want) < 6 or not words: return None
     heard = [norm(text) for _, text in words]
-    sims = [difflib.SequenceMatcher(None, want, "".join(heard[i:])[:len(want)], autojunk=False).ratio() for i in range(len(words))]
+    sims = [like(want, "".join(heard[i:])[:len(want)]) for i in range(len(words))]
     best = max(sims)
-    if best < 0.6 or sims[0] >= best - 0.2: return None
-    k = sims.index(best)   # the first one: the lines are sometimes read twice
-    gap = min(gaps, key=lambda g: abs(g[1] - words[k][0] * 100), default=None)
-    return gap if gap and words[k][0] >= 3 and abs(gap[1] - words[k][0] * 100) <= 80 else None
+    if best < 0.6: return None
+    k = 0   # the script is the first thing heard; the English before it can be missing from the transcript (12/30)
+    if sims[0] < best - 0.2:   # the first good place: the lines are sometimes read twice
+        i = next(i for i, s in enumerate(sims) if s >= max(0.6, best - 0.1))
+        k = max(range(i, min(i + 6, len(sims))), key=lambda j: sims[j])
+    return near_gap(gaps, words[k][0]) if words[k][0] >= 3 else None
+
+
+def find_repeat(words, gaps, lines, start):
+    """The pause before a second reading of the whole group, or None. start: where the script begins (0.01 s).
+    Both the part before the pause and the part after it must match all the lines."""
+    want, first = norm("".join(lines)), norm(lines[0]); part = [(t, norm(text)) for t, text in words if t * 100 >= start - 80]
+    best, found = 0, None
+    for j in range(1, len(part)):
+        a, b = "".join(w for _, w in part[:j]), "".join(w for _, w in part[j:])[:len(want)]
+        if len(want) < 6 or min(len(a), len(b)) < 0.8 * len(want): continue
+        r1, r2 = like(want, a), min(like(want, b), like(first, b[:len(first)]))
+        if min(r1, r2) >= 0.6 and r1 + r2 > best: best, found = r1 + r2, near_gap(gaps, part[j][0])
+    return found
 
 
 def hear_words(x, sr):
@@ -87,6 +112,13 @@ if sys.argv[1:] == ["--selftest"]:
     assert find_head(read, gaps, line) == (900, 960)
     assert find_head(read + [(t + 5, w) for t, w in read[2:]], gaps, line) == (900, 960)   # read twice: the first one
     assert find_head([(t - 9.7, w) for t, w in read[2:]], gaps, line) is None              # starts with the script
+    assert find_head(read[2:], gaps, line) == (900, 960)                                   # the English was not transcribed
+    assert find_head([(9.2, "この")] + read[3:], gaps, line) == (900, 960)                 # word start inside the pause
+    lines2 = [line, "代わりは二つあります。"]
+    once = [(9.7, "このアプリ"), (10.4, "お正月に使えなくなります。"), (12.6, "代わりは"), (13.2, "2つあります。")]
+    twice, gaps2 = once + [(t + 6, w) for t, w in once], gaps + [(1480, 1560), (1800, 1860)]
+    assert find_repeat(twice, gaps2, lines2, 960) == (1480, 1560)
+    assert find_repeat(once, gaps2, lines2, 960) is find_repeat(once + twice[4:6], gaps2, lines2, 960) is find_repeat([], gaps2, lines2, 0) is None
     assert find_head(read[:2], gaps, line) is find_head([], gaps, line) is find_head(read, [(300, 340)], line) is None
     sys.exit(0)
 
@@ -117,12 +149,17 @@ for gi, group in enumerate(cfg["lines"], 1):
         i = j
     w = [len(re.sub(r"[、。「」 \s]", "", l)) for l in lines]; tot = sum(w)
     voiced = np.where(~quiet)[0]; a0, a1 = voiced[0], voiced[-1]
-    head = find_head(hear_words(x, sr), gaps, lines[0]); begin = 0
+    words = hear_words(x, sr); head = find_head(words, gaps, lines[0]); begin, end = 0, len(x)
     if head:
         begin, a0, gaps = (head[0] + head[1]) // 2 * win, head[1], [g for g in gaps if g[0] > head[1]]
         print(f"HEAD: dropped the first {begin / sr:.1f}s (not in the script)")
+    elif words: print(f"(nothing dropped at the start; first heard at {words[0][0]:.1f}s: {''.join(t for _, t in words)[:40]})")
+    again = find_repeat(words, gaps, lines, a0)
+    if again and sum(g[1] < again[0] for g in gaps) >= len(lines) - 1:
+        end, a1, gaps = (again[0] + again[1]) // 2 * win, again[0], [g for g in gaps if g[1] < again[0]]
+        print(f"REPEAT: dropped everything after {end / sr:.1f}s (the lines were read twice)")
     selected_gaps = select_gaps(gaps, w, a0, a1)
-    bounds = [begin] + [(start + end) // 2 * win for start, end in selected_gaps] + [len(x)]
+    bounds = [begin] + [(start + stop) // 2 * win for start, stop in selected_gaps] + [end]
     rate = (a1 - a0) * win / sr / tot   # seconds per character in this group
     for k, l in enumerate(lines):
         n += 1; seg = x[bounds[k]:bounds[k + 1]]
