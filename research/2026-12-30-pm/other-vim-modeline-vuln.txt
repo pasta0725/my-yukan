@@ -1,0 +1,448 @@
+===== https://thehackernews.com/2026/12/vim-flaw-can-run-commands-when-users.html
+(status 200)
+11 Real Stories: How Identity Exposure Unlocks Active Attack Paths
+Map cross-domain privilege escalation to sever breach routes at key choke points.
+
+===== https://www.uptycs.com/resources/threat-bulletins/20261228/cve-2026-160591-vim-modeline-terminal-key-code-bypass-enables-os-command-execution
+(status 200)
+Written by
+Uptycs Threat Research
+      | Dec 28, 2026, 12:05 PM UTC
+Severity:
+ High (CVSS 4.0 8.5) · 
+Exploitation:
+ No known exploitation · 
+Fix available:
+ Yes
+Summary
+A high-severity OS command injection flaw (CWE-78) in terminal Vim affects all releases before version 9.2.1608. A crafted text file can embed terminal key-code definitions inside a modeline that neither the 
+modelinestrict
+ setting nor Vim's sandbox protections block. When a user opens such a file in terminal Vim on a Unix-like system, the editor can misinterpret automatic terminal replies — such as cursor-position responses — as Vim keystrokes and execute arbitrary operating-system commands. The Vim project disclosed the vulnerability on 27 December 2026 and released version 9.2.1608 as the fix.
+Technical details
+The root cause is a missing validation check on terminal key-code option assignments (
+t_xx
+ options and 
+<key>
+ names). Affected versions allowed these assignments to be made from within a modeline even when 
+modelinestrict
+ was active, and also from within Vim's sandbox, which is intended to prevent unsafe operations. Because redefining a terminal key-code changes how Vim interprets input received from the terminal — not merely how it renders content — a crafted file can redirect automatic terminal protocol traffic (such as a cursor-position reply that the terminal emits on its own) into Vim command sequences chosen by the file's author.
+The attack requires a user to open the file in the terminal build of Vim on a Unix-like system; the GUI build is not affected. No additional interaction beyond opening the file is needed, and execution inherits the full privileges of the user running the editor. The CVSS 4.0 vector (
+AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+) reflects local access, low complexity, no privilege requirement, passive user interaction, and high impact on confidentiality, integrity, and availability. The exact exploitation path involves the terminal's response to a cursor-position query, but the precise sequence has not been fully published.
+Affected products
+Vim (terminal build)
+ versions prior to 9.2.1608 on Unix-like systems — fixed in 
+9.2.1608
+Impact
+Arbitrary OS command execution:
+ Opening a malicious file is sufficient to trigger commands that run with the privileges of the account that launched Vim, requiring no further user action.
+Bypass of security controls:
+ Both the 
+modelinestrict
+ setting and Vim's sandbox are circumvented, invalidating assumptions that these controls prevent untrusted files from causing harm.
+Developer and CI/CD exposure:
+ Common developer file types — including 
+README.md
+, 
+Makefile
+, 
+.env
+, and YAML configuration files — are viable carriers, meaning routine workflows such as reviewing pull requests or opening third-party repository files carry real risk.
+Privilege amplification risk:
+ In environments where developers run Vim as a privileged user or in automated pipelines, successful exploitation could affect systems well beyond a single workstation.
+Exploitation status
+There is no confirmed in-the-wild exploitation of CVE-2026-160591, and it does not appear on the CISA Known Exploited Vulnerabilities catalog. No public proof-of-concept code has been observed. Despite the absence of active exploitation, the low attack complexity, the passive user-interaction requirement, and the high total technical impact warrant treating this as a priority patch rather than a routine update.
+Recommended actions
+Upgrade Vim immediately
+ to version 9.2.1608 or later on all Unix-like systems. After updating, confirm the running binary with 
+vim --version
+ — a package update only resolves the exposure when the corrected binary is what actually launches.
+Apply distribution security updates
+ that explicitly reference CVE-2026-160591 for distribution-packaged Vim builds (Debian, Ubuntu, RHEL, Fedora, Alpine, etc.) through your normal package manager once patches are available from your vendor.
+Apply an interim workaround
+ if immediate upgrading is not possible: add 
+set nomodeline
+ and 
+set nomodelineexpr
+ to 
+/etc/vim/vimrc
+ or 
+~/.vimrc
+. Note that disabling modelines alone is insufficient to fully close the sandbox bypass; complete patching is the required remediation.
+Restrict Vim use to trusted files
+ in developer environments until the patch is confirmed deployed. Avoid opening files from external contributors, third-party repositories, or email attachments in terminal Vim on unpatched systems.
+Hunt for signs of exploitation
+ by reviewing process telemetry for Vim processes that spawned unexpected child processes — particularly shells (
+sh
+, 
+bash
+, 
+dash
+, 
+zsh
+) or network utilities (
+curl
+, 
+wget
+, 
+nc
+) — shortly after a file was opened. Look for socket connections originating from Vim child processes.
+Audit CI/CD pipelines and developer workstations
+ where Vim may be invoked automatically to open 
+Makefile
+, 
+README.md
+, 
+.env
+, or similar files sourced from external contributors, as these file types are explicitly identified attack vectors.
+How Uptycs helps
+Uptycs automatically checks your hosts, containers and cloud workloads for the software versions affected by CVE-2026-160591 and lists the vulnerable assets in your environment, so your team knows which systems need patching and can prioritize them. For high-priority vulnerabilities like this one, a notice appears in the Uptycs console when you log in. Where available, Uptycs also creates a threat book for the CVE and runs it automatically, showing the impacted assets and remediation guidance for each one. Uptycs Threat Research is monitoring this CVE and will update this bulletin if new exploitation activity, indicators or mitigations come to light.
+References
+Vim Security Advisory GHSA-f7c2-f595-5frh
+Vim patch commit d94aed75
+CVE-2026-160591 — NVD
+Update history
+2026-12-29 (v2): Cisa ssvc exploitation: none.
+
+===== https://www.it-connect.tech/vim-can-run-hidden-commands-from-a-simple-text-file-how-to-protect-yourself-cve-2026-160591/
+(status 200)
+Tech News
+ 2026-12-28
+Florian Burnel			
+ 0 Comments
+Be careful with the text files you open in Vim! A major security flaw can allow a booby-trapped file to run commands on your machine without you pressing a single key. Here’s how to protect yourself.
+The Vim team published 
+a security advisory
+ on December 27, 2026, about 
+CVE-2026-160591
+, a vulnerability with a CVSS score of 8.5 out of 10. It affects all versions earlier than 9.2.1608 when Vim is used in a terminal on a Unix-like system. The graphical version is not affected.
+To exploit it, an attacker must get you to open their file, and that file can have a name as ordinary as 
+README.md
+ or 
+Makefile
+. The commands are then executed with your privileges. This security issue is rooted in modelines, a Vim feature that already made headlines in the spring with 
+the CVE-2026-34714 flaw discovered by Claude AI
+.
+When the terminal presses keys for you
+A modeline is a line placed at the beginning or end of a file to tell Vim how to display it, such as the tab width. To prevent abuse, recent versions of the editor only accept a safe list of settings thanks to the 
+modelinestrict
+ option, which is enabled by default. However, key codes, meaning character sequences associated with keys such as F9, were not covered by this control.
+So how do you go from a setting like that to command execution? At startup, Vim asks the terminal for the cursor position, and the terminal replies on its own with a sequence of characters. If the booby-trapped file has redefined the right key codes, Vim mistakes that response for keyboard input: it thinks, for example, that you are asking it to copy a line from the file and then execute it. 
+"Opening the file executes a command chosen by its author."
+, the advisory explains.
+The 
+modeline
+ option must still be enabled. It is enabled by default in Vim, except for the root account. Debian and Ubuntu, on the other hand, disable it in the configuration shipped with their packages. You are therefore less exposed on those two distributions, unless you re-enabled it in your 
+~/.vimrc
+ file.
+On Ubuntu 24.04 LTS, modelines are disabled by default
+How can you protect yourself?
+The flaw is fixed in Vim 9.2.1608, but 
+five other vulnerabilities
+ of medium severity were disclosed the same day, and their fixes extend up to version 9.2.1611. 
+If you install Vim from 
+the project's GitHub repository
+, aim for version 9.2.1611 or later.
+However, if you use the package provided by Debian, Ubuntu, or Red Hat, you will need to wait. In that case, rely on your distribution's advisory, because the fix may be integrated into an older Vim version. Here is the situation as of December 28, 2026:
+Debian
+ : Debian 12 and Debian 13 packages are vulnerable, according to 
+the tracker
+.
+Ubuntu
+ : all versions are 
+still being assessed
+.
+Red Hat Enterprise Linux
+ : versions 6 through 10 
+are affected
+, with no fix available yet.
+In the meantime, Red Hat recommends disabling modelines. To do this, add this line to the 
+~/.vimrc
+ file (or to 
+/etc/vimrc
+ on RHEL, to apply it for all users), then restart Vim:
+set nomodeline
+To verify the configuration, type 
+:set modeline?
+ in the editor: it should respond with 
+nomodeline
+.
+But be careful: disabling modelines does not replace the patch, including on Debian and Ubuntu. According to the advisory, the same weakness also affects tags files, the indexes Vim uses when you jump to a function definition in source code.
+Keep an eye on your distribution's updates over the next few days!
+Florian Burnel
+Co-founder of IT-Connect
+Systems and network engineer, co-founder of IT-Connect and Microsoft MVP "Cloud and Datacenter Management". I'd like to share my experience and discoveries through my articles. I'm a generalist with a particular interest in Microsoft solutions and scripting. Enjoy your reading.
+See Full Bio
+
+===== https://cyberpress.org/vim-modeline-vulnerability/
+(status 200)
+Vim Modeline Vulnerability Lets Hackers Execute Arbitrary OS Commands via Crafted Files
+By
+Tamilselvan
+December 28, 2026
+Categories:
+Cyber Security News
+The Vim project has patched a high-severity input validation flaw that allows a crafted text file to trigger arbitrary operating-system commands when opened in terminal Vim. 
+Tracked as CVE-2026-160591, the issue affects versions before 9.2.1608 and carries a CVSS 4.0 score of 8.5. Vim published the advisory on December 27, 2026.
+The defect is separate from the 
+Vim modeline expression injection flaw
+ involving the 
+tabpanel
+ option: the new issue affects terminal input handling rather than expression evaluation.
+Vim Modeline Vulnerability
+A modeline is a directive embedded in a file that lets Vim apply document-specific editor settings. The 
+modelinestrict
+ option limits which settings a file can change, but affected builds did not apply that restriction to terminal key-code definitions. 
+The same validation gap allowed key-code changes inside Vim’s sandbox, which is intended to restrict sensitive operations. 
+The two gaps matter because changing a key-code definition changes how the editor interprets input from the terminal, not merely how it displays or formats the open document.
+The flaw crosses a trust boundary between terminal protocol traffic and editor commands. A terminal can send replies automatically, without anyone pressing a key. 
+Affected versions of Vim could interpret those replies as editor input under key-code definitions supplied by an untrusted file. That distinction explains why opening the file can be enough to trigger command execution. 
+A separate 
+iTerm2 escape-sequence flaw
+ also exposed a terminal trust-boundary failure, but it involved SSH integration rather than Vim’s key-code validation.
+The advisory describes a local attack requiring passive user interaction: someone must open the crafted file in an affected terminal build on a Unix-like system. 
+The modeline path requires 
+modeline
+ to be enabled, the default for non-root users, and a terminal that answers Vim’s cursor-position request. An ordinary filename such as 
+README.md
+ or 
+Makefile
+ does not prevent exposure. 
+Successful execution inherits the privileges of the account running Vim; the advisory does not describe privilege escalation. Graphical Vim is not affected by this issue.
+Vim said 
+the fix changes 
+validate_opt_idx()
+ in 
+src/option.c
+ to reject terminal key-code assignments from both modelines and sandboxed contexts. 
+The commit also adds regression coverage for both rejection paths, verifying that the restriction does not depend on 
+modelinestrict
+ being enabled. 
+This differs from the 
+Vim for Windows executable search-path flaw
+, which concerned how the editor resolved external commands. 
+Here, the patch prevents untrusted settings from altering the interpretation of terminal input before command execution can occur.
+Openwall said
+ administrators should deploy Vim 9.2.1608 or later, or a distribution package that explicitly backports the fix. 
+On systems with multiple installations, run 
+vim --version
+ against the binary users actually launch and confirm that it includes upstream patch 1608 or that the package vendor lists the CVE as fixed. 
+Until updates are available, disabling modelines reduces exposure to the crafted-file path, but it does not repair the separate sandbox validation gap. Avoid opening untrusted files in affected terminal builds while remediation is pending.
+Join 16,000+ SOC teams using ANY.RUN to streamline threat investigations and reduce manual effort. 
+Explore for your team
+Share
+Facebook
+Twitter
+Pinterest
+WhatsApp
+Tamilselvan
+https://cyberpress.org/
+Tamilselvan is an Investigative cybersecurity journalist dedicated to breaking stories on ransomware cartels, data breaches, and state-sponsored espionage.
+Trending News
+Google Confirms Hacker Stole Gemini 4 AI Code Using Employee Credential
+AI
+December 29, 2026
+Critical SonicWall SMA 1000 Vulnerability Allows Unauthenticated Attackers to Bypass Authentication
+Cyber Security News
+December 29, 2026
+Hackers Actively Exploit Critical HaloPSA Zero-Day Vulnerability to Gain SYSTEM-Level Access
+Cyber Security News
+December 29, 2026
+ByteDance UI-TARS AI Agent Flaw Allows Unauthenticated Remote Code Execution
+Cyber Security News
+December 29, 2026
+Top 10 Best AIOps Platforms in 2027
+Cyber Security News
+December 29, 2026
+Related Stories
+AI
+Google Confirms Hacker Stole Gemini 4 AI Code Using Employee Credential
+Balaji
+-
+December 29, 2026
+Cyber Security News
+Critical SonicWall SMA 1000 Vulnerability Allows Unauthenticated Attackers to Bypass Authentication
+Tamilselvan
+-
+December 29, 2026
+Cyber Security News
+Hackers Actively Exploit Critical HaloPSA Zero-Day Vulnerability to Gain SYSTEM-Level Access
+Tamilselvan
+-
+December 29, 2026
+Cyber Security News
+ByteDance UI-TARS AI Agent Flaw Allows Unauthenticated Remote Code Execution
+Tamilselvan
+-
+December 29, 2026
+Cyber Security News
+Top 10 Best AIOps Platforms in 2027
+swathi
+-
+December 29, 2026
+Cyber Security News
+Top 10 Best AI DevOps Tools in 2027
+swathi
+-
+December 29, 2026
+
+===== https://github.com/vim/vim/security/advisories/GHSA-f7c2-f595-5frh
+(status 200)
+Arbitrary Command Execution via Key Codes Set from a Modeline in Vim < 9.2.1608
+          This report was submitted with AI assistance
+  High
+chrisbra
+          published
+GHSA-f7c2-f595-5frh
+Dec 27, 2026
+Package
+Vim
+            (Vim)
+Affected versions
+< 9.2.1608
+Patched versions
+v9.2.1608
+Description
+Arbitrary Command Execution via Key Codes Set from a Modeline in Vim < 9.2.1608
+Date: 27.12.2026
+Severity: High
+CVE: CVE-2026-160591
+CWE: Improper Neutralization of Special Elements used in an OS Command
+('OS Command Injection') (CWE-78)
+Summary
+A modeline can set terminal key codes, such as 
+set <F9>=...
+ or
+set <Char-nr>=...
+, even when 'modelinestrict' is on.  This turns the
+responses that the terminal sends by itself, for example the answer to the
+cursor position request, into key presses, which can execute commands from
+the opened file without any key press by the user.
+Description
+When an option is set, 
+validate_opt_idx()
+ in 
+src/option.c
+ enforces the
+restrictions for modelines and the sandbox.  For a key code (
+t_xx
+ or a
+<key>
+ name) the option index is negative and the key code carries none of
+the option flags, so both the modeline check and the sandbox check are
+skipped:
+in a modeline, the check only rejects options with the 
+P_SECURE
+ or
+P_NO_ML
+ flag, and only consults the 'modelinestrict' whitelist for a
+non-negative option index, so a key code is always accepted;
+in the sandbox, the check only rejects options with the 
+P_SECURE
+ flag,
+so a key code is accepted there as well.
+This also contradicts 
+:help :set-termcap
+, which states that the 
+t_xx
+options cannot be set from a modeline or in the sandbox.
+By mapping the bytes of a terminal response to characters, for example the
+<Esc>[2
+ of the cursor position report requested at startup, a modeline in
+an ordinary text file can synthesize a command such as 
+Y@"
+ that yanks a
+line and executes it, so opening the file runs a command of the author's
+choosing.  The same applies to focus reporting responses in a running Vim,
+and, through the sandbox gap, to the commands in a tags file even with
+'nomodeline'.
+The issue has been addressed by rejecting any attempt to set a key code
+from a modeline and in the sandbox.
+Impact
+A person who opens a text file from an untrusted source, with any name such
+as README.md or Makefile, runs operating-system commands chosen by its
+author with their own privileges.  Exploitation requires:
+Vim running on a Unix-like system in a terminal that answers the cursor
+position request,
+'modeline' enabled, which is the default for a non-root user
+the victim opening the file
+It works in the default configuration for terminal Vim, the GUI version is not affected.
+Acknowledgements
+The Vim project would like to thank raster0x2a for reporting the issue.
+References
+The issue has been fixed as of Vim patch 
+v9.2.1608
+.
+Commit
+Github Security Advisory
+Severity
+  High
+8.5
+        CVSS overall score
+This score calculates overall vulnerability severity from 0 to 10 and is based on the Common Vulnerability Scoring System (CVSS).
+/ 10
+CVSS v4 base metrics
+Exploitability Metrics
+          Attack Vector
+Local
+          Attack Complexity
+Low
+          Attack Requirements
+None
+          Privileges Required
+None
+          User interaction
+Passive
+Vulnerable System Impact Metrics
+          Confidentiality
+High
+          Integrity
+High
+          Availability
+High
+Subsequent System Impact Metrics
+          Confidentiality
+None
+          Integrity
+None
+          Availability
+None
+Learn more about base metrics
+        CVSS v4 base metrics
+Exploitability Metrics
+Attack Vector:
+This metric reflects the context by which vulnerability exploitation is possible. This metric value (and consequently the resulting severity) will be larger the more remote (logically, and physically) an attacker can be in order to exploit the vulnerable system. The assumption is that the number of potential attackers for a vulnerability that could be exploited from across a network is larger than the number of potential attackers that could exploit a vulnerability requiring physical access to a device, and therefore warrants a greater severity.
+Attack Complexity:
+This metric captures measurable actions that must be taken by the attacker to actively evade or circumvent existing built-in security-enhancing conditions in order to obtain a working exploit. These are conditions whose primary purpose is to increase security and/or increase exploit engineering complexity. A vulnerability exploitable without a target-specific variable has a lower complexity than a vulnerability that would require non-trivial customization. This metric is meant to capture security mechanisms utilized by the vulnerable system.
+Attack Requirements:
+This metric captures the prerequisite deployment and execution conditions or variables of the vulnerable system that enable the attack. These differ from security-enhancing techniques/technologies (ref Attack Complexity) as the primary purpose of these conditions is not to explicitly mitigate attacks, but rather, emerge naturally as a consequence of the deployment and execution of the vulnerable system.
+Privileges Required:
+This metric describes the level of privileges an attacker must possess prior to successfully exploiting the vulnerability. The method by which the attacker obtains privileged credentials prior to the attack (e.g., free trial accounts), is outside the scope of this metric. Generally, self-service provisioned accounts do not constitute a privilege requirement if the attacker can grant themselves privileges as part of the attack.
+User interaction:
+This metric captures the requirement for a human user, other than the attacker, to participate in the successful compromise of the vulnerable system. This metric determines whether the vulnerability can be exploited solely at the will of the attacker, or whether a separate user (or user-initiated process) must participate in some manner.
+Vulnerable System Impact Metrics
+Confidentiality:
+This metric measures the impact to the confidentiality of the information managed by the VULNERABLE SYSTEM due to a successfully exploited vulnerability. Confidentiality refers to limiting information access and disclosure to only authorized users, as well as preventing access by, or disclosure to, unauthorized ones.
+Integrity:
+This metric measures the impact to integrity of a successfully exploited vulnerability. Integrity refers to the trustworthiness and veracity of information. Integrity of the VULNERABLE SYSTEM is impacted when an attacker makes unauthorized modification of system data. Integrity is also impacted when a system user can repudiate critical actions taken in the context of the system (e.g. due to insufficient logging).
+Availability:
+This metric measures the impact to the availability of the VULNERABLE SYSTEM resulting from a successfully exploited vulnerability. While the Confidentiality and Integrity impact metrics apply to the loss of confidentiality or integrity of data (e.g., information, files) used by the system, this metric refers to the loss of availability of the impacted system itself, such as a networked service (e.g., web, database, email). Since availability refers to the accessibility of information resources, attacks that consume network bandwidth, processor cycles, or disk space all impact the availability of a system.
+Subsequent System Impact Metrics
+Confidentiality:
+This metric measures the impact to the confidentiality of the information managed by the SUBSEQUENT SYSTEM due to a successfully exploited vulnerability. Confidentiality refers to limiting information access and disclosure to only authorized users, as well as preventing access by, or disclosure to, unauthorized ones.
+Integrity:
+This metric measures the impact to integrity of a successfully exploited vulnerability. Integrity refers to the trustworthiness and veracity of information. Integrity of the SUBSEQUENT SYSTEM is impacted when an attacker makes unauthorized modification of system data. Integrity is also impacted when a system user can repudiate critical actions taken in the context of the system (e.g. due to insufficient logging).
+Availability:
+This metric measures the impact to the availability of the SUBSEQUENT SYSTEM resulting from a successfully exploited vulnerability. While the Confidentiality and Integrity impact metrics apply to the loss of confidentiality or integrity of data (e.g., information, files) used by the system, this metric refers to the loss of availability of the impacted system itself, such as a networked service (e.g., web, database, email). Since availability refers to the accessibility of information resources, attacks that consume network bandwidth, processor cycles, or disk space all impact the availability of a system.
+CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:P/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N
+CVE ID
+    CVE-2026-160591
+Weaknesses
+Weakness
+CWE-94
+Improper Control of Generation of Code
+  The product constructs all or part of a code segment using externally-influenced input from an upstream component, but it does not neutralize or incorrectly neutralizes special elements that could modify the syntax or behavior of the intended code segment.
+Learn more on MITRE.
+Credits
+      raster0x2a
+Reporter

@@ -1,0 +1,1237 @@
+===== https://developer.nvidia.com/blog/qa-how-capcom-brought-path-tracing-to-re-engine-across-pragmata-and-resident-evil-requiem/
+(status 200)
+Content Creation / Rendering
+Q&A: How Capcom Brought Path Tracing to RE ENGINE Across PRAGMATA and Resident Evil Requiem
+            Jul 16, 2026
+            By 
+Phillip Singh
+  Like
+ Discuss (0)
+L
+T
+F
+R
+E
+AI-Generated Summary
+Capcom's RE ENGINE team introduced path tracing into 
+Resident Evil Requiem
+ and 
+PRAGMATA
+ after two years of development, replacing shadow-map-based direct lighting with path-traced direct lighting to greatly reduce the visual gap between gameplay and cutscenes.
+The implementation uses 
+NVIDIA DLSS Ray Reconstruction
+ for faster and more stable denoising than hand-written shader solutions, and a custom ReSTIR GI implementation for sampling contributing paths in indoor areas.
+Strand hair in both titles now receives real-time light transmission, adding volume and material quality to characters such as Grace in 
+Resident Evil Requiem
+ and Diana in 
+PRAGMATA
+.
+Path tracing improved global illumination and specular reflections for each game's artistic vision: grounded realism in 
+Resident Evil Requiem
+ and hard-surface sci-fi environments in 
+PRAGMATA
+, with reflection-aware asset production becoming more important.
+A lightweight ScreenSpaceAlphaTest method was created to optimize soft shadows for cutout geometry, comparing ray-hit position against screen-space depth instead of performing texture lookups at every ray hit.
+Next Steps
+Get started with the 
+NVIDIA RTX Kit
+ to integrate path tracing into your own engine or title.
+Explore the 
+NVIDIA DLSS
+ technology for neural denoising and frame generation.
+See the full list of game developer resources 
+here
+.
+Powered by NVIDIA Nemotron. AI-generated content may summarize information incompletely. Verify important information. 
+Learn more
+Capcom’s RE ENGINE team set out to bring path tracing into two shipping titles at once, 
+Resident Evil Requiem
+ and 
+PRAGMATA
+, each with a different visual identity. 
+Over two years, the RE ENGINE team built a reference path tracer, validated its lighting against common DCC path tracers, then scaled it into a game-oriented version optimized for DLSS and built on the 
+NVIDIA RTX Kit
+. 
+The payoff: direct lighting now runs through the path tracer instead of shadow maps, the visual gap between gameplay and cutscenes is greatly reduced, and strand hair picks up real-time light transmission in both titles. 
+The NVIDIA gaming team spoke with RE ENGINE about the transition from ray tracing to path tracing, what it changed in the content pipeline, and where the renderer goes next.
+Why was now the time for Capcom to introduce path tracing into RE ENGINE in 
+PRAGMATA
+ and 
+Resident Evil Requiem
+?
+RE ENGINE has long invested in rendering technologies, including ray tracing, to create more immersive experiences. Titles such as 
+Resident Evil Requiem
+ and 
+PRAGMATA
+ increasingly rely on lighting to define the player experience through dark atmospheres, complex materials, and natural reflections.
+Our game teams wanted indirect lighting and reflections to be integrated naturally across environments rather than adjusted individually. Advances in NVIDIA path tracing and frame generation technologies also made it realistic to bring rendering quality once limited to offline production into real-time games.
+We also wanted to provide high-end PC users with experiences that can only be achieved on powerful hardware.
+The introduction of path tracing is therefore the result of years of R&D, creative demands from game teams, the maturation of external technologies, and changing market conditions all aligning at the same time.
+Seeing lighting naturally connect across entire scenes in development builds was particularly impactful. Reflections and indirect light, previously adjusted individually, began to form a cohesive space, giving us strong confidence that next-generation real-time lighting was finally clicking into place.
+We have also continued to share knowledge and train teams beyond rendering engineers, including technical artists and artists. To use next-generation lighting technology effectively, the technology itself is not enough; the team also needs the production structure and expertise to integrate it into real game development. We see path tracing not merely as a visual upgrade, but as an important turning point in the evolution of real-time rendering.
+How did you evolve from a ray tracing pipeline to a path tracing pipeline across multiple titles?
+The teams worked together for two years to improve quality before the release of 
+Resident Evil Requiem
+ and 
+PRAGMATA
+. We first developed a reference path tracer, then created a game-oriented path tracer optimized for DLSS Ray Reconstruction denoising. The reference path tracer was progressively refined by validating its detailed lighting behavior and bounce results against common DCC path tracers.
+The game version was then scaled down to operate efficiently in real-time environments.
+Technical artists also led the in-game integration, which allowed us to introduce the path tracer into both titles at the same time. When certain elements were difficult to support correctly, such as transparent lampshades built around blur filters, the teams quickly shared the issues and possible improvements with all stakeholders. This helped bring path tracing to a stable, usable state in the titles.
+How does the path tracing implementation differ from previous ray tracing renderers?
+Previously, ray tracing was used only for indirect lighting. In 
+PRAGMATA
+ and 
+Resident Evil Requiem
+, it is also used for direct lighting. Character lighting in particular has improved significantly, creating more dimensional shadows and indirect illumination.
+Traditional ray tracing relied on shadow maps, which often suffered from limited resolution. While this was less noticeable in cinematics due to manually tuned shadows, the lighting quality could feel compromised during gameplay. Because path tracing is active at all times, the visual gap between gameplay and cutscenes has been greatly reduced.
+How did you ensure both ray tracing and path tracing could run across a wide range of devices?
+The relatively contained environments featured heavily in 
+Resident Evil Requiem
+ and 
+PRAGMATA
+ worked to our advantage. Furthermore, our development environment, RE ENGINE, utilizes RayQuery-based ray tracing, allowing us to continuously validate ray tracing at any time. This established a strong foundation for running ray tracing across a wide range of devices.
+Denoising is one of the key challenges of path tracing NVIDIA 
+DLSS Ray Reconstruction
+ provides faster and more stable denoising than hand-written shader-based solutions and serves as a critical foundation for our implementation.
+We also had to optimize reflections and shadows for damaged areas with missing geometry. In the previous ray-tracing approach, which used shadow maps, AlphaTest did not create a special problem. With path tracing, however, producing soft shadows requires evaluating cutout areas in the shader when a ray hits. Performing texture lookups for AlphaTest at every ray hit would be too expensive, so we created a lightweight ScreenSpaceAlphaTest method that compares the ray-hit position against screen-space depth to determine whether the ray should pass through.
+When using NVIDIA RTX Kit and DLSS 4, how do you manage sampling, noise, and denoising in complex scenes?
+For emissive samples, using only the results of BSDF sampling causes contributions to accumulate only on hits, which creates a lot of noise. To address this, we use a dedicated sampling structure for Next Event Estimation (NEE). Additionally, to reduce noise in indoor areas where IBL is dominant, we utilize ReSTIR GI to sample contributing paths. Rather than using the implementation in 
+RTX Kit
+, we reimplemented ReSTIR GI ourselves based on the published paper.
+Video 1. PRAGMATA highlighting with path tracing and DLSS 4 with Ray Reconstruction and multi-frame generation 
+How did path tracing change the content pipeline, especially for materials and lighting in 
+PRAGMATA
+‘s science fiction environments compared with the grounded realism of 
+Resident Evil Requiem
+?
+In both titles, path tracing improves global illumination and specular reflections, enabling higher-quality realization of each game’s artistic vision. For 
+Resident Evil Requiem
+, because the title places strong emphasis on reproducing the real world, high-precision path-traced lighting greatly improves overall scene consistency and spatial believability. It also made asset quality and implementation issues easier to see, so we reviewed not only lighting, but also asset production, implementation rules, and quality verification. This allowed us to establish a development workflow focused on building quality throughout the entire content pipeline.
+Path tracing also works well with strand hair; real-time light transmission through Grace’s hair contributed significantly to the sense of volume and material quality.
+For 
+PRAGMATA
+, path tracing is highly compatible with its hard-surface science-fiction environments, and high-quality reflections improve the title’s visual quality. Because surface precision, normals, and material settings affect the final image more directly, reflection-aware asset production and quality checks are more important, evolving the content pipeline so that quality is built in not only through lighting but from the asset-production stage onward.
+PRAGMATA
+ also uses strand hair: together with path-traced transmission, the title’s frequent three-dimensional movement and Diana’s long hair help make the action feel more dynamic. Realizing Diana’s long hair required overcoming hurdles such as hair count, joint count, and physical-control optimization, supported by knowledge accumulated from 
+Resident Evil Requiem
+ and cooperation between the RE ENGINE and 
+PRAGMATA
+ teams.
+For both titles, it was also necessary to support not only path tracing, but also existing ray tracing and probe-based GI lighting.
+What was the most significant visual improvement in 
+Resident Evil Requiem
+ when path tracing was enabled?
+The sense of grounding. Properly depicting the points where objects rest on top of one another requires accurate shadows and indirect lighting results. Furthermore, character faces in particular are where these visual effects are most prominent. We have reached a level of quality that cannot be achieved without computing GI via path tracing. In addition, shadows created by indirect lighting give scenes a dimensional, grounded look that is unique to path tracing.
+This level of visual quality would be difficult to achieve with traditional rasterization techniques.
+Video 2. Resident Evil Requiem showcases path tracing and NVIDIA DLSS 4 with multi-frame generation 
+Get started with NVIDIA RTX Kit
+Check out path tracing in 
+Resident Evil Requiem
+ and 
+PRAGMATA
+. NVIDIA RTX Kit is the suite of neural rendering technologies behind this work, covering path tracing, geometry handling, and neural denoising. 
+If you’re integrating path tracing into your own engine or title, get started with 
+RTX Kit
+ and explore the 
+NVIDIA DLSS
+.
+Resources for game developers
+See our full list of game developer resources 
+here
+ and follow us to stay up to date with the latest NVIDIA game development news:
+Follow us on social: 
+X
+, 
+LinkedIn
+, 
+Facebook
+, and 
+YouTube
+Join our 
+Discord community
+ Discuss (0)
+  Like
+Tags
+Content Creation / Rendering
+ | 
+Gaming
+ | 
+DLSS
+ | 
+Nsight Tools - Graphics
+ | 
+RTX Kit
+ | 
+Beginner Technical
+ | 
+Q&A
+ | 
+featured
+ | 
+Ray Tracing / Path Tracing
+ | 
+Unreal Engine
+                About the Authors
+                  About Phillip Singh
+                          Phillip Singh is a senior developer marketing manager at NVIDIA, specializing in games and consumer AI. He is dedicated to empowering the next generation of game developers through neural rendering and AI graphics technology. Phillip earned his master's in business administration from the Santa Clara University Leavey School of Business.
+                                            View all posts by Phillip Singh
+Comments
+
+===== https://wccftech.com/re-engine-path-tracing-ser-restir-gi-dlss-rr/
+(status 200)
+Gaming
+GDC 2027
+RE Engine Path Tracing Deep Dive: SER, ReSTIR GI, and DLSS RR Integration in Resident Evil Requiem & PRAGMATA
+Alessio Palumbo
+•
+Apr 15, 2026 at 04:00pm EDT
+Comments
+ Add to favorites
+CAPCOM and NVIDIA's GDC 2026 deep dive into RE Engine path tracing: how SER, ReSTIR GI, and DLSS Ray Reconstruction work together in Resident Evil Requiem and PRAGMATA
+Following the recent debut of 
+PRAGMATA
+ and 
+Resident Evil Requiem
+, the first two 
+RE Engine
+ games to support path tracing, 
+CAPCOM's GDC 2026
+ presentation titled '
+Real-Time Path Tracing in RE ENGINE for Resident Evil Requiem and PRAGMATA
+' is well worth exploring.
+The presentation is available 
+on the NVIDIA Game Developer YouTube channel
+, and that's no coincidence: NVIDIA helped a great deal with the addition of path tracing to CAPCOM's engine. Indeed, the two speakers were 
+Hitoshi Mishima
+ from CAPCOM's RE Engine team, who covered the architectural and artistic implementation, and 
+Calvin Shu
+, a NVIDIA GeForce developer technology engineer who covered the low-level GPU performance optimization for Resident Evil Requiem and PRAGMATA.
+Related Story
+Final Fantasy VII Rebirth Path Tracing Mod Adds Pitch-Dark Nights and Heavy Rain, as Catalyst Jokes the Art Style Is “Destroyed Even Further”
+On CAPCOM's side, the implementation was handled primarily by 
+Kenta Nakamoto
+ and 
+Kosuke Nabata
+, 
+who completed it in approximately 
+one and a half years
+. The system is tightly integrated with 
+NVIDIA DLSS Ray Reconstruction
+, which handles denoising and is essential for achieving acceptable real-time performance, which effectively limits path tracing to NVIDIA GeForce RTX hardware in these two games.
+The RE Engine already supported ray tracing since the previous Resident Evil game, 2021's 
+Village
+, which featured ray traced global illumination, ambient occlusion, and reflections. However, it still used rasterization for 
+direct lighting
+ and ray tracing only for 
+indirect lighting
+. Full path tracing differs in that it handles both direct and indirect lighting through a single path-tracing pipeline, resulting in more detailed shadows, sharper reflections, more stable denoising, and stricter ambient occlusion than traditional ray tracing. BVH (Bounding Volume Hierarchy) construction runs as 
+asynchronous compute
+, and both ray tracing and path tracing share the same ray query and material shader infrastructure.
+At this point, the presentation got quite technical. CAPCOM used a 
+streaming RIS
+ approach to efficiently select the most important lights. Key design choices include:
+Brightness compensation
+ was introduced to fix darkening artifacts in spotlight-lit regions instead of standard luminance as the reservoir update weight, camera exposure and an adjustment coefficient are used.
+A 
+simplified BSDF
+ (Lambertian diffuse + single-lobe specular) is used during candidate generation rather than the full BSDF, to reduce ALU cost.
+IBL (Image-Based Lighting) is excluded
+ from the candidate set in indoor settings with high-intensity IBL, because those samples are almost always occluded and cause high variance and DLSS Ray Reconstruction degradation.
+Emissive polygons
+ are added as explicit NEE samples using 
+Walker's Alias Method
+, enabling O(1) triangle sampling weighted by area and intensity on the GPU.
+RE Engine defines a 
+3D grid (AABB)
+ around each punctual light, with dimensions of 16×128×128 cells, each storing a light ID bitmask. Streaming RIS references this structure at each shading point to evaluate only the lights that actually contribute to that hit position, which is the single biggest performance win for punctual light sampling. 
+The development team then implemented the 
+ReSTIR GI
+ technique specifically to stabilize DLSS Ray Reconstruction quality by reducing noise in indirect lighting. The system reuses path samples across frames; current frame paths are stored per pixel, and previous frame samples are also resampled over time. 
+To avoid high correlation with Ray Reconstruction (which would be unfavorable), samples are drawn from 
+slightly offset positions
+ relative to the previous frame's pixels rather than exact matches. A key benefit in both Resident Evil Requiem and PRAGMATA was that many scenes could be lit 
+solely with 
+IBL,
+ dramatically reducing noise.
+A significant portion of the presentation then focused on how Capcom used the 
+DLSS Ray Reconstruction guide buffer
+ to resolve specific visual artifacts, such as:
+Subsurface scattering:
+ RE Engine's SSS blur pass caused ghost artifacts in hair regions when fed into DLSS Ray Reconstruction. The fix was to encode the luminance delta before and after scattering into the guide buffer, allowing RR to account for it.
+Frosted/blurry glass:
+ The same subsurface scattering guide buffer approach was applied to handle blur effects on glass, which caused identical artifact types.
+Raindrops and transparent decals:
+ DLSS Ray Reconstruction's disocclusion handling made raindrops nearly invisible. The fix used the 
+disocclusion mask
+ in the guide buffer, with normals before/after decal application used to compute the mask selectively. The presenters said that overuse of the mask reintroduces noise, so it must be applied conservatively.
+Animated projection texture lights:
+ Ray Reconstruction struggled with rapidly changing animated light patterns on surfaces, like wave effects on the ground. RIS animation weights were compared against overall streaming RIS weights to estimate per-shading-point contribution, and the disocclusion mask was applied proportionally.
+Holograms:
+ Hologram patterns expressed as emissive color animations were not reflected in the DLSS Ray Reconstruction guide buffer, causing blurring. The fix replaced diffuse and specular albedo in the guide buffer with the emissive color, making the pattern visible and stable.
+Both Resident Evil Requiem and PRAGMATA use CAPCOM's 
+proprietary strand hair tech
+ that debuted in 
+Resident Evil 4 Remake
+ (2023) and has been iterated on since. It uses a 
+hybrid hardware + software rasterizer pipeline
+: hair clumps go through classification and culling, then hardware rasterization for opaque strands, followed by a software semi-transparency pass for the finer wisps. For ray tracing purposes, a fallback mesh substitutes for the full strand geometry in the BVH. PRAGMATA is the first game to upgrade this to a proper strand BVH, because Diana's long, flowing hair diverged too far from the proxy mesh.
+Finally, NVIDIA's Calvin Shu went on stage to outline the optimization journey using a test scene from PRAGMATA with DLSS Ray Reconstruction, DLAA, and RTX 5090 at 4K resolution and default clocks. The scene featured 
+73 analytical lights
+ and 
+32 emissive samples
+ from a 4K array.
+Stage
+Frame Time
+Notes
+Baseline CS wavefront 
+21ms
+13.7 avg threads/warp, 43% coherence; most time spent in punctual + emissive light sampling loops
+Simplified RIS BRDF
+17.7ms
+15% saving; switched to world-space vanilla GGX, factored out rand calls, split UInt32 rand into two floats
+Naïve SER port (no compaction)
+23.5ms
+Worse than baseline — expected without SER reordering enabled; 12% active threads/warp, 38% coherence
+SER enabled
+20.8ms
+Coherence improved to 57% but instruction cache stalls dominated (35% of time waiting on instruction loads)
+SER + bindless resources
+~16.9ms
+Static SRV references caused compiler to duplicate instructions (24K); converting to bindless dropped count back to 12K, resolved stalls
+Driver optimizations
+13.3ms
+Not shipped at the time of the GDC 2026 talk
+As you can clearly see, the path tracing optimization in RE Engine was not linear at all. There were two regression points caused by a sub-optimal implementation of 
+Shader Execution Reordering (SER)
+. Eventually, the key discovery in the SER investigation was that 
+combining two separate compute shader passes
+ (which used different static SRV bindings for direct vs. indirect light info) into a single dispatch ray call caused the compiler to 
+duplicate instructions
+, doubling the instruction count to 24K and causing severe instruction cache stalls (35% of time). Converting static SRV references to 
+bindless
+ reduced instruction count back to 12K and resolved the bottleneck.
+Closing down the presentation, Calvin Shu stressed that DXR 1.2 with Shader Execution Reordering is NVIDIA's recommendation for path traced games going forward, as it can achieve "
+Speed of Light
+" throughput (NVIDIA's term for the theoretical GPU performance ceiling) with "less plumbing". He also announced that NVIDIA will be releasing a 
+2.0 version of the DLSS Ray Reconstruction Disocclusion Mask,
+ which should hopefully polish the edge cases that were encountered in the Resident Evil Requiem and PRAGMATA implementations.
+About the 
+author
+: 
+ With over two decades of experience in gaming journalism, Alessio Palumbo has led the gaming vertical at Wccftech since August 2015. He started working at a young age for Italian websites like Everyeye.it, Gamestar.it, Nextgame.it, and Multiplayer.it before kickstarting the indie English-language publication Worlds Factory as its founder and Editor in Chief. 
+In the last decade, he has coordinated the overall output of Wccftech's 
+gaming
+ section, managed PR relations, assigned reviews, produced daily news coverage, edited gaming content as needed, and delivered game reviews.  
+Arguably, his trademark content is the long series of exclusive developer interviews that have been cited by Wikipedia and by the biggest news media and gaming publications. 
+His passion for technology also makes him knowledgeable when it comes to gaming hardware and tech. His favorite genres include RPGs, MMORPGs, and action/adventure games.				
+See more of Wccftech on Google
+ Add to favorites
+Further Reading
+Bloodborne Path Tracing 1.0 Mod’s Reflections and Volumetric Fog Deliver Unprecedented Atmosphere, Yet Performance Stays in the 30 FPS Range Even on an RTX 5070 Ti
+Dark Souls III’s Long-Awaited Path Tracing Mod Is Finally Available, Delivering Stunning Remake-Level Visuals
+CAPCOM Used Barebones Ray Tracing in Resident Evil 4 Remake, Yet a New PC Mod Adds Full Path Tracing and NVIDIA DLSS 5 Neural Rendering
+Final Fantasy VII Rebirth Path Tracing Mod Fixes Dark Areas With a Summonable Fire Orb That Casts Real RT Shadows and Stays Out of Cutscenes
+Read all comments on RE Engine Path Tracing Deep Dive: SER, ReSTIR GI, and DLSS RR Integration in Resident Evil Requiem & PRAGMATA
+Trending Stories
+A 33x Efficiency Gain Without NVIDIA’s CUDA Chokehold: A New ‘GPNPU’ Hybrid AI Chip Cuts Memory Traffic By 99.6% Using OpenCL
+79
+Active Readers
+Grand Theft Auto VI Reportedly Sold 65.4 Million Copies, Out-Earning the Next 4 Holiday PlayStation 5 and Xbox Series X|S Hits by 3.6x Combined
+71
+Active Readers
+Moore Threads Launches China’s Fastest Gaming GPU, MTT S180: 96 GB Memory, 7x Faster Than RTX 5080 In Local AI, & Rocks MTAGR Upscaling With Frame-Gen That Surpasses DLSS In Quality
+68
+Active Readers
+After AMD And NVIDIA, Intel’s Optional Telemetry Software Is Reportedly Writing 11.5 GB Of Data To SSDs Every Day
+27
+Active Readers
+Ghost of Yōtei’s Unofficial PC Port Is Out Now, Featuring NVIDIA DLSS, Hardware Ray Tracing and Frame Generation via Modder alielmorsy’s KytyPS5-Based Build
+19
+Active Readers
+Popular Discussions
+Intel Core Ultra 9 4950K Scores 3,695 Points in Geekbench 6.7 Single-Core, Nearly 22% Above Core Ultra 9 285K and 17 % Above Ryzen 9 9950X
+750
+Comments
+Intel Nova Lake Core Ultra 9 4970K BFC “28 Core & 144 MB” CPU Listed For Around £550 While Core Ultra 7 4870K BFC “24 Core & 144 MB” CPU Listed Around £390
+559
+Comments
+Intel Core Ultra 7 4850K Lands On CrossMark 2 With 24 Cores, After Beating The Core Ultra 9 285K And Ryzen 9 9950X In Geekbench
+409
+Comments
+Intel Nova Lake Reportedly Lets Enthusiasts Overclock The NPU In 50 MHz Steps, Despite Dropping The Dual-eCLK Setup Arrow Lake Offered
+216
+Comments
+GALAX’s Revived RTX 3070 Ti FIRE Lands At Around $536, Undercutting Gainward’s Model And Costing Less Than Most RTX 5060 Ti 8 GB Listings
+208
+Comments
+
+===== https://gamingbolt.com/pragmatas-resident-evil-requiems-re-engine-path-tracing-integration-explained-in-hour-long-video
+(status 200)
+News
+Pragmata, Resident Evil Requiem Path Tracing Integration Explained in Hour-Long Video
+Capcom's engineers needed a year and a half to finish integrating path tracing into RE Engine, and had to use DLSS Ray Reconstruction.
+Posted By 
+Joelle Daniels
+ | 
+On 16th, Apr. 2026
+Facebook
+Twitter
+Reddit
+A couple of months after the release of 
+Resident Evil Requiem
+ and just a day before the release of 
+Pragmata
+—the first RE Engine games to support path tracing—Capcom and Nvidia have published an hour-long talk at GDC discussing how they built the advanced feature into RE Engine. The talk is available in video form, which you can check out below, and features Capcom’s Hitoshi Mishima and Nvidia’s Calvin Hsu.
+Mishima and Hsu revealed that the implementation of path tracing directly into RE Engine was handled by Capcom’s Kenta Nakamoto and Kosuke Nabata, and that it took them a year and a half to accomplish. The system seemingly makes use of Nvidia’s DLSS Ray Reconstruction technology to help with denoising, and was noted as being important to make sure that real-time performance was acceptable. Unfortunately, this also had the side-effect of making path tracing in 
+Resident Evil Requiem
+ and 
+Pragmata
+ exclusive to Nvidia’s RTX graphics cards.
+The speakers also noted that a number of design choices were made so that Capcom could make use of streaming RIS, which could pick the most important light sources to which path tracing could be applied, all while remaining efficient. These design decisions include the compensation of brightness so that scenes with spotlight-based lighting wouldn’t suffer from darkening artifacts, the use of Lambertian diffuse with single-lobe specular instead of the full bidirectional scattering distribution function (BSDF), the exclusion of image-based lighting, and the addition of emissive polygons.
+As for DLSS Ray Reconstruction, Capcom made use of the technology to fix visual artifacts that could arise from subsurface scattering, frosty and blurry glass surfaces, and refracting surfaces like raindrops, among other things.
+Leading up to their respective releases, both 
+Resident Evil Requiem
+ and 
+Pragmata
+ got trailers for their PC versions, showcasing how path tracing could bring in massive changes to scenes thanks to more realistic lighting that was only possible using RTX graphics cards. Along with this, the trailers also made sure to showcase other RTX-related benefits, including DLSS 4 and its Multi Frame Generation, which could help boost frame rates by making the GPU generate extra frames between the game’s own outputs.
+As for other qualities of the games, both 
+Resident Evil Requiem
+ and 
+Pragmata
+ have been reviewed quite positively, which means that Capcom has been on quite a solid run when it comes to releasing high-quality games. 
+Resident Evil Requiem
+ is available on PC, PS5, Xbox Series X/S, and Nintendo Switch 2. 
+Pragmata
+ is slated for release later this week—on April 17th—on the same platforms.
+While you wait for the release of 
+Pragmata
+, take a look at its 
+most recent trailer
+, where Capcom showcased how protagonist Hugh can make use of his arsenal of weapons alongside android Diana as they make their way through The Cradle. The default weapon available to Hugh is the Grip Gun, which essentially acts as a pistol of sorts. When it’s time to deal more damage, however, Hugh can get his hands on the Shockwave Blaster, for example, which can help him attack multiple foes at the same time.
+However, it is worth remembering that Hugh’s weapons aren’t the only thing you’ll need to use. Enemies in 
+Pragmata
+ have high defences, and you will need to make use of Diana’s hacking abilities to make them lower their guard.
+Follow us:
+Facebook
+Twitter
+Youtube
+Instagram
+Tagged With: 
+capcom
+, 
+Nvidia
+, 
+pc
+, 
+pragmata
+, 
+Resident Evil Requiem
+Games You May Like
+Elden Ring: Nightreign
+Publisher:
+Bandai Namco
+Developer:
+FromSoftware
+Platforms:
+PS5, Xbox Series X, PS4, Xbox One, PC
+View More
+Metal Gear Solid Delta: Snake Eater
+Publisher:
+Konami
+Developer:
+Konami, Virtuos
+Platforms:
+PS5, Xbox Series X, PC
+View More
+Death Stranding 2: On the Beach
+Publisher:
+Sony
+Developer:
+Kojima Productions
+Platforms:
+PS5
+View More
+Keep On Reading!
+GTA 6 – How to Open the Red Apple Orchard Garage and Get the Applesauce Bobcat Car
+Find the red barn at Father Scrumpy’s orchard, read the magazine clue and open the garage holding the Apples... 
+GTA 6 – Where to Buy Arthur Morgan’s Hat
+Buy Arthur Morgan's brown leather hat at the yard sale in Port Gellhorn and see where to find it later in your... 
+GTA 6 – Where to Find the Ninja Turtles
+Find the glowing outflow north of Millport, see four turtles with their unlikely companion and scan the clue a... 
+Marathon’s Symbiosis Update is Live, Includes Revamped Cradle and Improved Onboarding
+Expedition, Deathmatch, a new version of Perimeter, and much more await in Bungie's biggest update yet for the... 
+Attack on Titan 3 – Everything You Need to Know
+It’s going to be fun to rejoin the Survey Corps again, but things are different this time around. We’ve pu... 
+Monster Hunter Wilds Switch 2 Review – A Solid Port
+Ultimately, Monster Hunter Wilds on the Nintendo Switch 2 is a great port of a solid game.
+View More
+
+===== https://gamemakers.jp/article/2026_05_26_138337/
+(status 200)
+ニュース
+『バイオハザード レクイエム』や『PRAGMATA』で採用。カプコン技研、「RE ENGINE」のリアルタイムパストレーシング技術を解説した講演の資料を公開
+2026.05.26
+ニュース
+GDC 2026
+この記事をシェア！
+この記事の3行まとめ
+カプコンの「RE ENGINE」におけるリアルタイムパストレーシング技術の講演資料、ドクセルで公開
+NVIDIAの「DLSS Ray Reconstruction」と統合し、開発者2人が1.5年ほどかけてフルスクラッチで実装
+高輝度IBLのサンプリング除外や、SSS Guideを活用したフリッカー対策など、ノイズ低減アプローチが公開されている
+カプコン
+の内製ゲームエンジン「
+RE ENGINE
+」を開発する技術研究統括（カプコン技研）のドクセルページにて、「
+GDC 2026
+」における講演「
+Implementing Real-Time Path Tracing in RE Engine for ‘Resident Evil Requiem’ and ‘Pragmata’
+」のスライド資料が
+公開
+されました。
+#バイオレクイエム
+#プラグマタ
+ で導入されたRE ENGINEのリアルタイムパストレーシングについての 
+#GDC2026
+ の講演資料を公開します！
+最新のグラフィックス技術に関心がある方は是非ご覧ください！
+#PRAGMATA
+#ResidentEvilRequiem
+https://t.co/QNZCBPLSZ0
+— カプコン技研 公式アカウント (@CAPCOM_RandD) 
+May 26, 2026
+同講演は、「RE ENGINE」における
+リアルタイムパストレーシングの実装
+に関するもので、これら技術は『
+バイオハザード レクイエム
+』および『
+PRAGMATA
+』で採用されています。また、
+NVIDIA
+のAIによるノイズ除去・画像再構成技術である「
+DLSS Ray Reconstruction
+（DLSS RR）」と統合されており、非常に忠実なレンダリング結果をリアルタイムで生成します。
+（画像は
+講演動画
+のスクリーンショット）
+今回のパストレーシング機能は、既存のレイトレーシング用パイプラインと互換性を保ちながら、
+2名の開発者によって約1年半の期間をかけてフルスクラッチで実装
+されました。また、開発期間のほとんどは、機能の検証に費やされたとのこと。
+直接照明も間接照明も、すべてのライティング処理をパストレーシングに置き換えています。実装にあたっては、ハードウェアアクセラレーションを利用する「
+RayQuery
+」を使用し、従来と同じマテリアルシェーダを用いて表現を統合。
+パストレーシング運用におけるノイズ低減と最適化のため、複数の新アプローチも導入されています。光源サンプリングでは、高輝度な
+IBL
+（Image-based lighting）を「
+Streaming RIS
+」から分離して独立評価し、ディテールを改善。自己発光ポリゴンの評価には「
+Walker’s alias method
+」を採用し、ノイズを抑えつつ効率的なライティングを実現しています。
+（画像は
+講演動画
+のスクリーンショット）
+また、DLSS RR特有のアーティファクト対策も実施。間接照明技術「ReSTIR GI」によるゴースト軽減や、処理前後の輝度差分を計算する「
+SSS Guide
+」を導入。これにより肌の表現などで生じるフリッカーを防ぎ、出力の安定性を確保しています。
+講演動画はYouTubeで公開されている。なお、講演はNVIDIAとカプコンの共同で行われた
+公開された資料の詳細は、
+カプコン技研のドクセルページ
+をご覧ください。
+「カプコン技研」ドクセルページ
+Implementing Real-Time Path Tracing in RE Engine for ‘Resident Evil Requiem’ and ‘Pragmata’ (Presented by NVIDIA)
+関連記事
+ニュース
+「GDC 2026」主要トピックの解説レポート「2026 GDC Trends Report」が無料公開。生成AIの導入状況や、登山ゲーム『PEAK』の開発体制などにもフォーカス
+2026.08.25
+ニュース
+『GDC 2026』講演の動画・資料200本以上が「GDC Vault」で無料公開。『デススト2』『PEAK』などを扱った講演も
+2026.04.15
+ニュース
+Steam Machineの性能はSteam Deckの6倍。次世代Steamハードの仕様などを語ったValveの資料が公開
+2026.03.13
+ニュース
+2026年アドベントカレンダーから、ゲームメーカーズ編集部が注目した20記事を一挙紹介！
+2026.12.30
+ニュース
+Epic Gamesのマーケットプレイス「Fab」、1/12（火）までの期間限定で無料コンテンツを公開。PCGを活用して森林を作れる環境アセットなど3製品
+2026.12.30
+ニュース
+全世界同時リリースのサービスででサーバー設計や負荷対策をどのように進めたか。QualiArtsが『hololive Dreams』の事例を元に技術ブログで解説
+2026.12.29
+注目記事ランキング
+2026.12.23 - 2026.12.30
+全体
+ニュース
+注目記事
+ゲームづくりの知識
+ゲームの舞台裏
+クリエイティブ
+お役立ち情報
+1
+アニメ調3Dキャラモデル生成ツール「anime-body」、無料・オープンソースで公開。GLB・VRM 1.0での出力に対応
+2
+「OpenCode」の開発元が新たなプログラミング言語「Blood」を公開。ガベージコレクションを使わず、Rustと同じ「所有権」でメモリを管理
+3
+常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】
+4
+AI機能は未搭載の無料・オープンソースのペイントソフト「Ink Studio」、ver2.3.0がリリース。macOSにベータ対応
+5
+『編集部セレクション！お年玉プレゼントキャンペーン2027』開催！Nintendo Switch 2やAirPods 5などが合計19名様に当たる
+1
+アニメ調3Dキャラモデル生成ツール「anime-body」、無料・オープンソースで公開。GLB・VRM 1.0での出力に対応
+2
+「OpenCode」の開発元が新たなプログラミング言語「Blood」を公開。ガベージコレクションを使わず、Rustと同じ「所有権」でメモリを管理
+3
+AI機能は未搭載の無料・オープンソースのペイントソフト「Ink Studio」、ver2.3.0がリリース。macOSにベータ対応
+4
+『編集部セレクション！お年玉プレゼントキャンペーン2027』開催！Nintendo Switch 2やAirPods 5などが合計19名様に当たる
+5
+無料・オープンソースのレトロRPGゲームエンジン「Eldiron」が刷新。一人称・見下ろし2.5D・アイソメトリックの3視点を切替可能、約750種のタイル素材も同梱
+1
+常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】
+2
+オリジナリティとは“奇をてらう”ことにあらず。インディーゲーム開発者のαPop氏が説く「面白さ」の神髄とは【IDC2026】
+3
+NHKの科学番組「彗星大衝突 “地球最期の日”は来るのか」番組と共に進行するARGの意図と期待をスタッフにインタビュー
+4
+国内ゲームデベロッパー 一覧
+5
+モデルや楽曲も自作、約1か月半で7作を応募して最優秀賞も受賞！短期間で複数企画を作り切る仕様策定の判断軸【第26回UE5ぷちコン受賞者インタビュー】
+1
+Blenderで2Dの作画と3Dのカメラワークを組み合わせて絵コンテを制作。「Story Tools」の仕組みや事例を公式ブログで紹介
+2
+ゲームづくりに役立つ無料&商用利用可能な素材サイトまとめ。3Dモデルやサウンド、フォントなどを一気に揃えよう
+3
+ゼロから分かるBlender講座 Vol.01――キャラクターモデルを自作してゲームエンジンで動かすまでの最短チュートリアル
+4
+業界のプロも薦めるゲームクリエイター向けの書籍28冊を一挙紹介！【プログラミングからプロデュースまで】
+5
+アニメ調3Dキャラモデルの顔を全方向からリアルに見せる技を『GUILTY GEAR Xrd』シリーズから学ぶ。アークシステムワークスが解説動画を公開
+1
+常に新たなものを創り続ける姿勢こそがレベルファイブの“個性”――日野 晃博氏が語るIP創造術【CEDEC+KYUSHU 2026】
+2
+オリジナリティとは“奇をてらう”ことにあらず。インディーゲーム開発者のαPop氏が説く「面白さ」の神髄とは【IDC2026】
+3
+NHKの科学番組「彗星大衝突 “地球最期の日”は来るのか」番組と共に進行するARGの意図と期待をスタッフにインタビュー
+4
+モデルや楽曲も自作、約1か月半で7作を応募して最優秀賞も受賞！短期間で複数企画を作り切る仕様策定の判断軸【第26回UE5ぷちコン受賞者インタビュー】
+5
+エンジンなしでゲームが作れる時代にUnityが担う役割とは。UnityのAI責任者に聞く、AI時代のゲームエンジンの在り方
+1
+まるで『マイクラ』？ボクセル地形を生み出す無料アセット「VoxelPlugin Free」で”地形を掘ったり積み重ねたり”して遊んでみよう
+2
+フォートナイト クリエイティブとUEFNで使える仕掛け一覧 Vol.1「アイテム系」
+3
+フォートナイト クリエイティブとUEFNで使える仕掛け一覧
+4
+『フォートナイト』で動く本格的なゲームが作れるツール「UEFN」とは？従来のクリエイティブモードから進化したポイントを一挙紹介！
+5
+YouTuber・ドズル氏がゲームの企画書に初挑戦！配信映えするゲームはこう作れ！――空想企画会議 ドズル編【前編】
+1
+Epic Gamesが実験的UE向けプラグイン「Control Rig Vehicle Builder」をFabで無料公開。Blenderで制作した車両モデルからアニメーション用のリグを一括生成
+2
+無料・オープンソースのオフィススイート「ibisOffice」0.8.12が公開。AIアシスタントがWeb検索に対応し、MCPツールは203種に拡充
+3
+国内ゲームデベロッパー 一覧
+4
+ボドゲとデジタルゲームの作り方の違いとは？上杉 真人氏や知久 温氏らが議論した「ゲムマ&CEDECコラボ企画」などの動画が公開【ゲームマーケット2026秋】
+5
+商用利用OKなフリーフォントまとめ：ドットスタイル・ピクセルスタイル編
+VIEW MORE
+連載・特集ピックアップ
+西川善司が語る“ゲームの仕組み”
+西川善司が語る“ゲームの仕組み”の記事をまとめました。
+ゼロから分かるBlender講座
+Blenderを初めて使う人に向けたチュートリアル記事。モデル制作からUE5へのインポートまで幅広く解説。
+アークライト野澤流ボードゲームを作るには【全7回】
+アークライトの野澤 邦仁（のざわ くにひと）氏が、ボードゲームの企画から制作・出展方法まで解説。
+ゲーム制作定番の○○
+ゲーム制作の定番ツールやイベント情報をまとめました。
+CEDECレポート
+CEDECで行われた講演のレポートをまとめました。
+Unreal Festレポート
+UNREAL FESTで行われた講演のレポートやインタビューをまとめました。
+GDCレポート
+GDCで行われた講演などのレポートをまとめました。
+CEDEC+KYUSHUレポート
+CEDEC+KYUSHUで行われた講演のレポートやイベントレポートをまとめました。
+GAME CREATORS CONFERENCEレポート
+GAME CREATORS CONFERENCEで行われた講演のレポートをまとめました。
+Indie Developers Conferenceレポート
+Indie Developers Conferenceで行われた講演のレポートやインタビューをまとめました。
+ゲームメーカーズスクランブル講演動画・資料
+ゲームメーカーズ スクランブルで行われた講演のアーカイブ動画・スライドやレポートなどをまとめました。
+東京ゲームショウレポート
+東京ゲームショウで展示された作品のプレイレポートをまとめました。
+BitSummitレポート
+BitSummitで展示された作品のプレイレポートをまとめました。
+ゲームダンジョンレポート
+ゲームダンジョンで展示された作品のプレイレポートをまとめました。
+「中国ゲーム市場」徹底攻略
+日本と文化が近い中国でゲームを展開するための知見を、LeonaSoftware・グラティークの高橋 玲央奈氏が解説。
+インディーゲームパブリッシャーに聞く！
+インディーゲームパブリッシャーの役割や活動内容などを直接インタビューします。
+イベントカレンダー
+VIEW MORE
+今日の用語
+ビヘイビアツリー（Behavior Tree）
+ビヘイビアツリー
+AIの思考、行動をツリー状の構造図で定義したもの。およびそのシステム。挙動の優先順位や条件を定義していくことにより、複雑なAI挙動をシンプルに実現できる。
+VIEW MORE
+Xで最新情報をチェック！
+サイト内検索
+
+===== https://www.docswell.com/s/CAPCOM_RandD/5DM2NL-gdc2026-implementing-real-time-path-tracing-in-re-engine
+(status 200)
+GDC2026 Implementing Real-Time Path Tracing in RE ENGINE for 'Resident Evil Requiem' and 'PRAGMATA'
+52K Views
+May 26, 26
+#capcom
+#カプコン
+#カプコン技研
+#re engine
+#r&d
+#gdc2026
+#nvidia
+#path tracing
+#resident evil requiem
+#pragmata
+#パストレーシング
+#RE ENGINE
+#リアルタイムレンダリング
+#ゲーム開発
+#グラフィックス
+スライド概要
+                        GDC2026(Game Developers Conference 2026)の講演スライドです。「バイオハザード レクイエム」と「プラグマタ」におけるRE ENGINEのリアルタイムパストレーシング技術についての解説をしています。
+※本講演はNVIDIA様のスポンサーセッションで共同講演を行いました
+[Youtubeの講演動画]
+https://www.youtube.com/watch?v=Gq1QdlQSzn0
+カプコン技研
+@CAPCOM_RandD
+スライド一覧
+                                株式会社カプコンが誇るゲームエンジン「RE ENGINE」を開発している技術研究統括によるカプコン公式アカウントです。
+これまでの技術カンファレンスなどで行った講演資料を公開しています。
+【CAPCOM オープンカンファレンス RE:2026】
+　https://www.capcom-games.com/coc2026/
+【CAPCOM オープンカンファレンス プロフェッショナル RE:2023】
+　https://www.capcom-games.com/coc/2023/
+【CAPCOM オープンカンファレンス RE:2022】
+　https://www.capcom.co.jp/RE2022/
+【CAPCOM オープンカンファレンス RE:2019】
+　http://www.capcom.co.jp/RE2019/
+シェア
+                            Facebook
+                            (Twitter)
+またはPlayer版
+                            LINE
+埋め込む 
+»CMSなどでJSが使えない場合
+<script async class="docswell-embed" src="https://www.docswell.com/assets/libs/docswell-embed/docswell-embed.min.js" data-src="https://www.docswell.com/slide/5DM2NL/embed" data-aspect="1.3333"></script><div class="docswell-link"><a href="https://www.docswell.com/s/CAPCOM_RandD/5DM2NL-gdc2026-implementing-real-time-path-tracing-in-re-engine">GDC2026 Implementing Real-Time Path Tracing in RE ENGINE for &#039;Resident Evil Requiem&#039; and &#039;PRAGMATA&#039; by @CAPCOM_RandD</a></div>
+ダウンロード
+                    関連スライド
+MH:W | GPU Particle - モンスターハンター:ワールドにおけるGPU Particleの実装
+gcc2018
+capcom
+r&d
+カプコン
+カプコン技研
+カプコン技研
+194K
+ラピッドイテレーションを実現するRE ENGINEの設計
+gcc2017
+capcom
+re engine
+r&d
+カプコン
+カプコン技研
+カプコン技研
+161.1K
+GPU駆動レンダリングへの取り組み
+gcc2016
+capcom
+re engine
+r&d
+カプコン
+カプコン技研
+カプコン技研
+96.6K
+【CEDEC2018】最新タイトルのグラフィックス最適化事例
+capcom
+r&d
+カプコン
+カプコン技研
+cedec
+ゲーム開発
+cedec2018
+re engine
+カプコン技研
+73K
+シェーダートランスレータの実装と運用
+capcom
+r&d
+カプコン
+カプコン技研
+re engine
+re:2023
+capcom open conference professional
+カプコンオープンカンファレンス プロフェッショナル
+re2023capcom
+カプコン技研
+70.8K
+レンダリングはまだ進化しているか？
+capcom
+r&d
+カプコン
+カプコン技研
+re engine
+re:2023
+capcom open conference professional
+カプコンオープンカンファレンス プロフェッショナル
+re2023capcom
+カプコン技研
+60.4K
+各ページのテキスト
+                     1.
+Implementing Real-Time Path
+Tracing in RE ENGINE for ‘Resident
+Evil Requiem’ and ‘PRAGMATA’
+Hitoshi Mishima, Lead Rendering Engineer, CAPCOM | GDC2026 / 12 March
+2026
+皆さんこんにちは。カプコンの三嶋がResident Evil RequiemとPRAGMATAで利用されている。
+パストレーシングのRE ENGINEへの組み込みに関して、発表させていただきます。
+Hello, everyone. I’m Hitoshi Mishima from CAPCOM, I will be presenting on the
+integration of path tracing into RE ENGINE, which is used in Resident Evil Requiem and
+PRAGMATA.
+1
+                     2.
+RE ENGINE
+• RE ENGINE is CAPCOM in house game engine.
+はじめに、RE ENGINEはカプコンのインハウスエンジンです。今まで様々なタイトルで採用
+されてきました。本日は、Resident Evil Requiemとプラグマタのパストレーシングをレンダ
+リングチームの代表として話をさせていただきます。今回会場に来ておりませんが、弊社の
+中本 健太さんと 名畑 豪祐さんがパストレーシングの実現に大きく貢献したことをはじめに
+お伝えします。
+First of all, RE ENGINE is Capcom’s in-house engine. It has been used in various titles to
+date. Today, as a representative of the rendering team, I will be speaking about the path
+tracing in ‘Resident Evil Requiem’ and ‘PRAGMATA’. Although they are not here at the
+venue today, I would like to start by acknowledging the significant contributions made by
+our colleagues Kenta Nakamoto and Kosuke Nabata to the implementation of path
+tracing.
+2
+                     3.
+Resident Evil Requiem
+まず、Resident Evil Requiemはどんなものか見てみましょう。
+First, let’s take a look at what Resident Evil Requiem is like.
+3
+                     4.
+PRAGMATA
+こちらはプラグマタです。
+This is PRAGMATA.
+4
+                     5.
+Agenda
+•
+Light Sampling (Punctual Lights)
+•
+Light Sampling (Emissive Polygons)
+•
+Using DLSS RR Guide Buffers
+•
+Hacking Techniques
+•
+BVH Management
+今回お話する内容はこのようなものを用意しました。
+Here is the agenda for today’s session.
+5
+                     6.
+Comparison between conventional RT and brand-new PT
+Path Tracing
+今回、我々は，新しくパストレーサをフルスクラッチで実装し，NVIDIA DLSS Ray
+Reconstructionとのインテグレーションを果たしました。まず，パストレーシングとレイト
+レーシングの比較をしていきましょう。こちらがパストレーシングです。
+In this project, we implemented a brand-new path tracer from scratch and successfully
+integrated it with NVIDIA DLSS Ray Reconstruction. First, let’s compare path tracing and
+ray tracing. This is path tracing.
+6
+                     7.
+Comparison between conventional RT and brand-new PT
+Ray Tracing
+つぎに レイトレーシングです。
+Next is ray tracing.
+7
+                     8.
+Comparison between conventional RT and brand-new PT
+RT Mode
+PT Mode
+RT Mode
+PT Mode
+RT Mode
+PT Mode
+RT Mode
+PT Mode
+先ほどの２つの画像をより詳細なレベルで比較してみましょう。
+より詳細な影
+より安定したデノイズ
+より鮮明な反射
+より厳密なオクルージョン
+パストレーシングは、きわめて忠実なレンダリング結果をリアルタイムで生成できています。
+Let's compare the two images from earlier in greater detail.
+More detailed shadows
+More stable denoising
+More sharper reflections
+More accurate occlusion
+Path tracing is capable of generating extremely faithful rendering results in real time.
+8
+                     9.
+RE ENGINE
+Ray Tracing / Path Tracing Pipeline
+Direct Queue
+Compute Queue
+Common
+GBuffer
+Lighting
+Transparent
+Post Effects
+Build BVHs
+• Ray Tracing and Path Tracing share the same pipeline
+• Both Ray Tracing and Path Tracing use RayQuery
+• Same Material evaluation using Bindless Resources
+• Most of the implementation time was spent on validation and refinement
+• From start to ship, two developers worked for roughly 1.5 years
+レイトレーシングとパストレーシングのレンダリングパイプラインの簡単な説明をします。
+Commonは、最初に実行するパスです。ここでCompute Shaderを使って、SkinningやCloth
+Simulationなど,再利用する計算を実行しています。Gbufferは,ご存じのとおりなので省きま
+す。Lightingは、パストレーシングは、直接照明を含めてすべて既存の描画パス (Rendering
+Pass)を置き替えます。レイトレーシングは、直接照明はラスタライゼーションと同じです。
+間接照明にレイトレーシングを実行しています。その後、半透明を作成して、ポストエフェ
+クトです。ポストエフェクトは、DLSSなどがここで動作します。レイトレーシングは、主に
+BVHを非同期コンピュートとして処理しています。これらのパイプラインは、レイトレーシ
+ングとパストレーシングはほぼ同じ機能で作られています。どちらもRayQueryで実装し、同
+じマテリアルのシェーダをつかって表現をしています。パストレーシングの実装時間のほと
+んどは、機能の検証に利用されました。２名の開発者で、およそ1.5年ほどかかりました。
+Here is a brief explanation of the rendering pipelines for ray tracing and path tracing. The
+Common pass is the first pass to be executed. Here, a compute shader is used to
+perform reusable computations such as skinning and cloth simulation. I’ll skip the Gbuffer since you’re already familiar with it. In path tracing, the Lighting pass replaces all
+existing rendering passes, including direct lighting. In ray tracing, direct lighting is
+handled the same way as in rasterization. Ray tracing is applied only to indirect lighting.
+After that, we create transparency and apply post-effects. Post-effects, such as DLSS,
+operate here. Ray tracing primarily processes BVHs using asynchronous computation.
+These pipelines are built with nearly identical functionality for both ray tracing and path
+tracing. Both are implemented using RayQuery and utilize the same material shaders for
+rendering. Most of the time spent on implementing path tracing was devoted to
+verifying its functionality. It took two developers approximately 1.5 years to complete.
+9
+                     10.
+Overview of Path Tracing Pipeline
+d : Recursion Depth
+RR : Russian Roulette
+Construct GBuffer
+NO
+d++ ≤ Max
+1Dispatch
+YES
+NEE (Streaming RIS)
+Sample BSDF
+NO
+RR
+YES
+Update Weight
+MIS
+Compute IBL
+Trace Ray
+MIS
+Evaluate
+Emissive Polygons
+Evaluate
+Intersected Lights
+Option
+ReSTIR GI
+Finish
+MIS
+Update Surface
+NO
+Hit
+YES
+この図は、RE ENGINE におけるパストレーシングのパイプラインを示しています。最初に，
+G-Buffer から最初のヒット情報を取得します。次に，ライトの表面からサンプリングされた
+点（Next Event Estimation）へシェーディングポイントを接続します。その後，新しい方向
+をサンプリングし，ロシアンルーレットを行って寄与の少ない照明を省きます。スループッ
+トを更新した後，次のヒット位置を見つけるために次のレイをトレースします。レイがサー
+フェスにヒットした場合，交差したライトおよびエミッシブポリゴンからの寄与を評価しま
+す。その後、再帰の深さを加算します。仮に３バウンスする場合は３回Dispatchを実行しま
+す。既定の回数、光線を追跡し終えたらパストレーシングを終了し，オプションでReSTIR GI
+を実行します。
+This flowchart illustrates the path tracing pipeline in the RE ENGINE. First, initial hit
+information is acquired from the G-Buffer. Next, shading points are connected to points
+sampled from the light surface (Next Event Estimation). After that, a new direction is
+sampled, and a Russian roulette process is performed to eliminate lights with low
+contribution. After updating the throughput, the next ray is traced to find the next hit
+location. If the ray hits a surface, evaluate the contributions from the intersecting lights
+and emissive polygons. Then, increment the recursion depth. If three bounces are
+required, execute Dispatch three times. Once the rays have been traced for the specified
+number of times, terminate the path tracing and optionally execute ReSTIR GI.
+10
+                     11.
+Overview of Path Tracing Pipeline
+1Dispatch
+Emissive Polygon
+Miss
+IBL
+NEE (Streaming RIS)
+IBL
+Sample BSDF /
+Update Weight
+Trace Ray
+Evaluate IBL
+Hit
+Update Surface
+NEE (Streaming RIS)
+→ Continue…
+今説明した部分を図にしたスライドをご用意しました。よくあるパストレーサと仕組みを大
+きく変えることはしていません。可視点でNEE(NextEventEstimation)を用いて直接照明を評
+価し，その点においてBSDFをサンプリングして方向を作り，その方向へと新たなレイを飛ば
+します。レイがジオメトリと交差しなければ，シーンに設定されているIBLの寄与をとって処
+理は終了します。ジオメトリと交差したのであれば、表面の情報を更新して新たにNEEを
+行って，ヒット位置での明るさを計算します。以降は所定のバウンス数光線を追跡するまで
+同じことの繰り返しです。
+I have prepared a slide illustrating the section I just explained. We haven’t made any
+major changes to the mechanism compared to typical path tracers. We evaluate direct
+lighting at the current view point using NEE (Next Event Estimation), sample the BSDF at
+that point to determine the direction, and send a new ray in that direction. If the ray does
+not intersect with any geometry, the process ends by applying the IBL contribution set
+for the scene. If the ray intersects with the geometry, we update the surface information,
+perform NEE again, and calculate the brightness at the hit location. This process is
+repeated until the specified number of bounces has been tracked.
+11
+                     12.
+The Details of Our Streaming RIS Strategies
+• Fast candidate generation
+• Uses a simplified BSDF to seed initial candidates when running Streaming RIS.
+• Lambertian Diffuse BSDF / Single Channel (not RGB) / Single-Lobe Specular BSDF
+Emissive Polygon
+• Light-Grid culling
+• IBL handling
+• RIS often produces noisy results in indoor scenes, especially under high-intensity IBL.
+• We exclude IBL from the candidate set in those cases to stabilize results.
+IBL
+NEE (Streaming RIS)
+• Sample Emissive polygons, explicitly
+• Path tracers that rely solely on hit-based evaluation of emissive polygons often suffer from significant noise.
+• We add them as explicit samples via a dedicated sampling structure
+• First bounce used 2 or 3 Shadow Rays
+• Directional light , Punctual lights or Emissive polygons or IBL (independent at times)
+• Second and Third bounces used 1 Shadow Ray
+さて、具体的な計算はどうなっているのでしょうか？私たちが採用している Streaming RIS
+について説明します。最初に，Streaming RIS を実行して初期候補を生成す時は，簡略化し
+た BSDF を使用しました。Diffuseはランバートを利用しました。Specularは，マルチローブ
+をシングルローブなものとして評価しました。ほかにも，サンプルを生成する際にBSDFを計
+算後は1チャンネルの値に変換して，FGL項(term)を評価することで計算の軽量化を行ってい
+ます。次に，寄与を計算するライトの数を減らすために， “Light-Grid” と呼ぶライトカリン
+グアルゴリズムを使用しました。この詳細については，後続のページで説明します。高い輝
+度の IBL を使用している場合，室内のRIS をつかった結果はノイジが多く残りました。その
+ため，これらの要素を RIS の候補から除外しています。EmissivePolygonに、レイがヒット
+した場合のみしか評価しない作りのパストレーサではノイズが多くなりがちです。この問題
+に対処するため，私たちは,エミッシブポリゴンをRIS のサンプルとしても取り込みました。
+これらの処理は、初めのバウンスは、シャドウレイは２本か3本使います。DirectionalLight
+は独立して動作します。Punctual LightやEmissive PolygonsはRISでまとめて一本にしてい
+ます。その中にIBLが含まれるケースと含まれないケースがあります。２回目以降のバウンス
+は、一つのシャドウレイを使っています。すべて Streaming RISでまとめたものを使用して
+います。
+So, how exactly do these calculations work? Let me explain the Streaming RIS method we
+use. First, when running Streaming RIS to generate initial candidates, we used a
+simplified BSDF. For diffuse reflection, we used a Lambertian model. For specular
+reflection, we treated multi-lobe reflections as single-lobe reflections. Additionally, to
+reduce computational load, we convert the BSDF values into a single channel after
+calculation and evaluate the FGL term. Next, to reduce the number of lights whose
+contributions are calculated, we used a light culling algorithm called “Light-Grid.” Details
+on this will be explained on the following pages. When using high-luminance IBL, the
+results from indoor RIS remained quite noisy. Therefore, we excluded these elements
+from the RIS candidates. In a path tracer designed to evaluate only when a ray hits an
+EmissivePolygon, noise tends to be high. To address this issue, we also included
+EmissivePolygons as RIS samples. For these processes, we use two or three shadow rays
+for the first bounce. Directional Light operates independently. Punctual Light and
+Emissive Polygons are combined into a single ray in RIS. There are cases where IBL is
+included and cases where it is not. For the second and subsequent bounces, a single
+shadow ray is used. We use a single ray that combines all of these using Streaming RIS.
+12
+                     13.
+Light Sampling - Punctual Lights -
+パンクチュアルライトから説明します。
+Let me start by explaining punctual light.
+13
+                     14.
+                                            [beta]
+Punctual Lights
+Grid-based Light Culling in World Space
+• Lights are stored in each cell as a bit mask.
+No.9 No.26
+No.0
+No.30 10000000010000000000000000100010
+• The light grid is constructed as a 3D texture.
+• Each cell stores the set of light IDs affecting
+that region.
+• At shading time, we evaluate only the lights
+that contribute to the hit position.
+float3 color = 0;
+uint id;
+uint mask = LightGridSRV[computeIndex(pos)];
+mask = WaveActiveBitOr(mask);
+while(mask)
+{
+id = firstbitlow(mask);
+mask = BitFieldInsert(1<<id, 0, mask);
+LightInfo l = LightParameterSRV[id];
+Overview of Light Culling
+}
+color += evalLighting(l,…);
+Punctual Lightに対するStreaming RISの計算高速化のためのカリング構造について説明しま
+す。一般的なゲームの最適化と同様に、各ライトは計算の影響を与える範囲が設定されてお
+り，範囲外には輝度が到達しない作りになっています。まず、すべてのPunctual Lightの範
+囲から、全体を覆うAABBを計算し、縦横奥行方向それぞれ16x128x128の3D Textureに分割
+します。各テクセルは、影響を及ぼすライトのIDをbitにして記録します。これを、
+Streaming RISを行う際に参照し、各シェーディング点において必要最低限のライトの情報の
+みを用いることで、無意味な光源の評価が発生しないようにしています。
+This section describes a culling structure designed to accelerate Streaming RIS
+calculations for Punctual Lights. As is common in game optimization, each light has a
+defined influence range, and its brightness does not extend beyond that range. First, we
+compute an AABB that encompasses the combined ranges of all Punctual Lights and
+divide it into a 3D texture with dimensions of 16x128x128 in the x, y, and z directions.
+Each texel records the IDs of the lights that affect it as bits. This information is
+referenced during Streaming RIS; by using only the minimum necessary light information
+at each shading point, we ensure that unnecessary light evaluations do not occur.
+14
+                     15.
+Adjust the update weights of Reservoir
+Avoid darkening caused by high-intensity lights
+Path Traced
+Denoised
+Not Adjusted
+• We applied Streaming RIS when performing
+NEE.
+• Regions illuminated by high-intensity lights
+appeared darker because visibility was not
+evaluated in this pass.
+• To address this issue, we introduced a
+brightness compensation when resolving
+reservoirs.
+𝛼 = 16
+• This adjustment helps avoid darkening
+artifacts caused by high-intensity lights.
+𝑤 = luminance(𝐹 ∙ 𝐺 ∙ 𝐿)Τ𝑝
+𝑤Τ𝐸
+𝑤′ =
+1 + 𝛼 ∙ 𝑤ΤE
+Results with Different Reservoir Update Weights
+𝑝: pdf for sampling direction / position
+𝛼: adjustment coefficient，𝐹: BSDF
+𝐺: Geometric Term，𝐿: Light Color
+𝐸: Camera Exposure
+我々のゲームは、窓の外から差し込む強力な光をスポットライトを使って表現する場合があ
+ります。Streaming RISは、可視性を無視してサンプルを生成するので、強力な光源により大
+きな分散が生じます。このシーンは、スポットライトが照射する範囲で、分散に高くなり暗
+く表示されてしまいます。さらにRRによるデノイズ結果にも悪い影響がありました。そこで、
+通常ルミナンスをReservoirの更新重みとして採用するところに変更を加え、カメラの露出と
+補正用の係数を含めた重みを採用しReservoirの更新重みとする対応を行いました。このパラ
+メタをアーティストが操作することにより、多くのシーンで問題のないパストレーシングに
+よる結果を得ることが可能になりました。
+In our game, we sometimes use spotlights to represent strong light streaming in
+through a window. Since Streaming RIS generates samples without considering visibility,
+strong light sources cause significant scattering. In this scene, the area illuminated by
+the spotlight appears dark due to the high scattering. Furthermore, this had a negative
+impact on the denoising results produced by RR. To address this, we modified the
+standard approach—which typically uses luminance as the update weight for the
+Reservoir—by incorporating camera exposure and correction coefficients into the weight
+used to update the Reservoir. By allowing artists to adjust this parameter, we made it
+possible to achieve satisfactory ray-traced results in many scenes.
+15
+                     16.
+Remove IBL Samples from Streaming RIS
+Reduce Variance under High-Intensity IBL
+Path Traced
+Denoised
+Included
+• We originally used Streaming RIS to evaluate
+IBL (importance-sampled)
+• However, high-intensity IBL often produced
+extremely high variance.
+• In such cases, we removed IBL from the
+candidate set of Streaming RIS.
+Removed
+• This technique enables more stable and
+detailed results when running DLSS RR.
+Results when IBL is computed/not computed by RIS
+先ほどと似たような問題は、シーンを照らす輝度の高いIBLによっても起こりました．
+Streaming RISは，可視性を無視してサンプルを生成するので、強力なIBLが存在するとサン
+プルのほとんどがIBL由来になります。しかし、室内の多くはIBLが遮蔽されるので高い分散
+が発生し、RRによる再構成結果の品質を損ねていました。そのような場合は、IBLのサンプ
+ルをRISから除外し，シーンに含まれるライトリストとは独立して輝度を評価することで分散
+を低減しました。今回のスライドのケースは、キャラクタのジャケットのSpecular成分がう
+まく出ていなかった部分が改善される結果になりました。
+A similar issue arose due to the high-intensity IBL illuminating the scene. Since
+Streaming RIS generates samples without considering visibility, the presence of a strong
+IBL causes most of the samples to originate from the IBL. However, in many indoor
+scenes, the IBL is occluded, leading to high variance that degraded the quality of the
+reconstruction results from RR. In such cases, we reduced the variance by excluding IBL
+samples from the RIS and evaluating luminance independently of the light list contained
+in the scene. In the case shown in this slide, this resulted in an improvement in areas
+where the specular components of the character’s jacket had not been rendered
+properly.
+16
+                     17.
+Light Sampling - Emissive Polygons -
+次はEmissiveポリゴンのサンプリングについて説明します。
+Next, I will explain how to sample Emissive polygons.
+17
+                     18.
+Emissive Polygon Sampling
+Ray Hit Only
+Ray Hit + NEE (MIS)
+* For clarity, this scene uses emissive-only lighting and
+therefore differ from actual game scenes
+この画像は、左側はレイヒットだけのEmissiveの影響を計算した場合です。右側はEmissive
+のNEEも行った場合です。このシーンは分かりやすさのためにEmissiveのみでライティング
+を行うように調整しており、実際のゲームシーンとは異なります。
+The image on the left shows the result when only ray-hit Emissive samples are calculated.
+The image on the right shows the result when NEE is also applied to Emissive samples.
+For clarity, this scene has been adjusted to use only Emissive lighting and differs from an
+actual in-game scene.
+18
+                     19.
+Emissive Polygon Sampling
+• Ray-hit-only produces excessive noise for
+emissive lighting.
+• NEE must include emissive polygons.
+• Use Walker’s alias method.
+• Enables O(1) sampling.
+• Generated 4,096 samples per frame
+• Each RIS is performed using 32 candidates.
+Ray Hit Only
+Ray Hit + NEE (MIS)
+* For clarity, this scene uses emissive-only lighting and
+therefore differ from actual game scenes
+ご存じの通り，Emissiveをレイヒットだけで評価すると非常にノイズが大きくなります。
+我々はEmissiveのNEEを行いました。NEEをする上での必要なことは影響の大きい三角形を
+重点的にサンプリングすることです。そのために私たちはウォーカーズエイリアスメセッド
+(walker’s alias method)を使用しました。この方法はオーダー１でサンプリングを行うことが
+可能です。フレーム単位で4096個のサンプルを作り、 NEE単位で32個のサンプルを利用し
+ています。
+As you know, evaluating Emissive based solely on ray hits results in a significant amount
+of noise. We applied NEE to Emissive samples. The key to performing NEE is to focus on
+sampling the triangles that have the greatest impact. To achieve this, we used the
+Walker’s alias method. This method allows for sampling in O(1) time. We generate 4,096
+samples per frame and use 32 samples per NEE.
+19
+                     20.
+Emissive Polygon Sampling
+Walker’s Alias Method[2]
+weight
+• Sample elements with probability proportional
+to their weights.
+• Data structure
+avg
+• N buckets containing the elements.Each bucket
+holds up to two elements.
+• The i-th bucket always contains the i-th element.
+• Built on GPUがbinのどちらに含まれるか判定
+buckets
+ウォーカーズエイリアスメセッド(walker’s alias method)について簡単に説明します。この方
+法は，左の図のように，N個の重みが与えられたときに，その重みの大きさに比例した

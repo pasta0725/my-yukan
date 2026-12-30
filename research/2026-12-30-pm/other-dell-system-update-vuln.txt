@@ -1,0 +1,532 @@
+===== https://rocket-boys.co.jp/security-measures-lab/dell-system-update-dsa-2026-553-cve-2026-128955-20261216/
+(status 200)
+Dell Technologiesは2026年12月16日、サーバー向け更新管理ツール「Dell System Update（DSU）」の9件の脆弱性に関するセキュリティアドバイザリ「DSA-2026-553」を公表しました。
+最も深刻なCVE-2026-128955はCVSS v3.1が9.8で、認証を受けていない第三者が遠隔から任意のコードを実行できる恐れがあります。CVE-2026-128953（CVSS 9.0）では、任意のファイルの読み取り、変更、削除につながる可能性があります。
+対象はDell System Update 2.3.0.2未満のバージョンで、Dellは2.3.0.2以降を修正版として案内しています。
+目次
+1.
+ Dell System Updateの脆弱性のサマリー
+2.
+ Dell System Updateの9件の脆弱性一覧（DSA-2026-553）
+3.
+ CVE-2026-128955はCVSS 9.8、認証不要のリモートコード実行
+4.
+ CVE-2026-128953は任意のファイル操作、暗号署名検証の不備でもコード実行の恐れ
+5.
+ Dell System Updateとは　PowerEdgeサーバーのファームウェアやドライバーを更新するツール
+6.
+ 10月にもDSUでroot権限によるコード実行の恐れ、従来の修正版も今回の対象
+7.
+ 影響を受けるバージョンと修正方法　DSU 2.3.0.2以降へ更新
+8.
+ 出典
+Dell System Updateの脆弱性のサマリー
+Dellは2026年12月16日にDSA-2026-553を公表。9件の脆弱性が対象
+CVSS v3.1に基づく深刻度の内訳はCritical 2件、High 6件、Medium 1件
+CVE-2026-128955（CVSS 9.8）は認証不要のリモートコード実行の恐れ
+CVE-2026-128953（CVSS 9.0）は認証不要で任意のファイルを読み取り、変更、削除できる恐れ
+9件のうち6件は事前の認証権限や利用者の操作を要しないネットワーク経由の攻撃が想定されている
+影響を受けるのはDSU 2.3.0.2未満。修正版は2.3.0.2以降
+12月20日確認時点のDell公式発表には実際の悪用を確認したとの記載はない
+Dell System Updateの9件の脆弱性一覧（DSA-2026-553）
+Dellの公式アドバイザリによると、今回公表された9件はいずれもDell独自コードに関する脆弱性です。バッファオーバーフロー、パストラバーサル、暗号署名の検証不備、不適切な権限設定など、異なる種類の問題が含まれています。
+CVE番号
+CVSS v3.1
+脆弱性の種類
+攻撃条件
+想定される影響
+CVE-2026-128955
+9.8
+スタックベースのバッファオーバーフロー
+遠隔・認証不要
+任意コード実行
+CVE-2026-128953
+9.0
+パストラバーサル
+遠隔・認証不要
+任意ファイルの読み取り、変更、削除
+CVE-2026-128949
+8.2
+オフバイワンエラー
+遠隔・認証不要
+サービス妨害（DoS）
+CVE-2026-128940
+8.1
+整数オーバーフロー
+遠隔・認証不要
+任意コード実行
+CVE-2026-128930
+8.1
+暗号署名の検証不備
+遠隔・認証不要
+任意コード実行
+CVE-2026-128932
+8.0
+重要リソースへの不適切な権限割り当て
+ローカル・事前権限不要
+権限昇格
+CVE-2026-128946
+7.7
+ヒープベースのバッファオーバーフロー
+遠隔・認証不要
+任意コード実行
+CVE-2026-152239
+7.6
+OSコマンドインジェクション
+遠隔・高権限・ユーザー操作が必要
+任意のOSコマンド実行
+CVE-2026-128937
+6.5
+ヒープベースのバッファオーバーフロー
+ローカル・低権限が必要
+任意コード実行
+CVSSの数値と攻撃条件はDellの公表値およびCVSSベクターに基づいています。深刻度の内訳は、CVSS v3.1の評価区分（9.0～10.0がCritical、7.0～8.9がHigh、4.0～6.9がMedium）による集計です。
+DSUのネットワーク経由のアクセス可否は実際の導入構成によって異なるため、CVSSがネットワーク攻撃を想定していることだけで、すべての対象サーバーがインターネットから攻撃可能と判断することはできません。
+CVE-2026-128955はCVSS 9.8、認証不要のリモートコード実行
+CVE-2026-128955は、スタック領域に確保したバッファの境界を超えるデータ処理に関する脆弱性です。スタック上の記憶領域が不適切に上書きされると、処理の異常や意図しないコードの実行につながる場合があります。
+評価項目
+内容
+CVE
+CVE-2026-128955
+CVSS v3.1基本値
+9.8（Critical）
+攻撃経路
+ネットワーク経由
+攻撃条件の複雑さ
+低
+攻撃に必要な事前権限
+なし
+ユーザー操作
+不要
+セキュリティへの影響
+機密性・完全性・可用性のいずれもHigh
+CVSSベクター
+CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H
+Dellによると、影響を受けるDSUに遠隔からアクセスできる第三者は、事前に認証を受けなくても任意のコードを実行できる恐れがあります。ユーザーによるリンクのクリックやファイルの開封なども攻撃成立の前提条件ではありません。
+DSUはサーバーの更新を扱う管理ツールであり、侵害された場合には管理ツール自体だけでなく、その実行権限で操作可能なサーバー上の情報や設定、稼働中の業務への影響も考慮する必要があります。CVE-2026-128955によって取得可能となる具体的な実行権限は、今回のDellの説明では示されていません。
+CVE-2026-128953は任意のファイル操作、暗号署名検証の不備でもコード実行の恐れ
+CVE-2026-128953は、ファイルへのアクセスを許可されたディレクトリの範囲に適切に制限できないパストラバーサルの脆弱性です。CVSS v3.1の基本値は9.0で、認証を経ていない第三者が遠隔からファイルを読み取ったり、書き換えたり、削除したりする恐れがあります。
+管理用の設定ファイルや業務アプリケーションの構成ファイルが操作可能な範囲に含まれる場合、機密情報の漏洩や設定変更、サービスの停止などに波及する危険性があります。
+CVE-2026-128930は暗号署名の検証が適切に行われない問題です。暗号署名は更新パッケージなどの真正性と改ざんの有無を検証するためにも使用される仕組みで、検証の不備は更新を扱うソフトウェアの安全性に関係します。Dellはこの脆弱性についても認証不要の遠隔アクセスによる任意コード実行の恐れを示しています。
+また、CVE-2026-128932はローカルアクセスを前提とする権限昇格の脆弱性です。外部から直接アクセスできない環境でも、別の侵入経路でサーバーへのアクセスを得た第三者が権限を拡大するリスクにつながります。
+Dell System Updateとは　PowerEdgeサーバーのファームウェアやドライバーを更新するツール
+DSUはDell PowerEdgeサーバーにDell Update Package（DUP）を適用するための更新管理ツールです。サーバーに搭載された更新可能なコンポーネントを把握し、使用中のバージョンと提供されている更新情報を照合して、ファームウェアやドライバー、アプリケーションの更新を実行できます。
+スクリプトを利用した更新作業の自動化にも対応しているため、データセンターや複数拠点でPowerEdgeを運用する組織では、サーバーの保守作業にDSUを組み込んでいる場合があります。
+今回の脆弱性対応では、BIOSやファームウェアの更新状況だけでなく、それらを適用するためのDSU自体のバージョンを確認する必要があります。
+Dellは公式の製品案内で、DSU 2.2.0.0以降ではESXiのサポートを終了しており、ESXi 7.0 U3をサポートする最後のDSUバージョンは2.1.1.0だと説明しています。旧バージョンを利用している環境では、2.3.0.2への移行可否や、代替の更新方法をDellのサポート情報で確認してください。
+10月にもDSUでroot権限によるコード実行の恐れ、従来の修正版も今回の対象
+Dellは2026年10月1日に公表した別のセキュリティアドバイザリ「DSA-2026-324」でも、DSUの5件の脆弱性について修正を案内していました。
+このうちCVE-2026-86360（CVSS 9.6）は、パストラバーサルに起因する脆弱性で、悪用されるとroot権限によるコード実行に至る可能性があるとDellは説明しています。当時の修正版は2.3.0.0以降でした。
+項目
+DSA-2026-324
+DSA-2026-553
+公表日
+2026年10月1日
+2026年12月16日
+対象件数
+5件
+9件
+最大CVSS v3.1
+9.6
+9.8
+主なCVE
+CVE-2026-86360
+CVE-2026-128955、CVE-2026-128953
+修正版
+2.3.0.0以降
+2.3.0.2以降
+10月の脆弱性に対応するため2.3.0.0に更新した企業も、今回の9件については新たな更新が必要です。2.3.0.1も対象に含まれます。
+関連：
+Dell System UpdateのCVE-2026-86360とroot権限でのコード実行の恐れ
+影響を受けるバージョンと修正方法　DSU 2.3.0.2以降へ更新
+項目
+内容
+影響製品
+Dell System Update（DSU）
+影響を受けるバージョン
+2.3.0.2未満
+修正版
+2.3.0.2以降
+Dell公式アドバイザリ
+DSA-2026-553
+暫定回避策
+公式アドバイザリに個別の回避策の記載なし
+12月18日版の米CISAのKEVカタログ（悪用が確認された脆弱性の一覧）を確認した範囲では、今回の9件の掲載も確認できていません。Dellはアドバイザリで実際の悪用について言及していませんが、悪用が今後発生しないことを保証するものではありません。
+Dell PowerEdgeサーバーなどでDSUを使用している企業では、次の項目を確認してください。
+DSUがインストールされているサーバー、管理端末、運用環境を特定する。
+導入済みバージョンを確認し、2.3.0.2未満の資産について対応計画を作成する。
+Dellの公式アドバイザリや製品サポートページから、OS・機器構成に適合する修正版を入手して更新する。
+更新までの間は、管理系のアクセスを必要な接続元に限定し、管理用ネットワークからの到達性を確認する。
+更新前後のログやファイル変更などを確認し、不審な操作がないか調査する。異常があれば証拠保全と侵害調査につなげる。
+更新後はDSUのバージョンを確認し、既存の更新スクリプトやスケジュール実行が正常に動作するか検証する。
+ネットワークのアクセス制限などは更新までの補完対策であり、脆弱性の修正に代わるものではありません。DSUを利用する多数のサーバーについて、ソフトウェアのバージョンと修正の進捗を資産単位で追跡する
+脆弱性管理
+の運用が必要になります。
+出典
+DSA-2026-553: Security update for Dell System Update (DSU) Vulnerabilities – Dell Technologies（2026年12月16日）
+Dell System Update (DSU) – Dell Technologies
+Dell System Update：マニュアル・リリースノート・セキュリティ設定ガイド – Dell Technologies
+DSA-2026-324: Security update for Dell System Update (DSU) Vulnerabilities – Dell Technologies（2026年10月1日）
+Known Exploited Vulnerabilities Catalog（公式データ） – CISA
+関連記事
+CISA、LinuxカーネルとVMware ESXの脆弱性2件をKEV登録　PHP2Shellとの連鎖でroot権限奪取の恐れ
+ファイル転送ソフトのCleoで重大な脆弱性が悪用される(CVE-2024-50623)
+AKB48 水島美結さんのXアカウントに不正アクセスの恐れ、本人がログインできない状態に
+GitLab AI Gatewayに重大な脆弱性：CVE-2026-90970
+ソルティドッグのGoogle広告MCCに不正アクセス―顧客アカウントでオンラインカジノ広告、不正費用も発生
+生成AIで自作したフィッシングサイトで不正アクセスした未成年2人を逮捕-口座不正送金で計1300万円超か
+九州電力送配電、最大1,090万口分の顧客の個人情報入り外部記憶媒体を紛失-需要者名・住所・使用電力量データなど保存
+東急が不正アクセス被害、データを不正閲覧された事を公表
+サイバー攻撃へ容易に悪用できるLLM(生成AI)、KawaiiGPT
+この記事をシェアする
+メールマガジン
+                最新のセキュリティ情報やセキュリティ対策に関する情報をお届けします。
+                    登録する
+Googleで優先ソースに追加
+Googleニュースで最新記事を見る
+                    Googleアカウントへのログインが必要です
+        投稿者：三村    
+セキュリティ製品を手がける上場企業にて、SOC（セキュリティオペレーションセンター）運営およびWebアプリケーション脆弱性診断の営業に8年間従事。その後、システムエンジニアへ転身し、MDMや人事系SaaSの開発に携わる。
+8年の実務経験と開発者としての知見を活かし、「セキュリティ対策Lab」ではダークウェブ調査、セキュリティインシデントの分析、および高度なセキュリティ対策解説の執筆・編集を統括しています。
+LinkedIn(外部サイト)
+
+===== https://forethreat.com/news/dell-system-update-dsa-2026-553/
+(status 200)
+Illustration: ForeThreat
+What happened
+Dell
+ published security advisory DSA-2026-553, rated critical overall, for Dell System Update (DSU). The advisory says remediation is available for multiple security vulnerabilities that could be exploited by malicious users to compromise the affected system. It lists nine CVEs, all affecting DSU versions prior to 2.3.0.2. Dell's advisory page is dated December 16, 2026.
+The most severe is CVE-2026-128955, a stack-based buffer overflow with a CVSS v3.1 score of 9.8. Dell says an unauthenticated attacker with remote access could potentially exploit it to execute arbitrary code.
+CVE-2026-128953, a path traversal flaw scored 9.0, could let an unauthenticated attacker with remote access read, modify and delete arbitrary files.
+The other seven flaws carry CVSS v3.1 scores from 6.5 to 8.2:
+CVE-2026-128949: off-by-one error, denial of service, 8.2
+CVE-2026-128940: integer overflow, unauthenticated remote code execution, 8.1
+CVE-2026-128930: improper verification of cryptographic signature, unauthenticated remote code execution, 8.1
+CVE-2026-128932: incorrect permission assignment, local privilege escalation, 8.0
+CVE-2026-128946: heap-based buffer overflow, remote code execution, 7.7
+CVE-2026-152239: OS command injection by a high privileged remote attacker, 7.6
+CVE-2026-128937: heap-based buffer overflow, local code execution by a low privileged attacker, 6.5
+The advisory text does not state that any of the flaws is being exploited, and none of the nine CVEs is listed in CISA's Known Exploited Vulnerabilities catalog as of December 18, 2026.
+Who's affected
+Vendors: 
+Dell
+. Products: Dell System Update. CVEs: 
+CVE-2026-128955
+, 
+CVE-2026-128953
+, 
+CVE-2026-128949
+, 
+CVE-2026-128940
+, 
+CVE-2026-128930
+, 
+CVE-2026-128932
+, 
+CVE-2026-128946
+, 
+CVE-2026-152239
+, 
+CVE-2026-128937
+.
+All nine vulnerabilities affect Dell System Update versions prior to 2.3.0.2. Dell System Update is Dell's tool for updating drivers, BIOS and firmware on Dell systems.
+Six of the nine flaws can be reached by an unauthenticated attacker with remote access, according to Dell's descriptions.
+How the attack works
+Dell describes the leading flaw, CVE-2026-128955, as a stack-based buffer overflow that an unauthenticated remote attacker could potentially exploit to execute arbitrary code. CVE-2026-128953 is an improper limitation of a pathname to a restricted directory, which Dell says could let an unauthenticated remote attacker read, modify and delete arbitrary files.
+The remaining issues include integer and heap overflows, improper cryptographic signature verification, incorrect permission assignment and OS command injection. Dell has not published technical details beyond these descriptions.
+How to detect it
+Inventory systems that have Dell System Update installed, including servers and administrator workstations, and record the installed version.
+Flag any installation older than 2.3.0.2.
+Review system logs on hosts running older DSU versions for unexpected file changes or process execution.
+How to fix it
+Upgrade Dell System Update to version 2.3.0.2 or later.
+Until systems are updated, restrict network access to hosts running Dell System Update versions prior to 2.3.0.2.
+The take 
+Commentary
+Update utilities tend to run with high privileges and to be installed widely, which makes them attractive targets even when they are not internet-facing. Several of these flaws need no authentication and can be reached over the network, so internal exposure matters. Patching is straightforward here, and there is little reason to leave older DSU builds in place.
+Sources
+DSA-2026-553: Security update for Dell System Update (DSU) Vulnerabilities
+ · Dell · Advisory (primary) · Dec 16, 2026
+DSA-2026-553 — Dell Security Advisory
+ · NotCVE · Other · Dec 16, 2026
+Dell Fixes Nine Critical System Update Vulnerabilities
+ · Abijita · News · Dec 18, 2026
+Related stories
+MariaDB fixes critical RPAD() out-of-bounds write that a logged-in user can use to crash the server or run code
+MariaDB published a critical advisory on December 16, 2026, for an out-of-bounds write in its RPAD() function that an authenticated user can trigger, and a public technical write-up followed on December 27.
+Severity
+Critical
+Should I care?
+Yes
+Exploitation
+PoC public
+Dec 27, 2026, 12:11 PM EST
+Adobe releases hotfix for critical Experience Manager path traversal flaw CVE-2026-121278
+Adobe published security bulletin APSB26-199 on December 22, 2026, with a priority 2 hotfix for CVE-2026-121278, a critical path traversal flaw in Adobe Experience Manager that can lead to arbitrary code execution.
+Severity
+Critical
+Should I care?
+Yes
+Exploitation
+Not known exploited
+Dec 22, 2026, 2:01 PM EST
+CISA adds two GLPI vulnerabilities, CVE-2026-52728 and CVE-2020-15175, to its exploited vulnerabilities catalog
+CISA added CVE-2026-52728 in the GLPI GenericObject plugin and CVE-2020-15175 in GLPI to its Known Exploited Vulnerabilities catalog on December 29, 2026, with a due date of January 1, 2027.
+Severity
+High
+Should I care?
+Yes
+Exploitation
+Exploited in the wild
+Dec 29, 2026, 3:15 PM EST
+XWiki fixes two guest remote code execution flaws, CVE-2026-161903 and CVE-2026-161908
+XWiki published advisories on December 29, 2026, for two critical remote code execution flaws that a guest user can exploit, with fixes in XWiki 16.10.18, 17.10.9 and 18.4.0.
+Severity
+Critical
+Should I care?
+Yes
+Exploitation
+Not known exploited
+Dec 29, 2026, 12:10 PM EST
+
+===== https://brandefense.io/blog/dell-system-update-vulnerabilities-2302/
+(status 200)
+Dell System Update vulnerabilities
+ CVE-2026-128955 and CVE-2026-128953 affect DSU versions before 2.3.0.2. Dell’s December 16 advisory lists version 2.3.0.2 or later as the fix. Teams running DSU should identify installed versions and update affected installations.
+The two flaws have different effects. Dell says an unauthenticated remote attacker could potentially execute arbitrary code through CVE-2026-128955, while CVE-2026-128953 could allow remote reading, modification or deletion of files. The advisory describes potential outcomes, not confirmed attacks.
+Dell System Update Vulnerabilities: Which Version Fixes Them?
+Dell lists one affected range and one remediated release for Dell System Update software. Its advisory rates both assigned 
+CVEs
+ Critical under CVSS 3.1. The table keeps their separate impacts visible while giving administrators one release target.
+Flaw
+Affected DSU version
+Fixed version
+Potential impact
+CVE-2026-128955, 9.8
+Before 2.3.0.2
+2.3.0.2 or later
+Remote arbitrary code execution
+CVE-2026-128953, 9.0
+Before 2.3.0.2
+2.3.0.2 or later
+Remote file read, modification or deletion
+Inventory the DSU software release installed on each managed system, including systems that are not routinely updated. Compare the installed release with Dell’s advisory before scheduling remediation. The 
+vulnerability intelligence platform
+ page offers product context for teams organizing vulnerability response.
+How Do the Two Remote Flaws Differ?
+Dell identifies CVE-2026-128955 as a stack-based buffer overflow. The vendor says an unauthenticated attacker with remote access could potentially use it to execute arbitrary code. Its 9.8 score reflects the vendor’s 
+CVSS
+ 3.1 assessment, not an observed exploitation rate.
+Dell identifies CVE-2026-128953 as a path traversal flaw. It says an unauthenticated remote attacker could potentially read, modify and delete arbitrary files. This is a separate file access risk with a 9.0 score, rather than a second description of the code execution flaw.
+The advisory does not describe a specific exposed service, attack sequence or prerequisite configuration beyond remote access. Administrators should therefore avoid assuming that every DSU installation is reachable from the internet. The 
+remote code execution glossary
+ explains the distinct impact Dell attributes to CVE-2026-128955.
+What Should DSU Administrators Do Now?
+First, locate DSU installations and record the software version for each system. Prioritize versions before 2.3.0.2 where untrusted users can reach the relevant management environment. This priority order is our defensive reading of Dell’s remote-access condition, not a vendor statement about active exploitation.
+DSU patch verification
+Inventory
+Find Dell System Update installations and record their installed versions.
+Update
+Obtain DSU 2.3.0.2 or later through the remediation link in Dell’s advisory.
+Verify
+Confirm the running DSU version after installation and track any systems still below 2.3.0.2.
+Review
+Investigate unusual access or changes on systems where DSU remained outdated.
+Use Dell’s advisory and its linked download to obtain the remediated release. After deployment, verify the installed version on each system rather than treating a completed installer as proof of coverage. Record exceptions and repeat the check after any rollback or image restore.
+If investigation finds unexplained file changes or other suspicious activity, preserve relevant evidence and follow the team’s incident process. The 
+incident response guide
+ provides a general process for investigation and recovery. Dell’s advisory alone does not establish that these CVEs were exploited in a particular environment.
+For the stack-based buffer overflow behind the remote code execution risk, read our 
+CVE-2026-128955 Dell System Update profile
+. It separates this flaw from the path traversal issue in the same Dell advisory.
+Frequently Asked Questions
+Which Dell System Update version fixes CVE-2026-128955 and CVE-2026-128953?
++
+Dell lists version 2.3.0.2 or later as remediated. Versions before 2.3.0.2 are affected.
+Do both Dell System Update CVEs allow code execution?
++
+No. Dell says CVE-2026-128955 could allow arbitrary code execution. CVE-2026-128953 could allow reading, modifying or deleting arbitrary files.
+Does Dell report active exploitation of these flaws?
++
+The advisory describes potential effects. It does not report active exploitation of these two CVEs.
+Sources
+Dell, DSA-2026-553 security advisory, December 16, 2026
+NVD, CVE-2026-128955 record, December 24, 2026
+NVD, CVE-2026-128953 record, December 24, 2026
+Where To Next
+All Articles →
+Knowledge Hub →
+Related · Vulnerability
+Dell System Update Remote Code Execution (CVE-2026-128955)
+CVE-2026-128955 is a stack-based buffer overflow in Dell System Update (DSU) versions prior to 2.3.0.2.
+Open →
+Keep reading · Article
+KFC Japan Cloud Analytics Incident: The Member Data Boundary
+KFC Japan data incident: up to 17.45 million app member records are under review after cloud analytics access. See what is confirmed and what…
+Open →
+Keep reading · Article
+Ransomware Intelligence vs General Threat Intelligence: Scope the Team’s Need
+Ransomware vs general threat intelligence: map the decisions, signals, evidence checks, and owners that justify a focused workflow for your team.
+Open →
+Share this article
+Copy link
+LinkedIn
+X
+Email
+
+===== https://windowsforum.com/news/dell-system-update-security-alert-nine-flaws-fixed-in-2-3-0-2-including-critical-remote-code-execution.458467/
+(status 200)
+I
+f Dell System Update (DSU) lives anywhere in your server estate, check its version before the holiday leftovers run out. Nine separate flaws sit behind Dell's DSA-2026-553 bulletin, and every one of them reaches builds older than 2.3.0.2. The worst scores 9.8 out of 10, and Dell says an unauthenticated remote attacker could potentially use it to run arbitrary code.
+DSU is the command-line tool admins use to push BIOS, firmware, driver and application updates to Dell servers on Windows Server and Linux. It needs administrator or root rights to do that job, so a flaw here deserves more urgency than one in an ordinary utility.
+The short version​
+Affected:
+ every DSU version before 2.3.0.2, including 2.3.0.1
+Fixed:
+ 2.3.0.2 or later
+Severity:
+ two Critical, six High, one Medium
+Workaround:
+ none listed in the nine CVE records
+Known exploitation:
+ security firm Rescana found none of the nine in CISA's Known Exploited Vulnerabilities catalog on December 25, 2026
+All nine flaws at a glance​
+Scores are CVSS 3.1, assigned by Dell.
+CVE
+Score
+Weakness
+Attacker
+Potential impact
+CVE-2026-128955
+9.8 Critical
+Stack-based buffer overflow
+Remote, unauthenticated
+Code execution
+CVE-2026-128953
+9.0 Critical
+Path traversal
+Remote, unauthenticated
+Read, modify or delete arbitrary files
+CVE-2026-128949
+8.2 High
+Off-by-one error
+Remote, unauthenticated
+Denial of service
+CVE-2026-128930
+8.1 High
+Improper signature verification
+Remote, unauthenticated
+Code execution
+CVE-2026-128940
+8.1 High
+Integer overflow
+Remote, unauthenticated
+Code execution
+CVE-2026-128932
+8.0 High
+Incorrect permission assignment
+Local, unauthenticated
+Privilege escalation
+CVE-2026-128946
+7.7 High
+Heap-based buffer overflow
+Remote, unauthenticated
+Code execution
+CVE-2026-152239
+7.6 High
+OS command injection
+Remote, high privileges
+Command execution
+CVE-2026-128937
+6.5 Medium
+Heap-based buffer overflow
+Local, low privileges
+Code execution
+CVE-2026-128955 stands out because its vector combines network access, low attack complexity, no privileges and no user interaction. The path traversal bug is rated high complexity, but its impact can extend beyond the vulnerable component itself.
+Not all nine are remote, no-password bugs. Two require local access, and CVE-2026-152239 needs both high privileges and user interaction.
+The question Dell hasn't answered​
+How does a remote attacker reach a command-line updater? The CVE records don't identify the affected code paths. Vulnerability tracker vuln.today, in analysis it labels as AI-generated, raises the same doubt and suggests asking Dell which remote interface is exposed before treating the bug as exploitable from the internet.
+That uncertainty should shape your priorities, but it is no reason to delay. DSU pulls in catalogs and update packages, and it connects to remote machines over WMI for Windows and SSH for Linux. Any of those could plausibly matter, but Dell has not confirmed an attack route. Closing inbound ports alone may therefore not cover every risk.
+This is DSU's second big batch since October​
+NotCVE's vendor tracker shows five other DSU entries dated October 6, topped by CVE-2026-86360, a path traversal bug scored 9.6. If you patched DSU in the autumn and ticked the box, check again. What matters now is whether the installed version is at least 2.3.0.2.
+The timing is awkward too. Dell's driver listing dates 2.3.0.2 to November 10, while the bulletin followed on December 16 and the public record for the top-rated CVE only on December 24. Teams that update DSU routinely may already be protected. Those waiting for a scanner alert may only now be hearing about it.
+Step 1: Find DSU and check its version​
+Look beyond production servers. Include admin workstations, jump hosts, automation servers, lab and staging machines, and disaster recovery systems.
+Windows Server, from an elevated command prompt:
+dsu --version
+Linux, as root:
+dsu --version
+You can also query the package directly:
+		Code:
+# Red Hat Enterprise Linux and SUSE
+rpm -q dell-system-update
+# Ubuntu
+dpkg -s dell-system-update
+Anything below 2.3.0.2 is affected.
+Step 2: Save the logs​
+Dell's documentation says uninstalling DSU deletes its working directory and logs. Copy them first if you may need to investigate later. The default locations are:
+Windows:
+C:\ProgramData\Dell\DELL System Update
+Linux:
+/usr/libexec/dell_dup
+Step 3: Upgrade​
+The installation procedures below come from Dell's 2.3.0.1 User's Guide, as relayed by Rescana. Check them against the current guide before scripting a large rollout.
+Windows Server
+Download DSU 2.3.0.2 or later from Dell's support site. The 2.3.0.2 package has driver ID RDVR3 and is named 
+Systems-Management_Application_RDVR3_WN64_2.3.0.2_A00.EXE
+.
+Compare the file with the checksum on Dell's download page.
+Run it with administrator rights. Use 
+/i
+ to install, and add 
+/s
+ for a silent installation.
+Run 
+dsu --version
+ again.
+Linux with Dell's DSU repository configured
+		Code:
+# Red Hat Enterprise Linux
+yum update dell-system-update
+# SUSE Linux Enterprise Server
+zypper update dell-system-update
+Ubuntu or offline Linux:
+ download the 
+.BIN
+ package from Dell, run it as root and confirm the prompts.
+Rescana found version 2.3.0.3 in Dell's Linux repository, with a December 23 timestamp. Seeing that number is fine, since it is above the fixed threshold.
+Success looks like this:
+ every system reports 2.3.0.2 or higher. If an older version persists on Linux, check that the Dell repository is enabled and that any internal mirror has synced.
+Which machines go first?​
+Start with the hosts that use DSU to update other servers. They may hold credentials or SSH keys for the machines they manage, so one compromised host could open a path to many more. That is a risk assessment, not an attack Dell has described.
+Follow quickly with the managed systems, because Dell advises running the same DSU version on both ends.
+If you can't patch today​
+These measures reduce exposure but don't fix the flaws:
+Keep DSU hosts off the internet and restrict access to the management networks that need it.
+Limit local logons, since two of the flaws involve local attackers.
+Trim the privileges of accounts that run DSU.
+Search scripts and scheduled tasks for 
+--ignore-signature
+, which skips file signature checks, and remove it.
+Use trusted HTTPS sources, and restrict write access to internal repositories and catalog shares.
+If the logs show DSU runs or crashes nobody can explain, investigate the host. Then rotate any credentials it used to reach servers or iDRACs.
+How worried should you be?​
+There is no public sign of attacks so far. CISA's assessments, present for three of the nine CVEs, list exploitation as "none," and Rescana's GitHub repository searches for the two Critical bugs came up empty. Those are snapshots taken within about a day of the CVE records going public, not a lasting all-clear.
+The sensible response is prompt patching rather than panic: update hosts first, managed servers next, then verify the version on every machine. The tool that patches your servers needs patching too.
+References
+Dell System Update Stack Buffer Overflow and Path Traversal Flaws: Upgrade to 2.3.0.2 Now - Rescana
+											Rescana
+ · 
+											2026-12-25T17:12:31+00:00
+Dell System Update, versions prior to 2.3.0.2, contains a... · CVE-2026-128955 · GitHub Advisory Database · GitHub
+											github.com
+Dell System Update CVE-2026-128953 (CRITICAL 9.0) - vuln.today
+											vuln.today
+Click to expand...
+
+===== https://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities
+(status 403)
+Access Denied
+You don't have permission to access "http://www.dell.com/support/kbdoc/en-us/000543474/dsa-2026-553-security-update-for-dell-system-update-dsu-vulnerabilities" on this server.
+Reference #18.d35ec817.1798609088.a01280a6
+https://errors.edgesuite.net/18.d35ec817.1798609088.a01280a6
