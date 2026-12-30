@@ -67,7 +67,7 @@ const Stage: React.FC = () => {
   const A = line('where').start, tEnv = s('where', '狙われた'), tCl = s('where', '試験用'), H = line('how').start, tId = s('how', '認証'), tHit = s('how', '弱点') + 0.55, tIn = s('how', '入り込'), W = line('what').start, tH = s('what', 'Hydrogen'), tC = s('what', 'Carbon'), tCopy = s('what', 'モデル') + 0.2, tUt = s('what', '写し'), Q = line('unknown').start, tQ = s('unknown', 'どれだけ'), tN = s('unknown', '明らか'), E = line('unknown').end;
   if (t < A - 0.01 || t > E + 0.25) return null;
   const e = inOut((t - tEnv) / 0.7), w = inOut((t - W) / 0.7), q = inOut((t - Q) / 0.6); const hit = clamp(1 - (t - tHit) / 0.5) * (t > tHit ? 1 : 0);
-  const enter = soft(t, A), out = inOut((t - E) / 0.2);
+  const enter = soft(t, A - 0.22), out = inOut((t - E) / 0.2);
   // カメラ：発表の文字 → 雲（少し引いて侵入者も入れる）→ 結晶に寄る
   const cam = `translate(${540 + Math.sin(t * 90) * hit * 14}px,785px) scale(${mix(mix(0.35, 0.97, e), 1.0, w)}) translate(${-540}px,-785px)`;
   const gx = {h: mix(380, 320, w), c: mix(710, 760, w)}, gh = mix(330, 480, w), gy = mix(790, 700, w);
@@ -144,7 +144,7 @@ const Verdict: React.FC<S> = ({u, d}) => { const t1 = say('verdict', 'Gemini'); 
   return <AbsoluteFill style={{overflow: 'hidden'}}><Img src={pic('carbon_bg.jpg')} style={{position: 'absolute', width: 1080, height: 1920}} /><Fours n={70} speed={40} />
     <div style={{position: 'absolute', inset: 0, transform: `scale(${1 + 0.06 * (u / d)})`, transformOrigin: '540px 700px'}}><Gem k="carbon" x={mix(540, 300, k)} y={640} h={980} /><Gem k="carbon" red x={mix(540, 800, k)} y={620} h={900} rot={k * 9} o={k} /></div>
     <AbsoluteFill style={{background: 'rgba(8,16,40,0.18)'}} /><BigRina sc="verdict" n={VN} box={[18, 560, 1044, 1856]} /></AbsoluteFill>; };
-export const VN = 141;
+export const VN = 142;
 
 const LIGHT: Record<string, React.FC<S>> = {tease: Tease, users: Users, normal: Normal, others: Others, stock: Stock};
 const FULL: Record<string, React.FC<S>> = {open: Open, hook: Hook, verdict: Verdict};

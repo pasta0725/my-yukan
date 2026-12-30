@@ -1,9 +1,11 @@
 """Remotion に渡す素材と数値を用意する。使い方（ショートのフォルダの1つ上から）: python3 remotion/prep.py
 work/plan.js（short_plan.py の結果）→ remotion/src/data.json、画像・音・大きいりなのコマ → remotion/public/"""
 import glob, json, os, shutil, sys
+from multiprocessing import Pool
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy.interpolate import splprep, splev
+def webp(x): Image.open(x[0]).save(x[1], quality=90, method=1)
 D = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); R = D + '/../..'; P = D + '/remotion/public'
 os.makedirs(P, exist_ok=True)
 plan = json.loads(open(D + '/work/plan.js').read().split('=', 1)[1].rstrip().rstrip(';'))
@@ -24,7 +26,8 @@ for sc in ('hook', 'verdict'):
     fs = sorted(glob.glob(f'{D}/big/{sc}/*.png'))
     if not fs: print('大きいりなのコマがない:', sc); continue
     os.makedirs(f'{P}/{sc}', exist_ok=True)
-    for f in fs: Image.open(f).save(f'{P}/{sc}/{os.path.basename(f)[:-4]}.webp', quality=90, method=2)
+    todo = [(f, f"{P}/{sc}/{os.path.basename(f)[:-4]}.webp") for f in fs]; todo = [x for x in todo if not (os.path.exists(x[1]) and os.path.getmtime(x[1]) > os.path.getmtime(x[0]))]
+    with Pool() as pool: pool.map(webp, todo)
     print(sc, len(fs))
 for k in ('carbon', 'hydrogen'):   # 盗まれた「写し」の絵：同じ結晶を赤く
     a = np.asarray(Image.open(f'{P}/{k}_cut.webp').convert('RGBA')).astype(np.float32); g = a[..., :3] @ np.array([.3, .5, .2]) / 255
