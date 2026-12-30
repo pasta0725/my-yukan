@@ -91,9 +91,12 @@ def prep(video, wd, script=None, plan=None, thumb=None):
     if P and P.get("tel"): tel = [((x["start"] + x["end"]) / 2, x.get("text", "")) for x in P["tel"]]
     else: tel = [(t / 2 + 0.25, "") for t in range(int(T * 2))]
     crops = []
+    # tate.js (2026-12-30 trial layout) puts the bubble higher (y1050-1325): crop there, or the caption check would see an empty strip
+    page = os.path.join(os.path.dirname(os.path.abspath(plan)), "short.html") if plan else ""
+    cy = 1010 if page and os.path.exists(page) and "_template/tate.js" in open(page, encoding="utf-8").read() else 1230
     for i, (t, _) in enumerate(tel):
         f = os.path.join(wd, "frames", f"c_{i:03d}.png")
-        if t < T and grab(video, t, f): crops.append((i, t, Image.open(f).crop((40, 1230, 1040, 1680))))
+        if t < T and grab(video, t, f): crops.append((i, t, Image.open(f).crop((40, cy, 1040, cy + 450))))
     for k in range(0, len(crops), 8):
         grid([label(im.copy(), f"#{i} {mmss(t)}", 28) for i, t, im in crops[k:k + 8]], 2, 1000, 450, os.path.join(wd, "sheets", f"tel_{k // 8 + 1:02d}.png"))
     # 2026-11-18: the first sentence is shown chunk by chunk as the giant caption (bigTelop), so a crop there shows only a part
@@ -128,7 +131,7 @@ def prep(video, wd, script=None, plan=None, thumb=None):
 PROMPT = """あなたは YouTube ショート動画（縦 1080x1920、長さ {T} 秒、日本語）の最終の画面チェック係です。作った人とは別の目で、投稿前に見落としを探してください。
 添付画像:
 - all_XX.png：1秒ごとの全画面（左上の黄色い字が動画の時刻 分:秒）。ピンクの帯は YouTube の画面で隠れる所（左右の端 50px、上の y180〜280 は検索の虫眼鏡）。帯そのものは動画にはありません。
-- tel_XX.png：右下の吹き出し・字幕の部分を原寸で切り出したもの（字幕の切り替えごとに1枚、左上が #番号 と時刻）。誤字・改行はこちらで細かく見る。
+- tel_XX.png：吹き出し・字幕の部分を原寸で切り出したもの（字幕の切り替えごとに1枚、左上が #番号 と時刻）。誤字・改行はこちらで細かく見る。
 - thumb.png：サムネイル（{thumb}）。
 - thumb_crop.png（サムネがあるとき）：左＝チャンネルの一覧での見え方（上下の端が少し切れ、右上に「…」のボタン＝灰色の丸）、右＝全体にピンクの枠（文字と顔を入れる安全域。右上の小さい枠は「…」の場所で文字を置かない）。一覧の形で文字が1文字でも欠けている・灰色の丸に重なる、文字や顔がピンクの枠の上下からはみ出している（左右は切れないので、文字が左右の端近くまであってよい。2026-11-18 ユーザー）、2段目の文字が横幅の8割に届かず左右が大きく空いている、オレンジや黄色の背景に黄色の文字で馴染んでいる、のどれかなら what を「サムネ」にして LOOK にする。
 同じフォルダの frames/ に原寸のコマ（t_秒.png、c_番号.png）があります。怪しい所は画像を開く道具で拡大して確かめてよい。ファイルは変更しないこと。
