@@ -122,11 +122,11 @@ const Normal: React.FC<S> = ({u}) => { const t1 = say('normal', 'いつも'), t2
     <Tag x={540} y={1190} k={pop(u, t2)} text="今すぐすることなし" fill={C.brand} size={80} /></Svg>; };
 
 // ---- ほかのAI企業も狙われている ----
-const Others: React.FC<S> = ({u}) => { const t1 = say('others', '狙う'), t2 = say('others', 'ほか'), t3 = say('others', '何件'); const N: [number, number, string][] = [[540, 760, 'Google'], [290, 520, 'AI企業'], [790, 520, 'AI企業'], [290, 1000, 'AI企業'], [790, 1000, 'AI企業']]; const z = mix(1.5, 1, inOut((u - t2) / 0.6));
+const Others: React.FC<S> = ({u}) => { const t1 = say('others', '狙う'), t2 = say('others', 'ほか'), t3 = say('others', '何件'); const N: [number, number, string][] = [[540, 760, 'Google'], [290, 520, ''], [790, 520, ''], [290, 1000, ''], [790, 1000, '']]; const z = mix(1.5, 1, inOut((u - t2) / 0.6));
   const AR: [number, number, number, number, number][] = [[540, 400, 0, t1, 0], [260, 760, 0, t1 + 0.3, 0], [820, 760, 0, t1 + 0.5, 0], [80, 310, 1, t2 + 0.4, 1], [1000, 310, 2, t2 + 0.65, 2], [80, 1210, 3, t3, 3], [1000, 1210, 4, t3 + 0.2, 4]];
   return <AbsoluteFill style={{transform: `scale(${z})`, transformOrigin: '540px 760px'}}><Svg style={{overflow: 'visible'}}>
     {N.map(([x, y, s], i) => { const hit = AR.reduce((a, r) => (r[4] === i && u > r[3] + 0.3 ? Math.max(a, 1 - (u - r[3] - 0.3) / 0.4) : a), 0); return <g key={i} transform={`translate(${x + Math.sin(u * 80) * hit * 8},${y}) scale(${pop(u, i ? t2 + i * 0.06 : 0)})`}>
-      <path d="M0,-150L130,-75V75L0,150L-130,75V-75Z" fill={i ? C.navy : C.brand} stroke={hit > 0 ? C.warn : 'none'} strokeWidth={14} strokeLinejoin="round" /><T x={0} y={0} size={i ? 60 : 62} fill="#fff">{s}</T></g>; })}
+      <path d="M0,-150L130,-75V75L0,150L-130,75V-75Z" fill={i ? C.navy : C.brand} stroke={hit > 0 ? C.warn : 'none'} strokeWidth={14} strokeLinejoin="round" />{s ? <T x={0} y={0} size={62} fill="#fff">{s}</T> : <g fill="none" stroke="#fff" strokeWidth={10} strokeLinecap="round"><rect x={-44} y={-44} width={88} height={88} rx={14} /><rect x={-14} y={-14} width={28} height={28} rx={5} fill="#fff" />{[-26, 0, 26].map((q) => <path key={q} d={`M${q},-46V-68M${q},46V68M-46,${q}H-68M46,${q}H68`} />)}</g>}</g>; })}
     {AR.map(([x, y, n, at], i) => { if (u < at) return null; const [nx, ny] = N[n]; const a = Math.atan2(ny - y, nx - x), D = Math.hypot(nx - x, ny - y) - 172; const f = ease((u - at) / 0.32); return <g key={i} transform={`translate(${x},${y}) rotate(${(a * 180) / Math.PI})`}><line x1={0} y1={0} x2={Math.max(1, D * f - 26)} y2={0} stroke={C.warn} strokeWidth={20} strokeLinecap="round" /><path d={`M${D * f - 34},-32L${D * f + 16},0L${D * f - 34},32Z`} fill={C.warn} /></g>; })}
   </Svg></AbsoluteFill>; };
 
