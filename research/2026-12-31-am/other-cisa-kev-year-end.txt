@@ -1,0 +1,249 @@
+===== https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog
+(status 200)
+Alert
+CISA Adds Three Known Exploited Vulnerabilities to Catalog
+Release Date
+December 28, 2026
+CISA has added three new vulnerabilities to its 
+Known Exploited Vulnerabilities (KEV) Catalog
+, based on evidence of active exploitation.
+CVE-2026-139968
+ Six Apart Movable Type Code Injection Vulnerability
+CVE-2026-152654
+ SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability
+CVE-2026-155261
+ Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability
+These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.
+Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk
+ establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.
+While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of 
+KEV Catalog vulnerabilities
+. CISA will continue to add vulnerabilities to the catalog that meet the 
+specified criteria
+.
+Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s 
+KEV Nomination Form
+. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.
+This product is provided subject to this 
+Notification
+ and this 
+Privacy & Use
+ policy.
+Please share your thoughts
+We recently updated our anonymous 
+product survey
+; we welcome your feedback.
+
+===== https://thehackernews.com/2026/12/cisa-flags-4-actively-exploited-flaws.html
+(status 200)
+11 Real Stories: How Identity Exposure Unlocks Active Attack Paths
+Map cross-domain privilege escalation to sever breach routes at key choke points.
+
+===== https://securityaffairs.com/206828/security/u-s-cisa-adds-sonicwall-sma1000-six-apart-movable-type-and-rocket-flaws-to-its-known-exploited-vulnerabilities-catalog.html
+(status 200)
+Home
+Breaking News
+Hacking
+Security
+U.S. CISA adds SonicWall SMA1000, Six Apart Movable Type, and Rocket flaws to its Known Exploited Vulnerabilities catalog
+U.S. CISA adds SonicWall SMA1000, Six Apart Movable Type, and Rocket flaws to its Known Exploited Vulnerabilities catalog
+Pierluigi Paganini
+ December 29, 2026
+U.S. Cybersecurity and Infrastructure Security Agency (CISA) adds SonicWall SMA1000, Six Apart Movable Type, and Rocket flaws to its Known Exploited Vulnerabilities catalog.
+The U.S. Cybersecurity and Infrastructure Security Agency (CISA) 
+added
+ the following flaws to its 
+Known Exploited Vulnerabilities (KEV) catalog
+:
+CVE-2026-139968
+ Six Apart Movable Type Code Injection Vulnerability
+CVE-2026-152654
+ SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability
+CVE-2026-155261
+ Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability
+The three vulnerabilities affect a content management platform, a remote-access appliance and a terminal emulation product. Their potential impact ranges from remote code execution and authentication bypass to unauthorized access to internal networks.
+The available evidence of exploitation differs significantly across the three cases. In particular, SonicWall has acknowledged suspected attacks, while the information available for the other two vulnerabilities does not establish a publicly attributed threat actor.
+The first flaw, tracked as CVE-2026-139968 (CVSS score of 9.8 under CVSS 3.1 and 9.3 under CVSS 4.0), affects Six Apart’s Movable Type content management platform. It is a code injection vulnerability that could allow a remote attacker to execute arbitrary Perl code without authentication. This means an attacker could potentially execute commands on a vulnerable server without first obtaining valid credentials.
+The vulnerability 
+affects
+ Movable Type and its Advanced and Premium editions. Six Apart released security updates on December 22, covering versions 9.3.3, 9.0.13 and 8.8.9, as well as Premium version 2.21. On December 24, JPCERT/CC reported that Six Apart had observed attacks exploiting CVE-2026-139968. The attacks have not been publicly attributed to a specific threat actor or cybercrime group. CISA added the vulnerability to its KEV catalog on December 28, requiring US federal civilian agencies to address it by December 31.
+The second flaw, tracked as CVE-2026-152654 (CVSS score of 9.8), affects SonicWall SMA 1000 Series appliances, including models 6210, 7210 and 8200v running vulnerable 12.4.x firmware. It is an authentication bypass in the REST API of the appliance’s management console. A remote attacker who can reach the management interface can access configuration data and modify security-related settings without authenticating.
+The consequences could be particularly serious when SSH is also accessible. An attacker may be able to modify SSH settings and obtain control of the underlying operating system, potentially compromising a device that provides remote access to corporate networks. SonicWall acknowledged suspected exploitation attempts but initially said that successful compromises of customer systems had not been confirmed. The vendor did not identify the attackers or disclose a responsible threat group. Its investigation guidance recommends checking for suspicious API requests, unfamiliar SSH logins, unauthorized SSH keys and unexpected accounts or scheduled tasks.
+The vulnerability affects firmware version 12.4.3-03670 and earlier releases in the affected branch. SonicWall released firmware 12.4.3-04052 as a fix and advised customers to restrict access to management interfaces and SSH if they cannot immediately install the update. CISA added CVE-2026-152654 to its KEV catalog on December 28, with a December 31 remediation deadline for federal civilian agencies.
+The third flaw, tracked as CVE-2026-155261 (CVSS score of 7.2 under CVSS 3.1 and 6.9 under CVSS 4.0), affects Rocket Terminal Emulator Web Edition (RTE Web), a product from Rocket Software used to provide browser-based access to terminal environments and backend systems. The vulnerability stems from a missing authentication check on a critical function. It allows remote, unauthenticated attackers to establish TCP connections through the vulnerable application using WebSockets.
+This weakness could turn an exposed RTE Web installation into a proxy for reaching other systems. Attackers could use it to enumerate internal networks and connect to hosts that would otherwise be inaccessible from the internet. This creates a potential pathway for reconnaissance and further attacks against internal infrastructure.
+According to the CVE record, all 10.x versions of RTE Web are affected. CISA added CVE-2026-155261 to its KEV catalog on December 28, setting December 31 as the remediation deadline for federal civilian agencies. Although its inclusion confirms that CISA considers the vulnerability exploited in the wild, publicly available information does not identify the attackers, describe a specific attack campaign or associate the exploitation with a known ransomware group. CISA also lists its use in ransomware campaigns as unknown.
+According to 
+Binding Operational Directive (BOD) 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities
+, FCEB agencies have to address the identified vulnerabilities by the due date to protect their networks against attacks exploiting the flaws in the catalog.
+Experts also recommend that private organizations review the 
+Catalog
+ and address the vulnerabilities in their infrastructure.
+CISA has ordered U.S. federal civilian agencies to address the vulnerabilities by December 31, 2026.
+Follow me on Twitter: 
+@securityaffairs
+ and 
+Facebook
+ and 
+Mastodon
+Pierluigi Paganini
+(
+SecurityAffairs
+ – hacking, 
+CISA
+)
+ facebook
+ linkedin
+ twitter
+you might also like
+Pierluigi Paganini
+ December 30, 2026
+Wyoming Declares Cyber Emergency After Wave of Attacks on State Systems
+Read more
+Pierluigi Paganini
+ December 30, 2026
+Cybercrime in 2026: An Industry That Keeps Breaking Records
+Read more
+leave a comment
+newsletter
+Subscribe to my email list and stay
+ up-to-date!
+recent articles
+Wyoming Declares Cyber Emergency After Wave of Attacks on State Systems
+Cyber Crime
+/
+ December 30, 2026
+Cybercrime in 2026: An Industry That Keeps Breaking Records
+Cyber Crime
+/
+ December 30, 2026
+Two Students Hack Starlink Dishes Without Physical Access
+Hacking
+/
+ December 30, 2026
+P7 iPhone Stealer Hides C2 Servers Inside Nike, Facebook and Telegram Logos
+Malware
+/
+ December 30, 2026
+Leaked.cx shuts down after massive data breach exposed 325,000 accounts
+Cyber Crime
+/
+ December 30, 2026
+We use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept All”, you consent to the use of ALL the cookies. However, you may visit "Cookie Settings" to provide a controlled consent.
+Cookie Settings
+Accept All
+Manage consent
+Close
+Privacy Overview
+This website uses cookies to improve your experience while you navigate through the website. Out of these cookies, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies. But opting out of some of these cookies may have an effect on your browsing experience.
+								Necessary							
+Necessary
+Always Enabled
+									Necessary cookies are absolutely essential for the website to function properly. This category only includes cookies that ensures basic functionalities and security features of the website. These cookies do not store any personal information.								
+								Non-necessary							
+Non-necessary
+									Any cookies that may not be particularly necessary for the website to function and is used specifically to collect user personal data via analytics, ads, other embedded contents are termed as non-necessary cookies. It is mandatory to procure user consent prior to running these cookies on your website.								
+SAVE & ACCEPT
+
+===== https://ciso.com.sa/news/cisa-adds-seven-actively-exploited-flaws-to-its-kev-catalog-what-to-check-now
+(status 200)
+Listen
+1×
+−
++
+Print
+Key points
+CISA added seven vulnerabilities to its Known Exploited Vulnerabilities (KEV) catalog.
+Inclusion in KEV means the agency has evidence that the flaws are being exploited.
+Affected products include GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000 and Rocket software.
+CISA is urging organisations to patch without delay.
+What happened
+The US Cybersecurity and Infrastructure Security Agency (CISA) has added seven vulnerabilities to its 
+Known Exploited Vulnerabilities (KEV)
+ catalog and is calling for immediate patching. The flaws affect products from several vendors: the GLPI IT asset and service management platform, Carel boss, Nu.Validator, the Movable Type publishing platform, SonicWall SMA 1000 remote access appliances, and Rocket software.
+The KEV catalog lists vulnerabilities for which CISA has evidence of real-world exploitation. That makes it a practical prioritisation signal for any organisation, not only US federal agencies, because these are weaknesses attackers are already using rather than theoretical risks.
+Why it matters for Saudi institutions
+Several of the named products sit in places attackers value. Remote access appliances such as SonicWall SMA 1000 are typically exposed to the internet, and IT service management tools such as GLPI often hold detailed inventories of systems and credentials. Web publishing platforms can provide an entry point into public-facing environments.
+The source does not list individual CVE identifiers in the summary available to us, so teams should confirm exact affected versions and fixes directly in the KEV catalog and vendor advisories before acting.
+For regulated entities, timely remediation of known exploited flaws supports vulnerability management obligations under the 
+NCA 
+Essential Cybersecurity Controls
+NCA ECC-2:2024
+The Essential Cybersecurity Controls — the baseline the National Cybersecurity Authority sets for national entities.
+Open the framework page
+ and the 
+SAMA Cyber Security Framework
+SAMA CSF
+SAMA’s Cyber Security Framework for the institutions it regulates, assessed on a maturity scale.
+Open the framework page
+.
+Recommended approach
+Treat this as a short, focused exercise: identify whether any of the named products are in use, including in shadow IT or vendor-managed environments, apply fixes or mitigations, and look back for signs of compromise on exposed systems. Where patching is not immediately possible, reduce exposure first and document the risk decision.
+What to do now
+Check asset inventories, including vendor-managed and cloud systems, for GLPI, Carel boss, Nu.Validator, Movable Type, SonicWall SMA 1000 and Rocket products.
+Retrieve the exact CVE entries, affected versions and remediation guidance from the CISA KEV catalog and vendor advisories.
+Patch internet-facing instances first, especially SonicWall SMA 1000 appliances, within an expedited change window.
+Where immediate patching is not possible, restrict network exposure and record a time-bound risk acceptance approved by the risk owner.
+Review logs on affected systems for signs of prior compromise and escalate any findings through the incident response process.
+Ask critical third-party providers to confirm their exposure and remediation status for these products.
+How useful was this story?
+0.0
+ out of 5
+ · 
+0
+ratings
+Related frameworks
+SAMA CSF
+SAMA
+SAMA Cyber Security Framework
+SAMA’s Cyber Security Framework for the institutions it regulates, assessed on a maturity scale.
+NCA ECC-2:2024
+NCA
+NCA Essential Cybersecurity Controls
+The Essential Cybersecurity Controls — the baseline the National Cybersecurity Authority sets for national entities.
+#CISA KEV
+#Patch management
+#SonicWall
+#GLPI
+#Exploited vulnerabilities
+Need help acting on this?
+Our consultants can assess your exposure and map the change to your controls and evidence.
+Talk to an expert
+
+===== https://www.cisa.gov/news-events/alerts/2026/12/29/cisa-adds-four-known-exploited-vulnerabilities-catalog
+(status 200)
+Alert
+CISA Adds Four Known Exploited Vulnerabilities to Catalog
+Release Date
+December 29, 2026
+CISA has added four new vulnerabilities to its 
+Known Exploited Vulnerabilities (KEV) Catalog
+, based on evidence of active exploitation.
+CVE-2020-15175
+ Teclib GLPI Files or Directories Accessible to External Parties Vulnerability
+CVE-2026-52728
+ pluginsGLPI GenericObject Improper Control of Generation of Code Vulnerability
+CVE-2026-149358
+ CAREL boss Supervisors Use of Weak Credentials Vulnerability
+CVE-2026-161211
+ Validator Nu.Validator Improper Control of Generation of Code Vulnerability
+These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.
+Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk
+ establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.
+While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of 
+KEV Catalog vulnerabilities
+. CISA will continue to add vulnerabilities to the catalog that meet the 
+specified criteria
+.
+Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s 
+KEV Nomination Form
+. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.
+This product is provided subject to this 
+Notification
+ and this 
+Privacy & Use
+ policy.
+Please share your thoughts
+We recently updated our anonymous 
+product survey
+; we welcome your feedback.
