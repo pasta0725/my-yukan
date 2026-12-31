@@ -11,7 +11,7 @@ color: purple
 
 ## 手順
 1. tools/learning/analyst.md（前の見立てと結果）と tools/learning/trials.json（自動で回している試し）を読む。確かめられる見立てがあれば、今回の数字で答え合わせをする。
-2. `python3 -I tools/analyst.py` を動かす。1本の話は `--video <動画IDかフォルダ名>`、作ったときの記録は `--memo`、ほかの伸びたショートは `--rivals`、長い期間は `--days 90`。
+2. `python3 -I tools/analyst.py` を動かす。1本の話は `--video <動画IDかフォルダ名>`、作ったときの記録は `--memo`、ほかの伸びた動画は `--rivals`（同じチャンネルのふつうの1本との見比べ。「次に何を試す」には必ず使う。まねるのは型だけ）、長い期間は `--days 90`。
    足りない切り口は、自分で短い集計を書いて確かめる（書く場所は /tmp。数字の元は `git fetch origin metrics` の metrics/<日付>.json）。
 3. 理由を考えるときは、数字だけで決めず、その動画の中身を見る：台詞と秒は shorts/<名前>/plan.js、題と概要は channel/meta/<名前>.json。
 4. 見立てを1〜3個にしぼり、それぞれ「反対の説明」（話題、時刻、曜日、本数の少なさ、たまたま）を自分でぶつけて、残ったものだけを答える。
