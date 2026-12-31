@@ -139,7 +139,8 @@ def main(prev):
         u = min(others, key=lambda v: abs(age(v) - age(w)), default=None)
         x = {"channel_subscribers": info[c][0], "usual_views": round(usual)}
         pairs.append({"times_usual": round(views(w) / max(usual, 300), 1), "winner": item(w, **x), "usual": item(u, **x) if u else None})
-    pairs.sort(key=lambda p: (p["winner"]["channel_id"] not in REFERENCE, -p["times_usual"])); pairs = pairs[:20]
+    # watched first: the reference channel, then talks of about a minute like ours, from channels whose usual is not almost zero
+    pairs.sort(key=lambda p: (p["winner"]["channel_id"] not in REFERENCE, not 35 <= p["winner"]["seconds"] <= 110, p["winner"]["usual_views"] < 1000, -p["times_usual"])); pairs = pairs[:20]
     return {"date": NOW.strftime("%Y-%m-%d"), "queries": queries, "count": len(vids), "top_by_views_per_day": vids[:20], "compare": compare(chans),
             "pairs": pairs, "studied": []}
 
