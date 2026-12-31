@@ -38,6 +38,14 @@ def normalize_bun(text):
     return re.sub(r"(円|えん|個|回)分", lambda m: {"円": "えん", "えん": "えん", "個": "こ", "回": "かい"}[m[1]] + "ぶん", text)
 
 
+def normalize_kana_numbers(text):
+    # Issue #108 (2026-12-31): the script writes numbers in hiragana (約さんじゅうびょう後), so pykakasi does not see a number and
+    # reads 約 as つま and 後 as のち. Only 約 before a number, and 後 right after a time unit written in hiragana.
+    number = r"[0-9０-９]|いち|いっ|に|さん|よん|ご|ろく|ろっ|なな|しち|はち|はっ|きゅう|じゅう|じゅっ|ひゃく|せん|れい"
+    text = re.sub(rf"(?<![一-龯々])約(?=[ \t]*(?:{number}))", "やく", text)
+    return re.sub(r"(びょう|ふん|ぷん|じかん)後(?![一-龯々ろ])", r"\1ご", text)
+
+
 def only_notation(expected, heard):
     """The transcript wrote the word with letters/digits: はっこ -> 8こ, ろっぽん -> 6ほん. Issues #113/#122 (2026-12-25): digits with
     a counter of one or two kana count too. A longer kana tail may be a different word, so it still needs a look."""
@@ -68,6 +76,12 @@ if sys.argv[1:] == ["--selftest"]:
     )
     assert normalize_bun("4万8000円分の、よんまんはっせんえん分、1回分、3個分") == "4万8000えんぶんの、よんまんはっせんえんぶん、1かいぶん、3こぶん"
     assert normalize_bun("10分、1人分、自分") == "10分、1人分、自分"
+    with open("shorts/rina_apollo8/spec.json", encoding="utf-8") as f:
+        script = {line["scene"]: normalize_kana_numbers(line["say"]) for line in json.load(f)["lines"]}
+    assert "やくさんじゅうびょうごの" in script["tease"] and "じゅうななふんごに" in script["record"]
+    assert "やくきゅうびょうご。" in script["check"] and "前後きゅうじゅうびょう" in script["check"]
+    same = "予約した後、契約に、約束、止めた後、午後、ふん後ろ、びょう後半"
+    assert normalize_kana_numbers(same) == same
     sys.exit(0)
 
 ap = argparse.ArgumentParser(); ap.add_argument("media"); ap.add_argument("spec"); ap.add_argument("--out", default="voice_report.json")
@@ -78,7 +92,7 @@ import pykakasi
 kks = pykakasi.kakasi()
 def kana(t):
     t = re.sub(r"\{SEC\}", "", t)
-    t = normalize_bun(normalize_calendar_date(normalize_body_count(t)))
+    t = normalize_kana_numbers(normalize_bun(normalize_calendar_date(normalize_body_count(t))))
     h = "".join(x["hira"] for x in kks.convert(t))
     return re.sub(r"[\s、。,.!?！？「」『』（）()・…ー〜~\-:：]", "", h).lower()
 

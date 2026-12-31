@@ -69,6 +69,14 @@ def find_head(words, gaps, line):
     return near_gap(gaps, words[k][0]) if words[k][0] >= 3 else None
 
 
+def head_note(words, gaps, line):
+    """For the log when nothing was dropped: where the first script line was heard best, and whether a pause is next to it."""
+    want, heard = norm(line), [norm(text) for _, text in words]
+    sim, i = max((like(want, "".join(heard[i:])[:len(want)]), -i) for i in range(len(words)))
+    t = words[-i][0]
+    return f"line 1 heard best at {t:.1f}s, similarity {sim:.2f}, {'a' if near_gap(gaps, t) else 'NO'} pause next to it"
+
+
 def find_repeat(words, gaps, lines, start):
     """The pause before a second reading of the whole group, or None. start: where the script begins (0.01 s).
     Both the part before the pause and the part after it must match all the lines."""
@@ -114,6 +122,8 @@ if sys.argv[1:] == ["--selftest"]:
     assert find_head([(t - 9.7, w) for t, w in read[2:]], gaps, line) is None              # starts with the script
     assert find_head(read[2:], gaps, line) == (900, 960)                                   # the English was not transcribed
     assert find_head([(9.2, "この")] + read[3:], gaps, line) == (900, 960)                 # word start inside the pause
+    assert head_note(read, gaps, line).startswith("line 1 heard best at 9.7s") and head_note(read, gaps, line).endswith(", a pause next to it")
+    assert head_note(read, [(300, 340)], line).endswith("NO pause next to it")
     lines2 = [line, "代わりは二つあります。"]
     once = [(9.7, "このアプリ"), (10.4, "お正月に使えなくなります。"), (12.6, "代わりは"), (13.2, "2つあります。")]
     twice, gaps2 = once + [(t + 6, w) for t, w in once], gaps + [(1480, 1560), (1800, 1860)]
@@ -153,7 +163,7 @@ for gi, group in enumerate(cfg["lines"], 1):
     if head:
         begin, a0, gaps = (head[0] + head[1]) // 2 * win, head[1], [g for g in gaps if g[0] > head[1]]
         print(f"HEAD: dropped the first {begin / sr:.1f}s (not in the script)")
-    elif words: print(f"(nothing dropped at the start; first heard at {words[0][0]:.1f}s: {''.join(t for _, t in words)[:40]})")
+    elif words: print(f"(nothing dropped at the start; first heard at {words[0][0]:.1f}s: {''.join(t for _, t in words)[:40]}; {head_note(words, gaps, lines[0])})")
     again = find_repeat(words, gaps, lines, a0)
     if again and sum(g[1] < again[0] for g in gaps) >= len(lines) - 1:
         end, a1, gaps = (again[0] + again[1]) // 2 * win, again[0], [g for g in gaps if g[1] < again[0]]

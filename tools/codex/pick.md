@@ -13,6 +13,8 @@ A picture fits only if ALL of these are true:
 1. It comes from an official page: the company's or organization's own site, newsroom, blog, product or store page,
    or a press-release service (PR TIMES, @Press, Business Wire, PR Newswire...). Not a news site, blog, shop review,
    stock-photo site or social network. Check the page URL in info.md.
+   A shop page inside an online mall (Yahoo!ショッピング, 楽天市場, Amazon...) counts only when info.md shows that the maker
+   itself runs the shop (its page URL, credit or the article text). If you cannot tell, leave its pictures out.
 2. It shows something of THIS article: the product, the screen or feature, the game, the service, a diagram or chart
    about it, the place or event. Not a different product or an older unrelated item.
    Compare the candidate's page with the article's source URLs and text. A separate official page can fit if it is about the
@@ -29,6 +31,8 @@ A picture fits only if ALL of these are true:
    Not an older edition: if a banner or picture shows a date, check it fits the article's year (a weekday that does not
    match this year's date means it is from another year, e.g. a sale page from last year). Not the single products of a
    sale or shop page (food, daily goods...) unless the article is about that product.
+   If the article is about one product, skip pictures that advertise a whole sale or a different campaign (初売り, 福袋...).
+   If the article is about research, an official photo of that same experiment fits even if the device itself is not in view.
 3. It is not: a photo dominated by people's faces (a portrait, a speaker on stage, a headshot, a group around a table
    with large faces in view, or a video thumbnail made of a face and big text, e.g. YouTube); a generic stock or mood
    photo (hands, people at a laptop, an abstract "AI" image) that does not show the real product, screen or event, even if
