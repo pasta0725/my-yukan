@@ -1,0 +1,191 @@
+===== https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/
+(status 200)
+CISA confirms SonicWall auth bypass now exploited in attacks
+                            By 
+Sergiu Gatlan
+December 29, 2026
+04:16 AM
+0
+The US Cybersecurity and Infrastructure Security Agency (CISA) has confirmed that a recently patched SonicWall authentication bypass flaw is now being exploited in attacks and ordered federal agencies to secure their systems by Thursday.
+Tracked as 
+CVE-2026-152654
+, the vulnerability affects the management console REST API of SonicWall SMA1000 Series appliances (6210, 7210, 8200v) and allows remote attackers without privileges to hijack the underlying OS if the SSH service is also reachable.
+"SonicWall has been made aware of suspected exploitation attempts targeting this vulnerability. However, exploitation affecting customer systems remains unconfirmed," SonicWall warned in a 
+security advisory
+ published two weeks ago.
+"Users running 12.4.3-03670 (platform-hotfix) and 12.4.* older versions immediately upgrade to the mentioned fixed release version to address these vulnerabilities and follow the security recommendations in the 
+SonicWall Knowledge Base article
+."
+While SonicWall didn't tag the security issue as actively exploited, it warned of "suspected exploitation attempts" and asked customers to check for evidence of compromise if their appliance's management interface was exposed online.
+Internet security watchdog Shadowserver currently tracks 
+nearly 400 IP addresses with SMA1000 fingerprints
+ exposed online, but some may have already been patched against CVE-2026-152654.
+Internet-exposed SonicWall SMA1000 instances (Shadowserver)
+​On Monday, CISA confirmed that CVE-2026-152654 is 
+now being exploited in attacks
+ and added it to its 
+Known Exploited Vulnerabilities (KEV) Catalog
+, ordering US government agencies to secure their networks by Thursday, December 31, as mandated by Binding Operational Directive (BOD) 26-04.
+Even though BOD 26-04 targets only federal agencies, CISA also urged private-sector security teams to protect their networks against ongoing attacks by patching their SMA1000 appliances as soon as possible.
+"These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise," it warned. "While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of KEV Catalog vulnerabilities."
+Admins who can't immediately patch their SMA1000 appliances are advised to restrict access to the management interface and block inbound SSH access.
+​Attackers often target SMA1000 gateways because government agencies, large corporations, and Managed Service Providers use them to provide VPN access to corporate networks and internal applications.
+Most recently, in September, SonicWall warned that 
+attackers were also chaining two zero-days
+ (CVE-2026-83548 and CVE-2026-83549) in remote code execution attacks targeting SMA1000 instances.
+One month later, multiple cybersecurity firms flagged another maximum-severity SMA1000 security issue (CVE-2026-102255) 
+as actively exploited
+, but SonicWall has yet to update its 
+security advisory
+ to confirm these reports.
+Since November 2021, CISA has added 21 SonicWall flaws to 
+its list of security bugs abused in the wild
+, tagging 13 of them as used by ransomware gangs.
+3,000 AI builds later, ask us anything
+On December 15th, join Eoin Hinchy, our co-founder and CEO; Martin Moroney, our Head of AI Transformation; and Christina Troy, our Sr. Manager, IT for an open conversation about what worked, what didn't, and what we learned along the way.
+Bring your questions and get candid insights!
+Register and ask your question
+Related Articles:
+SonicWall warns of critical SMA1000 flaw targeted in attacks
+CISA: SonicWall SMA1000 flaws now exploited by ransomware gangs
+CISA warns of critical VMware vCenter Server flaw exploited in attacks
+SonicWall warns of new SSL-VPN MFA bypass flaw exploited in attacks
+Hackers now exploit max-severity SAP NetWeaver flaw in attacks
+
+===== https://thehackernews.com/2026/12/cisa-warns-of-active-exploitation-of.html
+(status 200)
+11 Real Stories: How Identity Exposure Unlocks Active Attack Paths
+Map cross-domain privilege escalation to sever breach routes at key choke points.
+
+===== https://securityonline.info/cisa-kev-sonicwall-movable-type-rocket/
+(status 0)
+(failed: HTTPSConnectionPool(host='securityonline.info', port=443): Max retries exceeded with url: /cisa-kev-sonicwall-movable-type-rocket/ (Caused by ConnectTimeoutError(<HTTPSConnection(host='securityonline.info', port=443) at 0x7efebcfe1d10>, 'Connection to securityonline.info timed out. (connect timeout=30)')))
+
+===== https://windowsforum.com/news/cisa-adds-exploited-movable-type-sonicwall-sma1000-and-rocket-terminal-emulator-flaws-to-kev.458883/
+(status 200)
+T
+hree products have landed on CISA's list of bugs that attackers are actually using, and the Monday after Christmas is a rude time to find out you own one. On December 28, the agency expanded its Known Exploited Vulnerabilities (KEV) Catalog with flaws in Six Apart Movable Type, SonicWall SMA1000 appliances and Rocket Software's Rocket Terminal Emulator.
+A publishing platform, a remote-access appliance and a terminal emulator walk into your asset inventory. Do you know where all three are?
+The three new entries​
+CVE
+Product
+Flaw type
+Score listed by ZeroHour
+CVE-2026-139968
+Six Apart Movable Type
+Code injection
+9.3
+CVE-2026-152654
+SonicWall SMA1000
+Authentication bypass
+9.8
+CVE-2026-155261
+Rocket Terminal Emulator
+Missing authentication for a critical function
+6.9
+The scores come from the ZeroHour vulnerability tracker. The Rocket number is the one to watch. A 6.9 might normally wait behind a stack of criticals, but KEV status means CISA has evidence of real-world exploitation. A severity score estimates how bad a flaw could be. It doesn't tell you whether someone is already trying the door.
+The short version:
+ triage all three now, whatever their scores.
+SonicWall: the clearest patching path​
+CVE-2026-152654 sits in the REST API behind the SMA1000 management console. An attacker who can reach that interface needs no credentials to view the appliance's configuration and alter settings that affect security. If SSH is also exposed, control of the underlying operating system may follow.
+The version boundaries, from SonicWall advisory SNWLID-2026-0024:
+Models:
+ 6210, 7210 and 8200v
+Vulnerable:
+ 12.4.x firmware up to and including 12.4.3-03670 (platform-hotfix)
+Fixed:
+ 12.4.3-04052 (platform-hotfix)
+Outside this advisory:
+ the SMA 100 Series and SSL-VPN on SonicWall firewalls
+What should you do?
+Check the model and exact firmware build on every SMA1000, including standby and lab units.
+Upgrade affected appliances to the fixed build or a later one.
+Limit who can reach TCP ports 8443 and 22.
+Search the logs using the indicators in SonicWall's advisory.
+If anything looks wrong, treat it as an incident and preserve evidence before making further changes where you can.
+There is a timing wrinkle. When SonicWall disclosed the flaw on December 17, it had seen signs of attempted exploitation but had not confirmed that any customer had been hit. CISA's listing is newer and rests on evidence of active exploitation. If your team filed this one under "suspected only," move it to a different folder.
+Also check your ticket numbers. October brought a separate SMA 1000 flaw, CVE-2026-102255, a server-side request forgery bug. Closing that ticket doesn't close this one. WindowsForum's earlier coverage of CVE-2026-152654 is a useful companion for SonicWall admins.
+The short version:
+ upgrade, restrict management access and hunt for signs of compromise.
+Movable Type and Rocket: find them first​
+For these two, I haven't confirmed affected or fixed version numbers, so don't assume a build is safe because it looks recent. Get the current matrix directly from Six Apart and Rocket Software.
+Movable Type
+ carries a code injection flaw. That class of bug lets hostile input be treated as program code, which is bad news on a web server. Look beyond the main corporate site. Old campaign microsites, departmental blogs and the server marketing set up years ago all deserve a visit.
+Rocket Terminal Emulator
+ has a critical function that lacks an authentication check. Terminal emulators often provide the doorway to long-running business systems, so ask who manages yours. It may be the mainframe team rather than the Windows desktop group. Inventory both client installations and any server-side or web components, then match each against Rocket's guidance.
+For both products:
+Record the owner, edition, exact version and network exposure.
+Apply the vendor's fix or mitigation.
+If neither is possible, consider taking the affected service offline.
+Review authentication, application and network logs for unexplained activity.
+The short version:
+ an unknown version is an open item, not a clean bill of health.
+What the federal directive means for you​
+Binding Operational Directive 26-04 applies to Federal Civilian Executive Branch agencies. Private organizations aren't bound by it, although CISA urges them to give KEV entries priority. Contractors are also outside it unless their procurement contract says otherwise, so read yours.
+The directive weighs more than KEV status. Public exposure, whether attacks can be automated and how much control an attacker gains also shape the deadline. Its fastest tiers give agencies three days and can require forensic triage as well. Don't assume every installation gets the same clock; check the catalog entry and your own exposure.
+Pulling a system off the internet can change its timeline, but the vulnerability is still there. An internal attacker, or one with a foothold on your network, may not care that your public firewall rule looks tidy.
+A practical order of attack​
+Internet-facing instances first.
+ Include management interfaces that someone exposed "temporarily."
+Contain what you can't patch immediately.
+ Restrict access or take the service down.
+Preserve logs.
+ Short retention periods can erase the story before you read it.
+Patch and verify.
+ Confirm the running version, not just a successful installer message.
+Investigate.
+ A patch closes the hole; it doesn't evict anyone who already came through it.
+Document exceptions.
+ Give each an owner and an expiry date.
+For Windows-centric shops, there's a broader lesson: Patch Tuesday is only part of vulnerability management. Your update dashboard can be a lovely wall of green while a third-party appliance quietly does its own thing in the rack. Compare your KEV alerts against a full software and hardware inventory, not only the machines your Windows tooling can see.
+Update: Additional details (December 29, 2026)​
+According to BleepingComputer, federal agencies have until Thursday, December 31, to secure systems affected by CVE-2026-152654.
+The outlet also reports that Shadowserver tracks nearly 400 internet-exposed IP addresses with SMA1000 fingerprints. Some may already be patched.
+References
+CISA Adds Three Known Exploited Vulnerabilities to Catalog
+											CISA
+ · 
+											2026-12-28T12:00:00+00:00
+CISA confirms SonicWall auth bypass now exploited in attacks
+											BleepingComputer
+ · 
+											2026-12-29T04:16:32-05:00
+CISA Adds Three Known Exploited Vulnerabilities to Catalog · ZeroHour
+											zerohour.day
+Click to expand...
+
+===== https://www.cisa.gov/news-events/alerts/2026/12/28/cisa-adds-three-known-exploited-vulnerabilities-catalog
+(status 200)
+Alert
+CISA Adds Three Known Exploited Vulnerabilities to Catalog
+Release Date
+December 28, 2026
+CISA has added three new vulnerabilities to its 
+Known Exploited Vulnerabilities (KEV) Catalog
+, based on evidence of active exploitation.
+CVE-2026-139968
+ Six Apart Movable Type Code Injection Vulnerability
+CVE-2026-152654
+ SonicWall SMA1000 Appliances Authentication Bypass Using an Alternate Path or Channel Vulnerability
+CVE-2026-155261
+ Rocket Software Rocket Terminal Emulator Missing Authentication for Critical Function Vulnerability
+These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.
+Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk
+ establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.
+While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of 
+KEV Catalog vulnerabilities
+. CISA will continue to add vulnerabilities to the catalog that meet the 
+specified criteria
+.
+Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s 
+KEV Nomination Form
+. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.
+This product is provided subject to this 
+Notification
+ and this 
+Privacy & Use
+ policy.
+Please share your thoughts
+We recently updated our anonymous 
+product survey
+; we welcome your feedback.
