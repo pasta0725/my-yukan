@@ -21,6 +21,8 @@ A picture fits only if ALL of these are true:
    Read the image URL too (file name, folder, year and month), as a clue; do not open it. If it names another product or
    model than the article or the alt text, leave the picture out. If it points to an earlier event (e.g. a launch photo
    from another month's story), leave it out. An older date alone is fine for a product picture that is still current.
+   If the article is about a product and the candidate's page is only a site's top page, choose the picture only when that
+   product's name can be read in the picture, its alt text or its image URL. Looking similar is not enough.
    「FAKE DATA」など、仮の数値を使ったと明記されたグラフは外す。
    人物が主役で、記事で扱う製品や機能が小さく写っているだけの写真は外す。
    Skip pictures of other features in the same announcement (e.g. search results in a story about stereo sound in calls).
@@ -50,7 +52,8 @@ as the article text (e.g. 「Pixel 10の新しい通話画面」). No URL, no �
 If a number is hard to tell from the picture, leave it out of the caption.
 保存前に、画像に読める製品名・催しの名前・日付があれば、説明文と照らし合わせる。
 道具の種類や、画面が何の場面か（対戦中、選ぶ画面、負けたあとなど）は、画像の文字か alt text で確かめられるときだけ書く。
-型番や順位は、画像で読み取れて記事の内容とも一致するときだけ書く。
+順位は画像で、型番は画像・alt text・ページのURLのどれかで確かめられ、記事の内容とも一致するときだけ書く。
+記事が新旧の型を両方扱うときは、確かめられた型名を説明文に入れる。写っているのが一部だけなら「〜の一部」と書く。
 調査グラフの説明文は、図に書かれた見出しや項目名を読んで、何を調べた図か確かめてから書く。
 
 Output:
