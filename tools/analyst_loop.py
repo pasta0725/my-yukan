@@ -110,7 +110,7 @@ def apply(mdir, job):
     if n.get("area") not in AREAS: bad.append("area が決まりの外")
     if n.get("metric") not in METRICS: bad.append("metric が決まりの外")
     if n.get("metric") not in ONLY.get(n.get("area"), METRICS): bad.append("その area では測れない metric")
-    for k, a, b in (("hypothesis", 15, 300), ("rule", 20, 600), ("why", 15, 500)):
+    for k, a, b in (("hypothesis", 15, 300), ("rule", 20, 600), ("why", 15, 500), ("hint", 5, 300)):
         s = n.get(k)
         if not isinstance(s, str) or not a <= len(s) <= b: bad.append(f"{k} の長さ")
         elif re.search(BANNED, s, re.I): bad.append(f"{k} に書いてはいけない言葉")
@@ -127,14 +127,14 @@ def apply(mdir, job):
     x = values(y["videos"], now, n["metric"], lambda v: tag(v) not in dropped)[-14:]
     if len(x) < 8: sys.exit("却下：比べる元の本数が足りない")
     base = round(A.med(x)); num = max([h["n"] for h in t["history"]] or [0]) + 1
-    c = {"n": num, "area": n["area"], "start": today(now), "hypothesis": n["hypothesis"], "rule": n["rule"], "metric": n["metric"],
+    c = {"n": num, "area": n["area"], "start": today(now), "hypothesis": n["hypothesis"], "hint": n["hint"], "rule": n["rule"], "metric": n["metric"],
          "baseline": base, "keep_at": base + KEEP, "drop_below": base + DROP, "need": NEED, "extended": False}
     if n["metric"] == "search": c.update(keep_at=round(base * SEARCH_KEEP), drop_below=round(base * SEARCH_DROP), need=SEARCH_NEED)
     if pt: c["publish_time"] = pt
     t["current"] = c; write("trials.json", t)
     log(now, f"試し{num}：{c['area']}", "始める", f"{METRICS[c['metric']][0]}の今の真ん中 {base}、{c['keep_at']}以上で続ける。" + n["hypothesis"].replace("\n", " ").replace("|", "／"))
     f = f"{job}/analyst.md"; s = open(f, encoding="utf-8").read() if os.path.exists(f) else ""
-    if s.startswith("# アナリスト役の覚え書き") and "## 分かったこと" in s and "## 外れた見立て" in s and len(s.splitlines()) <= 90 and not re.search(r"https?://", s): shutil.copy(f, f"{L}/analyst.md")
+    if s.startswith("# アナリスト役の覚え書き") and "## 分かったこと" in s and "## 外れた見立て" in s and len(s.splitlines()) <= 105 and not re.search(r"https?://", s): shutil.copy(f, f"{L}/analyst.md")
     else: print("覚え書きは形が合わないので、前のまま")
     print(f"試し{num}を始める：{c['area']}／{c['rule']}")
 

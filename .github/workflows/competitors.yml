@@ -22,7 +22,9 @@ jobs:
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python3 tools/competitors.py /tmp/c.json
+        run: |
+          mkdir -p /tmp/prev && cd /tmp/prev && git init -q && git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" metrics && git archive FETCH_HEAD competitors | tar -x || true
+          cd "$GITHUB_WORKSPACE"; python3 tools/competitors.py /tmp/c.json /tmp/prev/competitors
       - name: push to branch metrics
         run: |
           D=$(python3 -c "import json;print(json.load(open('/tmp/c.json'))['date'])")
