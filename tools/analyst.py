@@ -9,7 +9,7 @@ shorts/<name>/plan.js. Only reads; prints short Japanese tables so the analyst n
   python3 -I tools/analyst.py --rivals            the newest list of growing Shorts of other channels
   options: --dir <folder>  a checked-out copy of the branch metrics (default: fetched from origin)
 
-Words: 選んだ割合 = engagedViews / views in the Shorts feed (stayed past the first moment instead of swiping), 一覧 = that feed, 残り = audienceWatchRatio
+Words: 選んだ割合 = engagedViews / views (close to Studio's 視聴を継続, not the same), 一覧 = the Shorts feed, 残り = audienceWatchRatio
 (% still watching at that second; the start can be over 100 because of replays), 似た長さ比 = 50 is the YouTube median.
 YouTube's detailed numbers come about 2-3 days late: a video is 確定 when they cover 90% of its plays and it is 3+ days old.
 """
@@ -38,19 +38,9 @@ def f(x, n=0, s=""): return "—" if x is None else f"{x:.{n}f}{s}"
 def pub(v): return datetime.datetime.fromisoformat(v["published"].replace("Z", "+00:00")).astimezone(JST)
 
 
-def feed(v):
-    """[views, engagedViews] of the Shorts feed alone, or None while there are no traffic numbers."""
-    t = (v.get("traffic") or {}).get("SHORTS")
-    return t if t and t[0] else None
-
-
 def share(v):
-    """選んだ割合: the Shorts feed alone when known (people who searched for it hide a weak opening), else all plays."""
-    if feed(v): return 100 * feed(v)[1] / feed(v)[0]
-    return share_all(v)
-
-
-def share_all(v):
+    """選んだ割合 of all plays. Checked against Studio's 視聴を継続 on 60 Shorts (2026-12-31): correlation 0.94, better than
+    the Shorts feed alone (0.87, far off when most plays come from search)."""
     a = v.get("analytics") or {}
     return 100 * a["engagedViews"] / a["views"] if a.get("views") else None
 
@@ -159,13 +149,13 @@ def one(snaps, key):
     if a: print(f"再生 {v['views']}（詳しい数字は {a['views']} 回分）・選んだ割合 {f(share(v), 0, '%')}・平均で見た秒 {a['averageViewDuration']}・高評価 {v['likes']}・登録 {a['subscribersGained']}・共有 {a['shares']}")
     else: print(f"再生 {v['views']}・高評価 {v['likes']}。詳しい数字はまだ（公開から2〜3日で入る）")
     peers = [o for o, w in y["videos"].items() if o != k and 0 < (pub(v) - pub(w)).days <= 45]
-    print(f"\n## 同じ日数のときのほかの動画との比べ（公開が前45日の{len(peers)}本）\n日数 | この動画の再生 | ほかの真ん中 | 順位 | 選んだ割合(検索なども込み) | ほかの真ん中\n" + "---|" * 5 + "---")
+    print(f"\n## 同じ日数のときのほかの動画との比べ（公開が前45日の{len(peers)}本）\n日数 | この動画の再生 | ほかの真ん中 | 順位 | 選んだ割合 | ほかの真ん中\n" + "---|" * 5 + "---")
     for d in sorted({x for x in (.5, 1.5, 3, 5, 7, 14) if x < age - .4} | {round(age, 1)}):
         me = same_age(snaps, k, d)
         if not me: continue
         ps = [p for p in (same_age(snaps, o, d) for o in peers) if p]
-        sh = [x for x in map(share_all, ps) if x is not None]
-        print(f"{d} | {me['views']} | {f(med([p['views'] for p in ps]))}（{len(ps)}本） | {1 + sum(p['views'] > me['views'] for p in ps)}位 | {f(share_all(me), 0, '%')} | {f(med(sh), 0, '%')}（{len(sh)}本）")
+        sh = [x for x in map(share, ps) if x is not None]
+        print(f"{d} | {me['views']} | {f(med([p['views'] for p in ps]))}（{len(ps)}本） | {1 + sum(p['views'] > me['views'] for p in ps)}位 | {f(share(me), 0, '%')} | {f(med(sh), 0, '%')}（{len(sh)}本）")
     if v.get("retention"):
         pl = plan(name); others = [w for o, w in y["videos"].items() if o != k and settled(w, now) and w.get("retention")]
         print(f"\n## 場面ごとの残り（ほか＝確定の{len(others)}本の同じ秒の真ん中）\n秒 | 残り | ほか | 1秒あたりの減り | 似た長さ比 | 台詞\n" + "---|" * 5 + "---")
