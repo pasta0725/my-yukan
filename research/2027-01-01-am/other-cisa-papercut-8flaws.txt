@@ -1,0 +1,420 @@
+===== https://thehackernews.com/2026/12/cisa-flags-8-actively-exploited-flaws.html
+(status 200)
+Is Your SSO Quantum-Safe? The Post-Quantum Identity Brief
+See what’s at risk in your SSO and get 4 steps to start post-quantum prep. Download the one-page brief.
+
+===== https://securityaffairs.com/206961/security/u-s-cisa-adds-trellix-papercut-and-vmware-vcenter-flaws-to-its-known-exploited-vulnerabilities-catalog.html
+(status 200)
+Home
+Breaking News
+Hacking
+Security
+U.S. CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog
+U.S. CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog
+Pierluigi Paganini
+ December 31, 2026
+U.S. Cybersecurity and Infrastructure Security Agency (CISA) adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog.
+The U.S. Cybersecurity and Infrastructure Security Agency (CISA) 
+added
+ the following flaws to its 
+Known Exploited Vulnerabilities (KEV) catalog
+:
+CVE-2026-13403
+ Trellix HX Console Server-Side Request Forgery Vulnerability
+CVE-2026-94182
+ PaperCut NG/MF Weak Authentication Vulnerability
+CVE-2026-107101
+ Trellix HX Console Authentication Bypass by Spoofing Vulnerability
+CVE-2026-107105
+ Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
+CVE-2026-149566
+ Broadcom VMware vCenter OS Command Injection Vulnerability
+CVE-2026-160616
+ PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability
+CVE-2026-160618
+ PaperCut MF External Control of File Name or Path Vulnerability
+CVE-2026-160619
+ PaperCut MF Deserialization of Untrusted Data Vulnerability
+The vulnerabilities affect three products: Trellix HX, PaperCut NG/MF and VMware vCenter. The most serious cases involve Trellix, where the vendor confirmed exploitation of a zero-day attack chain, and PaperCut, which disclosed attacks against internet-facing servers involving chains of up to four vulnerabilities.
+The first flaw, tracked as 
+CVE-2026-13403
+ (CVSS 4.0 score of 10.0)
+, affects Trellix HX Console. It is a server-side request forgery (SSRF) vulnerability that allows an unauthenticated attacker to execute arbitrary commands on the appliance. The vulnerability affects the PDF generation endpoint, which can be accessed without authentication by supplying a specially crafted 
+code
+ query parameter. Trellix confirmed that attackers exploited this zero-day vulnerability before a patch was available. The company received reports from a small number of customers and confirmed exploitation on December 5, 2026. The attacks targeted internet-facing HX appliances and could give attackers control of the affected systems. Trellix has not publicly attributed the attacks to a specific threat actor.
+The second flaw, tracked as 
+CVE-2026-94182 (CVSS 4.0 score of 9.3)
+, affects PaperCut NG/MF. It is a weak authentication vulnerability in the Release Station XML-RPC functionality. Under certain circumstances, an unauthenticated remote attacker with network access to the Application Server can obtain a valid authentication token and use it to access restricted application functions. These include enumerating users, accessing user information, resetting card PINs, creating internal accounts, controlling print jobs and attempting credential-guessing attacks against connected directory services. PaperCut initially addressed the vulnerability in versions 26.0.7 and 25.0.14, together with additional configuration changes. CISA subsequently added it to its Known Exploited Vulnerabilities (KEV) catalog on December 30, 2026. PaperCut’s December 29 security bulletin also reports attacks against internet-facing servers, although it does not identify this particular vulnerability as part of a confirmed attack chain. No specific threat actor has been identified.
+The third flaw, tracked as 
+CVE-2026-107101
+ (CVSS 4.0 score of 9.2; CVSS 3.1 score of 9.8)
+, affects Trellix HX Console 10.0.5. The vulnerability is an authentication bypass caused by HTTP Host header injection. An unauthenticated attacker can manipulate the Host header to bypass authentication checks and access protected information. This weakness is part of the attack chain disclosed by Trellix in December. The company confirmed that attackers exploited the related vulnerabilities to compromise internet-facing HX appliances and deployed additional security measures to detect and remove malicious code and associated artifacts. No specific threat actor has been publicly identified.
+The fourth flaw, tracked as 
+CVE-2026-107105
+ (CVSS 4.0 score of 9.2)
+, also affects Trellix HX Console. It is an authentication bypass vulnerability that allows an unauthenticated remote attacker to bypass application authorization controls by sending specially crafted data to the appliance. Successful exploitation allows attackers to upload arbitrary files to the security content update directory without authorization. CISA describes this vulnerability as chainable with CVE-2026-107101 and CVE-2026-13403. Together, the three flaws can provide a route to compromise an internet-facing HX appliance, starting with authentication bypass and potentially leading to arbitrary command execution. Trellix confirmed exploitation in the wild but has not disclosed the identity of the attackers.
+The fifth flaw, tracked as 
+CVE-2026-149566 (CVSS score of 7.2)
+, affects VMware vCenter. It is an authenticated OS command injection vulnerability in the sendmail workflow. An attacker with network access to vCenter and administrative privileges can exploit the weakness to execute arbitrary commands on the server. Broadcom classified the issue as Important and released security updates for affected versions. The vulnerability was reported by researchers at Mandiant, including Bryce Greathouse, Steve Rasch, Jayson Frost and John Palmisano. Broadcom has not reported exploitation in the wild or attributed attacks to any threat actor.
+The sixth flaw, tracked as 
+CVE-2026-160616 (CVSS 4.0 score of 7.1)
+, affects PaperCut NG/MF. It is an insufficient access control vulnerability in an external API. An authenticated attacker with limited privileges and network access to the API can bypass authorization checks to modify configuration and integration settings normally restricted to privileged users. Attackers could also use this weakness to disable or remove security controls, potentially preparing the environment for further exploitation. PaperCut credited security researcher Aharon Shuvax for reporting the issue. The company confirmed attacks against a small number of internet-facing servers involving chains of vulnerabilities, but has not established that this specific flaw was used in those incidents. CISA added the vulnerability to its KEV catalog on December 30, 2026. No threat actor has been publicly identified.
+The seventh flaw, tracked as 
+CVE-2026-160618 (CVSS 4.0 score of 5.9)
+, affects PaperCut MF. The vulnerability is caused by insufficient validation of destination folders supplied through an external API when processing scan jobs. On servers configured with a scan-to-folder action, an attacker with privileged access and network access to the API can specify a destination path and write files containing attacker-controlled data to any directory accessible to the Application Server account. This could provide a way to place malicious files on the server and support further attacks. PaperCut credited Aharon Shuvax for reporting the vulnerability. Although CISA added the flaw to its KEV catalog on December 30, PaperCut has not specifically confirmed its use in the attacks against internet-facing servers. No threat actor has been identified.
+The eighth flaw, tracked as 
+CVE-2026-160619 (CVSS 4.0 score of 9.2)
+, affects PaperCut MF. It is a Java deserialization vulnerability in certain device integrations. Under specific conditions, an unauthenticated attacker with network access who can place a specially crafted file in a sensitive location can trigger the deserialization of untrusted data and execute arbitrary code with the privileges of the Application Server account. This creates a potentially serious route to remote code execution and compromise of the PaperCut server. PaperCut credited Aharon Shuvax for reporting the issue. The company confirmed that attackers had chained up to four vulnerabilities and multiple exploitation steps to achieve remote code execution on a small number of internet-facing servers. However, it has not disclosed which vulnerabilities were combined in each attack or identified the threat actors responsible.
+rellix customers should ensure their HX appliances have received the latest security content and hotfixes. PaperCut recommends upgrading to version 26.0.8 or 25.0.15, with no fixes available for version 24 or earlier. VMware administrators should apply the security updates specified in Broadcom’s advisory.
+According to 
+Binding Operational Directive (BOD) 22-01: Reducing the Significant Risk of Known Exploited Vulnerabilities
+, FCEB agencies have to address the identified vulnerabilities by the due date to protect their networks against attacks exploiting the flaws in the catalog.
+Experts also recommend that private organizations review the 
+Catalog
+ and address the vulnerabilities in their infrastructure.
+CISA has ordered U.S. federal civilian agencies to remediate the vulnerabilities according to the following deadlines:
+January 2, 2027:
+ CVE-2026-13403, CVE-2026-94182, CVE-2026-107101, CVE-2026-107105, CVE-2026-149566 and CVE-2026-160619.
+January 13, 2027:
+ CVE-2026-160616 and CVE-2026-160618.
+Follow me on Twitter: 
+@securityaffairs
+ and 
+Facebook
+ and 
+Mastodon
+Pierluigi Paganini
+(
+SecurityAffairs
+ – hacking, 
+CISA
+)
+ facebook
+ linkedin
+ twitter
+CISA
+Hacking
+hacking news
+information security news
+IT Information Security
+Known Exploited Vulnerabilities Catalog
+PaperCut
+Pierluigi Paganini
+Security Affairs
+Trellix
+VMware vCenter
+you might also like
+Pierluigi Paganini
+ December 31, 2026
+AI Giants Under Attack: Google Suffers Data Theft, Anthropic Stops Intrusion
+Read more
+Pierluigi Paganini
+ December 31, 2026
+US Warns of New AI-Driven Risks to Encryption and Urges Faster Post-Quantum Migration
+Read more
+leave a comment
+newsletter
+Subscribe to my email list and stay
+ up-to-date!
+recent articles
+AI Giants Under Attack: Google Suffers Data Theft, Anthropic Stops Intrusion
+Artificial Intelligence
+/
+ December 31, 2026
+U.S. CISA adds Trellix, PaperCut, and VMware vCenter flaws to its Known Exploited Vulnerabilities catalog
+Security
+/
+ December 31, 2026
+US Warns of New AI-Driven Risks to Encryption and Urges Faster Post-Quantum Migration
+Security
+/
+ December 31, 2026
+U.S. CISA adds Validator, pluginsGLPI GenericObject, CAREL boss supervisors, and Teclib GLPI flaws to its Known Exploited Vulnerabilities catalog
+Security
+/
+ December 30, 2026
+Wyoming Declares Cyber Emergency After Wave of Attacks on State Systems
+Cyber Crime
+/
+ December 30, 2026
+We use cookies on our website to give you the most relevant experience by remembering your preferences and repeat visits. By clicking “Accept All”, you consent to the use of ALL the cookies. However, you may visit "Cookie Settings" to provide a controlled consent.
+Cookie Settings
+Accept All
+Manage consent
+Close
+Privacy Overview
+This website uses cookies to improve your experience while you navigate through the website. Out of these cookies, the cookies that are categorized as necessary are stored on your browser as they are essential for the working of basic functionalities of the website. We also use third-party cookies that help us analyze and understand how you use this website. These cookies will be stored in your browser only with your consent. You also have the option to opt-out of these cookies. But opting out of some of these cookies may have an effect on your browsing experience.
+								Necessary							
+Necessary
+Always Enabled
+									Necessary cookies are absolutely essential for the website to function properly. This category only includes cookies that ensures basic functionalities and security features of the website. These cookies do not store any personal information.								
+								Non-necessary							
+Non-necessary
+									Any cookies that may not be particularly necessary for the website to function and is used specifically to collect user personal data via analytics, ads, other embedded contents are termed as non-necessary cookies. It is mandatory to procure user consent prior to running these cookies on your website.								
+SAVE & ACCEPT
+
+===== https://www.securityweek.com/third-vmware-vcenter-flaw-flagged-as-exploited-in-two-months/
+(status 200)
+The US cybersecurity agency CISA on Wednesday warned of another VMware vCenter vulnerability being exploited in the wild.
+Tracked as CVE-2026-149566 (CVSS score of 7.2), the security defect is an authenticated command injection flaw in sendmail workflow that could let attackers execute arbitrary commands on vCenter. Successful exploitation requires network access and administrative privileges.
+Broadcom disclosed the bug on December 17, crediting Bryce Greathouse, Steve Rasch, Jayson Frost, and John Palmisano of Mandiant for reporting it.
+The security weakness impacts Cloud Foundation, vSphere Foundation, Telco Cloud Platform, and Telco Cloud Infrastructure using vulnerable vCenter versions.
+It was patched in vCenter versions 9.1.2.0100, 9.0.2.0400, and 8.0 U3n. A separate asynchronous patch was released for Cloud Foundation 5.x, and Broadcom has published a 
+knowledge base article
+ (requires login) with instructions for Telco Cloud customers.
+No workarounds exist, and Broadcom recommends updating the vulnerable deployments as soon as possible. The company shared additional information in an 
+FAQ
+.
+Advertisement. Scroll to continue reading.
+The company’s December 17 advisory makes no mention of CVE-2026-149566 being exploited in the wild, but 
+CISA added
+ it to its Known Exploited Vulnerabilities (KEV) catalog on December 30, urging federal agencies to patch it by January 2, 2027. Forensic triage is required, in line with BOD 26-04 requirements.
+CVE-2026-149566 is the third vCenter vulnerability flagged as exploited in the wild over the past two months.
+The other two, tracked as CVE-2026-123890 and CVE-2026-123903, are critical-severity authentication bypass flaws in the Directory Service.
+The former was 
+linked to attacks
+ attributed to Chinese threat actor Armory Castle (also known as UNC5221 and Warp Panda), while the latter was 
+exploited in an AI-assisted attack
+ less than a week after patches were rolled out.
+On Wednesday, CISA also expanded its KEV catalog with three Trellix vulnerabilities patched on December 7 that were 
+exploited as zero-days
+, and four PaperCut bugs 
+patched as zero-days on December 28
+.
+Related:
+CISA Urges Immediate Patching of Seven Exploited Vulnerabilities
+Related:
+Critical ByteDance AI Agent Vulnerability Exploited in Attacks
+Related:
+Citrix Cloud Service Hacked via Known Apache Vulnerability
+Related:
+CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
+Written By
+Ionut Arghire
+Ionut Arghire is an international correspondent for SecurityWeek.
+Daily Briefing Newsletter
+            Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert
+            insights.
+More from 
+Ionut Arghire
+HaloPSA Zero-Day Halo2Shell Exploited One Day After Disclosure
+PaperCut Rolls Out Patches for Exploited Zero-Days
+PaperCut NG/MF Zero-Days Exploited in AI-Assisted Attacks
+CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
+Three Movable Type Vulnerabilities Exploited in Attacks
+ScyllaDB Cloud Breach Exposes Customer Data and Source Code
+AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe
+Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk
+Latest News
+In Other News: Anthropic Foils Cyberattacks, $100K Starlink Hack, Linux Backdoor
+Zoho Customer Data Exfiltrated in Social Engineering Attack
+US Government Names Crypto Algorithms at Risk From AI Discoveries
+CISA Urges Immediate Patching of Seven Exploited Vulnerabilities
+Oscar Health Data Breaches Impact 8.1 Million People
+Wyoming Becomes Fourth State to Declare Cyber Emergency in December
+Critical ByteDance AI Agent Vulnerability Exploited in Attacks
+ezTaxReturn Data Breach Impacts 2.6 Million People
+Trending
+CISA Urges Immediate Patching of Seven Exploited Vulnerabilities
+Google Working to Identify Hacker Who Stole Gemini AI Code
+Industrial Automation Giant Phoenix Contact Hit by Cyberattack
+ezTaxReturn Data Breach Impacts 2.6 Million People
+Wyoming Becomes Fourth State to Declare Cyber Emergency in December
+Red Hat Investigating Ansible Galaxy Hack
+Citrix Cloud Service Hacked via Known Apache Vulnerability
+Critical ByteDance AI Agent Vulnerability Exploited in Attacks
+Daily Briefing Newsletter
+Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.
+Virtual Event:
+ CISO Forum 2027 Outlook Webinar Series
+January 13 & 20, 2027
+SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead.
+Register
+Virtual Event:
+ Cyber Resilience & Recovery Summit
+February 24, 2027
+Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies
+Register
+People on the Move
+Enterprise marketing platform Yext has appointed Dan Garcia as CISO.
+Derek Anthony has joined UPS as CISO after leading digital security at bp.
+Daniel Sergile has become Field CISO at Palo Alto Networks Unit 42.
+More People On The Move
+Expert Insights
+Game Over: Continue?
+Vulnerability discovery got cheap. Figuring out which bugs matter is pricier than ever.
+(Tod Beardsley)
+Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time?
+Preventing cyberattacks matters. But boards also need to know what happens when defenses fail—and whether the business can keep operating while critical systems recover.
+(Steve Durbin)
+2027 Prediction: The Agentic AI Pendulum Swings Back Toward Human Control
+Organizations will increasingly recognize that maximizing autonomy without establishing appropriate safeguards introduces a level of risk that can outweigh the anticipated productivity gains.
+(Torsten George)
+The Hidden Cost of Bias in Cybersecurity
+Incomplete telemetry, untested controls, and headline-driven priorities can give security teams false confidence and divert resources from the risks their organizations actually face.
+(Joshua Goldfarb)
+Ground Truth: CISO Matt Martin on Building a Real Security Program Without an Enterprise Budget
+Matthew Martin is Chief Information Security and Privacy Officer at Western Carolina University.
+(Sravish Sridhar)
+Flipboard
+Reddit
+Whatsapp
+Whatsapp
+Email
+
+===== https://cybersecuritynews.com/exploited-vmware-papercut-trellix-flaws/
+(status 200)
+Home
+Cyber Security
+CISA Warns Hackers Are Actively Exploited 8 Flaws in VMware, PaperCut and Trellix
+By
+Abinaya
+December 31, 2026
+Exploited VMware PaperCut Trellix Flaws
+The U.S. Cybersecurity and Infrastructure Security Agency (CISA) added eight actively exploited flaws to its Known Exploited Vulnerabilities Catalog on December 30, 2026.
+The update covers four vulnerabilities in PaperCut print management software, three in Trellix HX Console, and one in Broadcom’s VMware vCenter.
+CISA set a January 2, 2027, remediation deadline for six entries and a January 13 deadline for the other two. The catalog lists ransomware use as unknown for all eight.
+The 
+VMware vCenter flaw, CVE-2026-149566
+, lets an attacker run operating system commands on an affected server. CISA says exploitation requires network access and a signed-in account with administrator rights.
+That differs from the 
+previously exploited VMware vCenter login bypass
+, which did not require valid credentials. Because vCenter manages virtual infrastructure, defenders should check affected management servers against Broadcom’s security advisory.
+Exploited VMware PaperCut Trellix Flaws
+In Trellix HX Console, CVE-2026-13403 lets a remote attacker run commands without signing in. The CVE record gives the flaw a severity score of 10 out of 10 and lists versions 10.0.5 and earlier as affected.
+Two other flaws also bypass login checks. CVE-2026-107101 can expose protected information, while CVE-2026-107105 can allow unauthorized file uploads. CISA says the three weaknesses can be combined and lists all three for remediation by January 2.
+The PaperCut entries cover different access levels. CVE-2026-94182 lets a remote attacker reach protected features in PaperCut NG and MF without signing in. CVE-2026-160616 lets a signed-in user without special rights change restricted settings.
+In PaperCut MF, CVE-2026-160618 lets an attacker with elevated rights write files where the application server account has permission. CVE-2026-160619 can let an attacker run code with the application server’s rights if they can place a malicious file in a sensitive location.
+CVE ID
+Affected product
+Vulnerability
+CVE-2026-149566
+Broadcom VMware vCenter
+Operating system command injection
+CVE-2026-94182
+PaperCut NG/MF
+Weak authentication
+CVE-2026-160616
+PaperCut NG/MF
+Insufficient access controls
+CVE-2026-160618
+PaperCut MF
+External control of a file name or path
+CVE-2026-160619
+PaperCut MF
+Deserialization of untrusted data
+CVE-2026-13403
+Trellix HX Console
+Server-side request forgery (SSRF)
+CVE-2026-107101
+Trellix HX Console
+Authentication bypass by spoofing
+CVE-2026-107105
+Trellix HX Console
+Authentication bypass through an alternate path or channel
+The two PaperCut flaws due January 2 are CVE-2026-94182 and CVE-2026-160619. The other two are due January 13. PaperCut released versions 26.0.8 and 25.0.15 on December 29, as Cyber Security News reported in its 
+coverage of the PaperCut zero-day attacks
+.
+Administrators should check PaperCut’s security bulletin for the update that applies to their installation. Under Binding Operational Directive 26-04, federal civilian agencies must prioritize high-risk flaws on internet-facing systems.
+CISA marks four entries for forensic triage, a check for signs that attackers got in before the fix. They are the VMware command injection flaw, 
+Trellix CVE-2026-13403
+, and the two PaperCut flaws due January 2.
+Installing an update closes the known weakness, but it does not tell a team whether someone already used it. The directive applies to federal civilian agencies, but 
+CISA urges other organizations
+ to prioritize flaws in the catalog.
+Teams should identify affected installations, verify which ones are reachable from the internet, and apply vendor fixes or mitigations. Where no mitigation is available, CISA advises discontinuing use of the affected product, subject to applicable guidance for cloud services.
+Stay ahead of cyberattacks! Follow 
+Cyber Security News
+ on 
+Google News
+, 
+X
+, and 
+LinkedIn
+ for breaking security alerts.
+Tags
+cyber security
+cyber security news
+Copy URL
+Linkedin
+Twitter
+ReddIt
+Telegram
+Abinaya
+https://cybersecuritynews.com/
+Abi is a Security Editor and fellow reporter with Cyber Security News. She is covering various cyber security incidents happening in the Cyber Space.
+Cyber Security Guide
+Where Cyber Risks Are Rising Across 6 Industries and How SOCs Can Reduce Them
+Annual Threat Reports: Finding the Insights That Matter to Your SOC
+Open-Source Toolkit AIBeat Tackles AI Agent Runtime Risks With Sandbox Command and File Forensics
+5.9 Million Sandbox Analyses Reveal 5 Threat Trends SOCs Cannot Ignore in 2027
+Coruna and DarkSword iOS Exploit Kits Served From Major Brand Landing Pages via Hijacked Optimizely Script, ADEX Finds
+Load more
+Latest Cyber News
+Cyber Security
+Hackers Steal Customer Data in Cyberattack on Xchanging Affecting 30 Italian Financial Firms
+Cyber Security
+WhatsApp Can Track 198 Chat Data Fields to Build Profiles of Your Relationships Without Reading Messages
+Cyber Security
+Anthropic Confirms Hackers Tried to Breach Its Systems Amid Google Gemini Code Theft
+Cyber Security
+NSA Confirms New Security Risks in ECC, DSA, and Diffie-Hellman Cryptography
+Cyber Security News
+New Tarantula Stealer Malware Targets 30 Browsers to Steal Passwords and Login Sessions
+Expert Talks
+Expert Talks
+PropellerAds: Why Modern Malware Delivery Starts Before the Payload
+Expert Talks
+Rethinking automotive cyber risk for the age of accelerated vulnerability discovery 
+Expert Talks
+Defending Against AI-Driven Attacks with Environmental Guardrails 
+Expert Talks
+AI Adoption Is Outpacing Security Readiness: What Enterprises Must Address Now
+Expert Talks
+Business Survival in the Age of AI
+
+===== https://www.cisa.gov/news-events/alerts/2026/12/30/cisa-adds-eight-known-exploited-vulnerabilities-catalog
+(status 200)
+Alert
+CISA Adds Eight Known Exploited Vulnerabilities to Catalog
+Release Date
+December 30, 2026
+CISA has added eight new vulnerabilities to its 
+Known Exploited Vulnerabilities (KEV) Catalog
+, based on evidence of active exploitation.
+CVE-2026-13403
+ Trellix HX Console Server-Side Request Forgery Vulnerability
+CVE-2026-94182
+ PaperCut NG/MF Weak Authentication Vulnerability
+CVE-2026-107101
+ Trellix HX Console Authentication Bypass by Spoofing Vulnerability
+CVE-2026-107105
+ Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability
+CVE-2026-149566
+ Broadcom VMware vCenter OS Command Injection Vulnerability
+CVE-2026-160616
+ PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability
+CVE-2026-160618
+ PaperCut MF External Control of File Name or Path Vulnerability
+CVE-2026-160619
+ PaperCut MF Deserialization of Untrusted Data Vulnerability
+These types of vulnerabilities are a frequent attack vector for malicious cyber actors and pose significant risks to the federal enterprise.
+Binding Operational Directive (BOD) 26-04: Prioritizing Security Updates Based on Risk
+ establishes vulnerability management requirements for Federal Civilian Executive Branch (FCEB) agencies. BOD 26-04 reinforces the importance of the KEV Catalog and requires federal agencies to prioritize rapid remediation of high-risk vulnerabilities, specifically those identified by Common Vulnerabilities and Exposures (CVEs) listed in CISA’s KEV Catalog on publicly exposed assets that grant total control of the asset post-exploitation, while deferring action for lower-risk vulnerabilities. BOD 26-04 further establishes basic expectations for when agencies must check whether threat actors compromised the system before the patch was applied.
+While BOD 26-04 applies only to FCEB agencies, CISA encourages all organizations to adopt risk-based vulnerability management and prioritize remediation of 
+KEV Catalog vulnerabilities
+. CISA will continue to add vulnerabilities to the catalog that meet the 
+specified criteria
+.
+Aware of an exploited vulnerability not currently listed in the KEV Catalog? Submit it for potential addition through CISA’s 
+KEV Nomination Form
+. Potential KEV additions must have a CVE ID, evidence of exploitation, and clear mitigation guidance.
+This product is provided subject to this 
+Notification
+ and this 
+Privacy & Use
+ policy.
+Please share your thoughts
+We recently updated our anonymous 
+product survey
+; we welcome your feedback.
