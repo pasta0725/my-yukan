@@ -243,11 +243,11 @@ const S={
     g.save();rrect(150,370,780,780,24,'#15181F');g.fillStyle='#FFFFFF';for(let j=0;j<9;j++)for(const y of[392,1086]){g.beginPath();g.roundRect(178+j*83,y,48,42,8);g.fill();}
     g.beginPath();g.rect(180,456,720,608);g.clip();g.fillStyle='#000';g.fillRect(180,456,720,608);earthAt('e1',920,920,540,760,0.17+0.06*(1-k));g.restore();
     const fx=540+(FLX-920)*0.17,fy=760+(FLY-920)*0.17;ring(fx,fy,34,(u-0.5)/0.3,u);
-    if(u>t1){g.save();g.strokeStyle='#FF3B30';g.lineWidth=8;g.beginPath();g.moveTo(fx+30,fy-24);g.lineTo(585,610);g.stroke();g.restore();text('0.1',680,540,110*Math.min(1,back((u-t1)/0.3)),C.capNum,'center',900);text('mm',826,564,52,'#FFFFFF','center',900);}
+    if(u>t1){g.save();g.strokeStyle='#FF3B30';g.lineWidth=8;g.beginPath();g.moveTo(fx+27,fy-24);g.lineTo(648,578);g.stroke();g.restore();text('0.1',716,535,96*Math.min(1,back((u-t1)/0.3)),C.capNum,'center',900);text('mm',848,556,46,'#FFFFFF','center',900);}
     creditAt(CN,890,1040);},
   // why nobody noticed (2): the old record said 17 minutes later
   record(u,d,L){bg(u);mini(u);const t1=0.15,t2=tt(L,'17分',1.8,d,1.8);
-    card(150,370,780,780,40,'#FFFFFF');text('NASAの古い記録',CX,460,78,C.brand,'center',900,700);
+    card(150,500,780,660,40,'#FFFFFF');
     g.fillStyle=C.bar;g.fillRect(230,760,620,12);
     withEnter(enter(u,t1),()=>{bomb(290,766,0.42,u);text('爆発',290,930,70,C.text,'center',900,200);});
     if(u>t2){hArrow(370,690,650,C.acc,(u-t2)/0.5);withEnter(enter(u,t2+0.1),()=>{camera(790,766,1);text('撮影',790,930,70,C.text,'center',900,200);});tagI('17分後？',CX,1065,(u-t2)/0.3,C.acc,'#FFFFFF',84);}},
