@@ -5,7 +5,8 @@ Each part is optional: if a key or service is missing, that part says why and th
   python3 tools/collect_metrics.py out.json
 parts:
   youtube  every Short in channel/shorts_log.csv: views/likes/comments (Data API) and, if the token has the
-           yt-analytics.readonly scope, engagedViews / averageViewPercentage / subscribersGained / traffic from Shorts feed
+           yt-analytics.readonly scope, engagedViews / averageViewPercentage / subscribersGained, and for videos of the
+           last 60 days where viewers leave ("retention") and the traffic sources ("traffic"); "daily" = the channel per day
   site     Cloudflare Web Analytics, last 7 days: visits per day, per category, top articles, sources (tools/cf_stats.py)
   editions last 14 days of editions: articles per category, refs per article, single-ref articles, official/press images,
            diagrams, articles with Xの声
@@ -47,10 +48,11 @@ def _():
     yt = build("youtube", "v3", credentials=creds, cache_discovery=False)
     vids = {}
     for i in range(0, len(ids), 50):
-        for v in yt.videos().list(part="statistics,snippet,status", id=",".join(ids[i:i + 50])).execute()["items"]:
+        for v in yt.videos().list(part="statistics,snippet,status,contentDetails", id=",".join(ids[i:i + 50])).execute()["items"]:
             s = v["statistics"]
             vids[v["id"]] = {"title": v["snippet"]["title"], "published": v["snippet"]["publishedAt"], "privacy": v["status"]["privacyStatus"],
-                             "views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0))}
+                             "views": int(s.get("viewCount", 0)), "likes": int(s.get("likeCount", 0)), "comments": int(s.get("commentCount", 0)),
+                             "seconds": sum(int(n) * m for n, m in zip(re.match(r"PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$", v["contentDetails"].get("duration", "PT0S")).groups("0"), (3600, 60, 1)))}
     for r in rows:   # what the log says about each video (title type, time slot, notes with the selection points)
         vid = r.get("動画ID", "").strip()
         if vid in vids: vids[vid]["log"] = {k: r[k] for k in ("タイトルの型", "全角文字数", "数字あり", "時刻テスト枠", "メモ") if k in r}
@@ -68,6 +70,30 @@ def _():
         res["analytics"] = "ok"
     except Exception as e:
         res["analytics"] = f"unavailable ({type(e).__name__}: {str(e)[:120]})"
+        return res
+    # 2026-12-31 for the YouTube analyst (tools/analyst.py): where people leave (100 points per video, in % of the plays),
+    # where the views come from, and the channel's daily numbers. A failure here never loses the numbers above.
+    def rows_of(**q):
+        r = ya.reports().query(ids="channel==MINE", startDate=start, endDate=out["date"], **q).execute()
+        c = [x["name"] for x in r["columnHeaders"]]
+        return [dict(zip(c, x)) for x in r.get("rows", [])]
+    errs = Counter()
+    cut = (NOW - datetime.timedelta(days=60)).strftime("%Y-%m-%d")
+    for k, v in vids.items():
+        if v["published"][:10] < cut or not v.get("analytics"): continue
+        try:
+            rt = sorted(rows_of(dimensions="elapsedVideoTimeRatio", metrics="audienceWatchRatio,relativeRetentionPerformance", filters=f"video=={k}"),
+                        key=lambda d: d["elapsedVideoTimeRatio"])
+            if rt: v["retention"] = {"at": [round(d["elapsedVideoTimeRatio"], 2) for d in rt], "watch": [round(d["audienceWatchRatio"] * 100) for d in rt],
+                                     "vs_similar": [round(d["relativeRetentionPerformance"] * 100) for d in rt]}
+        except Exception as e: errs[f"retention {type(e).__name__}: {str(e)[:120]}"] += 1
+        try:
+            v["traffic"] = {d["insightTrafficSourceType"]: [d["views"], d["engagedViews"]]
+                            for d in rows_of(dimensions="insightTrafficSourceType", metrics="views,engagedViews", filters=f"video=={k}")}
+        except Exception as e: errs[f"traffic {type(e).__name__}: {str(e)[:120]}"] += 1
+    try: res["daily"] = rows_of(dimensions="day", metrics="views,engagedViews,subscribersGained,subscribersLost", sort="day")[-60:]
+    except Exception as e: errs[f"daily {type(e).__name__}: {str(e)[:120]}"] += 1
+    if errs: res["detail_errors"] = dict(errs)
     return res
 
 
