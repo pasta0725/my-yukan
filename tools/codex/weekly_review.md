@@ -9,6 +9,9 @@ Files here:
 - metrics/<date>.json — daily numbers (last 28 days): youtube (per video: views, likes, analytics, the log columns),
   site (visits per day / category / article, sources), editions (per edition: articles per category, refs, images,
   diagrams, Xの声), quality (open/closed AIからの報告, failed workflow runs), cost (Modal, Colab, runs per kind).
+  Since 2026-12-31 videos of the last 60 days also have retention (at = share of the length, watch = % still watching,
+  vs_similar = 50 is the YouTube median) and traffic (source: [views, engagedViews]); youtube.daily = the channel per day.
+- learning/analyst.md — the YouTube analyst's open hypotheses and checked results. Do not repeat its proposals; build on them.
 - competitors/<date>.json — Shorts that grew this week and what they do (hook, structure, text, voice, visuals, ending,
   title pattern, why it works). The newest file is "this week"; an older one is for "2 weeks in a row".
 - channel/shorts_log.csv — every Short of 星餓りな (title type, publish time, notes on the selection points).

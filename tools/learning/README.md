@@ -34,3 +34,10 @@
 ## 出すもの
 - tools/learning/reports/<年>-W<週>.md（週報）、params.json（動かしたとき）、changelog.md（1行ずつ追記）。main に push（前に fetch → rebase）。
 - 通知（PushNotification と SendUserMessage、日本語・短く）：今週の一言まとめ、自動で変えたこと、提案（番号付き）。「提案は番号で『1をやって』のように Claude に言ってください」。
+
+## YouTubeのアナリスト役（2026-12-31〜、ユーザーの依頼）
+週報は活動全体を毎週見る。アナリスト役は YouTube だけを、呼ばれたときに深く見る（.claude/agents/youtube-analyst.md、Opus 5.6・深さ「高」）。
+- 呼び方：「アナリストに聞いて」「この動画はなぜ伸びなかった？」「次に何を試す？」など。会話の中の Claude が助手として動かす。
+- 数字：python3 -I tools/analyst.py（1本だけなら --video）。毎朝の metrics に、公開60日以内の動画の「どの秒で離れたか」（retention）・「どこから見られたか」（traffic）と、日ごとの登録者（daily）が入る。
+- 続きの記録：tools/learning/analyst.md（立てた見立てと、あとで確かめた結果）。週1回の見直しもこれを読み、同じ提案を重ねない。
+- 決まりや params.json は変えない。変えるのは、今までどおり週1回の見直し（小さな調整）とユーザーの答え（大きな変更）だけ。

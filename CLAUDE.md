@@ -16,6 +16,7 @@
 - 外の仕組みが遅い・止まるときは、打ち切りや切り替えで済ませず、原因をこちら側も疑って分析し、tools/shorts_rules.md と Issue に記録する。
 - 単純な作業は Sonnet の助手に任せる（必要なだけ並列）。
 - 新しく決まったことは、その文書の同じ話題の行を書き換える（足し続けない）。作業の終わりにスキルも更新案を出す。
+- YouTube の数字の相談（伸びた・伸びない理由、2本の比べ、次に何を試すか）は、アナリスト役 youtube-analyst（.claude/agents/、Opus 5.6・深さ「高」）に任せ、返事を短くしてユーザーに伝える。助手の種類に youtube-analyst が出ていない会話では、general-purpose の助手を model=opus・effort=high（ユーザーの決定）で動かし、最初にそのファイルを読ませる。終わったら tools/learning/analyst.md を main に入れる。
 - 不具合・改善点は Issue（ラベル「AIからの報告」）に日本語で書く。
 - YouTube で「AIで作っている」と書かない。
 - Claude の利用枠を節約する：結果は RESULT と「- LOOK」の行だけ読む、同じ文書を読み直さない、待つのは gh run watch を1回（tools/auto_short.md の「利用枠」）。
