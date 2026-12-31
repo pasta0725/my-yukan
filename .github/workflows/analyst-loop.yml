@@ -1,0 +1,97 @@
+name: analyst-loop
+# 2026-12-31 (the user's decision: keep improving by itself, no reports): after the daily numbers, judge the current trial of the
+# Shorts and, only when it is finished, let Claude (Opus 5.6, high) choose the next one. tools/learning/README.md 「自分で改善を繰り返す」.
+# dry_run=yes: nothing is pushed, and the AI step runs on a copy in which the current trial is closed (to test the whole way).
+on:
+  workflow_run: { workflows: [metrics], types: [completed], branches: [main] }
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "yes = push nothing, test the choice of the next trial", required: false, default: "no"}
+concurrency: { group: analyst-loop, cancel-in-progress: false }
+permissions: { contents: read }
+jobs:
+  judge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs: { next: "${{ steps.j.outputs.next }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - id: j
+        env: { DRY: "${{ inputs.dry_run }}" }
+        run: |
+          set -o pipefail
+          mkdir -p /tmp/m && cd /tmp/m && git init -q && git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" metrics && git archive FETCH_HEAD | tar -x
+          cd "$GITHUB_WORKSPACE"; python3 -I tools/analyst_loop.py judge /tmp/m | tee /tmp/j.txt; cat /tmp/j.txt >> "$GITHUB_STEP_SUMMARY"
+          if [ "$DRY" = yes ]; then
+            python3 -c "import json;p='tools/learning/trials.json';t=json.load(open(p));c=t['current'];t['current']=None;c and t['history'].append({**c,'end':'test','result':'やめる','value':None,'count':0});json.dump(t,open(p,'w'),ensure_ascii=False,indent=1)"
+            echo "next=yes" >> "$GITHUB_OUTPUT"
+          elif grep -q '^NEXT=yes' /tmp/j.txt; then echo "next=yes" >> "$GITHUB_OUTPUT"; else echo "next=no" >> "$GITHUB_OUTPUT"; fi
+          python3 -I tools/analyst_loop.py prep /tmp/m /tmp/jobs/loop
+          mkdir -p /tmp/state && cp tools/learning/trials.json tools/learning/params.json tools/learning/changelog.md /tmp/state/
+      - uses: actions/upload-artifact@v4
+        with: { name: analyst-input, path: "/tmp/jobs" }
+      - uses: actions/upload-artifact@v4
+        with: { name: analyst-state, path: "/tmp/state" }
+  think:
+    needs: judge
+    if: needs.judge.outputs.next == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@v4
+        with: { name: analyst-input, path: /tmp/jobs }
+      - uses: ./.github/actions/codex-setup
+        with: { auth: "${{ secrets.CODEX_AUTH }}", claude: "${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}" }
+      - run: python3 tools/codex_run.py tools/codex/analyst_loop.md /tmp/jobs --parallel 1 --timeout 1500 --model gpt-6.2-sol --effort high --job analyst_loop
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: analyst-output, path: /tmp/jobs/loop }
+  apply:
+    needs: [judge, think]
+    if: always() && needs.judge.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: write, issues: write }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 20 }
+      - uses: actions/download-artifact@v4
+        if: needs.judge.result == 'success'
+        with: { name: analyst-state, path: /tmp/state }
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        if: needs.judge.outputs.next == 'yes'
+        with: { name: analyst-output, path: /tmp/job }
+      - name: apply and push
+        env: { DRY: "${{ inputs.dry_run }}", NEXT: "${{ needs.judge.outputs.next }}", JUDGE: "${{ needs.judge.result }}", GH_TOKEN: "${{ github.token }}", RUN: "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" }
+        run: |
+          FAIL=""
+          if [ "$JUDGE" = success ]; then
+            cp /tmp/state/* tools/learning/
+            if [ "$NEXT" = yes ]; then
+              mkdir -p /tmp/m && (cd /tmp/m && git init -q && git fetch -q --depth=1 "https://github.com/${{ github.repository }}.git" metrics && git archive FETCH_HEAD | tar -x)
+              python3 -I tools/analyst_loop.py apply /tmp/m /tmp/job > /tmp/a.txt 2>&1 || FAIL="次の試しを決められませんでした：$(tail -1 /tmp/a.txt)"
+              cat /tmp/a.txt | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          else FAIL="判定の途中で止まりました"; fi
+          git diff --stat; git diff tools/learning/trials.json | head -80
+          PUSHED=no
+          if [ "$DRY" != yes ] && ! git diff --quiet; then
+            git config user.name pasta0725; git config user.email pasta0725@users.noreply.github.com
+            git add tools/learning; git commit -q -m "アナリスト役：ショートの試しを進める（自動）"
+            for i in 1 2 3 4 5; do git fetch -q origin main && git rebase -q origin/main && git push -q origin HEAD:main && { PUSHED=yes; break; }; git rebase --abort 2>/dev/null || true; sleep $((i*5)); done
+            [ "$PUSHED" = yes ] || FAIL="main に入れられませんでした"
+          fi
+          echo "RESULT: $([ -z "$FAIL" ] && echo OK || echo "ERROR $FAIL") NEXT=$NEXT PUSHED=$PUSHED DRY_RUN=${DRY:-no}" | tee -a "$GITHUB_STEP_SUMMARY"
+          T="[自動] アナリスト役の改善が止まっています"
+          N=$(gh api "repos/$GITHUB_REPOSITORY/issues?state=open&per_page=100" --jq ".[]|select(.title==\"$T\")|.number" | head -1)
+          if [ "$DRY" = yes ]; then exit 0; fi
+          if [ -n "$FAIL" ]; then
+            [ -n "$N" ] || gh api "repos/$GITHUB_REPOSITORY/issues" -f title="$T" -f "labels[]=AIからの報告" -f body="$FAIL
+
+          明日の朝、自動でもう一度試します。続くときは analyst-loop.yml を調べてください。
+          実行：$RUN" --jq .number
+          elif [ -n "$N" ]; then gh api -X PATCH "repos/$GITHUB_REPOSITORY/issues/$N" -f state=closed --jq .state; fi

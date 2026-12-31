@@ -73,6 +73,7 @@ def cmd_check(job, out):
         if n is None: continue
         if {kk: vv for kk, vv in n.items() if kk != "value"} != {kk: vv for kk, vv in o.items() if kk != "value"}: bad.append(f"{'.'.join(k)} の範囲が変わった")
         if n["value"] == o["value"]: continue
+        if k[0] == "shorts": bad.append(f"{'.'.join(k)}：ショートの値はアナリスト役だけが変える")
         if "choices" in o:
             if n["value"] not in o["choices"]: bad.append(f"{'.'.join(k)}={n['value']} は choices に無い")
         elif not (isinstance(n["value"], int) and o["min"] <= n["value"] <= o["max"] and abs(n["value"] - o["value"]) <= o["step"]):
