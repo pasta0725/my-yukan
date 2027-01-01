@@ -1,0 +1,869 @@
+===== https://www.windowslatest.com/2026/12/30/windows-11-lost-its-local-pc-to-pc-transfer-tool-to-onedrive-in-2026-and-microsoft-deprecated-11-more-features-from-legacy-bios-boot-to-powershell-5-1/
+(status 200)
+Home
+Windows 11
+Windows 11
+2026 was a great year for Windows 11, as after almost half a decade, Microsoft finally realized that Windows’ reputation was at an all-time low and that it needed to 
+clean up the operating system
+. Microsoft says it’s removing several features and tools from Windows, and you won’t see some of them in 2027.
+The deprecated list has over 11 features or tools, including PowerShell 5.1, the Family Safety app, and support for booting Windows using a legacy BIOS.
+One of my personal favourites, 
+PC-to-PC Migration
+, is already gone, and it’s not even on Microsoft’s 
+list of deprecated features
+ or its 
+list of removed features
+.
+As we’ve 
+pointed out in the past
+, “deprecated” just means Microsoft has stopped actively developing a feature, so it doesn’t necessarily mean a feature will be fully removed.
+1. Windows 11 lost its PC-to-PC transfer tool just 15 months after Microsoft started testing it with Insiders
+I can bet that most of you were not even aware of Windows 11’s 
+hidden PC-to-PC transfer tool
+, which was announced back in 
+June 2025
+. At that time, Microsoft told us that it was gradually rolling out the migration tool to everyone, but that never really happened.
+Fast forward to September 2026, and the company had already killed the PC-to-PC transfer tool.
+“PC-to-PC Migration is no longer available,” Microsoft quietly 
+noted in the release notes
+ for the September 2026 optional update.
+According to Microsoft, you should simply stick to the Windows Backup app’s 
+OneDrive option
+, and it never really explained why it made sense to kill a PC-to-PC transfer tool that worked locally.
+But my understanding is that the OneDrive team might have felt threatened or believed it would lose customers if Microsoft made the PC-to-PC tool mainstream. One of the reasons why people even use OneDrive on Windows in the first place is that it allows you to easily move backups between PCs and almost never lose your personal data.
+The old transfer screen included Downloads and even a custom folder called Personal projects | Image courtesy of Microsoft
+Of course, you can still copy the files yourself using an external SSD or over Wi-Fi.
+Or you can go to Control Panel on your PC, open 
+System and Security
+, and you’ll still find 
+Backup and Restore (Windows 7)
+. Microsoft deprecated its system image backup feature back in 2017, when Windows 10 was just two years old.
+Yes, it still says Windows 7 in Windows 11’s Control Panel | Image courtesy of Windows Latest
+2. Microsoft removes WMIC from Windows to make it more secure
+WMIC is one of the features that you might never have used if you’re a regular consumer, but for enterprises, it used to be one of the go-to tools for managing WMI data, which is mostly used for quick hardware inventory checks, batch scripts, and forensic investigations.
+For example, you could also use WMIC to find the serial number of your computer. The command to do that is 
+wmic bios get serialnumber
+, and Microsoft’s own partners like 
+Dell still recommend using it
+.
+But if you actually try to 
+run WMIC
+ on an up-to-date Windows 11 PC now, you’ll see an error saying that Command Prompt can’t recognize it.
+What happens when you try to run WMIC in Windows 11 now | Image courtesy of Windows Latest
+And when I searched for WMIC in Windows Search, the best match was Microsoft Edge Canary!
+I searched for WMIC and got Microsoft Edge Canary | Image courtesy of Windows Latest
+Microsoft 
+deprecated WMIC in 2021
+, but until 
+this year’s removal
+, you could still get it back through Optional Features. Windows 11 24H2 and newer versions have lost that option.
+3. Windows is losing legacy BIOS support
+Windows 11 has always required UEFI with support for Secure Boot, but it also allowed you to boot on PCs with legacy BIOS. Most modern PCs no longer depend on legacy BIOS, but if you’ve got a decade-old PC, for example, and it only supports legacy BIOS, you won’t be able to boot the next version of Windows 11, expected to be 
+Windows 11 27H2
+.
+Here’s what BIOS Mode looks like on a different PC that’s already using UEFI | Image courtesy of Windows Latest
+Until now, you could 
+skip the hardware checks
+ and still install Windows 11 on a PC in legacy BIOS mode. But now Microsoft is 
+removing the files needed to boot in legacy BIOS mode from the next version of Windows 11
+. In fact, it’s already shared the error message I’ll get if I run Setup from installation media in legacy mode.
+“The PC must use UEFI firmware (Legacy BIOS isn’t supported).”
+To check your PC, press 
+Windows + R
+, type 
+msinfo32
+, hit Enter, and look for 
+BIOS Mode
+. If it says “Legacy,” you’re affected. However, your PC might support UEFI and just be configured to boot in legacy mode.
+4. Microsoft deprecated three USB components, but your USB 2.0 devices are fine
+I wouldn’t blame you for being a little worried if you spotted USB 1.x, USB 2.0, and even USB Type-C in 
+Microsoft’s December announcements
+.
+If you open Device Manager, expand 
+Universal Serial Bus controllers
+, and see “USB 3.0 eXtensible Host Controller” or something similar, that’s the newer xHCI controller. Now, just plug an old USB 2.0 mouse into it, and Windows will use that very same controller, so you’re not affected even if you use one of the older mice.
+Both Intel USB controllers on this PC use xHCI | Image courtesy of Windows Latest
+Windows Latest understands that Microsoft has stopped developing the drivers for the older EHCI, OHCI, and UHCI controllers.
+5. 3D Viewer is gone from the Store, and the Family Safety app is on its way out
+Bee.glb in Microsoft’s 3D Viewer | Image courtesy of Windows Latest
+At one point, Microsoft was so obsessed with 3D that we even had a 
+3D Objects folder in File Explorer.
+ Now, Microsoft has removed 
+3D Viewer
+ from the Store, and it’s even planning to 
+remove the Family Safety app
+ from Windows in late 2027.
+All 11 Windows features Microsoft deprecated in 2026
+Microsoft has also deprecated lesser-known features like the 
+Telnet Client
+ and 
+Media Transfer Protocol over Bluetooth
+, which lets you sync Windows Media Player playlists to a portable music player. Here’s the full list:
+3D Viewer
+ (removed from the Store on July 1)
+Windows PowerShell 5.1
+ (still supported)
+MTP over Bluetooth
+Family Safety for Windows
+ (removal planned for late 2027)
+Telnet Client
+FireWire (IEEE 1394)
+USB-C port controller extension
+ChipIdea USB controller driver (UfxChipidea)
+Older USB host drivers (EHCI, OHCI and UHCI)
+Serial framework extension v1 (SerCx)
+Legacy BIOS boot support
+I do not care about most of the features on the list, but I’d love to see Microsoft change its mind about PC-to-PC Migration. What about you? Let me know in the comments below.
+About The Author
+Mayank Parmar
+Mayank Parmar is an entrepreneur who founded Windows Latest. He is the Editor-in-Chief and has written on various topics in his seven years of career, but he is mostly known for his well-researched work on Microsoft's Windows. His articles and research works have been referred to by CNN, Business Insiders, Forbes, Fortune, CBS Interactive, Microsoft and many others over the years.
+RELATED ARTICLES
+MORE FROM AUTHOR
+Windows 11 could get a new look as Microsoft prepares to modernize the console behind Device Manager and Disk Management, but WinUI needs work...
+“If you could improve only one thing, what would you pick?” Microsoft asks Windows 11 users, after bringing back the movable taskbar
+Microsoft support activated a genuine Windows 11 Pro copy with a piracy script, a user alleges
+“Go back to Win32”: An ex-Microsoft exec says C# “really killed” Windows app development, and in the age of AI coding agents, the old...
+Windows 11’s Start menu still uses JavaScript in places, and Microsoft plans a faster rewrite in WinUI, but Windows 95 made it easier to...
+Microsoft explains why ghost icons of closed apps stayed in Windows until you hovered over them, and it goes back to Windows 95’s 4MB...
+Windows 11
+Windows 11 could get a new look as Microsoft prepares to modernize the console behind Device Manager and Disk Management, but WinUI needs work...
+Mayank Parmar
+-
+January 1, 2027
+0
+“If you could improve only one thing, what would you pick?” Microsoft asks Windows 11 users, after bringing back the movable taskbar
+December 31, 2026
+Microsoft support activated a genuine Windows 11 Pro copy with a piracy script, a user alleges
+December 31, 2026
+“Go back to Win32”: An ex-Microsoft exec says C# “really killed” Windows app development, and in the age of AI coding agents, the old...
+December 30, 2026
+Windows 11’s Start menu still uses JavaScript in places, and Microsoft plans a faster rewrite in WinUI, but Windows 95 made it easier to...
+December 30, 2026
+Windows 10
+Chrome quietly checks if your Windows 10 PC can run Windows 11, and Google will now stop updating it on versions older than 2018’s...
+Mayank Parmar
+-
+December 7, 2026
+0
+Just buy a Copilot+ PC, Microsoft tells Windows 10 users who decline Windows 11, even as RAM prices soar and it pitches cheap 8GB...
+December 6, 2026
+Hate Windows 11 changes? Windows 10 has 11 months left, and Microsoft is now offering the faster update that barely changes anything
+November 3, 2026
+Microsoft killed Windows 10 to push Windows 11, but Windows sales crashed 27% as holdouts still refuse to switch
+October 29, 2026
+Microsoft extended Windows 10, but Nvidia just made the extension meaningless for gamers
+September 1, 2026
+
+===== https://learn.microsoft.com/en-us/windows/whats-new/deprecated-features
+(status 200)
+Documentation index: https://learn.microsoft.com/llms.txt
+ Table of contents 
+Exit editor mode
+Ask Learn
+Ask Learn
+Reading mode
+Table of contents
+Read in English
+Add
+Add to Plans
+Edit
+Copy Markdown
+Print
+Note
+						Access to this page requires authorization. You can try 
+signing in
+ or 
+changing directories
+.
+						Access to this page requires authorization. You can try 
+changing directories
+.
+Deprecated features for Windows client
+Applies to: ✅ 
+Windows 11
+, ✅ 
+Windows 10
+Feedback
+						Summarize this article for me
+Each version of Windows client adds new features and functionality. Occasionally, new versions also remove features and functionality, often because they added a newer option. This article provides details about the features and functionalities that are no longer being developed in Windows client.
+ For more information about features that were removed, see 
+Windows features removed
+.
+To understand the distinction between 
+deprecation
+ and 
+removal
+, see 
+Windows client features lifecycle
+.
+For more information about how deprecation fits into the Windows lifecycle, see 
+Deprecation: What it means in the Windows lifecycle
+.
+For more information about features removed on upgrade to Windows 11 from Windows 10, see 
+Feature deprecations and removals
+.
+The features in this article are no longer being actively developed, and might be removed in a future update. Some features were replaced with other features or functionality and some are now available from other sources.
+Tip
+You can use RSS to be notified when this page is updated.
+ For example, the following RSS link includes this article:
+https://learn.microsoft.com/api/search/rss?search=%22details+about+the+features+and+functionalities+that+are+no+longer+being+developed+in+Windows%22&locale=en-us&%24filter=%28category+eq+%27Documentation%27%29
+This example includes the 
+&locale=en-us
+ variable. The 
+locale
+ variable is required, but you can change it to another supported locale. For example, 
+&locale=ja-jp
+.
+For more information on using RSS for notifications, see 
+How to use the docs
+ in the Intune documentation.
+Deprecated features
+The following list is subject to change and might not include every affected feature or functionality.
+Note
+If you have feedback about the proposed replacement of any of these features, you can use the 
+Feedback Hub app
+.
+Feature
+Details and mitigation
+Deprecation announced
+Legacy BIOS (PC/AT) boot support
+Legacy BIOS boot support, including the Legacy BIOS versions of the Windows boot manager and boot loaders and Legacy BIOS installation media, is deprecated. Starting with the next Windows feature update, Windows requires UEFI firmware. Devices and VMs that use Legacy BIOS, including Hyper-V Generation 1 VMs, can't install or upgrade to the next Windows feature update. Existing Windows releases aren't affected. To prepare, use Generation 2 VMs for new releases. For Azure, see 
+Upgrade existing Azure Gen1 VMs to Trusted launch
+. Microsoft plans to publish guidance for converting physical devices from Legacy BIOS to UEFI before releasing the next Windows feature update. Learn about 
+Legacy BIOS boot support removal from future Windows releases
+.
+December 2026
+IEEE 1394 (FireWire) driver stack
+The Windows IEEE 1394 driver stack is deprecated and is no longer being actively developed. For new hardware designs, use a supported alternative interface that meets your device requirements. This announcement does not remove the driver or disable existing IEEE 1394 devices.
+December 1, 2026
+USB Type-C Port Controller Interface class extension (UcmTcpciCx)
+The USB Type-C Port Controller Interface class extension, 
+UcmTcpciCx.sys
+, is deprecated and is no longer being actively developed. For new system designs, use the 
+USB Type-C Connector System Software Interface (UCSI)
+. ACPI-based UCSI designs use the Windows-provided 
+UcmUcsiCx.sys
+ and 
+UcmUcsiAcpiClient.sys
+ drivers. Moving to UCSI requires a compatible hardware and firmware implementation; it is not a driver-only replacement. This deprecation does not apply to USB Type-C or USB Power Delivery as a whole.
+December 1, 2026
+ChipIdea USB function controller driver (UfxChipidea)
+The Windows-provided ChipIdea USB function controller driver, 
+UfxChipidea.sys
+, is deprecated and is no longer being actively developed. Do not use this driver for new hardware designs. This deprecation applies only to the ChipIdea controller driver.
+December 1, 2026
+Legacy USB host controller drivers (EHCI, OHCI, and UHCI)
+This announcement does not remove USB support or deprecate USB ports or USB peripheral devices, including USB 1.x and USB 2.0 devices. Only the Windows drivers for EHCI, OHCI, and UHCI host controllers are deprecated and are no longer being actively developed. This announcement does not remove these drivers or Windows support for existing EHCI, OHCI, or UHCI controllers. On modern PCs that use xHCI controllers, USB 1.x and USB 2.0 devices connect through xHCI and use the 
+Windows xHCI driver stack
+, not these legacy controllers or their drivers. New system designs should use xHCI-compatible controllers and the Windows xHCI driver stack.
+December 1, 2026
+Serial framework extension version 1 (SerCx)
+Version 1 of the serial framework extension (SerCx) is deprecated and is no longer being actively developed. New serial controller drivers should use 
+version 2 of the serial framework extension (SerCx2)
+.
+December 1, 2026
+Windows PowerShell 5.1
+Windows PowerShell 5.1 is deprecated but remains available and supported. Test existing scripts, modules, and management workflows with PowerShell 7, and use the results to plan your migration. Because PowerShell 7 and Windows PowerShell 5.1 have compatibility differences, assess dependencies before migrating. For more details, see 
+Windows PowerShell 5.1 deprecation
+.
+November 2026
+MTP over Bluetooth
+MTP over Bluetooth is deprecated and might be removed in a future release of Windows. This deprecation applies to applications that use Media Transfer Protocol (MTP) over a Bluetooth connection to manage files on a compatible device. You can continue using MTP over USB to manage files on your media devices.
+November 2026
+Family Safety app
+The Microsoft Family Safety app for Windows is deprecated and is planned for removal from Windows in a future OS release. Customers can continue to access and manage Family Safety features through the Microsoft Family Safety mobile app or the 
+Family Safety web portal
+.
+November 2026
+Telnet Client
+Telnet Client (
+telnet.exe
+) is deprecated and will be removed from Windows in a future release.
+November 2026
+3D Viewer
+3D Viewer was removed from the Microsoft Store on July 1, 2026. For viewing 3D content, you can use 
+Babylon.js Sandbox
+. For more information, see 
+Resources for deprecated features
+.
+February 2026
+Legacy Web View
+ Windows 8/8.1/UWP HTML/JavaScript apps (also known as Hosted Web Applications and Windows Web Applications 
+ Legacy Progressive Web Apps (PWA) 
+ Legacy Microsoft Edge (EdgeHTML) DevTools 
+Legacy Web View
+, 
+Windows 8/8.1/UWP HTML/JavaScript apps (also known as Hosted Web Applications and Windows Web Applications)
+, 
+legacy Progressive Web Apps (PWA)
+, and 
+legacy Microsoft Edge (EdgeHTML) DevTools
+ are deprecated. These components, built on the EdgeHTML engine, are no longer in active development and are being phased out. While no specific retirement or end-of-support date is being committed at this time, they're expected to eventually stop receiving nonsecurity and security updates and will be removed from future versions of Windows. Developers are strongly encouraged to migrate to 
+WebView2
+, 
+Chromium-based PWAs
+, or other supported technologies.
+September 2025
+Windows Management Instrumentation command-line (WMIC) utility. 
+Deprecation reminder: The WMIC utility is deprecated and will be removed in an upcoming Windows release. This utility is superseded by 
+Windows PowerShell for WMI
+. This deprecation applies to only the 
+command-line management utility
+. WMI itself isn't affected. 
+[Update - August 2026]
+: WMIC is removed and is no longer available as a Feature on Demand (FoD) on Windows 11, version 24H2 and above. For more information about this change, see 
+Windows Management Instrumentation Command-line (WMIC) removal from Windows
+.
+Original announcement: Windows 10, version 21H1 
+ Courtesy reminder: September 2025
+Windows PowerShell 2.0 
+Deprecation reminder: Windows PowerShell 2.0 is deprecated and will be removed in an upcoming Windows release. Applications and components should be migrated to PowerShell 5.0+.
+Original announcement: Windows 10, version 1709 
+ Courtesy reminder: June 2025
+Device metadata 
+Device metadata is deprecated and will be removed in a future release of Windows. For more information about the replacement for this functionality, see 
+Driver Package Container Metadata
+.
+May 2025
+Maps app 
+Maps app is deprecated. It will be removed from the Microsoft Store by July 2025 and will no longer be supported. For more information, see 
+Resources for deprecated features
+.
+April 2025
+VBS enclaves for Windows 11, version 23H2 and earlier 
+VBS enclaves
+ are being deprecated on Windows 11, version 23H2 and earlier versions of Windows. Support for VBS enclaves will continue for Windows 11, version 24H2 and later. 
+[Update May 2025]
+ Existing enclaves signed with the EKU 1.3.6.1.4.1.311.76.57.1.15 will continue to be supported for all  Windows 11, version 23H2 and earlier versions of Windows, so long as no changes are made to the enclave that requires a re-sign of it. If a re-sign of the enclave occurs, the new EKU is used to re-sign and the enclave will only be supported on Windows 11, version 24H2 and later. Existing enclaves signed with EKU 1.3.6.1.4.1.311.76.57.1.15 will continue to function without disruption on the following operating systems until a re-sign is needed: 
+Windows 10, version 22H2 
+ Windows 11, version 22H2 
+ Windows 11, version 23H2 
+Windows 11, version 24H2 and later
+April 2025
+Windows UWP Map control and Windows Maps platform APIs 
+The 
+Windows UWP Map control
+ and 
+Windows Maps platform APIs
+ within Windows are deprecated as of April 8, 2025. The Maps UWP Control and Maps platform support within Windows will continue to function but won't be updated. For more information, see 
+Resources for deprecated features
+.
+April 8, 2025
+Line printer daemon (LPR/LPD) 
+Deprecation reminder: 
+The line printer daemon protocol (LPR/LPD) was deprecated
+ starting in Windows Server 2012. As removal of the line printer daemon protocol nears, we'd like to remind customers to ensure their environments are prepared for removal. When these features are eventually removed, clients that print to a server using this protocol, such as UNIX clients, won't be able to connect or print. Instead, UNIX clients should use IPP. Windows clients can connect to UNIX shared printers using the 
+Windows Standard Port Monitor
+.
+Original announcement: Windows Server 2012
+ Courtesy reminder: February 2025
+Location History 
+We're deprecating and removing the Location History feature, an 
+API
+ that allowed Cortana to access 24 hours of device history when location was enabled. With the removal of the Location History feature, location data will no longer be saved locally and the corresponding settings will also be removed from the 
+Privacy & Security
+ > 
+Location
+ page in 
+Settings
+.
+February 2025
+Suggested actions 
+Suggested actions that appear when you copy a phone number or future date in Windows 11 are deprecated and will be removed in a future Windows 11 update.
+December 2024
+Legacy DRM services 
+Legacy DRM services, used by either Windows Media Player, Silverlight clients, Windows 7, or Windows 8 clients are deprecated. The following functionality won't work when these services are fully retired: 
+Playback of protected content in the legacy Windows Media Player on Windows 7
+ Playback of protected content  in a Silverlight client and Windows 8 clients
+ In-home streaming playback from a Silverlight client or Windows 8 client to an Xbox 360
+Playback of protected content ripped from a personal CD on Windows 7 clients using Windows Media Player 
+September 2024
+Paint 3D 
+Paint 3D was removed from the Microsoft Store on November 4, 2024. To view and edit 2D images, you can use 
+Paint
+ or 
+Photos
+. For viewing 3D content, you can use 
+Babylon.js Sandbox
+. For more information, see 
+Resources for deprecated features
+. 
+[Update - May 2025]
+ Paint 3D was deprecated in August 2024 and was removed from the Microsoft Store on November 4, 2024. To view and edit 2D images, you can use 
+Paint
+ or 
+Photos
+. For viewing 3D content, you can use 
+Babylon.js Sandbox
+. For more information, see 
+Resources for deprecated features
+.
+August 2024
+Adobe Type1 fonts 
+Adobe PostScript Type1 fonts are deprecated and support will be removed in a future release of Windows.
+ In January 2023, Adobe announced the 
+end of support for PostScript Type1 fonts
+ for their latest software offerings. Remove any dependencies on this font type by selecting a supported font type. To display currently installed fonts, go to 
+Settings
+ > 
+Personalization
+ > 
+Fonts
+. Application developers and content owners should test their apps and data files with the Adobe Type1 fonts removed. For more information, contact the application vendor or Adobe.
+August 2024
+DirectAccess 
+DirectAccess is deprecated and will be removed in a future release of Windows. We recommend 
+migrating from DirectAccess to Always On VPN
+.
+June 2024
+NTLM 
+All versions of 
+NTLM
+, including LANMAN, NTLMv1, and NTLMv2, are no longer under active feature development and are deprecated. Use of NTLM will continue to work in the next release of Windows Server and the next annual release of Windows. Calls to NTLM should be replaced by calls to Negotiate, which tries to authenticate with Kerberos and only falls back to NTLM when necessary. For more information, see, 
+Resources for deprecated features
+. 
+[Update - November 2024]
+: NTLMv1 is 
+removed
+ starting in Windows 11, version 24H2 and Windows Server 2025. 
+June 2024
+Driver Verifier GUI (verifiergui.exe) 
+Driver Verifier GUI, verifiergui.exe, is deprecated and will be removed in a future version of Windows. You can use the 
+Verifier Command Line
+ (verifier.exe) instead of the Driver Verifier GUI.
+May 2024
+NPLogonNotify and NPPasswordChangeNotify APIs 
+Starting in Windows 11, version 24H2, the inclusion of password payload in MPR notifications is set to 
+disabled
+ by default through group policy in 
+NPLogonNotify
+ and 
+NPPasswordChangeNotify
+ APIs. The APIs may be removed in a future release. The primary reason for disabling this feature is to enhance security. When enabled, these APIs allow the caller to retrieve a user's password, presenting potential risks for password exposure and harvesting by malicious users. To include password payload in MPR notifications, set the 
+EnableMPRNotifications
+ policy to 
+enabled
+.
+March 2024
+TLS server authentication certificates using RSA keys with key lengths shorter than 2048 bits 
+Support for certificates using RSA keys with key lengths shorter than 2048 bits is deprecated. Internet standards and regulatory bodies disallowed the use of 1024-bit keys in 2013, recommending specifically that RSA keys should have a key length of 2048 bits or longer. For more information, see 
+Transitioning of Cryptographic Algorithms and Key Sizes - Discussion Paper (nist.gov)
+. This deprecation focuses on ensuring that all RSA certificates used for TLS server authentication must have key lengths greater than or equal to 2048 bits to be considered valid by Windows.
+ TLS certificates issued by enterprise or test certification authorities (CA) aren't impacted with this change. However, we recommend that they be updated to RSA keys greater than or equal to 2048 bits as a security best practice. This change is necessary to preserve security of Windows customers using certificates for authentication and cryptographic purposes.
+March 2024
+Test Base 
+Test Base for Microsoft 365
+, an Azure cloud service for application testing, is deprecated. The service will be retired in the future and will be no longer available for use after retirement.
+March 2024
+Windows Mixed Reality 
+Windows Mixed Reality
+ is deprecated and will be removed in Windows 11, version 24H2. This deprecation includes the 
+Mixed Reality Portal
+ app, 
+Windows Mixed Reality for SteamVR
+, and Steam VR Beta. Existing Windows Mixed Reality devices will continue to work with Steam through November 2026, if users remain on their current released version of Windows 11, version 23H2. After November 2026, Windows Mixed Reality will no longer receive security updates, nonsecurity updates, bug fixes, technical support, or online technical content updates.
+December 2023
+Microsoft Defender Application Guard for Edge 
+Microsoft Defender Application Guard
+, including the 
+Windows Isolated App Launcher APIs
+, is deprecated for Microsoft Edge for Business and 
+will no longer be updated
+. To learn more about Edge for Business security capabilities, see 
+Microsoft Edge security for your business
+. 
+[Update - October 2024]
+: Starting with Windows 11, version 24H2, Microsoft Defender Application Guard, including the 
+Windows Isolated App Launcher APIs
+, is no longer available. 
+[Update - April 2024]
+: Because Application Guard is deprecated there won't be a migration to Edge Manifest V3. The corresponding extensions and associated Windows Store app won't be available after May 2024. This change affects the following browsers: 
+Application Guard Extension - Chrome
+ and 
+Application Guard Extension - Firefox
+. If you want to block unprotected browsers until you're ready to retire MDAG usage in your enterprise, we recommend using AppLocker policies or 
+Microsoft Edge management service
+. For more information, see 
+Microsoft Edge and Microsoft Defender Application Guard
+. 
+December 2023
+Legacy console mode 
+The 
+legacy console mode
+ is deprecated and no longer being updated. In future Windows releases, it will be available as an optional 
+Feature on Demand
+. This feature won't be installed by default.
+December 2023
+Windows speech recognition 
+Windows speech recognition
+ is  deprecated and is no longer being developed. This feature is being replaced with 
+voice access
+. Voice access is available for Windows 11, version 22H2, or later devices. Currently, voice access supports five English locales: English - US, English - UK, English - India, English - New Zealand, English - Canada, and English - Australia. For more information, see 
+Setup voice access
+.
+December 2023
+Microsoft Defender Application Guard for Office 
+Microsoft Defender Application Guard for Office
+, including the 
+Windows Isolated App Launcher APIs
+, is being deprecated and will no longer be updated. We recommend transitioning to Microsoft Defender for Endpoint 
+attack surface reduction rules
+ along with 
+Protected View
+ and 
+Windows Defender Application Control
+.
+November 2023
+Steps Recorder (psr.exe) 
+Steps Recorder is no longer being updated and will be removed in a future release of Windows. For screen recording, we recommend the Snipping Tool, Xbox Game Bar, or Microsoft Clipchamp.
+November 2023
+Tips 
+The Tips app is deprecated and will be removed in a future release of Windows. Content in the app will continue to be updated with information about new Windows features until the app is removed.
+November 2023
+Computer Browser 
+The Computer Browser driver and service are deprecated. The browser (browser protocol and service) is a dated and insecure device location protocol. This protocol, service, and driver were first disabled by default in Windows 10 with the removal of the SMB1 service. For more information on Computer Browser, see 
+MS-BRWS Common Internet File System
+.
+November 2023
+Webclient (WebDAV) Service 
+The Webclient (WebDAV) service is deprecated. The Webclient service isn't started by default in Windows. For 
+
+===== https://www.windowscentral.com/microsoft/this-is-everything-microsoft-killed-in-2026-from-apps-and-services-to-features-and-experiences-across-windows-surface-and-more
+(status 200)
+Click for next article
+Copy link
+Facebook
+X
+Reddit
+Pinterest
+Flipboard
+Bluesky
+Threads
+Email
+Share this article
+0
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+2026 is at an end, and that means it's time to look back at what Microsoft decided it didn't want to make or support anymore. This year, Microsoft killed (or announced is to be killed) no less than 20 different apps, services, features, and products from its portfolio over the last 12 months.
+Windows and Surface are the primary victims this year, with a staggering number of features, experiences, and entire editions of Windows being sunset or confirmed to soon be sunset announced this year. Here's the break down of everything being put to rest.
+Windows
+Goodbye To Do. 
+On the Windows side, Microsoft has announced that it's deprecating or removing 12 features and experiences from the OS throughout 2026. It also announced that it's killing off an entire edition of Windows 11 with the 
+sunsetting of Windows 11 SE
+, which did not receive this years 
+26H2 
+feature update.
+3D Viewer:
+Deprecated in February 2026 and removed from the Microsoft Store on July 1.
+Family Safety:
+ Deprecated in November 2026, removal expected to follow in 2027.
+PC to PC transfer:
+ Removed in October 2026.
+Microsoft 365 Companion Apps:
+Stopped functioning on December 16.
+Microsoft To Do:
+ End of service announced in 2026, sunsetting June 2027.
+PowerShell 5.1:
+ Deprecated in November, removal expected in a future Windows release.
+Telnet:
+ Deprecated in November, removal expected in a future Windows release.
+WMIC:
+ Removed from current release of Windows 11 in 2026.
+MTP over Bluetooth:
+Deprecated in November.
+Legacy BIOS Support: 
+Deprecated in December, removal expected with next version of Windows.
+FireWire driver stack:
+ Deprecated on December 1.
+Legacy USB host drivers:
+ Deprecated on December 1.
+In addition to specific features and experiences, Microsoft also ended support for a number of Windows products and editions:
+Windows 11 SE:
+ Support ended in October 2026, with no option to update to 25H2 or 26H2.
+Windows 11 version 24H2 (Consumer):
+ Home and Pro editions running 24H2 are no longer supported with feature or security updates.
+Windows 11 version 23H2 (Commercial):
+Enterprise and Education editions are no longer supported with security updates.
+Windows Server 2012 ESU:
+ Final year of ESU updates for Windows Server 2012 editions.
+Windows Server 2022:
+ Mainstream support ended in October, though extended support is now in effect.
+Surface
+Surface Hub is no more. 
+(Image credit: Future)
+Microsoft completed its culling of the Surface portfolio that began in 2023 this year, with production on the last remnants of the old Surface era ceasing. The following Surface products and hardware lines were retired this year:
+Surface Hub:
+ Microsoft confirmed that production on Surface Hub 3 had ended in April 2026, and that no future generations of Surface Hub were in active development.
+Surface Go:
+In June, Microsoft quietly discontinued production on the Surface Go 4, with no plans to restock or build a new version with updated specs.
+Surface Laptop Go:
+ Also in June, Microsoft ended production on Surface Laptop Go 3, with no plans to restock or update the model with new specs. It has been replaced with the 13-inch Surface Laptop with Snapdragon.
+Surface Laptop SE:
+ Although production on Surface Laptop SE has long since ended, with Windows 11 SE now also killed off, the device is no longer receiving software or security updates.
+interestingly, no Surface PCs had driver and firmware support end in 2026. The next Surface to lose firmware and driver support is the Surface Pro 7+ in January 2027.
+Cleaning house before 2027
+2026 was a big year for Microsoft ending support for things. It seems like the company is clearing house in preparation for 2027, where the company is
+ widely expected to debut a new version of the Windows platform for version 27H2
+ in the second half of the year.
+New Windows platform releases give Microsoft an opportunity to tidy up the OS under the hood, and that includes deprecating and removing older features and capabilities that are no longer in use by most people.
+With that said, there's no excuse for 
+ending support for apps like To Do
+, which essentially exist on their own and require very little upkeeping resources.
+Do you use any of the apps, services, or features being killed off? Let us know in the comments!
+Join us on 
+Reddit at r/WindowsCentral 
+to share your insights and discuss our latest news, reviews, and more.
+TOPICS
+Zac Bowden
+Senior Editor
+Zac Bowden is a Senior Editor at Windows Central and has been with the site since 2016. Bringing you exclusive coverage into the world of Windows, Surface, and hardware. He's also an avid collector of rare Microsoft prototype devices! Keep in touch on 
+Twitter
+ and 
+Threads
+View More
+You must confirm your public display name before commenting
+Please logout and then login again, you will then be prompted to enter your display name.
+Logout
+LATEST ARTICLES
+1
+This is EVERYTHING Microsoft killed in 2026 — from apps and services to features and experiences across Windows, Surface and more
+2
+ASUS says major security exploit has been discovered in old TouchPad drivers that impacts over 200 laptop models — and the solution is to stop using them
+3
+Xbox just announced a new controller, but for now my wallet is safe
+4
+Windows File History may be lying about your backups, so go check the drive yourself
+5
+Xbox is losing 12 games this December, and some have disappeared without any warning
+
+===== https://thewincentral.com/windows-11-deprecated-features-2026-removals/
+(status 200)
+Home
+Latest News
+Microsoft News
+Microsoft Is Retiring More Windows 11 Features in 2027, and Older PCs...
+Latest News
+Microsoft News
+Windows 11 News
+Share
+Facebook
+X
+Pinterest
+WhatsApp
+Linkedin
+ReddIt
+Telegram
+Microsoft spent much of 2026 trying to improve Windows 11, but the year also brought an important change in the company’s approach to older features and technologies. Several familiar Windows components have been deprecated or removed, while one useful PC migration feature disappeared before reaching widespread availability.
+The changes affect everything from PowerShell and USB drivers to legacy BIOS boot support, Family Safety and the old 3D Viewer application.
+One particularly disappointing decision involves Microsoft’s PC-to-PC Migration tool. The feature was designed to help users move files and settings directly from an old computer to a new Windows 11 PC without relying on cloud storage. Microsoft has now discontinued it and is directing users towards Windows Backup and OneDrive instead.
+At the same time, Microsoft has deprecated 11 additional features and components during 2026. Although deprecation does not always mean immediate removal, some of these changes could affect users, IT administrators and owners of older computers in the coming years.
+Here is a closer look at what Microsoft is changing and what Windows 11 users should know before upgrading.
+Windows 11 Loses Its Local PC-to-PC Migration Tool
+One of the more surprising Windows 11 changes in 2026 was the removal of PC-to-PC Migration.
+Microsoft first announced the feature in June 2025, presenting it as a convenient way to transfer files and settings from an existing Windows PC to a new one.
+The tool was particularly useful because it allowed two computers to communicate over a local network. Users could select folders and move their data without first uploading everything to cloud storage.
+It was a welcome addition for people purchasing a new laptop or desktop computer, especially those with large collections of photos, videos and personal documents.
+However, the feature never reached widespread availability.
+Microsoft quietly discontinued PC-to-PC Migration in September 2026, with the optional Windows 11 update release notes confirming that the functionality was no longer available.
+Instead, Microsoft recommends using the Windows Backup application and its OneDrive-based backup and restoration experience.
+This is a disappointing replacement for users who preferred local transfers.
+OneDrive can be convenient, particularly when moving between devices, but cloud storage introduces additional considerations. Users need an internet connection, sufficient cloud storage and an appropriate Microsoft account configuration.
+The free OneDrive storage allowance may also be insufficient for people transferring large personal folders.
+Importantly, Microsoft has not eliminated every local transfer option. Users can still move files through an external SSD, USB drive or local network share.
+The traditional Backup and Restore (Windows 7) interface also remains available in Control Panel, although its system image backup functionality was deprecated years ago.
+For more details, see our previous coverage of 
+Microsoft’s decision to remove PC-to-PC Migration from Windows 11
+.
+Microsoft Is Deprecating 11 More Windows Features
+The discontinued migration tool is not the only change.
+Microsoft has also announced the deprecation of 11 features, applications and system components during 2026.
+It is important to understand the difference between deprecated and removed.
+When Microsoft deprecates a feature, it generally means the company has stopped actively developing it and may remove it in a future Windows release. The feature can continue working for some time, and its removal does not necessarily happen immediately.
+Some components on the latest list are already unavailable, while others will continue functioning for the foreseeable future.
+Here are the major changes.
+1. Windows PowerShell 5.1
+Microsoft has deprecated Windows PowerShell 5.1, marking an important transition for Windows scripting and automation.
+PowerShell 5.1 remains included with Windows and continues to be supported. Existing scripts and tools that depend on it will not suddenly stop working because of the deprecation announcement.
+However, Microsoft is encouraging developers and administrators to move towards PowerShell 7.
+PowerShell 7 is the actively developed successor and offers a more modern cross-platform scripting environment.
+This change is particularly relevant for enterprise environments where older PowerShell scripts may be deeply integrated into deployment processes, scheduled tasks and administrative tools.
+Microsoft recommends auditing existing dependencies before planning a migration.
+2. Legacy BIOS Boot Support
+<escape> </escape>
+One of the most significant changes concerns legacy BIOS support.
+Windows 11 has officially required UEFI firmware with Secure Boot capability since its original release. However, users have historically found ways to install the operating system on older computers using installation workarounds.
+Microsoft is now preparing to remove the underlying Legacy BIOS boot components from future Windows releases.
+This means computers that rely exclusively on traditional BIOS booting will not be able to install or upgrade to the affected future Windows versions.
+The change is expected to affect the next major Windows release.
+Microsoft says UEFI provides a stronger security foundation through technologies such as Secure Boot and measured boot.
+Users can check their current configuration by following these steps:
+Press Windows + R.
+Type 
+msinfo32
+.
+Press Enter.
+Find the BIOS Mode entry under System Summary.
+Check whether it says UEFI or Legacy.
+If it says Legacy, your current Windows installation is using legacy boot mode.
+However, this does not automatically mean your hardware is incompatible. Some older PCs support UEFI but are still configured to boot using Legacy or CSM mode.
+Microsoft recommends moving compatible systems to UEFI before upgrading to future Windows releases.
+Our earlier report, 
+Windows 11 27H2 Could End Legacy BIOS Support on Older PCs
+, explains what this means for users who have kept unsupported hardware running Windows 11.
+3. Older USB Host Controller Drivers
+Microsoft is also deprecating older USB host controller technologies.
+The affected components include EHCI, OHCI and UHCI drivers, which are associated with older USB controller architectures.
+This does not mean that ordinary USB 2.0 accessories will suddenly stop working.
+Modern USB controllers based on the xHCI architecture can support older USB devices, including USB 2.0 peripherals.
+The change is primarily relevant to older hardware and systems that depend on legacy controller drivers.
+4. USB-C Port Controller Extension
+Microsoft has also deprecated its USB-C port controller extension.
+This is a system-level component rather than a feature that most consumers interact with directly.
+The change is more relevant to hardware manufacturers, driver developers and administrators responsible for maintaining specialised Windows devices.
+5. ChipIdea USB Controller Driver
+The ChipIdea USB controller driver, identified as UfxChipidea, is another component being deprecated.
+It supports specific USB controller hardware configurations.
+Most users will not notice the change, but organisations maintaining devices that rely on this controller should review their driver dependencies.
+6. Family Safety for Windows
+Microsoft is also preparing to retire the Family Safety application for Windows.
+The application provides parental control capabilities, including screen-time monitoring and other family-management features.
+Its planned removal in late 2027 means users who depend on the dedicated Windows application should start reviewing Microsoft’s alternative family-management experiences.
+Microsoft has not indicated that every Family Safety service will disappear. The change concerns the Windows application, rather than necessarily ending the broader Microsoft Family Safety ecosystem.
+7. 3D Viewer
+Microsoft’s 3D Viewer application has also reached the end of its availability through the Microsoft Store.
+The application was once part of Microsoft’s broader push towards 3D content in Windows.
+Users could open and inspect 3D models, adjust lighting and view objects from different angles.
+However, Microsoft’s enthusiasm for built-in 3D experiences has gradually declined.
+The removal of 3D Viewer from the Store marks another step away from that earlier strategy.
+8. MTP Over Bluetooth
+Microsoft is also retiring Media Transfer Protocol over Bluetooth.
+MTP was used for transferring media files and synchronising content between Windows and compatible portable devices.
+The Bluetooth implementation was particularly relevant to older media players and specialised devices.
+This change should not be confused with ordinary Bluetooth file-sharing capabilities or USB-based MTP connections.
+9. Telnet Client
+The Telnet Client is another long-standing Windows component being deprecated.
+Telnet is a network protocol that allows users to connect to remote systems through a command-line interface.
+Although it still has specialised uses, modern administrators generally prefer more secure alternatives such as SSH.
+The deprecation is therefore unlikely to affect most regular Windows users.
+10. FireWire (IEEE 1394)
+FireWire, also known as IEEE 1394, is an older high-speed data-transfer technology that was once popular with digital video cameras and professional equipment.
+Modern computers have largely moved towards USB and Thunderbolt connectivity.
+Microsoft’s decision to deprecate related Windows support reflects the declining relevance of FireWire hardware.
+Users who still depend on older FireWire devices should check driver and operating system compatibility before upgrading.
+11. Serial Framework Extension v1
+The Serial framework extension v1, identified as SerCx, is another component on Microsoft’s deprecation list.
+It is associated with serial-device support and is primarily relevant to hardware manufacturers and specialised embedded systems.
+Most consumers are unlikely to encounter it directly, but organisations maintaining older industrial or specialised hardware should review their dependencies.
+WMIC Has Also Disappeared From Modern Windows 11 Installations
+Another important change concerns WMIC, the Windows Management Instrumentation Command-line utility.
+Microsoft deprecated WMIC back in 2021, but the tool remained available in Windows for several years.
+That changed with newer Windows 11 releases.
+WMIC has been removed from the standard installation experience, and users can no longer rely on it as they did previously.
+For example, the following command was traditionally used to retrieve a computer’s BIOS serial number:
+wmic bios get serialnumber
+Users and administrators now need to use alternatives such as PowerShell’s CIM cmdlets.
+For example:
+Get-CimInstance -ClassName Win32_BIOS | Select-Object SerialNumber
+This is particularly important for IT professionals who maintain older batch scripts and hardware inventory tools.
+The change is another indication that Microsoft wants Windows administration to move towards newer management interfaces.
+What These Changes Mean for Windows 11 Users
+Not every change on Microsoft’s deprecation list deserves the same level of attention.
+Some components are used by very few people, while others could have a meaningful impact on everyday computing.
+Here is a practical breakdown:
+Feature or component
+What users should know
+PC-to-PC Migration
+Already discontinued
+PowerShell 5.1
+Still supported, but deprecated
+Legacy BIOS boot
+Future Windows releases require UEFI
+Older USB drivers
+Mainly affects legacy hardware
+USB-C controller extension
+Hardware-specific
+ChipIdea driver
+Hardware-specific
+Family Safety app
+Planned removal in late 2027
+3D Viewer
+Removed from Microsoft Store
+MTP over Bluetooth
+Mainly affects older devices
+Telnet Client
+Legacy networking functionality
+FireWire
+Older peripheral support
+Serial framework extension v1
+Specialised hardware support
+The most important changes to prepare for are the loss of PC-to-PC Migration, the transition away from PowerShell 5.1 and the removal of Legacy BIOS boot support from future Windows releases.
+For ordinary users, these changes do not mean that their current Windows 11 installation will suddenly stop working.
+Microsoft has clarified that existing supported Windows releases will continue operating on Legacy BIOS systems according to their normal support lifecycles.
+Microsoft Is Trying to Modernize Windows 11, but Compatibility Remains a Challenge
+These changes are part of a broader effort to make Windows more modern, secure and easier to maintain.
+Microsoft has been replacing older system components, updating interfaces and reducing dependencies on technologies that are no longer actively developed.
+However, Windows has an enormous compatibility ecosystem.
+Millions of users and businesses still depend on older applications, drivers, scripts and hardware.
+Removing legacy functionality is therefore not as simple as deleting outdated code.
+Microsoft needs to balance security and modernization with the requirement to keep existing workflows functioning.
+We recently covered 
+why modernizing Windows 11’s legacy code is harder than it looks
+, including the engineering and compatibility challenges Microsoft faces.
+The company is also working on broader Windows 11 improvements, including better performance, a redesigned Start menu and more native WinUI experiences.
+These efforts show that Microsoft wants to improve the operating system while gradually moving away from older technologies.
+Our Take: Windows 11 Users Should Pay Attention to What Microsoft Is Removing
+Microsoft’s 2026 deprecation list highlights an important shift in Windows development.
+The company is increasingly willing to retire older features rather than maintain them indefinitely.
+Some decisions make sense. Moving away from outdated networking technologies, old USB drivers and unsupported management utilities can simplify Windows development and improve security.
+However, removing PC-to-PC Migration is harder to justify from a consumer perspective.
+A local transfer tool offered a practical alternative to cloud-based migration, particularly for people with limited internet connectivity or large amounts of personal data.
+Microsoft should ideally offer users both local and cloud-based migration options.
+The Legacy BIOS change also deserves attention because it could affect owners of older computers that have continued running Windows 11 through unsupported installation methods.
+For now, most users do not need to make immediate changes. But checking firmware configuration, reviewing PowerShell dependencies and planning alternative file-transfer methods would be sensible steps.
+Windows 11 is moving forward, but the transition will leave some familiar tools and technologies behind.
+Add WinCentral as a preferred source on Google News
+RELATED ARTICLES
+MORE FROM AUTHOR
+Windows 11’s Start Menu Is Getting a Major Overhaul in 2027, but Microsoft Has a Bigger Usability Problem to Solve
+Windows 11 Gets a Rust-Powered Makeover, and the Results Are Surprisingly Fast
+Microsoft Is Tightening Exchange Online Security in 2027: Older Email Apps, Printers and Scanners Could Stop Working
+Google Is Reworking Chrome’s Interface in Rust, Bringing a Major Windows and Mac UI Experiment
+Microsoft Copilot Cowork Has Five Claude Models, but Its Own MAI Models Are Missing
+Microsoft Used AI to Build Windows 11 Photos, but Why Does It Still Feel Like a Web App?
+Leaks & Rumors
+iPhone 20 Pro Titanium Edition Revealed in New Leak, Apple Could Bring Back Premium Metal Design
+Nisha
+-
+December 30, 2026
+Apple Reportedly Approves Samsung’s Next-Gen M17 OLED Technology for 20th Anniversary iPhone 20 Pro
+Nisha
+-
+December 29, 2026
+iPhone 20 Pro Could Get Bigger Batteries and a Wider Design, Continuing Apple’s 2027 Flagship Overhaul
+Nisha
+-
+December 29, 2026
+Apple Is Rethinking iPhone Multitasking for iOS 28, With Major Changes Expected at WWDC 2027
+Nisha
+-
+December 29, 2026
+Apple Reportedly Plans to Stock Over 30 Million iPhone 18 and iPhone 18e Units Despite Rumored Cost Cuts
+Nisha
+-
+December 28, 2026
+How Tos & Tutorials
+[Video] How to Install Cumulative updates CAB/MSU Files on Windows 11 & 10
+Nayan
+-
+June 25, 2026
+How to send photos (as in-line attachments) using the new photo gallery in Outlook on Android
+August 31, 2021
+How to set a custom background image for Microsoft Edge on Windows
+August 30, 2021
+11 basic & advanced tips to improve Windows 10 PC/Laptop performance to make it run faster
+August 17, 2021
+[Video Tutorial] How to download  ISO images for any Windows version
+May 18, 2021

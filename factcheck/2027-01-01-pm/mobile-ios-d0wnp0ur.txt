@@ -1,0 +1,548 @@
+===== https://www.macrumors.com/2026/12/31/why-should-update-iphone-before-new-year/
+(status 200)
+Why You Should Update Your iPhone Software Before the New Year
+Thursday December 31, 2026 9:16 am PST
+ by 
+Tim Hardwick
+iPhone hackers are rapidly developing software exploits that could give them access to users' online accounts without a download or even a tap on a website, according to researchers.
+In a new report today filed by 
+Reuters
+, mobile security firm 
+iVerify
+ and browser security company 
+Report URI
+ said that an unknown group has been testing and refining iOS code that combines two recently discovered vulnerabilities. The researchers have dubbed the malicious package "d0wnp0ur."
+The exploit is still unreliable, according to iVerify, but it works often enough so as to be a risk to devices that haven't been updated. It's delivered through compromised websites, and if it's successful, it could steal login data, potentially allowing attackers to sign into user accounts without a password or a two-factor authentication step.
+Compromised websites of a similar nature were recently used to target iPhones in November's 
+Optimizely breach
+.
+In this case, however, it's the pace at which the hackers are said to be working that's  most startling. According to iVerify, attackers were using publicly released exploit code on live websites about 14 hours after it appeared on December 27. By Wednesday, the code had reportedly been modified 433 times – and on one occasion 40 times in a single hour.
+Apple already 
+fixed
+ the main Safari flaw involved in iOS 27.3, as well as in iPadOS 26.7.4 for older iPads. However, according to iVerify's estimates, as many as 350 million iPhones (about a third of those said to be in use) have not been updated to iOS 27.3 and could remain vulnerable.
+Apple's latest software release is iOS 27.3.1, which rolled out on 
+December 21
+ with several all-important additional security fixes. As always, make sure to install the latest update available for your device when they become available by going to Settings ➝ General ➝ Software Update, and have a Happy New Year.
+Tag: 
+Cybersecurity
+[ 
+20 comments
+ ]
+
+===== https://macdailynews.com/2026/12/31/hackers-race-to-weaponize-new-ios-flaws-putting-up-to-350-million-iphones-at-risk/
+(status 200)
+Security researchers are warning that an unidentified hacking group is rapidly refining an exploit package — dubbed “d0wnp0ur” — that chains together two recently disclosed iOS vulnerabilities, putting as many as 350 million iPhones at potential risk.
+According to findings from mobile security firm iVerify and browser security company Report URI, the threat actors began testing the exploit in the wild less than 24 hours after working exploit code surfaced on X on December 27. By Wednesday morning, researchers said the group had altered the code 433 times — including 40 modifications within a single hour — and tested it against real visitors to certain websites, moving closer to a fully functional attack chain.
+How the “d0wnp0ur” Campaign Works
+Unlike traditional phishing schemes that depend on a victim opening an attachment or approving a prompt, researchers say the nascent exploit is designed for drive-by delivery through compromised websites without requiring clicks or downloads. If perfected, the chain could allow attackers to siphon network traffic and access target accounts without relying on passwords, SMS verification codes, or hardware security keys.
+iVerify estimates that roughly one-third of active iPhones worldwide — up to 350 million devices — have not yet been updated to iOS 27.3, leaving a wide pool of potentially unpatched hardware. Apple did not respond to a request for comment on the researchers’ findings.
+Echoes of Recent Web-Supply-Chain Incidents
+Researchers noted that the observed testing fits a broader pattern of attackers turning popular web infrastructure into delivery conduits for mobile exploits. In a related campaign the prior month, hackers compromised the website optimization platform Optimizely to push malicious scripts — including iPhone-targeting payloads, credential and payment-card harvesting, and cookie theft — across visitors to major sites.
+“If these actors got even just a little bit more sophisticated, I think we’re going to see a really big mass exploitation event in the near future,” iVerify’s Larsen warned in a statement, underscoring how quickly proof-of-concept material can compress the window between disclosure and mass experimentation.
+A Crowded Patch Cycle for Apple
+The race to weaponize d0wnp0ur lands at the end of a turbulent year for Apple’s mobile security team. Earlier in December, Apple moved to patch CVE-2026-145459, a mobile-backup vulnerability credited to OpenAI’s Maddie Stone and Citizen Lab’s Bill Marczak that was linked to targeted, sophisticated attacks and addressed across updated releases including iOS 27.3.1. Security advisories across late 2026 have also highlighted overlapping flaws in networking, media parsing, and browser components — a reminder that partial or delayed rollouts leave defenders chasing moving targets.
+MacDailyNews Take: 
+What users and IT teams can do now:
+• 
+Install iOS 27.3.1 immediately:
+ Prioritizing OS updates remains the primary defense against exploit chains targeting known weaknesses.
+• 
+Audit web-supply-chain exposure:
+ Organizations running third-party analytics, tag managers, or optimization tools should monitor script integrity and Content Security Policies.
+• 
+Harden high-value accounts:
+ While no single control stops an active browser exploit, phishing-resistant authentication, timely app updates, and network monitoring limit lateral damage if a session is hijacked.
+‎
+Please help support MacDailyNews — and enjoy subscriber-only articles, comments, chat, and more — by subscribing to our Substack
+: 
+macdailynews.substack.com
+. Thank you!
+Support MacDailyNews at no extra cost to you by 
+using this link to shop at Amazon
+.
+
+===== https://blog.report-uri.com/discovering-d0wnp0ur-a-new-ios-27-exploit-kit-in-the-wild/
+(status 200)
+Simply visiting a compromised website on a vulnerable iPhone could allow attackers to steal your login sessions and gain access to your online accounts, even those protected by passwords, two-factor authentication or passkeys.
+On 28 December, one of our crawlers encountered a compromised website while posing as an iPhone. A script from a previously unknown malicious domain was targeting a Safari vulnerability that Apple had patched just two weeks earlier.
+Working exploit code for that vulnerability had been public for around 
+14 hours
+.
+What made this discovery particularly unusual was that the exploit kit was still under active development. We joined forces with our friends at 
+iVerify
+ and continued collecting evidence. Over the next 55 hours, we recorded at least 449 changes as the attackers repeatedly deployed new versions to infrastructure serving compromised websites. We've named the exploit kit 
+d0wnp0ur
+, a nod to 
+sl0pra1n
+, the original exploit on which it is based.
+If you use an iPhone or iPad, install the latest software update available for your device. The minimum patched versions are 
+iOS 27.3 or iPadOS 27.3
+, or 
+iPadOS 26.7.4
+ for older iPads that cannot upgrade to version 27. A device-version check is available at 
+d0wnp0ur.com
+.
+How we found it
+At Report URI, we continually crawl websites to identify malicious JavaScript, ranging from payment card skimmers and ClickFix attacks to information stealers and the Coruna and DarkSword iOS exploit kits.
+Attackers frequently tailor their responses to the visitors they intend to target. For this particular crawl, we identified ourselves as an iPhone running iOS 27. Out of the millions of websites we visit, just one delivered d0wnp0ur.
+That single discovery was enough. We identified a previously unlisted malicious domain which was serving JavaScript designed to select a payload based on the visitor's iOS version. We immediately added the domain to our Threat Intelligence feed and continued investigating.
+Initially, we collected the kit's files at five-minute intervals using a range of residential IP addresses across the world. As we saw how rapidly the code was changing, we increased our collection frequency to every two minutes.
+This is precisely why we invest so heavily in researching JavaScript threats across the web. One unexpected script on one website led us to an entirely new iOS exploit kit. Discoveries like this feed directly into the threat intelligence we use to help protect our customers.
+Watching it being built
+Usually, by the time we discover a new attack, the malicious code has already been developed and deployed. With d0wnp0ur, we had the rare opportunity to watch its development unfold in real time.
+We observed features being introduced, bugs being fixed, debugging code being added and experimental functionality being abandoned.
+Here are some of the notable events in our collection:
+Date and time
+Observation
+28 Dec, 11:17
+First observation of the kit, including the Safari exploit and attempted file access on iOS 27.0.1.
+28 Dec, 14:04
+Cookie-upload functionality appeared.
+28 Dec, 19:49
+File-access attempts extended to iOS 27.2.
+28 Dec, 23:24
+A bug affecting the handling of legitimate cookie files was corrected.
+29 Dec, 17:59
+Experimental password-access functionality appeared and was removed within ten minutes.
+29 Dec, 19:18
+Experimental clipboard-access functionality was added and subsequently removed.
+29 Dec, 21:56
+Testing of additional browser vulnerabilities began.
+30 Dec, 06:00–07:00
+The busiest recorded hour, with 40 changes.
+30 Dec, 18:11
+Most recent change recorded at the time of writing.
+One period of testing that began on 29 December was particularly noteworthy. For nearly 11 hours, experimental code was being delivered in hidden frames, with results reported back to the attackers. The evidence suggests that the attackers were using traffic to compromised websites to test their work on real devices.
+Exposure to the kit is not necessarily evidence of a successful compromise, and we do not yet know how many visitors have been successfully affected.
+Does it work?
+Yes. In testing on virtual and physical iPhones, iVerify made a minor modification to the kit and demonstrated the ability to extract Safari cookies with high reliability.
+The ability to hijack sessions is particularly concerning. A valid stolen session cookie can allow an attacker to take over an authenticated session without knowing the victim's password or completing the original two-factor authentication or passkey challenge. The impact depends on the service and its session protections.
+The investigation brings together Report URI's visibility into JavaScript threats across the web and iVerify's expertise in mobile security, connecting the initial delivery mechanism to what happens on the device itself.
+iVerify's 
+accompanying technical analysis
+ includes file hashes and a detection rule.
+It starts with a website
+Although the target here is an iPhone, the delivery mechanism is malicious JavaScript on somebody else's website. Visitors don't need to install anything, approve a request or click on a malicious link. Simply visiting the compromised website is enough for the exploit kit to be delivered.
+We've seen just how quickly this type of exposure can grow. In our 
+November investigation into the Optimizely supply-chain attack
+, malicious JavaScript carrying older iOS exploit kits reached websites associated with 178 organisations in one day.
+So far, we have observed d0wnp0ur on a small number of sites. But a reliable exploit kit distributed through a widely used third-party supplier would have the potential to reach a much larger audience.
+What to do if you run a website
+The first visible sign of d0wnp0ur was an unexpected JavaScript dependency. There are several ways that website operators can reduce the risk of this type of attack and improve their ability to detect it:
+Deploy a Content Security Policy (CSP).
+ A correctly enforced CSP that does not permit the malicious script origin could prevent this delivery path. CSP is not a complete defence, particularly if an attacker can also modify the policy or compromise an already trusted script.
+Collect CSP reports.
+ Even a report-only policy can provide visibility into unexpected script-loading attempts without blocking them. 
+Script Watch
+ helps you monitor JavaScript dependencies observed in your visitors' browsers and alert on suspicious changes.
+Monitor the contents of scripts, not just their origins.
+ Audit third-party dependencies, remove those you no longer need, and use 
+CSP Integrity
+ to monitor script fingerprints. A legitimate and trusted origin does not guarantee that the JavaScript it serves is safe.
+Report URI brings those browser signals together with our threat intelligence to help customers identify malicious infrastructure and unexpected changes to the JavaScript running on their websites. You can 
+start a free trial today
+.
+If you would like to integrate our threat intelligence into your own network or product, we are planning to launch Threat Feed in the first quarter of 2027. 
+Register your interest to receive a launch discount
+.
+What happens next
+We continue to monitor d0wnp0ur and will update this article if we discover significant developments.
+For iPhone and iPad users, the immediate priority is to install the latest available security updates. Please check your own devices and those of your family and friends. Bear in mind that an update prevents exploitation of this patched vulnerability but cannot establish whether a device was compromised before it was updated.
+A huge thank you to the team at iVerify for their extensive work on this investigation.
+Apple has been notified, and the malicious infrastructure has been reported.
+
+===== https://www.iverify.com/blog/attackers-build-d0wnp0ur-ios-27-exploit-kit
+(status 200)
+Blog
+We Watched Attackers Build d0wnp0ur, an iOS 27 Exploit Kit
+iVerify Threat Intelligence Team
+Report URI
+Published Dec 31, 2026
+TL;DR
+The attackers behind d0wnp0ur, a new iOS 27 exploit kit, put a public Safari exploit on live websites about 14 hours after it was published. They had changed the kit at least 449 times by the evening of December 30.
+It targets iPhones on iOS 27.0 through 27.2.1. Visiting a website that loads the kit can be enough, with nothing to download or approve.
+The kit is unreliable, but it read and uploaded a harmless system file in our tests. It also tries to steal Safari cookies, though we have not seen it succeed.
+Update iPhones and iPads on version 27 to 27.3.1 or later. iPads staying on iPadOS 26 need 26.7.4 or later. Security teams should restrict access for devices on 27.0 through 27.2.1 until they update.
+Executive Summary
+On December 27, 2026, a researcher published exploit code for a Safari flaw in iOS 27. About 14 hours later, attackers were using it on live websites against the people who visited them.
+Apple had patched the flaw, CVE-2026-132519, just two weeks earlier in iOS 27.3. But a patch only protects phones that have installed it. In November, about one in three iPhones, or hundreds of millions of devices, ran the iOS versions this kit targets. The attackers did not wait for a finished exploit. They are building it on live infrastructure, testing unfinished code on real visitors and using reports from their phones to learn what works. By the evening of December 30, they had changed the kit at least 449 times, including 40 times in a single hour. We call it 
+d0wnp0ur
+.
+The attackers' version is still unreliable, but likely not for long. The risk is what happens if the attackers fix that and find a bigger way to deliver it. An attack like this can start when someone opens a normal website, with nothing to download or approve. On November 16, attackers compromised one vendor, Optimizely, and 
+exposed visitors to the websites of 178 organizations
+ to older iPhone exploit kits in a single day. Weeks later, we found the same kinds of kits on 
+nine news sites in six countries
+. Those kits rely on older flaws, and they still compromise 
+thousands of iPhones
+ every day. A dependable iOS 27 version, delivered the same way, could put millions of iPhones at risk within hours.
+Report URI
+ captured each version of the kit, and iVerify analyzed the code and ran it on test devices. On a virtual iPhone running iOS 27.0.1, the kit read one harmless system file and sent it to the attackers’ server in 3 of 21 attempts. It also read the file on a physical iPhone 17 Pro. The code also tries to take cookies and other private data. With a minor modification, our team obtained Safari cookies from a virtual iPhone. The attackers are close to that goal, but we have not seen them reach it.
+Update every iPhone and iPad on version 27 to 27.3.1 or later now. That release includes fixes for 
+CVE-2026-132519
+ and 
+CVE-2026-113897
+, the bugs d0wnp0ur uses to break into Safari and read files outside it. iPads that stay on iPadOS 26 need at least 
+26.7.4
+.
+Figure 1: Potential reach of an iOS 27 exploit. The iPhone figure is our estimate. It applies 
+Statcounter’s November 2026 share
+ for iOS 27.0 and 27.2, 35.7%, to one billion active iPhones, a base 
+Counterpoint says
+ Apple has passed. It predates iOS 27.3, so fewer iPhones are exposed today.
+The Investigation
+Report URI identified the kit on December 28 and began collecting its code on a schedule. It checked every five minutes at first through its intelligence tool, 
+Threat Feed
+, then every two minutes from 18:42 on December 29. That record shows an exploit being built almost step by step, which defenders rarely get to see. Report URI describes how they found it in 
+their own post.
+The attackers served the kit from a domain registered on September 1, 2026 that uses Cloudflare. We reported it to its registrar and to Cloudflare.
+iVerify compared each version with public code and with other kits we track. We then ran the kit on virtual iPhones and on a physical iPhone 17 Pro. This let us separate what the code tries to do from what it can do. Within a day of the first sighting, we notified Apple’s threat intelligence team and shared the kit’s infrastructure and file hashes.
+Figure 2: Changes to d0wnp0ur per hour, December 28 to 30. Data from Report URI
+Targeting
+The kit loads from other websites. We saw it on a small number of sites, including Turkish-language streaming sites and a popular Arabic-language adult video site. Some of them may be compromised. When someone visits one of those sites, a script pulls in the kit from the attackers’ server and checks the iOS version. It then chooses what to run.
+iOS version
+What the kit does
+27.0 and 27.0.1
+Runs the Safari exploit, then tries to read and upload files
+27.2 and 27.2.1
+At first only tested the exploit. From 19:49 on December 28, also tries to read and upload files
+27.3 and later
+Receives some pages, but the main bug is fixed
+Figure 3: How d0wnp0ur treats each iOS version
+Other websites were loading scripts from the attackers’ domain by December 23, five days before we saw the iOS 27 code. The attackers already had a way to reach visitors when the new exploit appeared.
+Exploitation
+From Public Code to Live Websites
+Apple listed the fix for CVE-2026-132519 on December 14, and the matching WebKit code change became public on December 17. On December 25, a separate public project released exploit code for iOS 27.0 that the attackers later adapted. A working exploit was published on GitHub at 21:03 on December 27. We saw it in d0wnp0ur at 11:17 the next morning.
+Figure 4: From Apple’s fix to the first live attack
+The attackers did not start from nothing. d0wnp0ur combines three things.
+An existing DarkSword kit.
+ About 95% of the lines in a loader we saw on another DarkSword site on December 21 also appear in the first d0wnp0ur loader. The next closest of 75 related loaders shares 64%.
+The public Safari exploit.
+ One file is identical to the published code. A second copy changes a single line.
+A second public iOS 27 project.
+ The attackers adapted its code to call iOS functions and ask for access to files outside Safari’s sandbox, the barrier that keeps a web page away from the rest of the phone.
+Figure 5: What d0wnp0ur is built from
+Two Days of Live Development
+Time
+What changed
+Dec 28, 11:17
+First capture. The kit runs the exploit and makes a first attempt to read a cookie file
+Dec 28, 12:14
+Starts sending back the first part of files it can open
+Dec 28, 14:04
+Adds cookie upload for iOS 27.0 and 27.0.1
+Dec 28, 19:49
+Sends iOS 27.2 phones to the file theft page
+Dec 28, 22:59
+Raises the upload limit to about 140 KB
+Dec 28, 23:24
+Fixes its own bug, which would have rejected real cookie files
+Dec 29, 11:04 to 15:34
+Tries three more ways to get further into the phone
+Dec 29, 16:39
+First attempt to run its own native code on iOS 27.2.1
+Dec 29, 17:59
+Tries to query saved passwords and keys. Removed by 18:09
+Dec 29, 19:18 to 19:58
+Tries to read copied text, then drops it
+Dec 29, 21:56
+Starts a series of numbered bug tests on visitors’ phones
+Dec 30, 06:00 to 07:00
+Busiest hour, with 40 changes, all of them bug tests
+Dec 30, 08:42
+Returns to its earlier loader, without the tests
+Figure 6: Selected changes to d0wnp0ur. Each entry shows what the code tried to do, not what worked
+Testing on Visitors
+The overnight tests are the clearest sign of how the attackers work. For almost 11 hours, the kit placed test pages in a hidden frame for visitors on iOS 27.0, 27.0.1, 27.2 and 27.3. Each page tried a different bug and reported its progress to the attackers. The kit limited each test to once an hour per browser.
+Several of these pages were adapted from the regression tests that WebKit publishes with its security fixes. Those tests exist to confirm that a bug stays fixed. Here they gave the attackers a starting point for finding phones that had not been updated.
+The attackers were likely looking for a way out of the part of Safari that handles web pages, because that is where their chain most often fails. We saw no sign that any of these tests succeeded.
+What Works and What Does Not
+Test device
+Result
+Virtual iPhone, iOS 27.0.1
+Read a harmless system file and uploaded it in 3 of 21 attempts
+Virtual iPhones, iOS 27.2 and 27.2.1
+Gained memory access inside Safari in 1 of 6 attempts on each
+Physical iPhone 17 Pro
+Ran code inside Safari and read a harmless system file
+Figure 7: iVerify test results through December 30
+The exploit is unreliable, but it works often enough to be a risk to any iPhone that has not been updated.
+Data Theft
+The code shows what the attackers want. Different versions tried to read Safari cookies and browsing history, query the keychain, read copied text and record the screen. They also tried to list the contents of folders that hold messages, contacts, mail and notes.
+Stolen cookies would matter most. A valid session cookie can let an attacker into an account without a password or a second factor. We have not seen d0wnp0ur take cookies, messages or passwords from any device. In our own tests, a slightly modified version could read Safari cookies, so the attackers are close.
+Video: In an iVerify test, a slightly modified version of the kit takes a Safari cookie from a virtual iPhone running iOS 27.0.1 and sends it to our own server
+Attribution
+We assess with moderate confidence that the attackers are Turkish-speaking. Code comments and an on-screen debug console are written in Turkish, and many of the websites we saw loading the kit are Turkish-language streaming sites. In October, the attackers' domain hosted a shop selling Gmail session cookies. That fits the kit's focus on cookies.
+Outlook and Implications
+The fix for this bug had been available for two weeks when the attack began, but a fix only protects the phones that have installed it. Automatic updates do not close that gap quickly. In 2022, Apple software chief Craig Federighi said the company begins rolling out automatic updates 
+one to four weeks after a release
+. For mobile devices, the time between a public exploit and a live attack can now be less than a day. We assess that AI tools likely helped the attackers move this quickly, and we expect more attacks like this one.
+We expect the attackers to keep working on this kit, and we expect others to try the same approach. The pieces are public, and existing kits already provide the delivery.
+What You Can Do
+For enterprises
+Require iOS and iPadOS 27.3.1 or later on every device running version 27, including personal phones that reach company data. The iVerify app can notify people when an update is available, so they can install it right away instead of waiting for the automatic update.
+Use mobile device management to list devices on iOS 27.0 through 27.2.1, and restrict their access until they update.
+If a device may have been exposed, run an iVerify Forensic Scan before you update or erase it, so that evidence is not lost. Then end its active sessions, because 2FA and a new password do not stop stolen session cookies.
+Block known malicious websites with iVerify Secure DNS, which already blocks the known domains serving d0wnp0ur.
+Require 2FA to block sign-in to accounts with compromised passwords.
+Shorten the deadline for mobile updates when exploit code is public. Two weeks was too long here.
+Turn on Lockdown Mode for people at higher risk.
+Search stored web content for the hashes and the detection rule below.
+If you run a website
+Review every third-party script on your site and remove those you do not need.
+Use a Content Security Policy to limit where scripts can load from, and collect the violation reports.
+Investigate any new script or frame that you did not add.
+Acknowledgments
+This research was done jointly with Report URI. Scott Helme and the Report URI team identified the kit and recorded its development. Read 
+Report URI's account of the discovery
+.
+Indicators of Compromise
+We have blocked known domains serving d0wnp0ur with iVerify Secure DNS. We are not publishing the domains, to avoid helping others download and reuse the kit. We have shared them with Apple and trusted partners.
+SHA256 Value
+Role
+First seen
+00831c857780ab35aa9b0a471d004c769579a843ca7ca41170d71b7a014b1f9b
+Safari exploit, edited by the attackers
+2026-12-28
+36458464ecfa0a70e7fca948d96d21b9f88d5b8f49ce9798d53713a1957afd02
+Loader, first version
+2026-12-28
+1029d87bcac61dffc9b78192665623e19b96c677705e85f8ad76a4244ee92ce4
+Loader, adds iOS 27.2 to file theft
+2026-12-28
+20ef67d997e583cd983631531f268b6d8319ed12cde3018c5180521cdf3fc448
+Loader, latest version
+2026-12-30
+11e901f404a74182d3cac8ef7d2f95b35f02ce2f78275683867527439a7c43e0
+File theft page, first version
+2026-12-28
+f42ee41571d96208267b4a3678f69eee98150a88beb94fb976617e51879715e8
+File theft page, first with cookie upload
+2026-12-28
+79cc7666d3a6887ef9a9d4e55c746c3111ac2250b88bb24beb5665fb2fdc64f4
+File theft page, latest version
+2026-12-30
+c76e0b5077b3f417e29ff746537ce731259c3de2f8cda17b87e5527bf7a0a43e
+File access module
+2026-12-28
+42b4d2ea609bcefc59eb08dd0006f7452f07436237f74cfe97ec79aa0911ea15
+Native call module
+2026-12-28
+1e9266d23b06cc7304c9fe80291eef47498a4177c9ef9a3483b657e00a276351
+Debug console in Turkish
+2026-12-28
+Detection Rule
+This rule looks for how the CVE-2026-132519 exploit works, so it also matches renamed or compacted copies. It will not match encrypted code.
+rule iVerify_WebKit_CVE_2026_132519_Behavior
+{
+    meta:
+        author = "iVerify Threat Intelligence"
+        date = "2026-12-30"
+        description = "CVE-2026-132519 exploit by its trigger code and memory check values"
+    strings:
+        $trig  = /
+\.
+call
+\(
+\s?
+[\w$]
+{1,20}\s?
+\)
+\[
+\s?
+[\w$]
+{1,20}\s?
+\]
+\s?=
+[^=]
+/ ascii
+        $brand = /class( 
+[\w$]
+{1,20})? extends 
+[\w$]
+{1,20}\s{0,3}
+\{
+\s{0,3}#
+[\w$]
+{1,20}
+\(
+\)
+\s{0,3}
+\{
+\s{0,3}
+\}
+/ ascii
+        $big1  = /2n\s?
+\*
+\*
+\s?64n/ ascii
+        $big2  = "18446744073709551616n" ascii
+        $big3  = "0x10000000000000000n" ascii
+        $v1 = "0xfffe000000000005n" ascii nocase
+        $v2 = "18446181123756130309n" ascii
+        $v3 = /0x0{0,3}2ffffffffffffn/ ascii nocase
+        $v4 = "844424930131967n" ascii
+        $v5 = /0x0{0,6}6400000064n/ ascii nocase
+        $v6 = "429496729700n" ascii
+        $v7 = /239, ?155, ?175, ?133, ?137, ?207, ?149, ?154, ?18/ ascii
+    condition:
+        filesize < 5MB and
+        (($trig and $brand) or ($trig and any of ($big*)) or ($brand and any of ($big*))) and
+        any of ($v*)
+}
+rule iVerify_WebKit_CVE_2026_132519_Behavior
+{
+    meta:
+        author = "iVerify Threat Intelligence"
+        date = "2026-12-30"
+        description = "CVE-2026-132519 exploit by its trigger code and memory check values"
+    strings:
+        $trig  = /
+\.
+call
+\(
+\s?
+[\w$]
+{1,20}\s?
+\)
+\[
+\s?
+[\w$]
+{1,20}\s?
+\]
+\s?=
+[^=]
+/ ascii
+        $brand = /class( 
+[\w$]
+{1,20})? extends 
+[\w$]
+{1,20}\s{0,3}
+\{
+\s{0,3}#
+[\w$]
+{1,20}
+\(
+\)
+\s{0,3}
+\{
+\s{0,3}
+\}
+/ ascii
+        $big1  = /2n\s?
+\*
+\*
+\s?64n/ ascii
+        $big2  = "18446744073709551616n" ascii
+        $big3  = "0x10000000000000000n" ascii
+        $v1 = "0xfffe000000000005n" ascii nocase
+        $v2 = "18446181123756130309n" ascii
+        $v3 = /0x0{0,3}2ffffffffffffn/ ascii nocase
+        $v4 = "844424930131967n" ascii
+        $v5 = /0x0{0,6}6400000064n/ ascii nocase
+        $v6 = "429496729700n" ascii
+        $v7 = /239, ?155, ?175, ?133, ?137, ?207, ?149, ?154, ?18/ ascii
+    condition:
+        filesize < 5MB and
+        (($trig and $brand) or ($trig and any of ($big*)) or ($brand and any of ($big*))) and
+        any of ($v*)
+}
+rule iVerify_WebKit_CVE_2026_132519_Behavior
+{
+    meta:
+        author = "iVerify Threat Intelligence"
+        date = "2026-12-30"
+        description = "CVE-2026-132519 exploit by its trigger code and memory check values"
+    strings:
+        $trig  = /
+\.
+call
+\(
+\s?
+[\w$]
+{1,20}\s?
+\)
+\[
+\s?
+[\w$]
+{1,20}\s?
+\]
+\s?=
+[^=]
+/ ascii
+        $brand = /class( 
+[\w$]
+{1,20})? extends 
+[\w$]
+{1,20}\s{0,3}
+\{
+\s{0,3}#
+[\w$]
+{1,20}
+\(
+\)
+\s{0,3}
+\{
+\s{0,3}
+\}
+/ ascii
+        $big1  = /2n\s?
+\*
+\*
+\s?64n/ ascii
+        $big2  = "18446744073709551616n" ascii
+        $big3  = "0x10000000000000000n" ascii
+        $v1 = "0xfffe000000000005n" ascii nocase
+        $v2 = "18446181123756130309n" ascii
+        $v3 = /0x0{0,3}2ffffffffffffn/ ascii nocase
+        $v4 = "844424930131967n" ascii
+        $v5 = /0x0{0,6}6400000064n/ ascii nocase
+        $v6 = "429496729700n" ascii
+        $v7 = /239, ?155, ?175, ?133, ?137, ?207, ?149, ?154, ?18/ ascii
+    condition:
+        filesize < 5MB and
+        (($trig and $brand) or ($trig and any of ($big*)) or ($brand and any of ($big*))) and
+        any of ($v*)
+}
+Frequently asked questions
+What is d0wnp0ur?
++
+d0wnp0ur is an exploit kit that attacks iPhones through a Safari flaw in iOS 27, CVE-2026-132519. Report URI identified it on December 28, 2026, and iVerify analyzed the code and investigated the threat. It combines an existing DarkSword kit with public exploit code, and the attackers have been building and testing it on live websites.
+Which iPhones and iPads are at risk from d0wnp0ur?
++
+d0wnp0ur targets iPhones on iOS 27.0, 27.0.1, 27.2 and 27.2.1. The main bug is fixed in iOS 27.3, and we recommend updating every iPhone and iPad on version 27 to 27.3.1 or later. iPads that stay on iPadOS 26 need at least 26.7.4.
+Can an iPhone be attacked just by visiting a website?
++
+Yes. The kit loads from other websites, so an attack can start when someone opens a normal page, with nothing to download or approve. The exploit is still unreliable. On a virtual iPhone running iOS 27.0.1, it read and uploaded a harmless system file in 3 of 21 attempts.
+Has d0wnp0ur stolen data from iPhones?
++
+We have not seen d0wnp0ur take cookies, messages or passwords from any device. The code does try to take private data, and a slightly modified version read Safari cookies from a virtual iPhone in our tests. A stolen session cookie can let an attacker into an account without a password or a second factor.
+What should I do if a work iPhone may have been exposed?
++
+Run an iVerify Forensic Scan before you update or erase the device, so that evidence is not lost. Then update it to iOS 27.3.1 or later and end its active sessions. A new password and 2FA do not stop an attacker who already has a stolen session cookie.
+How does iVerify help protect against d0wnp0ur?
++
+iVerify Secure DNS already blocks the known domains serving d0wnp0ur. The iVerify app can also notify people when an iOS update is available, so they can install it right away instead of waiting for the automatic update. If a device may have been exposed, an iVerify Forensic Scan helps preserve the evidence.
+iVerify Threat Intelligence Team
+The iVerify Threat Intelligence Team investigates emerging mobile threats, discovers sophisticated exploits, and analyzes real-world attacks targeting iOS and Android devices. Through hands-on research and technical analysis, the team uncovers mobile threat activity and shares actionable intelligence to help organizations better understand and defend against evolving attacks.
+More from 
+iVerify Threat Intelligence Team
+Report URI
+More from 
+Report URI
+Recent Blogs
+Dec 29, 2026
+iPhone Stealer Hides Its Server List Inside Nike, Facebook and Telegram Logos
+Dec 22, 2026
+Chinese-Speaking Malware Operator Used Claude, Codex and Gemini to Run iOS and Android Theft Panels
+Dec 18, 2026
+Where BYOD Fits in the Federal Security Stack
+Dec 29, 2026
+iPhone Stealer Hides Its Server List Inside Nike, Facebook and Telegram Logos
+Dec 22, 2026
+Chinese-Speaking Malware Operator Used Claude, Codex and Gemini to Run iOS and Android Theft Panels
+Dec 18, 2026
+Where BYOD Fits in the Federal Security Stack
+Dec 17, 2026
+Burned Bugs, Cheap Reach: November Coruna and DarkSword Infections Hit New High
+Dec 29, 2026
+iPhone Stealer Hides Its Server List Inside Nike, Facebook 
