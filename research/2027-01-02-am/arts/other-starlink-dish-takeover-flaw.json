@@ -1,0 +1,146 @@
+{
+ "id": "other-starlink-dish-takeover-flaw",
+ "category": "other",
+ "title": "Starlinkのアンテナに乗っ取りの欠陥、修正済み",
+ "summary": "同じネットワークから触れずに操れる欠陥を、学生2人が見つけました",
+ "image": {
+  "src": "https://japan.cnet.com/storage/2026/12/29/6df35ed009c62656f9499e22ac753828/large.jpg",
+  "kind": "ogp",
+  "credit": "CNET Japan",
+  "page": "https://japan.cnet.com/article/35257133/"
+ },
+ "visual": {
+  "icon": "lock",
+  "kicker": "衛星通信",
+  "who": "Starlink",
+  "hook": "触れずに|乗っ取れた"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "Starlinkの利用者向けアンテナ端末に欠陥",
+    "2026年3月に報告され、同じ日に修正された",
+    "悪用には、端末のある内側のネットワークへの接続が必要"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "ウィーン工科大学は12月27日、学生2人がStarlinkのアンテナ端末を乗っ取れる欠陥を見つけたと発表しました。"
+  },
+  {
+   "type": "h",
+   "text": "何ができてしまったか"
+  },
+  {
+   "type": "p",
+   "text": "Starlinkは、米SpaceXの衛星を使ったインターネットです。衛星通信は家庭や企業、支援団体、軍も頼りにしています。大学は、Starlinkが国家の絡む攻撃の大きな標的になっていると説明します。今回の欠陥を突くと、屋根などに置くアンテナ端末を完全に操れました。"
+  },
+  {
+   "type": "p",
+   "text": "これまでの攻撃は、機器に直接さわる必要がありました。2022年にはKU Leuven大学の研究者が成功しましたが、本体を開けて電源に手を加えています。今回は、端末がつながる内側のネットワーク（家や施設の中の通信網）に入れれば、さわらずに操れたといいます。この方法で完全に乗っ取った例は初めてとされます。"
+  },
+  {
+   "type": "p",
+   "text": "インターネット越しに誰でも攻撃できたわけではありません。Notebookcheckによると、必要なのは端末への直接の接続です。LANケーブルでつなぐか、付属ルーターがバイパスモード（ルーター機能を止める設定）の場合です。2人は、衛星やほかの利用者まで入り込めたとは主張していません。"
+  },
+  {
+   "type": "p",
+   "text": "同じように乗っ取れば、理屈の上では端末が扱う情報を書き換えられます。学生の1人が、The Recordの取材にそう話しました。ただ、SpaceX側にある別の確認の仕組みが、被害を抑える可能性もあるそうです。"
+  },
+  {
+   "type": "img",
+   "src": "https://japan.cnet.com/storage/2026/12/29/7afd2a1a2f7f74e77518e377a0eb0999/body-01.jpg",
+   "kind": "ogp",
+   "credit": "CySec TU Wien（CNET Japan掲載）",
+   "caption": "Starlinkのアンテナ端末と、研究した学生2人",
+   "page": "https://japan.cnet.com/article/35257133/"
+  },
+  {
+   "type": "h",
+   "text": "どうやって突破したか"
+  },
+  {
+   "type": "p",
+   "text": "使った弱点は2つで、2世代のチップにわたる3台で通用しました。まず端末のプログラムの欠陥を突き、自分たちの命令を動かしました。ただ、この時点では隔離された囲いの中です。次にLinux（基本ソフトの一種）の既知の欠陥で囲いを抜け、最高の権限を得ました。"
+  },
+  {
+   "type": "p",
+   "text": "一方で、端末の守りは固かったようです。学生の1人は、ネットにつながる専用機器の中で、おそらく過去に見た最高の守りだと評価しています。突破には、相方の機器の知識と自分のソフトの技術の両方が必要だったと振り返ります。"
+  },
+  {
+   "type": "h",
+   "text": "もう直されている"
+  },
+  {
+   "type": "p",
+   "text": "欠陥は2026年3月にStarlink側へ報告され、同じ日に修正されたといいます。学生の1人は、ほかの会社では何カ月も直らなかった例があると、速さに驚いています。ただし、修正前に誰かが悪用したかどうかはわかっていません。"
+  },
+  {
+   "type": "p",
+   "text": "2人は報告を受け付ける制度を通じて、報奨金を受け取りました。金額は10万ドルと報じられていて、2人で均等に分けます。"
+  },
+  {
+   "type": "h",
+   "text": "調べたきっかけ"
+  },
+  {
+   "type": "p",
+   "text": "調査のきっかけは、欧州宇宙機関（ESA）との教育プロジェクトです。2人は2025年11月、オーストリアで中古の端末を2台買って調べました。欠陥を見つけたのは年末ごろです。この研究は、大学の卒業論文にもつながりました。"
+  },
+  {
+   "type": "p",
+   "text": "SpaceXは2026年8月末、2人を米シアトル近くのレドモンドに招き、技術者に成果を説明してもらいました。2人は12月27日、ドイツ・ハンブルクのハッカー会議でも発表しています。研究用の権限を受け取り、深刻度の低い別の欠陥も報告しました。今もStarlinkと協力して、端末の守りを強めています。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "2026年3月",
+     "label": "報告と修正の時期"
+    },
+    {
+     "value": "10万ドル",
+     "label": "2人への報奨金"
+    },
+    {
+     "value": "2台",
+     "label": "調査に使った中古端末"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "欠陥は修正済みとされ、利用者向けの特別な手順は示されていません",
+    "Starlinkを使う人は、Wi-Fiのパスワードを他人に広めないようにしましょう",
+    "店や宿で使う場合は、客用と管理用のネットワークを分けると安心です"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "慌てる話ではありません。ただ、端末につながるケーブルやルーターの設定は、知らない人に触らせないようにすると安心です。"
+  }
+ ],
+ "source_name": "CNET Japan",
+ "source_url": "https://japan.cnet.com/article/35257133/",
+ "published": "2026-12-30",
+ "refs": [
+  {
+   "name": "CNET Japan",
+   "url": "https://japan.cnet.com/article/35257133/"
+  },
+  {
+   "name": "ウィーン工科大学",
+   "url": "https://www.tuwien.at/en/tu-wien/news/news-articles/news/starlink-gehackt-studierende-der-tu-wien-uebernehmen-die-volle-kontrolle-ueber-die-satellitenantenne"
+  },
+  {
+   "name": "The Record",
+   "url": "https://therecord.media/starlink-hack-vienna-students"
+  },
+  {
+   "name": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/Starlink-dish-hacked-by-two-students-over-a-network-cable.1490375.0.html"
+  }
+ ]
+}
