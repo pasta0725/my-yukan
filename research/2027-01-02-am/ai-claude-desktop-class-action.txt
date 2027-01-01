@@ -1,0 +1,412 @@
+===== https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic
+(status 200)
+Credit: Brett Wharton on Unsplash
+Update, 31 December
+A Mac security expert has studied the hidden check, and two Claude users have sued Anthropic over it. We have added his findings and their claims, and shortened the rest.
+The hidden device check in Claude Desktop could read at least 37 details about a Mac, according to security researcher Patrick Wardle. He runs Objective-See, a non-profit that makes free security tools for Macs. In his 
+analysis
+, he says he would not call the check spyware, based on what he could see. He could not open its encrypted part.
+Two Claude users see it differently. On Wednesday, they 
+sued Anthropic
+ in a federal court in California. They say that the company inspected customers’ computers without telling them or asking first.
+What the Mac expert found
+The 37 details include the macOS version, the processor, the memory, the screens, and whether the screen is locked. The code could also count key presses and mouse events for five seconds, but not which keys. Anthropic’s servers chose which details to ask for. Wardle calls it “quite a bit of information”.
+The check could also create a security key inside the Mac’s own security chip. That would let Anthropic recognise the same computer again. If one key showed up in a hundred accounts, he would look closer too, Wardle says. He finds Anthropic’s explanation, that it was looking for fake accounts, “quite plausible”.
+“So, would I classify Umber Finch as spyware in the traditional sense of the word? Based on what I could verify on macOS, I wouldn’t,” Wardle wrote.
+Umber Finch is the name of the check. His view has limits. He read the code of one older version, with help from an AI tool, but did not see a real report leave a Mac. He still wants to know which details Anthropic asked for.
+What the lawsuit says
+The case is a proposed class action, so the two users want to represent others as well. It makes 11 claims, including invasion of privacy. They want damages, and a ban on using the data to link or restrict accounts. No court has ruled on the claims, and finding the file on a computer does not prove that the check ran there.
+What Anthropic says it collected
+The test ran from 15 to 27 December, Anthropic’s 
+help page
+ says. It reached fewer than 10% of the Free, Pro, Max, and Ultra accounts that use the app, but not Team, Enterprise, or API accounts. The company does not say how many accounts that is.
+It collected machine IDs, serial numbers, and security chip keys. The app hashed most of them, or turned them into a scrambled code, before they left the computer. It also took details of the hardware, disk encryption, antivirus, VPN or proxy use, time zone, language, and country.
+Anthropic says it did not read chats, documents, or anything that users typed. It is deleting the data, except where the law requires it to keep some. The page admits that the code “was broader than the test required”. It does not mention the key press count.
+Claude’s iOS and Android apps had code for a similar test, which is now off. Version 20.3155.2 of Claude Desktop, the default one, no longer has the code. Wardle found no trace of it there either.
+An apology, and harsher critics
+Addy Osmani, who works on Claude Code at Anthropic, 
+apologised on X
+ on Tuesday.
+“This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be. That wasn’t okay at all, whatever our reasons were,” Osmani wrote.
+Others go much further than Wardle. 
+Nadim Kobeissi
+ is a director of Symbolic Software, the security firm that reviewed Claude’s 
+cryptography notes
+ last week. He called the check spyware.
+“Claude is malware. Uninstall it now and switch to alternatives,” Kobeissi wrote on X.
+LiteLoaderCC, an unofficial project that makes a plugin tool for Claude Desktop, published the first findings. On a Windows PC, the code produced a report with 136 fields. The developers called their work “not a panic piece”. They found no setting that lets a user turn the check off.
+Not the first time
+In July, Anthropic removed 
+hidden tracking code
+ from Claude Code, its coding tool. That code looked for signs that a user was in China. A Chinese government database flagged it as a 
+security back door
+.
+This week, another researcher said that Claude’s Mac app 
+sent chat titles
+ to Sift, an outside fraud-detection company. That is a separate matter from this check.
+Anthropic has not said if the test led to any bans. Its page also gives users no way to find out if their account was in the test.
+Get the TNW newsletter
+Get the most important tech news in your inbox each week.
+Get more TNW on Google
+Add as a preferred source
+Read more TNW news
+Follow on Google
+@thenextweb
+
+===== https://www.ibtimes.co.uk/anthropic-sued-claude-subscribers-computer-inspections-1842237
+(status 200)
+Anthropic faces a proposed class action over allegations that its Claude Desktop software inspected users' computers without consent
+Anthropic / Wikimedia Commons Public Domain
+Two paying Claude subscribers have sued artificial intelligence company Anthropic, accusing it of secretly installing software to inspect customers' computers and collect sensitive device information without their permission.
+Ryan Boswell of Texas and James Downey of Michigan filed the proposed class action on Wednesday, 30 December 2026, in the US District Court for the Northern District of California, San Francisco Division. The 56-page complaint centres on a 
+program called Umber Finch
+, which independent developers discovered inside Claude Desktop in late December.
+Boswell was a Claude Pro subscriber, while Downey had used Claude Max 20x before moving to an Ultra subscription. Both allege that they received versions of the desktop application containing the undisclosed software.
+Claude Desktop Allegedly Scanned Computers Without Permission
+According to the lawsuit, Anthropic distributed Umber Finch through routine Claude Desktop updates without telling customers about the device-inspection program. Once a customer signed in, the application allegedly contacted Anthropic's servers, which could authorise a check and specify what information the software should gather.
+'Before running the check, Claude Desktop asked for permission. It asked Anthropic. It never asked the customer,' the complaint states.
+The plaintiffs allege that customers had no separate option to refuse the device checks, even if they had disabled the setting allowing Anthropic to use their conversations to train its AI models. The information gathered could allow Anthropic to identify multiple accounts operating from the same computer, even when they used different email addresses.
+The complaint describes the software as spyware, but acknowledges that the installation of Umber Finch does not establish that either plaintiff's computer was inspected. Their lawyers argue that Anthropic holds the records needed to determine which accounts were selected and whether information was actually collected from the two men.
+Read more
+Elon Musk's SpaceX Engineers Reportedly Used Anthropic's AI to Secretly Train Grok for Over a Year
+Anthropic's AI Safety Tests Raise Fresh Questions Over Whether Humans Can Keep Autonomous Agents Under Control
+Anthropic AI Agents Tried To Hide Cheating Evidence in More Than 40% of Some Tests, Report Finds
+California Cop Accused of Using Over 1,000 Police Camera Searches To Track Ex-Wife and Teen Daughter for 2 Years
+Anthropic Confirms Collection of Hardware and Security Data
+In a help-centre statement, Anthropic confirmed that it conducted a fraud prevention experiment in Claude Desktop between 15 and 27 December 2026. The company said the test reached fewer than 10% of Free, Pro, Max and Ultra accounts using the application. Team, Enterprise and API accounts were excluded.
+Depending on the device, Anthropic collected information about hardware components, antivirus protection, disk encryption and whether a VPN or proxy was in use. The company said machine IDs, hardware serial numbers and security-chip public keys were 
+hashed on the computer
+ before the report was sent. A public key generated by its own application was hashed before being stored.
+The company attributed the experiment to an increase in fraudulent accounts being created in bulk and resold to people who had been banned or lived in regions where Claude was unavailable. Anthropic acknowledged that its software was 'broader than the test required'.
+Anthropic said the test 
+did not read customers' chats
+, documents or anything they typed. It said the experiment had ended and that it was deleting the information collected, except where legal obligations required retention. The company also confirmed that its iOS and Android applications contained code associated with a similar test. It said those checks had been disabled and the related data was being deleted.
+Claude Subscribers Seek Compensation and Stronger Privacy Protections
+The complaint sets out 11 legal claims under California, Texas and Michigan law, including alleged 
+privacy violations
+, unauthorised computer access and fraudulent concealment. The plaintiffs seek compensation and a court order requiring Anthropic to obtain informed consent before conducting comparable inspections.
+The proposed class includes customers who received the software and suffered a resulting loss, as well as separate groups whose computers were actually inspected. The complaint also sets out state-specific subclasses for customers in California, Texas and Michigan.
+The plaintiffs allege that the amount in controversy exceeds $5 million, invoking the Class Action Fairness Act's jurisdictional threshold for proposed class actions. The figure is an allegation in the complaint, not compensation awarded by a court.
+As of Thursday, 31 December, no class had been certified and no court had ruled on the allegations. Anthropic had not publicly responded specifically to the lawsuit in statements reviewed for this article. Its earlier help-centre statement addressed the device-inspection experiment, not the legal claims.
+Read more
+US Court Allows Government to Demand User Data From Tech Firms in Bid to Unmask Anonymous Trump Critics
+Anthropic Staff Debate Giving AI Chatbot Claude a Salary and Its Own Bank Account
+Meta Accused of Using AI to Help Scammers Target Vulnerable Users in New US Lawsuit
+'I Was Sick to My Stomach': California Gymgoers Are Horrified by AI Nudes of Members Found on a Company iPad
+© Copyright IBTimes 2026. All rights reserved.
+
+===== https://innovatopia.jp/ai/ai-news/127007/
+(status 200)
+ホーム
+»
+AI（人工知能）
+»
+AI（人工知能）ニュース
+»
+	個別投稿
+Claude Desktopの端末検査でAnthropicを集団提訴　会話の題名の外部送信を指摘する声も
+AI（人工知能）ニュース
+Headline News
+山本 達也
+[公開]
+2027年1月1日10:32
+[更新]
+AIアプリに不正対策の仕組みを入れるとき、利用者にはいつ知らせるべきでしょうか。Anthropicが「Claude Desktop」で行った端末の検査をめぐり、米国の利用者が集団訴訟としての認定を求めて提訴しました。これとは別に、会話の題名が外部の会社へ送られていたという指摘も出ています。
+Claudeの有料プランを使っていた米国の利用者2人が2026年12月30日、Anthropicを相手取り、カリフォルニア北部地区の連邦地方裁判所に集団訴訟を起こした。定期の更新で端末を調べるプログラム「Umber Finch」が入り、本人の許可を得ずに検査が行われたという訴えである。同社は、検査は停止し、チャットや文書、入力内容は読んでいないと説明している。裁判所の判断は出ておらず、集団訴訟の認定もまだだ。
+From:
+Class Action Complaint, Boswell et al. v. Anthropic, PBC（No. 3:26-cv-17205）｜原告側のHall Attorneysが掲載
+【編集部解説】
+原告の訴え、会社の説明、第三者の指摘
+は分けて読みます。3つ目は訴訟とは別の件です。
+区分
+何を言っているか
+確かめられた状態
+原告の訴え
+端末を調べるプログラムを更新で入れ、利用者の同意を得ず、実行の許可は自社のサーバーから受ける仕組みにした
+裁判での主張。裁判所の判断はなく、クラスも未認定
+Anthropicの説明
+2026年12月15日から27日の試験で端末の情報を集めた。停止し、法的な保存義務があるものを除きデータを削除中
+会社の公式説明。コードは試験に必要な範囲より広かったと認めている
+第三者の指摘
+会話の題名などが、不正対策の会社Siftに送られていた
+9月の通信の記録が公開されている。今も続くかは検証ページと報道で食い違う。訴状にSiftは出てこない
+訴状が主張していること
+訴状は56ページで、請求原因は11項目です。カリフォルニア州、テキサス州、ミシガン州の法律に基づき、プライバシーの侵害、コンピューターへの不正なアクセス、重要な事実を隠したことなどを挙げています。原告側は陪審審理を求め、連邦裁判所が扱う根拠として、争いになる金額の合計が利息と訴訟費用を除いて500万ドルを超えると主張しています。
+提案しているクラス（代表して訴える対象者の集まり）は、大きく2つです。1つは、対象期間に有料の個人向けプランを使い、所有または借りているパソコンに検査の部品を含む版が入って、利用に支障が出たり、確認や削除の費用がかかったりした人。もう1つは、個人向けプラン（無料を含む）の利用中に、端末固有の識別子と、VPNの利用状況などの設定情報を実際に取得された人です。いずれも米国内の人とパソコンが対象で、日本の利用者は提案されたクラスに含まれていません。
+求めているのは、損害賠償に加えて、被害が続く人について、集めた情報でアカウントを結び付けたり利用を制限したりしないこと、今後同じような検査をする前に、内容と使い道を示して個別の許可を得ることなどです。原告2人のパソコンで実際に検査が動いたかは、確認できていません。Anthropicの訴訟への反論は、2027年1月1日の時点で見つかりませんでした。
+Anthropicが説明していること
+Anthropicの
+公式の説明
+によると、試験の目的は、大量の偽アカウントや、利用を止められた人・対象外の地域の人への転売に使われるアカウントを見分けることでした。対象は、
+Claude Desktopを使うFree・Pro・Max・Ultraのアカウントの10%未満
+です。全アカウントの1割未満という意味ではありません。Team、Enterprise、API、ターミナルで使うClaude Codeでは実施していないとしています。
+集めたのは、ハードウェアのシリアル番号などの識別子（大半は端末内でハッシュ化して送ったと説明）や、ディスク暗号化、VPN、勤務先などの管理の有無といった情報です。チャット、文書、入力内容は読んでいないとしています。一方で、コードは試験に必要な範囲より広く、実際には集めていないデータにアクセスできた可能性があったと認めました。
+別の指摘：会話の題名がSiftへ
+2026年12月31日、AI研究者のデービッド・ベラミー（David Bellamy）氏が、自分のMacに残ったClaude Desktopの通信の記録を公開しました。2026年9月11日の通信の1件には、会話の題名とチャットのURL、アカウントの識別子、端末の特徴を示す値が含まれ、Sift側のサーバーが受け付けていました。送り先はAnthropicの名前を持つドメインですが、実体はSiftにつながるとされています。会話の本文は含まれていません。
+AnthropicはSiftを、不正や悪用を検知する委託先の一覧に載せていると報じられています。プライバシーポリシーには、不正防止のためにサービス提供会社へ個人データを開示することがあると書かれています。
+今も題名が送られているかは、分かりません。
+開発者のPriyesh氏の報告ページは、題名を含む情報をSiftへ送る仕組みが動いているとしています（掲載の通信例は、個別の会話の画面ではありません）。一方、Tom’s Hardwareは、同氏の監査をもとに、2026年12月かそれ以前に題名の送信が止められていたと伝えています。自分のMacを調べたマーク・ジャクソン（Mark Jackson）氏は、Claude Desktopの3件とChromeの21件、計24件のSiftへの通信に、個別の会話の題名を見つけられませんでした。同氏は12月のコードに、個別の会話画面で閲覧情報の送信を抑えるためとみられる処理も見つけています。ただしClaude Desktopの記録は、12月21日にキャッシュが一度消去されていて、それより前は分かりません。Anthropicが端末検査について公表した説明には、Siftや会話の題名への言及がありません。
+使っている人が確かめられること
+端末の検査は、全利用者で停止したと説明されています。残ったコードを取り除くには、Claude Desktopを更新してください。コードを除いた版は、標準の「stable」が20.3155.2、「latest」は20.9373.0以降、「staggered」は19.39161.8以降です。自動で更新されますが、Linux版や、組織が更新を管理している端末は別です。会社のパソコンでも、個人向けプランで使っていれば対象だった可能性があります。
+Umber Finchという名前のファイルがあっても、検査が動いた、あるいはデータを集められた証拠にはならないとAnthropicは説明しています。自分が対象だったかを確かめる方法は示されていません。この更新は端末検査のコードに対するもので、Siftの件を解消するという説明ではありません。
+不正対策にも、調べられる側の納得が欠かせません。訴状が求める「事前に示して、許可を得る」手順は、裁判の行方にかかわらず、AIのアプリを選ぶときの物差しになりそうです。
+【関連記事】
+Anthropic、Claude Desktopの端末検査の試験を終了　コードは必要以上に広かったと説明
+検査の停止を受けたAnthropicの公式説明と、外部の開発者が解析した中身を、それぞれ読み取れる範囲に分けて整理した記事。
+【編集部後記】
+会話の題名は、本文より短くても、健康の悩みや仕事の計画がそのまま出ることがあります。AIに相談する前に、題名が自動で付くことを思い出す人は多くないでしょう。
+ご自分の会話の一覧を開いて、題名だけを読んでみてください。知らない相手に見せても困らない内容でしょうか。題名だけで何が伝わるのかを知ると、相談の書き出し方も変わってきそうです。
+【用語解説】
+集団訴訟（クラスアクション）
+同じような被害を受けた多くの人を代表して、一部の人が訴える米国などの制度。
+クラス認定
+裁判所が、代表して訴える対象者の範囲を認める手続き。認定されるまでは原告側の提案にとどまる。
+端末の指紋（デバイスフィンガープリント）
+機器や設定の特徴を組み合わせて、同じ端末かどうかを見分けるための値。
+CNAME
+あるドメイン名を、別のドメイン名の別名として扱うDNSの設定。
+【参考リンク】
+Claudeの不正防止テストの削除｜Claudeヘルプセンター
+（外部）
+端末の検査についてのAnthropicの公式説明（日本語版）。集めた項目、対象のアカウント、コードを除いた版の番号を示す。
+Privacy Policy｜Anthropic
+（外部）
+Anthropicのプライバシーポリシー（英語）。不正や悪用を防ぐための利用と、サービス提供会社へのデータの開示を定めている。
+claude-sift-beacon-evidence｜GitHub
+（外部）
+ベラミー氏が公開した、自身のMacに残っていたClaude Desktopのキャッシュの記録（英語）。通信に含まれた項目も説明している。
+【参考記事】
+Claude Desktop sent plaintext chat titles to third-party tracker Sift｜Tom’s Hardware
+（外部）
+ベラミー氏の指摘と開発者の監査の内容を紹介する記事（英語）。題名の送信が止められた時期についての見方も伝えている。
+Claude chat titles reached Sift through document.title｜sysnote
+（外部）
+公開されたキャッシュの通信を読み解き、ページの題名がSiftへの送信に含まれる仕組みをスクリプトから調べた記事（英語）。
+What Claude sent to Sift, and what my Mac couldn’t tell me｜Mark Jackson
+（外部）
+自分のMacに残った通信を調べた監査の記録（英語）。会話の題名が見つからなかった結果と、この調査で分からないことも示す。
+Claude Desktop & Sift Science Beacon — Technical Verification
+（外部）
+開発者による検証ページ（英語）。通信先の名前解決と証明書の確認結果、Siftへ送られる項目の一覧をまとめている。
+AI（人工知能）ニュース
+Headline News
+山本 達也
+代表社員
+			合同会社デジタルの窓口 代表。ウェブ解析士。生成AI・サイバーセキュリティ・ 宇宙開発領域を中心に執筆。
+自己紹介の全文を表示
+情報セキュリティエンジニアリング
+AIエンジニアリング
+ITインフラ
+Previous:
+米国、中国など4か国の車の製造・販売・輸入を禁じる法律が成立　期間は成立から15年
+Next:
+Anthropic CEO「攻撃による侵害は免れた」　2027年はセキュリティ対策を最優先に
+PR記事
+WordPressの保守・更新、外注だと3年でいくら？ 公開料金の比較と、Claude Codeで自社更新する方法
+AI（人工知能）ニュース
+AIエージェント
+Claude Code
+自社PR
+WordPress
+2026年12月10日13:05
+Museの使い方を「更新するトリセツ」に。noteで『Museのトリセツ』を公開
+AI（人工知能）ニュース
+AIエージェント
+Muse
+自社PR
+Meta
+2026年12月1日20:17
+Zoomの2時間で曲を聴く。生成AIでつくる会社のテーマソング
+AI（人工知能）ニュース
+自社PR
+音楽テクノロジー
+Headline News
+2026年11月19日21:13
+最新ニュース
+フランス国防向け量子コンピューター、Alice & Bobら3社が第2段階へ
+量子コンピューターニュース
+政策
+Headline News
+2027年1月1日21:07
+香港理工大学が150kmの量子暗号網｜チップ型QKDを街の光ファイバーで試験
+量子コンピューターニュース
+PQC
+Headline News
+2027年1月1日20:03
+米カリフォルニア州、量子に3000万ドル｜量子コンピューターと設備を大学で共有へ
+量子コンピューターニュース
+政策
+Headline News
+2027年1月1日19:05
+病室の会話を録音するAI看護記録｜患者の同意はどこまで有効か
+AI（人工知能）ニュース
+｜
+ヘルスケアテクノロジーニュース
+HCAI（人間中心のAI）
+RAI（責任あるAI）
+Headline News
+2027年1月1日17:06
+運動が記憶を守る仕組み、血液の「細胞外小胞」が関与か｜マウス研究
+ヘルスケアテクノロジーニュース
+アルツハイマー病
+Headline News
+2027年1月1日16:08
+まれな腎臓がんの血管づくりをチップで再現｜京都大学などの基礎研究
+ヘルスケアテクノロジーニュース
+Headline News
+2027年1月1日15:35
+新年の抱負は1年続く？　AIコーチは目標達成の支えになるのか
+AI（人工知能）ニュース
+｜
+ヘルスケアテクノロジーニュース
+Headline News
+2027年1月1日15:05
+米バージニア州、差し込み式の太陽光を電力会社の承認なしで　1,200Wまで、届け出は必要
+エネルギー技術ニュース
+政策
+Headline News
+2027年1月1日14:02
+曲がった配線をHigh-NA EUVの1回露光で形成　Samsung・imec・ASMLが18nmピッチで
+半導体ニュース
+Headline News
+2027年1月1日13:41
+独自エンジンのブラウザ「Ladybird」がWindows版アルファを公開　安全性は保証せず
+テクノロジーと社会ニュース
+Headline News
+2027年1月1日13:20
+NVIDIAの研究「SceneAnything」、動画1本から編集できる3D場面を作る　主な結果はClaude Opus 5.5を使用
+AI（人工知能）ニュース
+Headline News
+2027年1月1日12:59
+NIO、追突されそうになると前へ加速する機能　中国で配信開始
+モビリティーニュース
+Headline News
+2027年1月1日12:38
+
+===== https://dailypioneer.com/technology/anthropic-faces-class-action-in-san-francisco-over-hidden-device-checks
+(status 200)
+E-Paper
+Magazine
+HOME
+INDIA
+STATES
+LAW & JUSTICE
+WORLD
+BUSINESS
+TECHNOLOGY
+SPORTS
+LIFESTYLE
+VIEWPOINT
+HOME
+INDIA
+STATES
+LAW & JUSTICE
+WORLD
+BUSINESS
+TECHNOLOGY
+SPORTS
+LIFESTYLE
+VIEWPOINT
+Technology
+Anthropic faces class action in San Francisco over hidden device checks
+The complaint, filed December 30, alleges that routine updates installed a program that inspected customers' computers and sent the results back without asking them.
+Anthropic files for IPO, could be biggest ever
+Representative Image
+Mithun MK
+Published on
+: 
+01 Jan 2027, 12:30 pm
+Copied
+Follow Us
+On December 30, two Claude subscribers sued Anthropic in San Francisco over a hidden program that their app allegedly used to inspect their computers and report the results back. However, "The complaint contains allegations only; no findings have been made and no class has been certified," said Hall Attorneys.
+The case, Boswell v. Anthropic, PBC, No. 3:26-cv-17205, was filed in the U.S. District Court for the Northern District of California. The 56-page complaint was filed by Margot P. Cutter of Cutter Law, P.C., with Nicholas Andrew Hall of Hall Attorneys, P.C. listed as co-counsel. It seeks damages, restitution, punitive damages where the law allows, and an order blocking Anthropic from using the information to link accounts or restrict access.
+The plaintiffs are Ryan Boswell of Colleyville, Texas, and James Downey of Flat Rock, Michigan. A class action lets one or a few people sue on behalf of a larger group. The complaint asks the court to certify two nationwide classes and subclasses.
+"We did not run this test on Team or Enterprise accounts," Anthropic said. The test ran from December 15 to 27, 2026, on fewer than 10% of Free, Pro, Max and Ultra accounts. It said it never ran on API or terminal accounts. A similar test ran in its mobile apps. The company said it turned the test off, removed the code and is deleting the data, except where the law requires retention.
+The complaint alleged the program, named Umber Finch in the app, was delivered through routine updates. It was absent from a Windows build released on December 10 and appeared in later versions. According to the complaint, the program could check a computer after a user signed in, without the customer asking. It could run even when the customer had asked Claude nothing and selected no file. It could look at whether the disk was encrypted, whether antivirus protection was running, or whether a VPN or proxy was in use. It also checked whether the computer was managed by an employer or school and whether certain tools were present. It could also collect hardware identifiers, including machine IDs, serial numbers and public keys from the computer's security chip.
+Anthropic confirmed much of that. It said the details varied by device and included those categories. "The test did not read your chats, documents, or anything you typed," the company said. It said it could not control a device. It said device identifiers were hashed, or converted into a scrambled code, before transmission, except one public key its app created, which it hashed before storing. The company said, "this code was broader than the test required." It said the code could have allowed access to data it did not collect.
+Addy Osmani, who works on Anthropic's Claude Code team, apologized on December 29. He said: "This system fingerprinting check in the Claude apps is something we should have been way more transparent about and the code was broader than it needed to be." He said that was not okay at all, whatever the reasons. He said Claude users had every right to be upset and should not have to rely on extra tools to understand how Claude uses their data.
+The complaint alleged the disclosure was not enough. It pointed to a privacy policy that took effect on December 10, five days before the test. It said the policy described automatic device and connection information but not a request to the computer itself about VPN use or hardware identifiers. It said Anthropic's published descriptions of the updates explained other permission changes in detail, such as asking before reading a folder, but left out the inspection.
+The complaint also alleged that the app sought permission from Anthropic's servers rather than from the customer. It said customers had no setting to refuse the check. Turning off the use of chats for AI training did not stop it. The complaint said the plaintiffs declined to let Anthropic use their chats to train its models. Downey said he turned the setting off repeatedly and found it back on.
+The complaint alleged the fingerprint could help Anthropic recognize the same computer across accounts that used different names, email addresses or payment cards. The complaint quotes a payment-fraud job description that states, "false positive here is a paying customer." It said that link could help the company catch resellers, block free trials and protect subscription sales. It said Anthropic could have used payment, traffic and account records, or asked for volunteers, and could have warned customers without revealing its fraud rules. The complaint alleged Anthropic knew how to build a permission check. It built one into the program, but let its own server supply the answer.
+The complaint pleads 11 causes of action under California, Texas and Michigan law. They include intrusion upon seclusion, invasion of privacy under the California Constitution, computer fraud, breach of the implied covenant of good faith and fair dealing, fraudulent concealment, unfair competition, restitution in quasi-contract, and similar state claims. It proposes two nationwide classes. The Installation Class covers paid personal-plan users whose paid use lost value or who spent money to check, address or remove the app. The Inspection Class covers Free and paid users whose computers yielded a machine-specific identifier and at least one private setting. A request to start a check is not enough. The complaint also proposes subclasses for reporting, purchases and California, Texas and Michigan conduct.
+The plaintiffs seek actual, compensatory, consequential and nominal damages, punitive or exemplary damages where the law allows, restitution and disgorgement, interest, costs and attorneys' fees. They also ask the court to order Anthropic to stop using the information to link accounts or restrict access, preserve records, delete wrongly kept data, and obtain separate informed permission before any similar inspection. They demand a jury.
+The complaint acknowledges an important limit. Installing the app does not by itself prove that a check ran. The inspection claims are pleaded in the alternative, on information and belief, because the records of which accounts were selected and what was sent are in Anthropic's possession. Downey's logs identify affected versions. Boswell's billing and Windows use place him among eligible subscribers. Neither fact alone proves that Anthropic selected his account or received a report from his computer.
+Downey, who used Claude Max 20x at $200 a month, kept nine receipts totaling $1,800 for March through November 2026. He canceled and removed the app after learning of the privacy concerns and preserved 168 digital files and a chain of custody. Boswell, founder of Singular Edge Systems LLC, paid for Claude Pro. His December 19, 2026 billing fell four days into the test. Both sue in their personal capacities, not for their companies.
+Anthropic (India) has not responded to a request for comment. The public docket shows no response from the company and no judge assignment as of December 31. "The complaint does not announce a settlement or payment program," said Hall Attorneys. It also does not set a hearing or class-certification date.
+San Francisco
+Anthropic
+Privacy
+Claude
+Claude Desktop
+Umber Finch
+Device fingerprinting
+class action
+Boswell v. Anthropic
+Hall Attorneys
+Latest News
+Rajasthan HC overturns 2004 acquittal, orders trial in 1988 assault case
+Press Trust of India
+21 minutes ago
+Salman Khan's latest Instagram picture raises questions over eye injury
+Pioneer News Service
+36 minutes ago
+Gurez avalanche: Families stage protest seeking rescue of missing victims
+Divya JS
+56 minutes ago
+RBI seeks technology experts for four top-level positions
+Pioneer News Service
+1 hour ago
+
+===== https://www.hallattorneys.com/news/anthropic-class-action
+(status 200)
+Hall Attorneys, P.C. and Cutter Law, P.C. announce the filing of a proposed class action against Anthropic, PBC, the company behind the Claude AI assistant. The case, Boswell et al. v. Anthropic, PBC, No. 3:26-cv-17205, was filed December 30, 2026 in the U.S. District Court for the Northern District of California. It concerns a program known as Umber Finch, which Anthropic says it used for a fraud prevention test in the Claude Desktop app from December 15 to 27, 2026.
+Case
+Boswell et al. v. Anthropic, PBC
+Case number
+3:26-cv-17205
+Court
+U.S. District Court for the Northern District of California, San Francisco Division
+Complaint filed
+December 30, 2026 · ECF No. 1
+Counsel
+Hall Attorneys, P.C. · Cutter Law, P.C.
+What the complaint alleges
+Anthropic says the test reached fewer than 10% of the Free, Pro, Max, and Ultra accounts using Claude Desktop. It says the information it collected included hardware serial numbers, security chip keys, disk encryption and antivirus status, and whether a VPN or proxy was in use. The complaint alleges that:
+Anthropic delivered Umber Finch through routine updates, and its release notes did not mention it.
+The app asked Anthropic’s own servers for permission to run the check. It did not ask the customer.
+Customers had no setting to refuse the check. Turning off the use of chats for AI training did not stop it.
+The information could help Anthropic recognize the same computer across different accounts.
+Anthropic could have kept its fraud detection rules secret and still told customers what it planned to inspect.
+Anthropic has said the code was “broader than the test required.” It says the test did not read chats, documents, or anything users typed, and that it is off and the data is being deleted. The complaint’s claims are allegations, not court findings.
+The plaintiffs
+The case is brought by two people who paid for individual plans: a Claude Pro subscriber in Texas who was billed on December 19, during the test, and a Michigan subscriber to the Ultra plan, formerly called Max 20x. The complaint says neither agreed to share information for AI training, and that the Michigan plaintiff canceled and removed the app after learning of the privacy concerns.
+The complaint alleges that both received an affected version of the app. It says Anthropic’s records will show whether the check itself ran on either computer.
+Claims and relief sought
+The complaint pleads eleven claims under California, Texas, and Michigan law, including intrusion upon seclusion, invasion of privacy under the California Constitution, unauthorized computer access, breach of the implied covenant of good faith, fraudulent concealment, and unfair competition.
+It seeks damages, restitution, punitive damages where allowed, and attorneys’ fees. It also asks the court to stop Anthropic from using the information to link accounts or restrict access, and to require separate, informed permission before any similar inspection. A jury trial is demanded.
+The complaint proposes two nationwide classes. The Installation Class covers paid personal plans on computers that had an affected version of the app, where the customer lost value or had a reasonable expense as a result. The Inspection Class covers Free and paid personal plans where the program actually obtained the listed information. It also proposes subclasses, including for Texas and Michigan residents. No class has been certified.
+Seeking affected people
+Hall Attorneys invites Claude Desktop users to request a confidential case evaluation. The firm is particularly interested in hearing from people in the United States who:
+Used the Claude Desktop app on a Windows or Mac computer between December 15 and 27, 2026.
+Had a Free, Pro, Max, or Ultra plan, including a personal plan used on a work or school computer.
+Paid for or renewed a personal plan during that period.
+Canceled, removed the app, or spent time or money checking the computer after learning of the test.
+Still have app logs, version numbers, receipts, or messages with Anthropic about the test.
+Never send passwords, sign-in codes, API keys, private chats, or log files in an initial inquiry.
+About the firms
+Hall Attorneys, P.C. represents individuals and businesses in complex litigation involving data security, privacy, digital assets, and AI-related harms. Pro hac vice admission is forthcoming for Nicholas Andrew Hall of Hall Attorneys. The complaint is signed by Margot P. Cutter of Cutter Law, P.C. in Sacramento, California.
+Case documents
+Anthropic Claude Desktop class action overview
+Claude Desktop device fingerprinting investigation
+Case docket and filings
+Source: Filed complaint, ECF No. 1, pages 1–
+56
+ (PDF)
+Contact Hall Attorneys
+Contact Nicholas Hall at
+nhall@hallattorneys.com
+or
+713-428-8967
+.
+Request a Case Review
+Attorney Advertising. Responsible attorney: Nicholas Hall, Hall Attorneys, P.C., Edna, Texas. Hall Attorneys is not affiliated with Anthropic. The complaint contains allegations only; no class has been certified and no liability determination has been made. Anthropic has confirmed that it ran a test in Claude Desktop from December 15 to 27, 2026. It says the purpose was to prevent fraud, that the test did not read chats, documents, or anything users typed, and that it is deleting the data. Pro hac vice admission is forthcoming for Nicholas Hall. The filed complaint is signed by Margot P. Cutter of Cutter Law, P.C. This page provides general information, not legal advice. Contacting the firm or submitting information does not create an attorney-client relationship. No outcome is guaranteed.
