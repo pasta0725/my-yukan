@@ -216,13 +216,13 @@ C.navy0='#0B1222';
 function demo(k,u,d,a=0.3,b=0.7,c=1e9,cx=0.5,cy=0.5,z=1.7){const x=150,y=370,w=780,h=780,i=srcOf(k);noteBox(x,y,w,h);g.save();g.beginPath();g.roundRect(x,y,w,h,30);g.clip();g.fillStyle='#000';g.fillRect(x,y,w,h);
   if(i){const near=u>=c,q=clamp(u/Math.max(0.5,Math.min(c,d))),s=Math.max(w/i.width,h/i.height)*(near?z*(1+0.05*(u-c)):1.03),iw=i.width*s,ih=i.height*s;
     const X=near?w/2-cx*iw:-(iw-w)*(a+(b-a)*q),Y=near?h/2-cy*ih:-(ih-h)/2;g.drawImage(i,x+clamp(X,w-iw,0),y+clamp(Y,h-ih,0),iw,ih);}g.restore();rrect(x,y,w,h,30,null,C.bar);}
-function bar(name,val,max,y,col,k,unit=''){if(k<=0)return;text(name,180,y,58,C.text,'left',900,220);const w=340*val/max*ease(k);rrect(410,y-46,Math.max(12,w),92,20,col);text(val+unit,410+w+18,y+2,62,col===C.acc?'#D64D00':C.text,'left',900,160);}
+function bar(name,val,max,y,col,k,unit=''){if(k<=0)return;const w=340*val/max*ease(k);rrect(410,y-46,Math.max(12,w),92,20,col);text(val+unit,410+w+18,y+2,62,col===C.acc?'#D64D00':C.text,'left',900,160);}
 function openTelop(L,d,u){const T=P.tel.filter(x=>x.start<L.start+d-0.01);let last=T[0].text,t0=0;
   for(const x of T){if(x.start-L.start<=u){last=x.text;t0=Math.max(0,x.start-L.start);}}
   const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1480);g.scale(sc,sc);g.translate(-CX,-1480);bigTelopS(last,1480,130);g.restore();}
 const S={
   // 0 s: the two street corners side by side, whole screen; which one is real stays hidden
-  open(u,d,L){pair(u,d,0);abs(()=>{creditAt(CN,1000,1290);openTelop(L,d,u);});},
+  open(u,d,L){pair(u,d,0);abs(()=>{if(u>0.9){const r=Math.floor((u-0.9)/0.38)%2;g.strokeStyle='#FFA51F';g.lineWidth=18;g.beginPath();g.roundRect(r?553:55,290,r?472:472,950,24);g.stroke();}creditAt(CN,1000,1290);openTelop(L,d,u);});},
   tease(u,d,L){bg(u);mini(u);const t2=tt(L,'82',0.9,d,0.9);
     rrect(330,370,420,780,56,'#141A2B');noteBox(350,392,380,736);g.save();g.beginPath();g.roundRect(350,392,380,736,38);g.clip();half(0,350,392,380,736,1+0.08*u/d);g.restore();
     const b=0.5+0.5*Math.sin(u*8);g.save();g.globalAlpha=b;g.fillStyle='#FF3B30';g.beginPath();g.arc(400,440,16,0,7);g.fill();g.restore();
@@ -237,14 +237,14 @@ const S={
   race(u,d,L){bg(u);mini(u);const t1=tt(L,'350',1.0,d,2.0);demo('sf',u,d,0.15,0.6,t1+0.9,0.34,0.72,2.0);if(u>t1)tagI('AI 350超で制作',CX,470,(u-t1)/0.3,C.acc,'#FFFFFF',80);creditAt(CN,905,1118);},
   nyc(u,d,L){bg(u);mini(u);const t1=tt(L,'4万',1.0,d,2.2);demo('man',u,d,0.2,0.7,t1+1.3,0.5,0.4,1.6);if(u>t1)tagI('4万5000棟超',CX,470,(u-t1)/0.3,C.acc,'#FFFFFF',90);creditAt(CN,905,1118);},
   shred(u,d,L){bg(u);mini(u);const t1=tt(L,'12秒',1.8,d,1.0);demo('monet',u,d,0.1,0.6,t1,0.3,0.35,1.5);if(u>t1)tagI('12秒で復元',CX,1020,(u-t1)/0.3,C.acc,'#FFFFFF',100);creditAt(CN,905,1118);},
-  score(u,d,L){bg(u);mini(u);const t1=tt(L,'85',1.2,d,3.0),t2=tt(L,'Claude',t1+0.9,d,2.0);card(150,370,780,780,40,'#FFFFFF');text('テスラの開発試験',CX,465,76,C.brand,'center',900,700);
+  score(u,d,L){bg(u);mini(u);const t1=tt(L,'85',1.2,d,3.0),t2=tt(L,'Claude',t1+0.9,d,2.0);card(150,370,780,780,40,'#FFFFFF');text('テスラの開発試験',CX,465,76,C.brand,'center',900,700);['Grok 5','Claude','GPT'].forEach((n,j)=>text(n,180,640+j*180,58,C.text,'left',900,220));
     bar('Grok 5',85.3,100,640,C.acc,(u-t1)/0.6);bar('Claude',82.7,100,820,C.bar,(u-t2)/0.5);bar('GPT',82.0.toFixed(1),100,1000,C.bar,(u-t2-0.25)/0.5);},
   twist(u,d,L){bg(u);mini(u);const t1=tt(L,'60点',1.6,d,2.4),t2=tt(L,'65点',t1+1.0,d,1.2);card(150,370,780,780,40,'#FFFFFF');
     if(u<t1)stamp('ただし',CX,760,u/0.25,C.warn,150);else{text('外部の総合指標',CX,465,76,C.brand,'center',900,700);
       const col=(x,v,name,c,k)=>{if(k<=0)return;const h=430*v/65*ease(k);rrect(x-115,1040-h,230,h,20,c);text(v+'点',x,1040-h+64,82,'#FFFFFF','center',900,210);text(name,x,1095,54,C.text,'center',900,280);};
       col(360,60,'Grok 5',C.acc,(u-t1)/0.5);col(720,65,'トップ',C.brand,(u-t2)/0.5);}},
   use(u,d,L){bg(u);mini(u);const t1=tt(L,'200',0.7,d,4.0),t2=tt(L,'申請',t1+1.0,d,2.6),t3=tt(L,'日本',t2+1.2,d,1.6);card(150,370,780,780,40,'#FFFFFF');
-    if(u<t3){if(u>t1){bigNum('200','ドル',CX,600,(u-t1)/0.35,C.acc,230);text('月額',CX,450,70,C.text,'center',900,300);}if(u>t2)tagI('または 申請',CX,960,(u-t2)/0.3,C.brand,'#FFFFFF',100);}
+    if(u<t3){if(u<=t1)withEnter(enter(u,0.05),()=>{text('Grok 5',CX,690,150,C.brand,'center',900,700);text('使えるのは？',CX,860,84,C.text,'center',900,700);});if(u>t1){bigNum('200','ドル',CX,600,(u-t1)/0.35,C.acc,230);text('月額',CX,450,70,C.text,'center',900,300);}if(u>t2)tagI('または 申請',CX,960,(u-t2)/0.3,C.brand,'#FFFFFF',100);}
     else{const k=back((u-t3)/0.35);g.save();g.translate(CX,700);g.scale(k,k);rrect(-240,-160,480,320,24,'#FFFFFF',C.bar);g.fillStyle='#D7263D';g.beginPath();g.arc(0,0,96,0,7);g.fill();g.restore();text('日本は まだ不明',CX,1010,92,C.warn,'center',900,700);}},
   verdict(u,d,L){pair(u,d,0.12);abs(()=>{bigRina(VERD_R);});},
 };
