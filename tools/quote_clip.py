@@ -12,7 +12,7 @@ quotes.json:
 引用の決まり（tools/shorts_rules.md「引用動画」）に合わないところは NG で知らせて、終了コード1で終わる。"""
 import json, os, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
-from PIL import Image
+from PIL import Image, ImageChops, ImageStat
 
 FPS, MAXSHOT = 24, 5.0
 
@@ -39,7 +39,7 @@ def main(path):
         if only and key not in only: return key, len(os.listdir(d)), notes
         shutil.rmtree(d, ignore_errors=True); os.makedirs(d); n = 0
         for s in c["shots"]:
-            tmp = tempfile.mkdtemp()
+            tmp = tempfile.mkdtemp(); prev = None; diff = []
             subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", str(s["from"]), "-i", os.path.join(top, q["dir"], s["src"]),
                             "-t", str(s["len"]), "-an", "-r", str(FPS), "-q:v", "2", f"{tmp}/%04d.jpg"], check=True)
             for i, f in enumerate(sorted(os.listdir(tmp))):
@@ -47,8 +47,15 @@ def main(path):
                 if w > 400 or h > im.height / u + 0.6: raise SystemExit(f"{key}/{s['src']}: 切り出しが元の映像より大きい（幅 {w} 高さ {h:.0f}）")
                 x = min(max(x, 0), 400 - w); y = min(max(y, 0), max(0, im.height / u - h)); n += 1
                 if w * u < W * 0.7 and i == 0: notes.append(f"注意 {key}: 元の映像の {w*u:.0f} 画素を {W} に伸ばす（ぼやける）")
+                small = im.convert("L").resize((48, 48)); diff.append(ImageStat.Stat(ImageChops.difference(small, prev)).mean[0] if prev else 0); prev = small
                 im.crop([round(v * u) for v in (x, y, x + w, y + h)]).resize((W, H), Image.LANCZOS).save(f"{d}/{n:04d}.jpg", quality=90)
             shutil.rmtree(tmp)
+            # 元の映像の切り替わりをまたいでいないか（2027-01-02：端に別の場面が1〜2コマ残り、丸印が関係ない絵を指した）
+            mid = sorted(diff)[len(diff) // 2]
+            for i, v in enumerate(diff):
+                if v > 25 and v > 5 * mid:
+                    t = i / FPS; edge = t < 0.25 or s["len"] - t < 0.25
+                    (ng if edge else notes).append(f"{'' if edge else '注意 '}{key}/{s['src']}: {t:.2f}秒で元の映像が別の場面に替わる" + ("（端なので始まりか長さをずらす）" if edge else "（ねらいどおりか見る）"))
         return key, n, notes
 
     with ThreadPoolExecutor(4) as ex: done = list(ex.map(make, q["clips"].items()))
