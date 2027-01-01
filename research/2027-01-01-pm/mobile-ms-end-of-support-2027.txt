@@ -1,0 +1,477 @@
+===== https://www.bleepingcomputer.com/news/microsoft/microsoft-windows-server-2016-reaches-end-of-support-next-month/
+(status 200)
+Microsoft: Windows Server 2016 reaches end of support next month
+                            By 
+Sergiu Gatlan
+December 14, 2026
+07:53 AM
+1
+Microsoft has reminded admins that Windows Server 2016 will stop receiving security updates next month, when it reaches end of support.
+This follows two more warnings issued in 
+October
+ and 
+November
+, announcing the end of extended support for Windows Server 2016.
+Windows Server 2016 reached general availability in October 2016, one month after Microsoft officially released it at its 
+annual Ignite conference
+.
+It also reached the end of mainstream support nearly 4 years ago, in January 2022, and extended support will end in one month, on January 13, 2027.
+Microsoft will also stop support for all Windows Server 2016 Essentials features on the same date, including Remote Web Access and related Essentials-specific functionality.
+"On January 13, 2027, all editions of Windows Server 2016 will reach the end of extended support," 
+Microsoft said
+ in a Friday message center update.
+"The January 2027 Windows security update will be the last update provided during extended support. After that date, monthly security updates will continue only for Windows Server 2016 devices enrolled in Extended Security Updates (ESU)."
+Windows Server 2025 upgrade
+Before Windows Server 2016 reaches end of support, Microsoft advised IT administrators to switch to 
+Windows Server 2025
+, which rolled out to Windows Insiders 
+in January 2024
+ and reached general availability 
+in November 2024
+.
+Admins who want to test Windows Server 2025 before deployment can get a free 180-day trial via the 
+Microsoft Evaluation Center
+.
+Windows Server 2025 is the latest Long-Term Servicing Channel (LTSC) release for Windows Server, and it 
+will reach the end of mainstream support
+ in November 2029, with another five years of extended support until November 2034.
+More details about Windows servicing dates are available via the 
+Lifecycle Policy search tool
+ or on the 
+Windows Lifecycle FAQ page
+.
+In October, Microsoft also announced that devices running Windows 11 24H2 Home and Pro editions have 
+stopped receiving updates
+ and advised users to upgrade to Windows 11 26H2 by installing the Windows 11 2026 Update.
+On Friday, it also reminded users that they can enroll in the 
+Extended Security Updates (ESU)
+ program after Windows 10 Enterprise LTSC 2021 (a stripped-down Windows 10 edition for mission-critical devices) reaches its end of mainstream support in January, until they can upgrade to 
+Windows 11 Enterprise LTSC 2024
+.
+Related Articles:
+Microsoft: Windows Server 2016 reaches end of support in 60 days
+Microsoft pushes emergency hotpatch for Windows startup issues
+Microsoft fixes printing issues triggered by security updates
+Microsoft resolves SQL Server issues caused by Windows updates
+Microsoft removes WSUS server role in Windows Server 2028
+
+===== https://www.techrepublic.com/article/news-windows-server-2016-end-of-support/
+(status 403)
+
+
+===== https://techtarget.itmedia.co.jp/tt/article/2612/03/2000003659/
+(status 200)
+クラウド
+                                仮想化
+                                サーバ＆ストレージ
+                                スマートモバイル
+                                ネットワーク
+                                システム運用管理
+                                ERP
+                                エンタープライズAI
+                                CX
+                                情報系システム
+                                経営とIT
+                                中堅／中小企業とIT
+                                医療IT
+                                教育IT
+Share
+印刷する
+Windows Server 2016の延長サポートが1月に終了、Chromeは脆弱性修正――今朝の情シスニュース
+「Windows Server 2016」の延長サポートが2027年1月12日に終了。「Google Chrome」の脆弱性修正、「Exchange Online」「Django」の情報も確認を。
+公開
+2026年12月03日 15時20分
+[TechTargetジャパン]
+印刷する
+連載新着通知を受け取る
+Googleで優先するソースとして追加
+2026年12月3日9時16分時点の最新セキュリティ情報とサービス変更をまとめたニュース一覧
+重要度
+分類
+ニュース
+中
+セキュリティ
+Djangoの深刻度Highの脆弱性2件を含む7件を修正
+中
+セキュリティ
+Chromeの深刻度Criticalの脆弱性21件を修正
+中
+セキュリティ
+Windowsの更新プログラムでSQL Serverのリンクサーバーの接続が残る不具合
+小
+運用、契約
+2026年12月末にExchange Onlineの既存テナントでSMTP AUTHの基本認証をデフォルトで無効化予定
+小
+運用、契約
+2027年1月12日にWindows Server 2016の延長サポートが終了
+重要度は「大：悪用が確認された、または外部に公開しているシステムに深刻な影響」「中：更新や設定の確認が必要」「小：方針や制度の変更・予告」。
+セキュリティ
+1. Djangoの深刻度Highの脆弱性2件を含む7件を修正（重要度：中）
+何が起きた
+：Django Software Foundationは2026年12月2日付で、Python向けのWebアプリケーションフレームワーク「Django」の6.1.4、6.0.11、5.2.20を公開した。各バージョンで7件のセキュリティ問題を修正しており、うち2件は深刻度がHighの脆弱（ぜいじゃく）性だ。
+詳細
+：修正した脆弱性の深刻度の内訳は、Highが2件、Moderateが1件、Lowが4件だ。深刻度Highの脆弱性は以下の通り。
+RasterFieldへの代入時にサーバにファイルを書き込まれる脆弱性（CVE-2026-124827）
+rangeとinのルックアップで発生するSQLインジェクションの脆弱性（CVE-2026-132092）
+　Django 6.1.4のリリースノートによると、CVE-2026-124827では、攻撃者は任意に操作できるname（ファイル名などの指定値）とデフォルト以外のドライバを指定した値をRasterFieldに代入すると、指定した場所にファイルを書き込める。ドライバによってはリモートコード実行につながる。RasterFieldはPostgreSQLの地理空間情報拡張「PostGIS」でのみ実装されており、Djangoの管理画面やフォーム機能「ModelForm」をデフォルトのまま使っている場合も影響を受ける。CVE-2026-132092は、列のエイリアスやキー変換にパーセント記号を含む特定の使い方をした場合に、SQLインジェクションの攻撃を受ける恐れがある。
+　深刻度Lowのキャッシュポイズニングの脆弱性（CVE-2026-125673）について、Django Software Foundationは、更新後に影響を受けた可能性のあるキャッシュを消去するよう求めている。2026年12月3日時点で、リリースノートには悪用を確認した旨の記載はない。
+影響を受ける企業
+：Djangoで開発したWebアプリケーションを運用している企業。開発を委託したWebアプリケーションにDjangoを使っている企業も、対象になる場合がある。
+確認ポイント
+□ 自社や委託先が運用するWebアプリケーションでのDjangoの利用有無とバージョンを確認したか
+□ 各系統の修正版（5.2.20、6.0.11、6.1.4）以降に更新したか
+□ 更新後に、影響を受けた可能性のあるキャッシュを消去したか
+□ 更新の日程を開発担当者や委託先と決めたか
+一次ソース
+：
+Django 6.1.4 release notes（Django）
+一次ソース
+：
+Django 6.0.11 release notes（Django）
+一次ソース
+：
+Django 5.2.20 release notes（Django）
+2. Chromeの深刻度Criticalの脆弱性21件を修正（重要度：中）
+何が起きた
+：Googleは2026年12月1日（米国時間）、Webブラウザ「Google Chrome」の安定版158.0.8127.107、158.0.8127.108を公開した。229件のセキュリティ修正を含む。うち21件は深刻度がCriticalの脆弱性だ。
+詳細
+：Googleの公式ブログ「Chrome Releases」によると、深刻度Criticalの脆弱性には、グラフィックス処理エンジン「ANGLE」のバッファオーバーフロー（CVE-2026-141729、CVE-2026-141885）や、Web Authentication（パスキーとセキュリティキー）の解放済みメモリの使用（CVE-2026-141857）がある。バージョンは以下の通り。
+Windows版、macOS版：158.0.8127.107、158.0.8127.108
+Linux版：158.0.8127.107
+延長安定版（Extended Stable）のWindows版、macOS版：156.0.8078.129
+　Googleは、この更新を数日から数週間かけて配信する方針だ。2026年12月3日時点で、Chrome Releasesの告知には悪用を確認した旨の記載はない。
+影響を受ける企業
+：社内PCでGoogle Chromeを使っている企業。
+確認ポイント
+□ 社内PCのGoogle Chromeが158.0.8127.107以降になっているか
+□ 延長安定版を使う端末が156.0.8078.129以降になっているか
+□ 管理ツールやポリシーで自動更新を止めている端末がないかどうかを確認し、該当端末を手動で更新したか
+一次ソース
+：
+Stable Channel Update for Desktop（Google）
+一次ソース
+：
+Extended Stable Update for Desktop（Google）
+関連記事
+「Drupal」とASP.NET向けライブラリで悪用――今朝の情シスニュース
+3. Windowsの更新プログラムでSQL Serverのリンクサーバーの接続が残る不具合（重要度：中）
+何が起きた
+：2026年10月13日以降に公開された「Windows」の更新プログラムを適用したサーバで、「Microsoft SQL Server」のリンクサーバーを使うと、外部のデータベースへの接続がクエリの完了後も閉じずに残る場合がある。Microsoftが「Windows release health」で公表した不具合だ。2026年12月3日時点で状態は「Confirmed」（確認済み）となっており、修正版は公開されていない。
+詳細
+：対象は、OLE DBプロバイダーを使って外部のデータベースに接続するリンクサーバーのクエリだ。Oracle製データベースや「PostgreSQL」への接続が影響を受けることが判明している。接続が閉じずに蓄積すると、長時間稼働した際にSQL Serverを動かしているサーバの性能が低下する恐れがある。不具合の起点になった主な更新プログラムは以下の通り。
+Windows Server 2025：KB5126646
+Windows 11 バージョン24H2、25H2：KB5127648
+　Microsoftによると、アイドル状態の接続を手動で閉じたり、SQL Serverのサービスを再起動したりすると一時的に負荷を軽減できる。ただし、実行中のクエリやトランザクションが中断する恐れがある上、根本的な解決にはならず問題が再発する可能性がある。同社は影響を受ける企業向けの緩和策を「Microsoft Support for business」で公開している。修正は今後のWindowsの更新プログラムで配信する方針だと説明する。影響を受けるサーバOSは、Windows Server 2025、Windows Server 2022、Windows Server バージョン1809、Windows Server 2016、Windows Server 2012 R2、Windows Server 2012だ（サポートやESUが終了したOSも対象に含まれる）。Windows release healthにおけるこの不具合の情報は、2026年11月23日18時35分（米国太平洋時間）に最終更新された。
+影響を受ける企業
+：Windows ServerでSQL Serverを運用しており、リンクサーバーでOracle製データベースやPostgreSQLなど外部のデータベースに接続している企業。
+確認ポイント
+□ SQL Serverでリンクサーバーを使っているかどうかと、その接続先を確認したか
+□ 外部のデータベースへの接続数が増え続けていないかどうかを監視しているか
+□ 影響が出ている場合、Microsoft Support for businessに緩和策を問い合わせたか
+一次ソース
+：
+Windows Server 2025 known issues and notifications（Microsoft）
+一次ソース
+：
+Windows 11, version 25H2 known issues and notifications（Microsoft）
+関連記事
+Microsoftの月例更新「Patch Tuesday」はもう時代遅れなのか
+運用、契約に影響する変更
+4. 2026年12月末にExchange Onlineの既存テナントでSMTP AUTHの基本認証をデフォルトで無効化予定（重要度：小）
+何が起きる
+：Microsoftは、「Exchange Online」のSMTP AUTH（クライアント送信）における基本認証を、2026年12月末に既存テナントでデフォルトで無効にする予定だ。管理者は、必要であれば再び有効にできる。
+詳細
+：Microsoftが2026年1月27日付で公開したスケジュールは以下の通り。
+2026年12月まで：SMTP AUTHの基本認証の動作は変わらない
+2026年12月末：既存テナントでSMTP AUTHの基本認証をデフォルトで無効化（管理者は必要に応じて有効にできる）
+2026年12月以降に作成する新規テナント：SMTP AUTHの基本認証はデフォルトで利用できず、OAuthが認証方式になる
+2027年後半：SMTP AUTHの基本認証を最終的に廃止する日付を発表
+　2026年12月3日時点で、Microsoftは既存テナントで無効化を実施する具体的な日付を公表していない。基本認証でSMTP AUTHを使っているアプリケーションや機器は、認証方式をOAuthへ切り替える必要がある。同社は、認証を伴うメール送信の代替手段として、Microsoft 365の各種機能をAPI経由で操作できる「Microsoft Graph API」も示している。Exchange管理センターの「SMTP AUTH Clients Submission Report」で、基本認証を使ってメールを送信しているアカウントを確認できる。
+影響を受ける企業
+：Exchange Onlineを利用しており、業務アプリケーションや機器からSMTP AUTHの基本認証でメールを送信している企業。
+確認ポイント
+□ SMTP AUTH Clients Submission Reportで、基本認証を使っているアカウントを洗い出したか
+□ 該当する機器やアプリケーションがOAuth認証へ切り替えられるかどうかを、開発元ベンダーや保守ベンダーに確認したか
+□ デフォルトで無効になった後に、基本認証を再び有効にするかどうかの方針を決めたか
+一次ソース
+：
+Updated Exchange Online SMTP AUTH Basic Authentication Deprecation Timeline（Microsoft）
+一次ソース
+：
+Exchange Online to retire Basic auth for Client Submission (SMTP AUTH)（Microsoft）
+一次ソース
+：
+Deprecation of Basic authentication in Exchange Online（Microsoft）
+5. 2027年1月12日にWindows Server 2016の延長サポートが終了（重要度：小）
+何が起きる
+：Microsoftは、「Windows Server 2016」の延長サポートを2027年1月12日（米国時間）に終了する。終了後はセキュリティ更新プログラムや品質更新プログラム、技術サポートを提供しない。
+詳細
+：Microsoftは、移行先としてWindows Server 2025を推奨している。移行が間に合わない企業向けには、延長セキュリティ更新プログラム（ESU）を最長3年間提供する。ESUで提供するのは、深刻度が「緊急」と「重要」のセキュリティ更新プログラムのみで、新機能や品質更新プログラムは含まない。製品ライフサイクルのページに記載されたESUの期間は以下の通り。
+1年目：2027年1月13日～2028年1月11日
+2年目：2028年1月12日～2029年1月9日
+3年目：2029年1月10日～2030年1月8日
+　ESUは、「Azure Arc」に接続したサーバ向けのサービスと、特定のボリュームライセンスで提供する。Microsoftによると、Azure Arc経由の場合は「Azure portal」で対象サーバを登録し、Azureのサブスクリプションでライセンスを認証するため、プロダクトキーは不要だ。更新プログラムは従来通り、Windows Updateや「Windows Server Update Services」（WSUS）、「Microsoft Update カタログ」から入手できる。同社はESUを、移行までの一時的な措置と位置付けている。
+影響を受ける企業
+：Windows Server 2016を運用している企業（2027年1月12日までに移行を終えられない場合はESUの検討が必要）。
+確認ポイント
+□ 社内で稼働しているWindows Server 2016を洗い出したか
+□ Windows Server 2025などへの移行の日程を、保守ベンダーと決めたか
+□ 移行が間に合わないサーバについて、ESUの導入とAzure Arcへの接続を検討したか
+一次ソース
+：
+Windows Server 2016 - Microsoft Lifecycle（Microsoft）
+一次ソース
+：
+Plan for Windows Server 2016 and Windows 10 2016 LTSB end of support（Microsoft）
+一次ソース
+：
+Planning ahead for Windows Server 2016 end of support（Microsoft）
+Copyright © ITmedia, Inc. All Rights Reserved.
+印刷する
+SNSでシェア
+今朝の情シスニュース
+情シスが今朝知っておくべきニュースを、悪用が確認された脆弱性やサポート終了など、作業や判断が必要なものを中心に選んで紹介。各ニュースに関して、すぐに確認すべき事項も記載する。
+連載新着通知を受け取る
+この連載の記事をもっと見る
+ココ知り！
+                    新着ホワイトペーパー
+PR
+製品資料
+[株式会社アルゴグラフィックス] 「今のまま」が機会損失を招く？　製造現場が脱却したいIT運用の5つの課題
+技術文書・技術解説
+[株式会社アルゴグラフィックス] 「業務は回っている」が危ない？　製造業の5大IT課題を解消する仮想化基盤
+事例
+[株式会社日立システムズ] オフコン系基幹システムからの脱却、事例に学ぶ失敗しないリプレースの進め方
+製品資料
+[株式会社セールスフォース・ジャパン] 「利用料が青天井」「全社展開できない」を解決　AIをチームメイトに変える方法
+技術文書・技術解説
+[パロアルトネットワークス株式会社] 脆弱性の手動対応はもはや限界　外部公開基盤を守るための3ステップとは
+こんなメディアも見られています
+        TechTargetジャパンに関連する情報をお探しであれば、こちらのメディアもお役に立てるかもしれません。
+企業ITのトレンドを詳説
+ITmedia エンタープライズ
+エネルギーの専門メディア
+スマートジャパン
+建設×テクノロジーの最前線
+BUILT
+ビジネスと働き方のヒント
+ITmedia ビジネスオンライン
+無料会員登録
+最新情報をいち早くチェック！
+            IT導入や運用管理に関する技術資料やレポートが閲覧でき、興味や必要性に合致した情報を、的確かつ迅速に入手できます
+いますぐ無料会員登録
+                    ベンダーコンテンツ
+PR
+AIが招く「攻撃高度化」と「サーバ調達難」　仮想化基盤運用はどう変わるべきか
+バックアップも消される時代、全業務停止につながる「仮想化基盤」をどう守るか
+見過ごされた“ガバナンスの隙”　8割が投資に前向きでもHRのAI活用が進まぬ訳
+なぜ経営層にはプロジェクトの「悪い報告」が手遅れになってから届くのか
+AI時代の製造業のVDI(vGPU)導入メリット、OA/CAD/CAE基盤からAI・GPU統合基盤へ
+From Informa TechTarget
+瞬時にM365が乗っ取られる――全社員に周知すべき“新フィッシング”の教訓
+Special
+PR
+アクセスランキング
+1
+「ITサービスマネジメントの利用実態」に関するアンケート
+2
+「中堅・中小企業のネットワーク・セキュリティ運用実態」に関するアンケート
+3
+SAP移行で1900億円の赤字　「ベンダー任せ」が招くERP崩壊と回避策
+4
+「モダンデータセンター導入状況・課題」に関するアンケート
+5
+さようなら3G、RTX1210、Sora……　2026年に終了した技術たち
+6
+「AI活用を前提とした業務PCへの移行状況」に関するアンケート
+7
+脱Excelを阻む壁　「メールで回覧」「シート47枚の突合」から抜け出すには
+8
+「サイバー攻撃・情報漏えい対策」に関するアンケート
+9
+「企業内のサーバ環境の利用実態」に関するアンケート
+10
+IT製品の導入に関するアンケート「セキュリティ」編
+ もっと見る 
+                    ホワイトペーパーランキング
+PR
+1
+「AIを使ったマニュアル作成」の教科書：すぐに使えるプロンプト例も紹介
+2
+図解で分かる、IPsec VPNリモートアクセス設定ガイド
+3
+テナント入居時の落とし穴　節約のための「家庭用Wi-Fiルーター利用」がNGな訳
+4
+クラウドファーストの“わな”　企業がオンプレミス回帰を選ぶ8つの理由
+5
+【4問診断】主要Web会議ツールの翻訳機能を徹底比較：自社に合う翻訳ツールは？
+6
+世界2050人の調査で分かった、企業の生成AI活用とAIエージェント活用の現在地
+7
+ドラマで分かる、標的型攻撃メールの被害を受ける企業と回避できる企業の分岐点
+8
+生成AIの活用を阻む「5つの壁」とは？　AIネイティブ組織へ変革を遂げる方法
+9
+AI時代に変化するPCの役割、法人／個人向けブランドを統合したNEC PCの狙いとは
+10
+5社に1社がデータ漏えいを経験　シャドーAIのリスクを「禁止」以外で減らすには
+    TechTargetジャパン SNS
+TechTargetジャパン
+ Tweets by techtarget_itm 
+        @techtarget_itmをフォロー
+    インフォメーション
+        注目情報をチェック
+メールマガジン
+Specialインデックス
+        お問い合わせ
+ご意見・ご感想
+リリース送付先
+広告に関するお問い合わせ
+TechTargetジャパンへの掲載ご検討はこちら
+よくあるご質問
+        TechTargetジャパンをフォロー
+Facebook
+X（旧Twitter）
+RSS
+        TechTargetジャパンについて
+TechTargetジャパンとは
+サイトマップ
+
+===== https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2027
+(status 200)
+Documentation index: https://learn.microsoft.com/llms.txt
+ Table of contents 
+Exit editor mode
+Ask Learn
+Ask Learn
+Reading mode
+Table of contents
+Read in English
+Add
+Add to Plans
+Edit
+Copy Markdown
+Print
+Note
+						Access to this page requires authorization. You can try 
+signing in
+ or 
+changing directories
+.
+						Access to this page requires authorization. You can try 
+changing directories
+.
+Ending Support in 2027
+Feedback
+						Summarize this article for me
+Please go 
+here
+ to search for your product's lifecycle.
+The following list represents products retiring or reaching the end of support in 2027. Upon retirement or end of support, there will be no new security updates, non-security updates, free or paid assisted support options or online technical content updates. Go 
+here
+ to learn about Fixed and Modern Lifecycle policies and service packs.
+If you have any questions regarding support for a product, please contact your Microsoft Account Representative. If you need technical support, visit the 
+Microsoft Support
+ website.
+Product Retirements
+The following products, governed by the 
+Modern Policy
+, will retire in 2027.
+Product
+Retirement
+Azure AI Content Moderator
+March 31, 2027
+Microsoft Teams Displays
+September 3, 2027
+Automanage for Virtual Machines
+September 30, 2027
+End of Servicing
+The following product versions, governed by the 
+Modern Policy
+, will end support in 2027.
+Product
+End of Servicing
+Windows 11 Enterprise and Education, Version 24H2
+Windows 11 IoT Enterprise, Version 24H2
+October 12, 2027
+Products reaching End of Support
+The following products and releases, governed by the 
+Fixed Policy
+, will end support in 2027.
+Product
+End of Support
+BizTalk Server 2016
+Dynamics NAV 2017
+Microsoft Host Integration Server 2016
+System Center 2016 Data Protection
+System Center 2016 Operations Manager
+System Center 2016 Orchestrator
+System Center 2016 Service Manager
+System Center 2016 Virtual Machine Manager
+Visual Studio Team Foundation Server 2017
+January 11, 2027
+HPC Pack 2016
+Hyper-V Server 2016
+Internet Information Services (IIS), IIS 10 on Windows Server 2016
+Microsoft .NET Framework, .NET Framework 4.6.2
+Microsoft System Center Configuration Manager (LTSB - version 1606)
+Windows 10 Enterprise LTSC 2021
+Windows Azure Pack (on Windows Server 2016)
+Windows Defender for Windows Server 2016
+Windows Server 2016
+Windows Server Update Services for Windows Server 2016
+Windows Storage Server 2016
+January 12, 2027
+Visual Studio 2017
+April 13, 2027
+SQL Server 2014, Extended Security Updates Year 3
+July 12, 2027
+SQL Server 2017
+October 12, 2027
+Products moving to Extended Support
+The following products will be moving from Mainstream to Extended Support in 2027. Extended Support includes security updates at no cost, and paid non-security updates and support. Additionally, Microsoft will not accept requests for design changes or new features during the Extended Support phase.
+Product
+End of Mainstream Support
+Dynamics 365 for Customer Engagement Apps, version 9.x (on-premises update)
+Visual Studio 2022 
+Windows 10 IoT Enterprise LTSC 2021
+January 12, 2027
+System Center 2022 Data Protection Manager
+System Center 2022 Operations Manager
+System Center 2022 Orchestrator
+System Center 2022 Service Manager
+System Center 2022 Virtual Machine Manager
+April 13, 2027
+Additional Azure Changes
+Below is a list of additional Azure updates, including API, SDK and tools, and feature changes. Go here for more information: 
+Azure updates | Microsoft Azure
+Azure Item
+Retirement
+HPC Pack 2016
+January 12, 2027
+Azure AI Content Moderator
+Windows Server 2022 on AKS
+March 15, 2027
+Application Gateway WAF v2 Config
+Azure Data Factory Memory Optimized Data Flows
+Azure Front Door (classic) SKU
+Azure text to speech long audio API
+Built-in Analytics: Azure API Management
+Standard_M192idms_v2 VMs
+Standard_M192ids_v2 VMs
+Standard_M192ims_v2 VMs
+Standard_M192is_v2 VMs
+March 31, 2027
+Feedback
+					Was this page helpful?
+Yes
+No
+No
+								Need help with this topic?
+								Want to try using Ask Learn to clarify or guide you through this topic?
+Ask Learn
+Ask Learn
+ Suggest a fix? 
+				Additional resources
+Last updated on 
+		2024-11-08
