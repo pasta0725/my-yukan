@@ -1,0 +1,9 @@
+# ai_A の候補（2027-01-02-am、GitHub で取得済み。ページを開かずにこのフォルダのファイルを読む）
+id | 公開 | サイト | 見出し | URL
+ai_A-01 | 2026-12-31 12:00 | ITmedia AI+ | ChatGPT vs. Google検索──どっちで調べるのが学習効果が高い？ 8日間の実験で検証した研究 | https://www.itmedia.co.jp/news/article/2612/31/2000004461/ | （再掲か：2026年に特に反響の大きかった記事を再掲）
+ai_A-02 | 2026-12-31 08:00 | ITmedia AI+ | 生成AIはなぜ「人間みたい」に文章を書けるの？ AI時代の“超基礎“を教えます | https://www.itmedia.co.jp/business/articles/2612/31/news003.html
+ai_A-03 | 2026-12-30 09:00 | ITmedia AI+ | 米Google、「Gemini 4」の2モデルでコード流出 クラウドテスト環境への不正侵入で | https://kn.itmedia.co.jp/kn/article/2612/30/2000004478/
+ai_A-04 | 2026-12-30 08:00 | ITmedia AI+ | ロボットが“空気”を読む!? 富士通が描く「空間を理解するフィジカルAI」の正体 | https://www.itmedia.co.jp/business/articles/2612/30/news007.html | （再掲か：初出 は1月14）
+ai_A-05 | 2026-12-30 07:29 | ITmedia AI+ | Googleにサイバー攻撃 主力AIモデル「Gemini 4」2種のコードが流出 | https://www.itmedia.co.jp/news/article/2612/30/2000004477/
+ai_A-06 | 2026-12-30 18:06 | ITmedia NEWS | EVで長距離帰省、普段は意識しない「帰省先の充電」 横浜⇔岡山の往復で実感した自宅充電の価値 | https://www.itmedia.co.jp/news/article/2612/30/2000004476/
+ai_A-07 | 2026-12-30 12:00 | ITmedia NEWS | パスキー対応103サイトを検証→安全基準を全て満たしたサイトは「ゼロ」 原因はサイト側の実装 独大学が調査 | https://www.itmedia.co.jp/news/article/2612/30/2000004460/ | （再掲か：2026年に特に反響の大きかった記事を再掲）
