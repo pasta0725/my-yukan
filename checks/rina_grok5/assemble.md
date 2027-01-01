@@ -9,7 +9,7 @@ RESULT: OK
 - s5: narration/rina_grok5/split/s4.wav
 - s6: narration/rina_grok5/split/s5.wav
 - s7: narration/rina_grok5/split/s6.wav
-- s8: narration/rina_grok5_fix1/split/s2.wav
+- s8: narration/rina_grok5_fix2/split/s2.wav
 - s9: narration/rina_grok5/split/s8.wav
 - s10: narration/rina_grok5_fix1/split/s3.wav
 - s11: narration/rina_grok5/split/s10.wav
