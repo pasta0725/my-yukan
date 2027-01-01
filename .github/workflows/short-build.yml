@@ -53,6 +53,8 @@ jobs:
           python3 tools/work_branch.py get "shorts/$NM" narration media channel/thumbs || true
           git checkout -- .   # files tracked on main (spec.json, short.html ...) stay as on main
           mkdir -p "shorts/$NM/img" /tmp/b /tmp/rep; [ -f "shorts/$NM/img/logo.png" ] || cp channel/logo.png "shorts/$NM/img/logo.png"
+          # quoted official footage (2027-01-02): quotes.json -> vid/<key>/NNNN.jpg + vid/quotes.js; rules in tools/shorts_rules.md「引用動画」
+          if [ -f "shorts/$NM/quotes.json" ]; then python3 tools/quote_clip.py "shorts/$NM/quotes.json"; fi
       - name: audio and timing
         id: plan
         env: { SP: "${{ inputs.spec }}" }
