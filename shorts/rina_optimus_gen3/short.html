@@ -231,7 +231,7 @@ const S={
     else{q('brain');head('ボールを奪い合う',(u-t3)/0.3,C.brand,84);}},
   sofa(u,d,L){bg(u);mini(u);q('sofa');const a=[[0,'2体でソファ運び'],[1.43,'① 置く'],[2.08,'② 場所を入れ替え'],[2.98,'③ また持ち上げ']];let c=a[0];for(const x of a)if(u>=x[0])c=x;head(c[1],(u-c[0]-0.02)/0.25,c[0]?C.acc:C.brand,80);},
   apple(u,d,L){bg(u);mini(u);const t1=tt(L,'つかみ',1.4,d,2.2),t2=tt(L,'しゃがみ',2.3,d,1.3),t3=tt(L,'拾い',t2+0.6,d,0.5);q('apple');
-    if(u<t1)head('失敗のあとに注目',(u-0.05)/0.25,C.brand,80);else if(u<t2)head('1回目 失敗',(u-t1)/0.25,C.warn,92);else if(u<t3)head('やり直し',(u-t2)/0.25,C.brand,92);else head('2回目 拾えた！',(u-t3)/0.25,C.acc,88);},
+    if(u<t1)head('失敗のあとに注目',(u-0.05)/0.25,C.brand,80);else if(u<t2)head('つかみ損ねる',(u-t1)/0.25,C.warn,92);else if(u<t3)head('やり直し',(u-t2)/0.25,C.brand,92);else head('拾えた！',(u-t3)/0.25,C.acc,88);},
   old(u,d,L){bg(u);mini(u);const t1=tt(L,'この',1.9,d,2),t2=tt(L,'前の',t1+0.8,d,1.2);
     if(u<t1){q('old');head('ただし 全部は新型でない',(u-0.05)/0.25,C.warn,62);}
     else{const w=380;Quote.card(g,'oldL',QX,QY,w,QH,28,false);Quote.card(g,'oldR',QX+QW-w,QY,w,QH,28,true);noteBox(QX,QY,w,QH);noteBox(QX+QW-w,QY,w,QH);
