@@ -40,8 +40,9 @@ def story_info(c, a):
             f"## official pictures already in the article: {press}",
             "", "## pictures already in the article (caption | image URL)",
             *([f"{p.get('caption', '')} | {p['src']}" for p in pictures] or ["(none)"]),
-            "", "## candidates (n | size | page it was found on | credit | alt text | image URL)"]
-    info += [f"{im['n']} | {im.get('w')}x{im.get('h')} | {im['page']} | {im.get('credit', '')} | {im.get('alt', '')} | {im.get('src', '')}" for im in c["imgs"]]
+            "", "## candidates (n | size | page it was found on | credit | alt text | image URL)",
+             "([公式ページ] before the page = the research step found it as this story's official page)"]
+    info += [f"{im['n']} | {im.get('w')}x{im.get('h')} | {'[公式ページ] ' if im.get('official') else ''}{im['page']} | {im.get('credit', '')} | {im.get('alt', '')} | {im.get('src', '')}" for im in c["imgs"]]
     return "\n".join(info) + "\n"
 
 
@@ -110,6 +111,8 @@ def selftest():
     assert all_failed([lost, ("b", "2枚", "")]) == all_failed([lost, ("b", "選ばず", "")]) == all_failed([]) == []
     im = {"n": 1, "page": "https://example.com/p", "alt": "HD 25", "src": "https://example.com/2026/05/hd-490-pro.jpg"}
     assert "| HD 25 | https://example.com/2026/05/hd-490-pro.jpg\n" in story_info({"title": "t", "imgs": [im]}, {})   # Issue #139
+    assert "[公式ページ] https" not in story_info({"title": "t", "imgs": [im]}, {})
+    assert "| [公式ページ] https://example.com/p |" in story_info({"title": "t", "imgs": [dict(im, official=True)]}, {})
     have = {"image": {"src": "https://example.com/small.jpg", "kind": "press", "caption": "ドローンの想像図"}, "body": [{"type": "img", "src": ""}]}
     info = story_info({"title": "t", "imgs": [im]}, have)
     assert "in the article: 1\n" in info and "\nドローンの想像図 | https://example.com/small.jpg\n\n## candidates" in info

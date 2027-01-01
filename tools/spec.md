@@ -44,7 +44,7 @@ Before writing, group your candidates by event and write at most one story for e
   - サービスやアプリの機能・提供の変更は service が担当する。サービス運営会社の人員削減や組織再編が主題なら、企業の動きとして other_B が担当する。
   - ソフトやサービスの欠陥の報告や、その修正が主題なら、パソコン向けのソフトでも「その他」の other_A が担当する。
   - フリマアプリのアカウント復旧機能など、取引や決済のルールとは別のアプリ機能の変更は service が担当する。
-  - 携帯会社の料金や通信容量など、回線契約の変更や通信障害は「その他」の other_A が担当する。
+  - 携帯会社の料金や通信容量など、回線契約の変更や通信障害、催しの会場や沿道での電波・混雑対策は「その他」の other_A が担当する（mobile は書かない）。
   - 情報漏えい・不正アクセスと、それに伴う見舞金などの被害者への対応は、サービスやアプリに関するものも other_A が担当する。
   - EC・決済が主題の記事のうち、業界メディアの記事や公的機関の発表は ec_A、通販・フリマ・決済サービスの公式発表は ec_B が担当する。同じ公式発表を両方の担当が見つけたら ec_B が書く。
   - 同じ会社の同じAI機能やAPIの発表は、いくつの媒体が報じても1本にまとめる。担当は上のAIの決まりに従う。
@@ -130,4 +130,4 @@ Thumbnail words (2026-12-13, the user's choice): a story with no official pictur
 Shop links (2026-11-20, the user's request: もしもアフィリエイト): add "shop" only for products the story is about that an ordinary person in Japan can buy now in shops or online (on sale or taking pre-orders): devices, accessories, game titles, consoles. Never for apps, AI services, subscriptions, rumors, products not sold in Japan, or companies. "query" = maker + exact model name (e.g. "SwitchBot ハブ3"), so the search finds that product. The site shows the box only after the user's affiliate number is set, and adds the 「PR」 notice automatically; do not write about the links in the body.
 Write source_url and refs with https:// (if a page gives http://, change it to https://).
 Blocks: one keys, a lead p, 3–5 h each followed by 1–2 p, one stat, one point, one rina at the very end (see tools/style.md). No image URL may appear twice in one story. News-site (ogp) images ≤ 2 per story counting image+img+gallery.
-Validate with python3 json.load. Final reply: one line — how many stories, and problems only. 担当外なので書かなかった大事な話（情報漏えいの続報など）があれば、問題として見出しとURLも書く。
+Validate with python3 json.load. Final reply: one line — how many stories, and problems only. 最後に index.md をもう一度見て、期間内で used.txt にないのに、担当外なので書かなかった大事な話（情報漏えい、法律、新しいサービスなど）を「担当外：見出し URL」の形で全部書く。ほかの担当が書くだろうと考えて省かない。なければ「担当外：なし」と書く。

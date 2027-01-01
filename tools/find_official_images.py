@@ -52,7 +52,14 @@ NEWS = ("itmedia.co.jp", "impress.co.jp", "mynavi.jp", "gizmodo.jp", "nikkei.com
         "cybersecurity-jp.com", "itmedia", "nordot.app", "news.yahoo", "tbsnews", "fnn.jp", "ntv.co.jp", "tv-asahi",
         "sponichi", "oricon.co.jp", "natalie.mu", "animatetimes.com", "gamer.ne.jp", "gamespot.com", "videogameschronicle",
         "insider-gaming", "rockpapershotgun", "pocketgamer", "androidauthority", "gsmarena.com", "phonearena", "xda-developers",
-        "yahoo.com", "kalkine", "gulfnews.com", "foxbusiness.com", "nbcnews.com", "ctol.digital")   # Issue #139
+        "yahoo.com", "kalkine", "gulfnews.com", "foxbusiness.com", "nbcnews.com", "ctol.digital",
+        "theinference.org", "dailyittehad.com.pk", "news.cn", "abc.net.au", "cbsnews.com", "npr.org", "pbs.org", "euronews.com",
+        "tomsguide.com", "techradar.com", "wccftech.com", "gizmodo.com", "slashgear.com", "newatlas.com", "geekwire.com",
+        "oled-info.com", "tftcentral.co.uk", "androidguys.com", "droid-life.com", "windowslatest.com", "nintendolife.com",
+        "nintendoeverything.com", "gematsu.com", "cyberscoop.com", "securityaffairs.com", "therecord.media", "officechai.com",
+        "openclassactions.com", "dailypioneer.com", "startupselfie.net", "theartsshelf.com", "smithsonianmag.com",
+        "hollywoodreporter.jp", "collabo-cafe.com", "denfaminicogamer.jp", "innovatopia.jp", "coki.jp", "lnews.jp",
+        "smartwatchlife.jp", "xenospectrum.com", "seroundtable.com")   # Issue #139
 # press-release services: their pages count as official
 PRESS = ("prtimes.jp", "prtimes.com", "atpress.ne.jp", "value-press.com", "dreamnews.jp", "newscast.jp", "businesswire.com",
          "prnewswire.com", "globenewswire.com", "kyodonewsprwire.jp")
@@ -340,7 +347,8 @@ def main():
         imgs = list(ex.map(lambda j: page_images(j[1]), jobs))
     per = {}
     for (sid, u), ims in zip(jobs, imgs):
-        per.setdefault(sid, []).extend(ims)
+        # pages listed in --extra were looked up as the story's official page: tell the picker (Issue #139)
+        per.setdefault(sid, []).extend(dict(c, official=u in extra.get(sid, [])) for c in ims)
     flat = [(sid, c) for sid, cs in per.items() for c in cs]
     print(f"pictures to check: {len(flat)}", flush=True)
     with cf.ThreadPoolExecutor(16) as ex:
@@ -366,7 +374,7 @@ def main():
         rows.append((label, cs))
         result[s["id"]] = {"row": label, "date": d, "title": s.get("title", ""), "summary": s.get("summary", ""),
                            "imgs": [{"n": i + 1, "src": c["src"], "page": c["page"], "credit": c["credit"],
-                                     "alt": c["alt"], "w": c["w"], "h": c["h"]} for i, c in enumerate(cs)]}
+                                     "alt": c["alt"], "w": c["w"], "h": c["h"], "official": c["official"]} for i, c in enumerate(cs)]}
     names = sheets(rows, a.out)
     json.dump(result, open(os.path.join(a.out, "candidates.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     none = [s["id"] for d, s in stories if s["id"] not in result]

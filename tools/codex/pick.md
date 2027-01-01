@@ -13,6 +13,9 @@ A picture fits only if ALL of these are true:
 1. It comes from an official page: the company's or organization's own site, newsroom, blog, product or store page,
    or a press-release service (PR TIMES, @Press, Business Wire, PR Newswire...). Not a news site, blog, shop review,
    stock-photo site or social network. Check the page URL in info.md.
+   A page marked [公式ページ] was already looked up as this story's official page: do not leave its pictures out for
+   "cannot confirm it is official", unless the URL is plainly a news site or a shop page inside an online mall (see below).
+   Rules 2 and 3 still apply to it.
    A shop page inside an online mall (Yahoo!ショッピング, 楽天市場, Amazon...) counts only when info.md shows that the maker
    itself runs the shop (its page URL, credit or the article text). If you cannot tell, leave its pictures out.
 2. It shows something of THIS article: the product, the screen or feature, the game, the service, a diagram or chart
