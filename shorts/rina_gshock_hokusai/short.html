@@ -25,7 +25,7 @@ const CH={};function charImg(f){return new Promise(r=>{if(CH[f])return r(CH[f]);
 let CUR=null;
 function origT(t){const W=P.warp;if(!W||!W.length)return t;if(t>=P.voice_end)return P.orig_voice_end+(t-P.voice_end);
   if(t<=W[0][0])return W[0][1]-(W[0][0]-t);for(let i=1;i<W.length;i++){if(t<=W[i][0]){const[a,b]=W[i-1],[c,d]=W[i];return c>a?b+(t-a)*(d-b)/(c-a):d;}}return W[W.length-1][1];}
-window.ready=(async()=>{await Promise.all([...[['hero','hero.jpg'],['lit','hero_lit.jpg'],['main','main.jpg'],['back','back.jpg'],['box','box.jpg'],['print','print.jpg'],['old1','old1.jpg'],['old2','old2.jpg']].map(([k,f])=>load(k,'img/'+f)),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
+window.ready=(async()=>{await Promise.all([...[['hero','hero.jpg'],['lit','hero_lit.jpg'],['main','main.jpg'],['back','back.jpg'],['box','box.jpg'],['print','print.jpg'],['old1','old1.jpg'],['old2','old2.jpg'],['old4','old4.jpg']].map(([k,f])=>load(k,'img/'+f)),(Puppet.assets.big_hq=Object.assign({},Puppet.assets.big_base),Puppet.load('../../channel/rina_puppet/'))]);await document.fonts.ready;measureFits();})();
 const telAt=(txt)=>P.tel.find(x=>x.text===txt);
 const telHas=(L,txt)=>{const t=P.tel.find(x=>x.start>=L.start-0.01&&x.text.includes(txt));return t?t.start-L.start:0;};  // start of the caption chunk containing txt, relative to the line
 // ---------- helpers ----------
@@ -221,7 +221,7 @@ function openTelop(L,d,u){const T=P.tel.filter(x=>x.start<L.start+d-0.01);let la
   const sc=u<0.05?1:0.9+0.1*back((u-t0)/0.18);g.save();g.translate(CX,1480);g.scale(sc,sc);g.translate(-CX,-1480);bigTelopS(last,1480,130);g.restore();}
 const S={
   // 0 s: the watch itself, whole screen, still unlit
-  open(u,d,L){abs(()=>{const k=ease((u-0.9)/0.5);heroFull(0.80+0.25*k+0.03*u/d,0,820,DX,DY-60*k);fade(1230,1500);creditAt(CN,1000,1290);openTelop(L,d,u);});},
+  open(u,d,L){abs(()=>{const k=ease((u-0.9)/0.5);heroFull(0.80+0.25*k+0.03*u/d,0,850,DX,DY-60*k);fade(1300,1640);creditAt(CN,1000,1290);openTelop(L,d,u);});},
   tease(u,d,L){bg(u);mini(u);const t2=tt(L,'1つ',1.2,d,0.7),p=u<t2?0:0.5+0.5*Math.sin((u-t2)*9);winHero(0.62,0.66,u,d,0,1180,DY+240);finger(770,760,0.62,p);if(u>t2)tagI('押すだけ',CX,1040,(u-t2)/0.3,C.acc,'#FFFFFF',100);creditAt(CN,905,422);},
   hook(u,d,L){abs(()=>{g.fillStyle='#FFFFFF';g.fillRect(0,0,W,H);pic('print',0,0,W,H,1.02+0.04*u/d,0.33+0.10*u/d,0.5);g.fillStyle='rgba(0,0,0,0.35)';g.fillRect(0,0,W,H);bigRina(HOOK_R);});},
   who(u,d,L){bg(u);mini(u);const t1=tt(L,'葛飾',1.3,d,3.2),t2=tt(L,'値段',t1+1.0,d,2.0);
@@ -232,8 +232,8 @@ const S={
     if(u>t1){ring(560,600,150,(u-t1)/0.4);tagI('ここで切れてる',CX,1040,(u-t1-0.3)/0.3,C.warn,'#FFFFFF',88);}creditAt(CN,905,422);},
   answer(u,d,L){bg(u);mini(u);const t1=tt(L,'つける',0.8,d,3.0),on=clamp((u-t1)/0.18);winHero(0.72,0.84,u,d,on,DX+40,DY-30);
     if(on<1)tagI('ライト オン',CX,1060,(u-0.3)/0.3,C.acc,'#FFFFFF',88);else{const t2=tt(L,'つながる',t1+1.2,d,0.8);if(u>t2)tagI('絵が完成',CX,1060,(u-t2)/0.3,C.acc,'#FFFFFF',110);}creditAt(CN,905,422);},
-  glow(u,d,L){bg(u);mini(u);const t1=tt(L,'指',1.3,d,2.2);win((x,y,w,h)=>heroAt(x+w/2,y+h/2,0.44,DX,DY,u<t1+1.6?1:1-clamp((u-t1-1.6)/0.9)),150,370,780,780,'#1E222B');
-    if(u<t1)tagI('白いLED',CX,1060,(u-0.2)/0.3,C.brand,'#FFFFFF',100);else tagI('離しても光る',CX,1060,(u-t1)/0.3,C.acc,'#FFFFFF',92);finger(u<t1?800:800+120*ease((u-t1)/0.4),880,0.5,u<t1?1:0);creditAt(CN,905,422);},
+  glow(u,d,L){bg(u);mini(u);const t1=tt(L,'指',1.3,d,2.2);win((x,y,w,h)=>heroAt(x+w/2,y+h/2,0.50+0.04*u/d,DX,DY,1),150,370,780,780,'#1E222B');
+    if(u<t1)tagI('白いLED',CX,1060,(u-0.2)/0.3,C.brand,'#FFFFFF',100);else tagI('離しても光る',CX,1060,(u-t1)/0.3,C.acc,'#FFFFFF',92);if(u<t1+0.35){const q=u<t1?0:(u-t1)/0.35;g.save();g.beginPath();g.rect(150,370,780,780);g.clip();finger(850+120*q,930,0.5,u<t1?1:0);g.restore();};creditAt(CN,905,422);},
   japan(u,d,L){bg(u);mini(u);const t1=tt(L,'「日本',1.2,d,2.6),t2=tt(L,'箱',t1+1.0,d,1.5);if(u<t2){win((x,y,w,h)=>pic('back',x,y,w,h,1.7+0.3*clamp(u/t2),0.5,0.48));if(u<t1)tagI('日本製',CX,1060,(u-0.15)/0.3,C.brand,'#FFFFFF',100);}
     else{win((x,y,w,h)=>pic('box',x,y,w,h,1.02+0.06*(u-t2)/(d-t2),0.5,0.5));tagI('箱も北斎',CX,1060,(u-t2)/0.3,C.brand,'#FFFFFF',100);}creditAt(CN,905,422);},
   spec(u,d,L){bg(u);mini(u);const t1=tt(L,'電池',1.2,d,3.6),t2=tt(L,'20',t1+1.0,d,2.2),t3=tt(L,'衝撃',t2+1.0,d,1.1);card(150,370,780,780,40,'#FFFFFF');
@@ -243,13 +243,14 @@ const S={
     if(j===2){drops(u);text('防水',CX,450,70,C.text,'center',900,300);bigNum('20','気圧',CX,640,k,C.acc,230);}
     if(j===3){const b=Math.abs(Math.sin((u-t3)*6));g.save();g.translate(CX,790-120*b*Math.exp(-(u-t3)*1.2));const i=IMG.main;if(i)g.drawImage(i,290,0,860,810,-225,-212,450,424);g.restore();g.fillStyle=C.bar;g.fillRect(210,1010,660,14);text('衝撃にも強い',CX,1080,84,C.text,'center',900,700);}},
   series(u,d,L){bg(u);mini(u);const t1=tt(L,'去年',1.4,d,2.4),t2=tt(L,'今回',t1+0.9,d,1.4);
-    if(u<t2){for(const q of[['old2',150],['old1',550]])win((x,y,w,h)=>pic(q[0],x,y,w,h,1.45+0.1*u/d,0.49,0.5),q[1],370,380,780);tagI(u<t1?'おととし 2本':'去年も 2本',CX,1060,(u-(u<t1?0.3:t1))/0.3,C.brand,'#FFFFFF',88);}
+    if(u<t1){for(const q of[['old2',150],['old1',550]])win((x,y,w,h)=>pic(q[0],x,y,w,h,1.45+0.1*u/d,0.49,0.5),q[1],370,380,780);tagI('おととし 2本',CX,1060,(u-0.3)/0.3,C.brand,'#FFFFFF',88);}
+    else if(u<t2){win((x,y,w,h)=>pic('old4',x,y,w,h,1.02+0.06*(u-t1)/(t2-t1),0.5,0.5));tagI('去年も 2本',CX,1060,(u-t1)/0.3,C.brand,'#FFFFFF',88);creditAt('葛飾北斎「深川万年橋下」',905,422);return;}
     else{winHero(0.46,0.50,u-t2,d-t2,0);tagI('今回は別の絵',CX,1060,(u-t2)/0.3,C.acc,'#FFFFFF',92);}creditAt(CN,905,422);},
   twist(u,d,L){bg(u);mini(u);const t1=tt(L,'スマホ',0.7,d,2.4),t2=tt(L,'運動',t1+0.9,d,1.4);card(150,370,780,780,40,'#FFFFFF');
     if(u<t1)stamp('ただし',CX,760,u/0.25,C.warn,150);else{if(u<t2)withEnter(enter(u,t1),()=>{phone(390,410,300,520);g.fillStyle=C.warn;g.beginPath();g.arc(680,440,52,0,7);g.fill();text('スマホ通知',CX,1050,90,C.text,'center',900,700);});
       else withEnter(enter(u,t2),()=>{runner(CX,690,1.5,u);text('運動の記録',CX,1050,90,C.text,'center',900,700);});cross(CX,690,150,(u-(u<t2?t1:t2)-0.35)/0.3);}},
   // the last words bring back the 0 s picture (unlit), so the loop joins
-  verdict(u,d,L){abs(()=>{const t1=tt(L,'この時計',2.6,d,2.6);heroFull(0.80,u<t1?clamp(u/0.3):1-clamp((u-t1)/0.4),430);g.fillStyle='rgba(0,0,0,0.10)';g.fillRect(0,0,W,H);bigRina(VERD_R);});},
+  verdict(u,d,L){abs(()=>{const t1=tt(L,'この時計',2.6,d,2.6);heroFull(0.80,u<t1?clamp(u/0.3):1-clamp((u-t1)/0.4),430);fade(1130,1430);g.fillStyle='rgba(0,0,0,0.10)';g.fillRect(0,0,W,H);bigRina(VERD_R);});},
 };
 function kitchenScale(x,y){rrect(x-210,y-60,420,150,34,C.brand);rrect(x-240,y-92,480,40,20,C.bar);g.fillStyle='#FFFFFF';g.beginPath();g.arc(x,y+18,46,0,7);g.fill();g.strokeStyle=C.warn;g.lineWidth=10;g.lineCap='round';g.beginPath();g.moveTo(x,y+36);g.lineTo(x+18,y-10);g.stroke();}
 function battery(x,y,k){rrect(x-230,y-85,440,170,30,'#FFFFFF',C.bar);rrect(x+214,y-36,28,72,10,C.bar);rrect(x-212,y-67,Math.max(20,404*k),134,18,'#34A853');}
