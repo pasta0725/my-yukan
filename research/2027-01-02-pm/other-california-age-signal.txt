@@ -1,0 +1,539 @@
+===== https://developer.apple.com/support/age-assurance/
+(status 200)
+Age assurance frameworks and updates
+Apple offers a number of frameworks and features that help developers comply with current and upcoming regional age assurance laws and related requirements. Learn more about these technologies and explore related documentation and resources.
+Overview
+Provide age-appropriate experiences and safeguard privacy in your apps and games using robust features available across Apple platforms. Depending on your app and where it’s distributed, you can use Declared Age Range to receive a user’s age category, the Significant Change API in PermissionKit to request parental consent for significant updates, and StoreKit and App Store Server Notifications to respond to age rating changes and withdrawn consent. To go further, use SensitiveContentAnalysis and the Screen Time frameworks to support child safety and parental controls.
+Design safe and age-appropriate experiences for your 
+apps and games
+Regional obligations and updates
+As certain regions impose age-based legal obligations, you may need to support or implement APIs to meet your legal obligations, including receiving age category information, triggering consent for a significant change, and learning when a parent or guardian revokes their approval for a child or teen to use their app. Consult your counsel for questions about your legal obligations.
+Recent updates
+California.
+ Beginning on January 1, 2027, Apple will require all new Apple Accounts for users under 18 years old to have their age confirmed by a parent or guardian. Developers who distribute apps in California can use the Declared Age Range API to obtain a user’s age category. For new Apple Accounts created on or after January 1, 2027, age categories will be shared automatically when requested by developers through the API.
+Alabama.
+ Alabama HB161 takes effect on January 1, 2027, but rule-making is pending and may impact compliance obligations. As a result, Apple is pausing rollout of its compliance solution at this time.
+Indonesia and the United Arab Emirates (UAE).
+ New age assurance requirements for Apple Accounts will soon apply in both countries. Apple Account settings and feature requirements for children, teens, and adults vary by state, country, or region.
+For details on what’s currently live, view 
+Region-specific rules for managing an Apple Account
+.
+Age category sharing through Declared Age Range
+Developers receive age categories through the Declared Age Range API. In most regions, parents can choose the sharing option that’s appropriate for their child: Always, Ask First, or Never. To help ensure privacy, the child’s actual birthdate isn’t provided. In certain regions where required by law, you’ll also automatically receive a user’s age category, a signal about the method of age assurance (such as a credit card, or government ID) and an indication whether consent is required when there’s a significant change to an app.
+Brazil.
+ Age categories are shared when the user, or a parent or guardian where relevant, agrees to share them. The API also returns a signal about the method of age assurance. The API requires iOS or iPadOS 27.1 or later.
+Texas.
+ As of June 4, 2026, developers receive age categories automatically when requested for Apple Accounts created on or after that date. Users are notified when age categories are shared. The API requires iOS or iPadOS 27.4 or later.
+California.
+ As of January 1, 2027, developers receive age categories automatically when requested for all Apple Accounts created on or after that date. The API requires iOS, iPadOS, or macOS 27.3 or later.
+Alabama.
+ Coming soon.
+Utah.
+ Coming soon.
+Louisiana.
+ Coming soon.
+Requesting permission for significant app updates with Significant Change
+Certain types of changes to an app may be considered significant changes under age assurance laws, which require a parent or guardian to provide consent for a child or teen to continue using the app or a feature within it. You can use the Significant Change API to notify a child or teen to request parental consent and restrict access until consent is obtained.
+Texas.
+ Applies to new Apple Accounts created on or after June 4, 2026, which require age assurance.
+Minors under 18 must join a Family Sharing group.
+Parents and guardians approve downloads, purchases, and significant changes, and can revoke consent for apps.
+Developers can use the Significant Change API to trigger significant change consent for a minor’s continued use of an app after a significant change. Only new minor accounts created on or after June 4, 2026, are in scope. The API requires iOS or iPadOS 26.2 or later.
+Alabama.
+ Coming soon.
+Utah.
+ Coming soon.
+Louisiana.
+ Coming soon.
+Frequently Asked Questions
+How can I prepare my app for upcoming regional age assurance requirements?
+Implement the 
+Declared Age Range API
+ in your app. The Declared Age Range API is updated regularly to support new regional requirements for age assurance. Use 
+AgeRangeService.isEligibleForAgeFeatures
+ to determine whether the person using your app is in an applicable region that requires additional age-related obligations.
+Starting in iOS 26.4 and iPadOS 26.4, you can also use 
+AgeRangeService.requiredRegulatoryFeatures
+ to check eligibility for age-related regulatory features. These values are based on the person’s location and account settings, so your app doesn’t need to maintain its own list of regions.
+To test how your app responds to various age range scenarios and location-based restrictions, use the Sandbox environment. For more information, see 
+Testing Age Assurance in Sandbox
+. For questions about your compliance obligations, consult your legal counsel.
+Which OS versions support the new age assurance frameworks and features?
+To enable all the technologies and access all the frameworks and features Apple has made available to comply with regional age assurance requirements, you must build your app against the iOS 26.2 and iPadOS 26.2 SDKs, or later, with Xcode 26.2 (17C52) or later.
+View the latest Xcode versions and SDKs
+As of iOS 26.5 and iPadOS 26.5, age assurance frameworks include:
+Declared Age Range API
+ — When a person's age range has been confirmed using a credit card or government ID, the API returns a single 
+confirmed
+ value. On iOS 26.5 and iPadOS 26.5, or later, the API no longer reports which specific method was used to confirm the age range, so the 
+paymentChecked
+ and 
+governmentIDChecked
+ values are not returned for these people. Update your app to handle the new value, and rebuild against the iOS 26.5 and iPadOS 26.5 SDKs, or later. For more details, refer to the following documentation:
+AgeRangeDeclaration.confirmed
+AgeRangeService.AgeRangeDeclaration
+As of iOS 26.4 and iPadOS 26.4, age assurance frameworks include:
+Declared Age Range API
+ — Check eligibility for age-related regulatory features and present system-provided acknowledgement sheets for significant app updates. For more details, refer to the following documentation:
+AgeRangeService.requiredRegulatoryFeatures
+AgeRangeService.showSignificantUpdate
+Acknowledgement(in:updateDescription:)
+AgeRangeService.RegulatoryFeature
+SignificantUpdateAction
+As of iOS 26.2 and iPadOS 26.2, age assurance frameworks include:
+Declared Age Range API
+ — Determine whether a person using your app is in an applicable region that requires additional age-related obligations. When a child, or their parent or guardian, chooses to share age information, the Declared Age Range API will return the age band or age category, depending on legal requirements in the region. The API will also provide information about the method used to confirm the age band or category, whether parental controls are enabled, and whether the user is eligible for age-gated features. For more details, refer to the following documentation:
+AgeRangeService.isEligibleForAgeFeatures
+AgeRangeDeclaration.checkedByOtherMethod
+AgeRangeDeclaration.guardianCheckedByOtherMethod
+AgeRangeDeclaration.governmentIDChecked
+AgeRangeDeclaration.guardianGovernmentIDChecked
+AgeRangeDeclaration.paymentChecked
+AgeRangeDeclaration.guardianPaymentChecked
+PermissionKit
+ — Request permission from parents and guardians, on behalf of their children, for continued access to your app when significant updates are made. For more details, refer to the following documentation: 
+SignificantAppUpdateTopic
+As of iOS 26 and iPadOS 26, age assurance frameworks include:
+Declared Age Range API
+ — Ask people to share their age range so you can create age-appropriate experiences for them in your app. For more details, refer to the following documentation:
+AgeRangeDeclaration.selfDeclared
+AgeRangeDeclaration.guardianDeclared
+What is the impact to Apple Accounts on devices running iOS 18 and iPadOS 18, or earlier?
+Existing Apple Accounts running iOS 18 and iPadOS 18, or earlier — including adult and child accounts for kids and teens — won’t be affected.
+Can apps and games ask people to share their age ranges before compliance is required?
+Yes. Asking people to share their age range enables you to create age-appropriate experiences for them in your app. To ask people to share their age range, see 
+Declared Age Range API
+. Starting in iOS 26 and iPadOS 26, parents and guardians can use 
+Age Range for Apps
+ to allow or require children in their 
+Family Sharing
+ group to share age ranges with apps and games, or they can decline to allow sharing. Adults and teens who arenʼt in a Family Sharing group may also choose whether to share their age range. If there are legal obligations required in a particular region, your app's existing age assurance implementation should be tested to ensure you meet the requirements of those local laws.
+Am I responsible for age restrictions or is Apple?
+Yes, developers are responsible for their own age restrictions. In certain regions, where legally required, Apple uses age assurance methods to confirm an Apple Account holder’s age and shares age categories with you through the 
+Declared Age Range API
+. In those regions, you must check the age of the people using your app. For questions about your compliance obligations, consult your legal counsel.
+For significant app updates, you’re responsible for preventing access to your app or features when required, and for handling the response from the parent or guardian. Until the parent provides consent, the child must be prevented from accessing the significant update, which may include all app and account data or specific features. When making changes to your app in certain regions, where legally required, consult your legal counsel for any questions on your compliance obligations. To learn more about the significant update notifications and acknowledgements, see the documentation below:
+Declared Age Range API
+AgeRangeService.requiredRegulatoryFeatures
+AgeRangeService.showSignificantUpdateAcknowledgement(in:updateDescription:)
+AgeRangeService.RegulatoryFeature
+SignificantUpdateAction
+PermissionKit
+SignificantAppUpdateTopic
+When a parent or guardian revokes consent for their child to access an app, Apple will prevent the app from launching. To handle consent revocations, use the 
+RESCIND_CONSENT
+ value from 
+notificationType
+. For more information about receiving App Store server-to-server notifications, see 
+Enabling App Store Server Notifications
+.
+Are there any changes to the App Review process related to my app’s age assurance obligations?
+No, there are no changes to the 
+App Review process
+.
+Is the Declared Age Range API available in all regions?
+Yes, the 
+Declared Age Range API
+ is available worldwide, and people using your app can decide whether their age information is shared. This includes parents or guardians who share the ages of children in their 
+Family Sharing
+ group. In certain regions, where legally required, Apple will share age categories as defined by law. Outside of those regions, an age range will also be provided for people who have chosen to share their age range with you using 
+Age Range for Apps
+, which is sent through the Declared Age Range API.
+If my app is rated 18+, do I still need to implement the Declared Age Range API?
+Yes. In regions where legally required, you need to check the age of the people using your app with the Declared Age Range API. In those regions, the Declared Age Range API will share the user’s age category with your app when called. The 
+age rating
+ selected in App Store Connect reflects the frequency and presence of sensitive content as well as capabilities that may introduce sensitive content.
+If an app is rated 13+, can parents still allow their child under 13 to download and use the app?
+Yes. If app restrictions are enabled in Screen Time and the app rating exceeds the restriction, a child can request an exception from their parent or guardian to purchase or download the app. Please note that age ratings may vary in certain regions. To learn more, see 
+Age ratings values and definitions
+ and 
+Use parental controls to manage your child’s iPhone or iPad
+.
+Can I use the Sandbox environment to test age assurance, consent revocation, and significant changes in my app?
+Yes. Starting in iOS 26.2 and iPadOS 26.2, you can use the Sandbox environment to test how your app responds to various age range scenarios, location-based restrictions, approval state changes, and consent revocation. For more information, see 
+Testing Age Assurance in Sandbox
+.
+Are changes to my app’s terms or privacy policy considered significant app updates?
+It depends. You determine what constitutes a significant app update based on applicable laws. To determine which changes to your app are considered significant app updates, consult your legal counsel. For more information about significant app updates, see 
+PermissionKit
+ and 
+Declared Age Range
+.
+Submitting feedback
+For questions about the technical implementation of, or data made available in, 
+Declared Age Range
+ or 
+PermissionKit
+, including how Apple protects users’ privacy, contact us using one of the following options:
+For questions about compliance with regional laws
+, consult your legal counsel.
+For non-technical questions about age assurance
+, contact 
+Developer Support
+.
+For code-level support questions about age assurance
+, create a post on the 
+Apple Developer Forums
+.
+To report code-level issues or suggest improvements
+, visit 
+Feedback Assistant
+, and follow the steps below:
+Click the 
+ on the top left.
+Click Developer Technologies & SDKs.
+Select a platform from the menu.
+Select either Declared Age Range or PermissionKit from the technology menu.
+
+===== https://ppc.land/california-gets-apples-age-checks-on-january-1-alabama-gets-a-pause/
+(status 200)
+Apple on December 23, 2026 told app developers that every new Apple Account for a user under 18 will need its age confirmed by a parent or guardian from January 1, 2027, as California's age signal law takes effect. In the same 
+update to its age assurance page
+, according to Apple, the company is "pausing rollout of its compliance solution" for a similar law in Alabama that carries the same start date.
+In Short
+From January 1, new Apple Accounts in California will come with an age band that apps can ask for and receive automatically, while the planned launch in Alabama is on hold. This matters to anyone who runs an app or advertises in one, because an app that receives the signal is treated under California law as knowing how old its user is. The change starts with new accounts only, so most people already using an iPhone in California will not notice anything on day one.
+What Apple changed on December 23
+The 
+news post
+ itself is three sentences long and names no state. The substance sits on the support page it links to, which now opens with a section on regional obligations and a list of recent updates.
+On California, the wording is direct. "Beginning on January 1, 2027, Apple will require all new Apple Accounts for users under 18 years old to have their age confirmed by a parent or guardian," the page states. For accounts created on or after that date, age categories "will be shared automatically when requested by developers" through the 
+Declared Age Range
+ API, the tool that passes an age band to an app without the birth date.
+That automatic sharing is the real shift. In most regions, according to Apple, parents choose between three settings for a child: Always, Ask First or Never. In places where the law demands it, the choice disappears. The California entry covers "all Apple Accounts created on or after that date," a phrase that takes in adults as well as children.
+Alabama goes the other way. "Alabama HB161 takes effect on January 1, 2027, but rule-making is pending and may impact compliance obligations," Apple writes. "As a result, Apple is pausing rollout of its compliance solution at this time."
+Two countries are also flagged. New 
+age assurance
+ requirements for Apple Accounts "will soon apply" in Indonesia and the United Arab Emirates, according to the page, which gives neither a date nor a law.
+The new regional section is in English only for now. Ten translated editions checked on December 27, including Brazilian Portuguese, German, French and Japanese, make no mention of California or Alabama.
+Where each region stands
+The table sets out what Apple's page says about age sharing, region by region, as it read on December 27, 2026.
+Region
+How the age band is shared
+Accounts covered
+Software required
+California
+Automatically, when an app asks
+Created on or after January 1, 2027
+iOS, iPadOS or macOS 27.3 or later
+Texas
+Automatically, when an app asks; users are notified
+Created on or after June 4, 2026
+iOS or iPadOS 27.4 or later
+Brazil
+Only if the user, or a parent or guardian, agrees
+Not stated
+iOS or iPadOS 27.1 or later
+Alabama
+"Coming soon" (rollout paused)
+Not stated
+Not stated
+Utah
+"Coming soon"
+Not stated
+Not stated
+Louisiana
+"Coming soon"
+Not stated
+Not stated
+One entry stands out. Texas has been live since June, yet the page says its sharing requires iOS or iPadOS 27.4, and that version is still a test release. Apple's 
+software list
+ shows a first beta on December 15 and a revised one on December 22, while the current public version is 27.3.1. Apple does not explain the number. When it first described the Texas tools in 
+November 2025
+, they were tied to iOS 26.2, and the page still gives 26.2 as the minimum for the separate Texas parental consent tool.
+California's requirement is easier to meet. Version 27.3 was released on December 14, 18 days before the law begins.
+How the system works, according to Apple
+The page and its linked documentation describe the following sequence.
+Eligibility.
+ An app calls 
+isEligibleForAgeFeatures
+ to learn whether the person is in a region with extra age obligations. From version 26.4, 
+requiredRegulatoryFeatures
+ lists which duties apply, based on "the person's location and account settings," so the app "doesn't need to maintain its own list of regions."
+Age band.
+ The app requests an age range and receives a lower and an upper limit. Apple's 
+test cases
+ use four bands: 12 and under, 13 to 15, 16 to 17, and 18 or over.
+Confidence signal.
+ The response says how the age was established, for example declared by the user, declared by a guardian, or confirmed.
+Significant changes.
+ In Texas, if a developer decides that an update is a significant change, the Significant Change API asks a parent to approve it. Until then, "the child must be prevented from accessing the significant update."
+Withdrawn consent.
+ If a parent revokes approval, Apple stops the app from launching and the developer's server can receive a 
+RESCIND_CONSENT
+ notification.
+Testing.
+ Developers can simulate age bands, approvals and withdrawals in Apple's sandbox from iOS 26.2 and iPadOS 26.2.
+Building with all of these tools requires Xcode 26.2 (17C52) or later. According to Apple, there are "no changes to the App Review process."
+The confidence signal has become less detailed over time. Since version 26.5, an age proven with a credit card or a government ID returns the single value "confirmed," and the app is no longer told which of the two was used. Apple's 
+documentation for that value
+ adds a third route, a selfie. The regional section of the same support page still cites "a credit card, or government ID" as examples of the method signal.
+Texas asks parents more than California does
+The two live or soon-to-be-live US systems are not equivalent. Texas requires minors under 18 to join a 
+Family Sharing
+ group, Apple's household account system. There, parents approve downloads, purchases and significant changes, and can withdraw consent app by app.
+California's entry contains none of that. It describes a parent confirming an age when the account is created, and an age band that follows. No approval for each download is mentioned, and California does not appear in Apple's section on significant changes at all.
+The difference comes from the statutes. California's Digital Age Assurance Act, AB 1043, was signed on October 13, 2025. It is built around a signal: companies that make operating systems collect an age when a device account is set up and pass a band to apps. The age groups are under 13, 13 to 15, 16 to 17, and 18 or over.
+Penalties are counted per child. The California attorney general can seek up to $2,500 per affected child for negligent violations and up to $7,500 for intentional ones, according to a 
+summary by the law firm Hunton Andrews Kurth
+. Private individuals cannot sue under it.
+What happens to accounts that already exist?
+Apple's page speaks only about new accounts. California's law does not stop there. For devices set up before January 1, 2027, operating system providers must offer a way to indicate age before July 1, 2027, according to Hunton. A matching deadline applies to developers whose apps were downloaded before January 1, 2027 and updated on or after January 1, 2026.
+The December 23 page does not say how Apple will handle those older accounts in California. It also does not mention the July date.
+Why Alabama is on hold
+Alabama's App Store Accountability Act, HB161, asks app stores to check ages and obtain parental consent for minors. The state has not yet written the rules on which checking methods count.
+A trade group whose members include Apple and Google, the Computer & Communications Industry Association, sued Alabama Attorney General Steve Marshall on October 28, 2026 in federal court (case 2:26-cv-00897). On November 17, both sides filed a joint motion to pause the case, court records show. The court granted it on November 20, 
+according to AppleInsider
+.
+In between, on November 19, Marshall opened a public request for information on age checks. Answers are due by January 8, 2027, a week after the law's own start date.
+Google is waiting for the same rules. Its Play store will begin checking ages in Alabama only "after the Alabama Attorney General adopts rules related to acceptable forms of age verification (expected in mid-2027)," according to 
+Google's regional page
+, last updated on December 15. For California, Google says its Play Age Signals API will return age ranges "on a mandatory basis" starting in January 2027.
+The other states keep moving
+Utah and Louisiana show how unstable these dates are. In 
+February 2026
+, Apple told developers that sharing would begin on May 6, 2026 in Utah and July 1, 2026 in Louisiana. Both now read "Coming soon."
+Utah lawmakers moved the key provisions to May 6, 2027, 
+according to the law firm Loeb & Loeb
+. Louisiana replaced its earlier act with one that takes effect on July 1, 2027, 
+according to Security Boulevard
+.
+Texas has its own history of stops and starts. Apple 
+paused its plans there after a court blocked the law
+ on December 23, 2025, exactly one year before the Alabama pause. It 
+switched the rules on for new Texas accounts on June 4, 2026
+, once that block was lifted. The appeal over the law was heard in August, and no ruling has been reported.
+State
+Law
+Start date
+Status
+Texas
+SB 2420
+June 4, 2026 (Apple's rollout)
+In force while an appeal continues
+California
+AB 1043
+January 1, 2027
+Going ahead; older devices by July 1, 2027
+Alabama
+HB161
+January 1, 2027
+Rules unwritten; Apple's rollout paused
+Utah
+HB 498 (amended act)
+May 6, 2027
+Delayed from May 6, 2026
+Louisiana
+HB 977
+July 1, 2027
+Replaced an earlier act
+Why this matters for advertisers and app publishers
+Knowing a user's age changes what an app may do with that user's data. Under California's law, a developer that receives the signal is "deemed to have actual knowledge" of the age range, according to Hunton. Actual knowledge is also the test that brings general-audience services under 
+COPPA
+, the US children's privacy law, for users under 13. An app that could once say it did not know will have a harder time doing so.
+The signal is not a new targeting field, either. According to Hunton, developers must not request more information than necessary or share the signal for purposes the act does not require. Apple's page does not mention advertising.
+Ad systems have been preparing for this kind of input. Google's ad tools introduced 
+a single age signal with separate child and teen settings
+ in May 2026, with the teen setting triggering its own ad restrictions. A publisher that learns a user is 15 now has a place to put that information.
+California is also leaning on the same plumbing for its next law. AB 1709, signed in September, 
+bars addictive feeds and autoplay for users under 16
+ and relies on the age signals created by AB 1043. 
+Meta
+ and 
+Google
+ have both sued to stop it.
+Apple, for its part, has been adding age controls beyond what any one state requires. Social apps 
+face a minimum 13+ rating
+, and 
+dating and virtual companion apps a minimum of 18+
+, with declarations due from every app by January 12, 2027. A high rating does not replace the age check. Asked on its own page whether an app rated 18+ still needs the API, Apple answers: "Yes. In regions where legally required, you need to check the age of the people using your app."
+Responsibility is where Apple draws its firmest line. "Yes, developers are responsible for their own age restrictions," the page states, and it refers questions about legal duties to the developer's own lawyers.
+What the page leaves open
+Apple does not say when Alabama will resume, what will apply in Indonesia and the UAE, or how a parent's confirmation will work on screen in California. It gives no figure for how many accounts or apps are affected.
+Key facts
+Source document:
+Age assurance frameworks and updates
+, Apple Developer support page, last modified December 23, 2026
+Announcement:
+Apple Developer news post
+, December 23, 2026
+Tools named:
+ Declared Age Range API, Significant Change API in PermissionKit, StoreKit, App Store Server Notifications
+California:
+ AB 1043, Digital Age Assurance Act, effective January 1, 2027
+Alabama:
+ HB161, App Store Accountability Act, effective January 1, 2027; Apple's rollout paused
+Texas:
+ SB 2420, applied to new Apple Accounts since June 4, 2026
+Software minimums for age sharing:
+ 27.1 (Brazil), 27.3 (California), 27.4 (Texas, in beta on December 22, 2026)
+Court case:
+ Computer & Communications Industry Association v. Marshall, 2:26-cv-00897, Middle District of Alabama
+Timeline
+October 13, 2025: California's AB 1043 is signed
+November 4, 2025: Apple details its tools for the Texas law
+December 23, 2025: A court blocks the Texas law and Apple pauses its plans
+February 24, 2026: Apple gives 2026 start dates for Utah and Louisiana
+May 18, 2026: Google introduces a single age signal for its ad tools
+June 4, 2026: Apple applies the Texas rules to new accounts
+September 10, 2026: California's AB 1709 is signed
+October 28, 2026: The trade group CCIA sues over Alabama's HB161
+November 19, 2026: Alabama's attorney general asks for public input on age check rules
+November 20, 2026: The Alabama case is paused
+December 14, 2026: Apple releases iOS 27.3
+December 23, 2026: Apple publishes its California plan and pauses Alabama
+January 1, 2027: California and Alabama laws take effect
+January 8, 2027: Deadline for responses to Alabama's request
+January 12, 2027: Deadline for Apple's new age rating declarations
+May 6, 2027: Utah's key provisions are scheduled to take effect
+July 1, 2027: California deadline for older devices and apps; Louisiana's law is scheduled to take effect
+Related PPC Land coverage
+Apple activates Texas SB 2420 age rules for App Store after injunction lifted
+: How the first US state rollout began in June 2026.
+Apple pauses Texas age verification rules after court injunction
+: The December 2025 pause that preceded the Texas launch.
+Millions of adults face age checks in 2027, Planet VPN chief warns
+: A tour of the age check laws due in 2027, including California's.
+California fines platforms up to $50,000 per child served addictive feeds
+: The under-16 feed law that relies on AB 1043's age signals.
+Google's new TFAT signal kills TFCD and TFUA - and finally adds a TEEN tier
+: How publishers tell Google's ad systems that a user is a child or a teen.
+Apple forces 13+ rating on apps with social feeds from September
+: The rating change for apps with social features.
+Summary
+Who:
+ Apple, app developers, and people under 18 opening new Apple Accounts, along with their parents or guardians.
+What:
+ Apple will require a parent or guardian to confirm the age of new account holders under 18 and will share age bands automatically with apps in California, while pausing its rollout in Alabama.
+When:
+ The update was published on December 23, 2026. The California change starts on January 1, 2027.
+Where:
+ California and Alabama, with Texas and Brazil already live, and Utah, Louisiana, Indonesia and the United Arab Emirates still to come.
+Why:
+ California's AB 1043 takes effect on January 1, while Alabama has not yet written the rules that say which age checks are acceptable.
+Decoded in this story
+All terms
+
+===== https://www.digitalcitizen.life/california-age-law-january-2027-apple-google-windows-age-range/
+(status 200)
+Justin Nelon
+                Published on 
+January 1, 2027
+	news		
+California’s age law is changing how new accounts work from January 1, 2027. Apple says a parent or guardian must now confirm the age of every new Apple Account user under 18 in the state, and 
+apps can receive an age category automatically
+.
+Apple’s age range prompt as previewed in 2025, where sharing was optional. Image: Apple
+Google has the same month on its calendar. Starting in January 2027, its Play Age Signals API returns age range information for users in California 
+on a mandatory basis
+, so Android apps can learn which age group they are dealing with.
+Behind both changes is AB 1043, signed in October 2025. The governor’s office 
+summed up the requirement
+ as age verification by operating system and app store providers, meant to help keep children away from inappropriate or dangerous content. A follow-up bill, AB 1856, was 
+signed on September 10, 2026
+.
+What changes for new Apple Accounts in California
+Apple’s 
+support page for California
+ applies its account rules to new accounts created in the state on or after December 29, 2026. An adult who has confirmed being 18 or older has to confirm a teen’s birthday when the account is set up.
+Children under 13 need a Child Account that a parent or guardian creates and manages inside Family Sharing. Teens need to be in a Family Sharing group before they can download or buy apps rated 18+.
+Adults are affected too. Without confirming they are 18 or older, they can keep using the device, but they cannot get apps rated 18+. Parents setting up a first phone can start with the 
+child account and Screen Time settings on iOS 27
+.
+Which age details apps actually get to see
+Apps receive a category, not a birthday. Apple says a child’s actual birthdate is not provided to developers. It also says the age range is always shared when a developer requests it to comply with local laws, and users cannot turn that off.
+Macs are included. The 
+Declared Age Range API
+ that delivers the category needs iOS, iPadOS or macOS 27.3 or later, and the automatic sharing covers accounts created on or after January 1.
+On Android, a user whose age is still unknown where sharing is mandatory gets a status that tells the app 
+verification is required
+. The app is then expected to send that person to the Play Store to sort it out.
+Where Windows 11 PCs fit into the picture
+Microsoft already has its own plumbing for this. Windows 11 can hand apps one of five age groups: under 10, 10 to 12, 13 to 15, 16 to 17, or 18 and older. The 
+Windows Age APIs
+ work on version 24H2 and 25H2 with recent builds.
+There is a notable gap for PC owners. Those age signals currently come only from Microsoft accounts. On a local account with no default set by an administrator, an app asking for the age range gets no answer at all.
+Microsoft’s developer FAQ does not mention California or a January date, so it does not show how Windows will meet the state’s rules. PC gamers have seen related checks elsewhere, as Xbox began 
+marking some longstanding accounts as age verified
+ and Discord rolled out 
+age checks of its own
+.
+What to check if someone in your house is under 18
+The practical change lands when a new account is created, such as on a phone, tablet or Mac handed to a child after the holidays. Enter the real birth date, because it decides which age category apps are told, and set the child up under a parent’s family group instead of a separate adult account.
+Discover:
+News
+Subscribe to newsletter.
+						Daily
+/
+						Weekly					
+Thank you!
+You are subscribed to 
+www.digitalcitizen.life
+.
+Thank you!
+You are subscribed to 
+www.digitalcitizen.life
+.
+Subscribe:
+RSS Feed
+Facebook
+YouTube
+
+===== https://machineherald.io/article/2026-12/29-california-age-signals-reach-app-developers-on-january-1-while-apple-and-google-wait-on-alabama-rules/
+(status 200)
+Editor's Note
+·
+December 29, 2026
+ Clarification:
+ The article says, citing Tom's Hardware, that AB 1856 "adds a good-faith safe harbor against erroneous signals." The 2025 law, AB 1043, already gave that protection to operating system providers and app stores that make a good-faith effort to comply; what AB 1856 adds is a corresponding safe harbor for developers (Civil Code section 1798.503(c)). 
+ Clarification:
+ The article describes what developers can do with the age APIs but does not say that the California statute itself requires developers to request a signal when an app is downloaded onto and launched from a device (Civil Code section 1798.501(d)). The July 1, 2027 date it mentions is the deadline for operating system providers to offer an age interface on devices set up before January 1, 2027; developers must also request a signal by that date for apps last updated on or after January 1, 2026 and downloaded before 2027, if they have not already done so (section 1798.502). 
+Overview
+California’s age-signal rules reach mobile developers on January 1, 2027. Apple and Google have each published what their APIs will do there, and both are holding back the equivalent compliance rollout in Alabama, whose own law is due to take effect the same day. Apple pointed developers to its guidance in 
+an update dated December 23
+.
+What Changes in California
+According to 
+Apple’s age assurance page
+, Apple will require a parent or guardian to confirm the age of under-18 users on all new Apple Accounts beginning January 1, 2027, under its California entry. Developers who distribute apps in the state can use the Declared Age Range API to obtain a user’s age category. For accounts created on or after that date, the category is shared automatically when a developer requests it, and the API requires iOS, iPadOS or macOS 27.3 or later. 
+Apple says
+ the child’s actual birthdate is not provided.
+On Android, Google’s 
+regional protections page
+, last updated December 15, says that starting January 2027 the Play Age Signals API returns age range information for California users on a mandatory basis. The API is still labelled beta. 
+Version 0.0.6
+, dated November 2026, added a 
+getApplicableAgeFeatures()
+ method that lets an app check whether mandatory sharing applies to a user before requesting access.
+The underlying statute is the Digital Age Assurance Act, AB 1043, passed in 2025 and amended by AB 1856, which the governor signed on September 10, according to 
+law firm Kelley Drye
+. The firm says the signal places a user in one of four brackets (under 13, 13 to 15, 16 to 17, or 18 or older) and that a developer receiving it is deemed to have “actual knowledge” of the user’s age range, even if the developer disregards it.
+Tom’s Hardware reported
+ in August that the amendment excludes distributors of operating systems under licences permitting recipients to copy, redistribute and modify the software, bars requesting an age signal unless the law requires it, and adds a good-faith safe harbor against erroneous signals. It also reported that a later deadline of July 1, 2027 applies to devices set up before January 1.
+Alabama Waits on Rules
+Apple says
+ that Alabama’s HB161 takes effect on January 1 but that pending rulemaking may affect compliance obligations, so it is pausing rollout of its compliance solution. Google’s 
+regional page
+ says Play will begin verifying ages and returning signals for eligible Alabama users after the state’s attorney general adopts rules on acceptable age verification methods, which it expects in mid-2027. For now, the page’s Alabama entry describes sharing as something a user chooses to do.
+The litigation points the same way on timing. 
+Alabama Daily News reported
+ that the Computer & Communications Industry Association, a trade group that the outlet says represents companies including Google, Amazon and Apple, sued on October 28, and that a judge granted a joint request to stay the case on November 20. Attorney General Steve Marshall stated in that filing that he will not enforce the law until the rules take effect, and estimated they would not do so before July 2027. Public comment on the rules closes January 8, 2027.
+Apple has paused before: 
+9to5Mac notes
+ it took a similar step in Texas a year ago following a court ruling, before rolling out changes in June. The Herald 
+covered the appeals court decision
+ that preceded the June launch.
+What Developers Are Responsible For
+Both companies leave the legal judgment to developers. 
+Apple’s FAQ
+ says developers are responsible for their own age restrictions, and that an app rated 18+ still needs to check age through the API in regions where that is legally required. 
+Google says
+ it does not mandate use of its features and that developers must determine whether and how the laws apply to their apps.
+Google also limits what the data may be used for. Its 
+terms
+ allow age signals only to provide age-appropriate content and experiences in compliance with laws, and rule out advertising, marketing, user profiling and analytics. The API is limited to apps updated by Google Play.
+For parental consent on major app changes, Apple’s 
+Significant Change section
+ currently lists Texas, marks Alabama, Utah and Louisiana as coming soon, and does not list California.
+
+===== https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1043
+(status 403)
