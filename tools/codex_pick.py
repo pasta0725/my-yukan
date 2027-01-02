@@ -39,7 +39,8 @@ def story_info(c, a):
             "## article source URLs", *(sources or ["(none)"]), "",
             f"## official pictures already in the article: {press}",
             "", "## pictures already in the article (caption | image URL)",
-            *([f"{p.get('caption', '')} | {p['src']}" for p in pictures] or ["(none)"]),
+            "([ニュースサイトの画像] = a news site's picture, not an official one)",
+            *([f"{'' if p.get('kind') == 'press' else '[ニュースサイトの画像] '}{p.get('caption', '')} | {p['src']}" for p in pictures] or ["(none)"]),
             "", "## candidates (n | size | page it was found on | credit | alt text | image URL)",
              "([公式ページ] before the page = the research step found it as this story's official page)"]
     info += [f"{im['n']} | {im.get('w')}x{im.get('h')} | {'[公式ページ] ' if im.get('official') else ''}{im['page']} | {im.get('credit', '')} | {im.get('alt', '')} | {im.get('src', '')}" for im in c["imgs"]]
@@ -113,9 +114,10 @@ def selftest():
     assert "| HD 25 | https://example.com/2026/05/hd-490-pro.jpg\n" in story_info({"title": "t", "imgs": [im]}, {})   # Issue #139
     assert "[公式ページ] https" not in story_info({"title": "t", "imgs": [im]}, {})
     assert "| [公式ページ] https://example.com/p |" in story_info({"title": "t", "imgs": [dict(im, official=True)]}, {})
-    have = {"image": {"src": "https://example.com/small.jpg", "kind": "press", "caption": "ドローンの想像図"}, "body": [{"type": "img", "src": ""}]}
+    have = {"image": {"src": "https://example.com/small.jpg", "kind": "press", "caption": "ドローンの想像図"}, "body": [{"type": "img", "src": ""}, {"type": "img", "src": "https://example.com/news.jpg", "kind": "ogp", "caption": "グラフ"}]}
     info = story_info({"title": "t", "imgs": [im]}, have)
-    assert "in the article: 1\n" in info and "\nドローンの想像図 | https://example.com/small.jpg\n\n## candidates" in info
+    assert "in the article: 1\n" in info and "\nドローンの想像図 | https://example.com/small.jpg\n" in info
+    assert "\n[ニュースサイトの画像] グラフ | https://example.com/news.jpg\n\n## candidates" in info
     print("selftest ok")
 
 

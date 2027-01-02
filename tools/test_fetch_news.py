@@ -190,7 +190,11 @@ class FetchNewsTests(unittest.TestCase):
             # 日付のある再掲の断り書きだけに印を付ける（Issue #141）。
             self.assertEqual(note("本文。\n初出：\n2026年11月16日"), "初出： 2026年11月16日")
             self.assertEqual(note("※2026年4月の記事を編集して再掲載しています。"), "2026年4月の記事を編集して再掲")
-            for text in ("初出展は12月5日です。", "12月5日に発売します。動画を再編集できます。", previous_data):
+            self.assertEqual(note("初出：2026-09-29"), "初出：2026-09-29")
+            self.assertEqual(note("（2026年11月16日初出）"), "2026年11月16日初出")
+            self.assertEqual(note("9月29日に公開した記事を再構成しました。"), "9月29日に公開した記事を再構成")
+            for text in ("初出社は1月4日です。", "1月4日の初出勤に向けて", "Opus 5.6が初出です。", "2027年1月2日 記事を無断転載することを禁じます。",
+                         "初出展は12月5日です。", "12月5日に発売します。動画を再編集できます。", previous_data):
                 self.assertEqual(note(text), "")
 
             for worker, count in zip(("ai_A", "ai_B", "ai_C"), (1, 2, 3)):
