@@ -1,0 +1,8 @@
+RESULT: LOOK
+- LOOK 台本6行目（say）／概要欄2行目（りなの見方）｜「時計の画面があるので、富士山が、途中で切れています」「ふだんは富士山が画面で途中までしか見えない」。消灯時に富士山の一部だけが見えていて途中で切れている、という説明は資料の文章にない｜資料に記載なし（資料にあるのは、絵が画面のまわりに配置され、ライト点灯時に富士山が浮かび上がって文字盤の絵と一体になる、という点まで。製品画像で確かめられるなら問題なし）｜Watch LIFE NEWS「点灯時には、文字盤の“甲州犬目峠”と一体となるように、富士山が浮かび上がるギミックを採用」／The Gadgeteer「Casio places the landscape on the watch face surrounding the digital display」
+- LOOK 台本9行目（say・show）｜「裏ぶたには、大きく、『日本』の文字」の「大きく」。刻印の大きさは資料に書かれていない｜資料に記載なし（資料では、裏ぶたの中央に漢字で「日本」と刻印）｜Watch LIFE NEWS「裏ブタ中央に漢字で“日本”を刻印」／Impress Watch「裏蓋には「日本」と刻印」
+
+確かめた事実の数：47　/　価格・発売月・型番・重さ・電池・防水・過去モデルの年などの数字と名前は資料と一致。見た目の説明2か所だけ資料の文章で裏付けが取れないので、製品画像で確認してください。
+
+事実確認（Codex claude-opus-5-6・effort high）　対象：rina_gshock_hokusai
+照らした資料：マイ夕刊の記事 data/2027-01-02-pm.json gadget-gshock-hokusai-inume（点検済みの記事。出典 Impress Watch）、research/2027-01-02-pm/gadget-gshock-hokusai-inume.txt（元記事・参考記事のページ本文）、factcheck/2027-01-02-pm/gadget-gshock-hokusai-inume.txt（元記事・参考記事のページ本文）、fetched:fetched/gshock_hokusai/1.txt、fetched:fetched/gshock_hokusai/2.txt、fetched:fetched/gshock_hokusai/3.txt、fetched:fetched/gshock_hokusai/4.txt、fetched/gshock_hokusai/1.txt（https://www.watch.impress.co.jp/docs/news/2168622.html）、fetched/gshock_hokusai/2.txt（https://www.notebookcheck.net/Casio-unveils-new-Japan-made-G-Shock-with-Hokusai-inspired-dial.1493223.0.html）、fetched/gshock_hokusai/3.txt（https://the-gadgeteer.com/2026/12/31/g-shock-hokusai-koshu-inume-pass-dw-5600khki27-1jr/）、fetched/gshock_hokusai/4.txt（https://www.powerwatch.jp/2027/01/01/gshock-93/）、fetched/gshock_hokusai/5.txt（https://www.casio.com/jp/watches/gshock/product.DW-5600KHKI27-1/）、fetched/gshock_hokusai/6.txt（https://www.casio.com/jp/watches/gshock/product.DW-5600KHKI27-1JR/）
