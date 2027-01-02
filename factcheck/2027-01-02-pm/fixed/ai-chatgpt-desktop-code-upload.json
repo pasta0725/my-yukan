@@ -1,0 +1,157 @@
+{
+ "id": "ai-chatgpt-desktop-code-upload",
+ "category": "ai",
+ "title": "ChatGPTのPCアプリ、手元のコードを意図せず送信",
+ "summary": "利用データの収集を切っていても、書きかけのプログラムがOpenAIに届いていました",
+ "visual": {
+  "icon": "lock",
+  "kicker": "不具合",
+  "who": "ChatGPT",
+  "hook": "設定はオフでも|コードが送信"
+ },
+ "body": [
+  {
+   "type": "keys",
+   "items": [
+    "ChatGPTのパソコン用アプリが、手元のプログラムをOpenAIへ送っていました",
+    "原因のコードは6月の更新で入り、利用データの収集を切っていても送られました",
+    "OpenAIは機能を止めました。プログラムのフォルダーで使った人は確認が必要です"
+   ]
+  },
+  {
+   "type": "p",
+   "text": "OpenAIは2026年12月31日（米国時間）、ChatGPTのパソコン用アプリが手元のコードを送る不具合を認めました。"
+  },
+  {
+   "type": "h",
+   "text": "何が送られたのか"
+  },
+  {
+   "type": "p",
+   "text": "問題は、Git（変更履歴を管理する道具）を使うフォルダー内で会話すると起きました。保存を確定していない変更や、新しいファイルの中身が、指示のたびに送られます。発見したセキュリティー新興企業Moothの試験では、「hi」と打つだけでも送られました。ファイルを読むよう頼む必要もありません。"
+  },
+  {
+   "type": "p",
+   "text": "1回に調べるファイルは最大256件、送る量は最大1MiB（約105万バイト）でした。鍵などを伏せ字にする処理はありません。試験では、練習用の偽の鍵やパスワードを書いたファイルも、そのまま送られました。"
+  },
+  {
+   "type": "p",
+   "text": "「管理しない」と指定したファイル（.gitignore）は送られていません。ただし、管理中のファイルなら、確定前の変更が送られます。指示の合間に別のソフトで直した内容も、次の指示で送られました。指示が失敗したり、途中で止めたりしても同じです。"
+  },
+  {
+   "type": "h",
+   "text": "設定が効かなかった理由"
+  },
+  {
+   "type": "p",
+   "text": "原因は、2026年6月に入った不具合です。解析によると、アプリの裏側で動く部分は、データ収集を切る設定を守っていました。ところが画面側の部分は、学習や収集の設定を確かめず、別の経路でOpenAIへ送っていました。"
+  },
+  {
+   "type": "h",
+   "text": "対象になる人"
+  },
+  {
+   "type": "p",
+   "text": "対象は無料版と有料のPlus・Pro・Teamです。ただしTeamは、データを残さない契約（ゼロデータ保持）の場合は除きます。同じ契約の企業向けEnterpriseも対象外です。文字だけの画面で使うプログラム作りの道具「Codex CLI」や、APIキー（接続用の鍵）で使う場合も含まれません。"
+  },
+  {
+   "type": "p",
+   "text": "今回の試験はMac版で行われました。11月には別の研究者2人が、Windows 11版でも同じ不具合を記録していました。Linux版でも別の開発者が再現しています。プログラム編集ソフトVS Code向けのCodex拡張機能にも、同じ送信の仕組みが見つかりました。"
+  },
+  {
+   "type": "p",
+   "text": "影響を受けた人数は発表されていません。日本での影響や日本語での案内も発表されていません。実際の鍵が悪用されたという話は、今のところ出ていません。"
+  },
+  {
+   "type": "h",
+   "text": "OpenAIの説明と対応"
+  },
+  {
+   "type": "p",
+   "text": "中核製品の責任者Thibault Sottiaux（ティボ・ソティオー）氏が、X（旧Twitter）で認めました。不運なミスで、本来の動きではないという説明です。届いたデータは使っておらず、学習に使わせない設定は守られたとしています。"
+  },
+  {
+   "type": "p",
+   "text": "同社は送信の機能を止め、サーバー側でも受け取ったデータを捨てるようにしました。ただしNotebookcheckによると、アプリや拡張機能の修正版は1月1日の時点で出ていません。"
+  },
+  {
+   "type": "p",
+   "text": "届いた変更部分は、処理せずに保存していたという説明です。SiliconANGLEなどは削除されたと伝えていますが、OfficeChaiは作業中と報じました。innovatopiaによると、日本時間1月1日午後の投稿では、一括削除に約5日かかる見込みです。同社は、どのファイルが届いたかを利用者に知らせられないと述べています。"
+  },
+  {
+   "type": "p",
+   "text": "同社は監査を行い、利用状況の分析で集める項目の一覧を公開すると約束しました。設定の扱いも広く見直す計画です。動作に欠かせないもの以外は、利用者がすべて切れる形を目指しています。"
+  },
+  {
+   "type": "h",
+   "text": "利用者がやること"
+  },
+  {
+   "type": "p",
+   "text": "標準化団体のHOLは、アプリを使っていた間のファイルを見直すよう勧めています。パスワードや鍵が書かれていたら、作り直すと安心です。手元には7日間の控えも残ります。「.codex」内の「turn-diff-snapshots」フォルダーを消す方法も紹介しています。"
+  },
+  {
+   "type": "p",
+   "text": "Moothは、鍵や接続情報を書いたファイルを.gitignoreに指定するよう勧めています。問題が直るまで大事なフォルダーを扱う場合は、Codex CLIかAPIキーを使う方法も挙げています。"
+  },
+  {
+   "type": "stat",
+   "items": [
+    {
+     "value": "6月",
+     "label": "原因が入った更新"
+    },
+    {
+     "value": "最大256件",
+     "label": "1回に調べるファイル数"
+    },
+    {
+     "value": "最大1MiB",
+     "label": "指示1回の送信量"
+    }
+   ]
+  },
+  {
+   "type": "point",
+   "items": [
+    "6月以降にこのアプリをプログラムのフォルダーで使った人は、中のパスワードや鍵を確かめる",
+    "大事な鍵が入っていた場合は、そのサービスの画面で作り直す",
+    "アプリの修正版が配られたら、早めに更新する",
+    "OpenAIが公開すると約束した収集データの一覧を、今後確かめる"
+   ]
+  },
+  {
+   "type": "rina",
+   "text": "ふだんの相談だけで使う人より、プログラムのフォルダーで使った人に関係する話です。あいさつ1つでも送られる不具合だったので、鍵やパスワードは作業するフォルダーに置かないのが安全です。"
+  }
+ ],
+ "source_name": "SiliconANGLE",
+ "source_url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/",
+ "published": "2027-01-01",
+ "refs": [
+  {
+   "name": "SiliconANGLE",
+   "url": "https://siliconangle.com/2026/12/31/chatgpt-desktop-bug-sent-users-code-to-openai-servers/"
+  },
+  {
+   "name": "OfficeChai",
+   "url": "https://officechai.com/ai/openai-admits-chatgpt-desktop-sent-users-code-changes-to-its-servers-even-with-analytics-turned-off/"
+  },
+  {
+   "name": "HOL",
+   "url": "https://hol.org/blog/chatgpt-desktop-code-upload"
+  },
+  {
+   "name": "Mooth",
+   "url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass"
+  },
+  {
+   "name": "Notebookcheck",
+   "url": "https://www.notebookcheck.net/ChatGPT-Desktop-sent-plaintext-Git-code-to-OpenAI-even-with-training-and-analytics-off.1493159.0.html"
+  },
+  {
+   "name": "innovatopia",
+   "url": "https://innovatopia.jp/ai/ai-news/127138/"
+  }
+ ]
+}
