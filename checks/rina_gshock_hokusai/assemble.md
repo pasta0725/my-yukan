@@ -12,6 +12,6 @@ RESULT: OK
 - s8: narration/rina_gshock_hokusai_fix1/split/s1.wav
 - s9: narration/rina_gshock_hokusai_fix1/split/s2.wav
 - s10: narration/rina_gshock_hokusai/manual/s9.wav
-- s11: narration/rina_gshock_hokusai/manual/s10.wav
+- s11: narration/rina_gshock_hokusai_fix2/split/s1.wav
 - s12: narration/rina_gshock_hokusai/manual/s11.wav
 - s13: narration/rina_gshock_hokusai/manual/s12.wav
